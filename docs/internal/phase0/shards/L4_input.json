@@ -1,0 +1,1857 @@
+{
+  "metadata": {
+    "shard_id": "L4",
+    "description": "FatFS + pthread + esp_libc (Target Chunk Hint: C09 / C02B / C18)",
+    "total_headers": 38,
+    "total_loc": 3284,
+    "counts_by_sub_area": {
+      "esp_libc": 28,
+      "fatfs": 9,
+      "pthread": 1
+    },
+    "headers_with_esp_wireless_ref_hits": 0,
+    "esp_wireless_ref_hit_headers": [],
+    "codebase_memory_probes": {
+      "wref_esp_pthread": {
+        "files": [],
+        "directories": {},
+        "total_grep_matches": 0,
+        "total_results": 0,
+        "raw_match_count": 0,
+        "total_relation": "eq",
+        "result_offset": 0,
+        "results_returned": 0,
+        "has_more": false,
+        "raw_returned": 0,
+        "raw_has_more": false,
+        "directories_total": 0,
+        "directories_returned": 0,
+        "directories_has_more": false,
+        "truncated": false,
+        "elapsed_ms": 1521
+      },
+      "wref_esp_vfs_fat": {
+        "files": [],
+        "directories": {},
+        "total_grep_matches": 0,
+        "total_results": 0,
+        "raw_match_count": 0,
+        "total_relation": "eq",
+        "result_offset": 0,
+        "results_returned": 0,
+        "has_more": false,
+        "raw_returned": 0,
+        "raw_has_more": false,
+        "directories_total": 0,
+        "directories_returned": 0,
+        "directories_has_more": false,
+        "truncated": false,
+        "elapsed_ms": 1543
+      }
+    }
+  },
+  "headers": [
+    {
+      "header_path": "components/esp_libc/platform_include/assert.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 47,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "assert.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 192
+        },
+        {
+          "scope": "comp:efuse",
+          "file_count": 52
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 45
+        },
+        {
+          "scope": "comp:esp_hw_support",
+          "file_count": 30
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 24
+        },
+        {
+          "scope": "comp:bootloader_support",
+          "file_count": 21
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 17
+        },
+        {
+          "scope": "comp:esp_coex",
+          "file_count": 12
+        },
+        {
+          "scope": "comp:esp_wifi",
+          "file_count": 10
+        },
+        {
+          "scope": "comp:heap",
+          "file_count": 10
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 8
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 8
+        }
+      ],
+      "idf_consumer_count": 540,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/endian.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 211,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "endian.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_phy",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_wifi",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:linux",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 9,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/esp_libc_clock.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 60,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_libc_clock.h"
+      ],
+      "top_declarations_sample": [
+        "esp_libc_clock_ops_t",
+        "esp_libc_clock_desc_t",
+        "ESP_LIBC_CLOCK_REGISTER"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_eth",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/esp_newlib.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 84,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_newlib.h"
+      ],
+      "top_declarations_sample": [
+        "esp_libc_init",
+        "esp_setup_syscall_table",
+        "esp_libc_init_global_stdio",
+        "esp_libc_time_init",
+        "esp_reent_init",
+        "esp_reent_cleanup",
+        "esp_set_time_from_rtc",
+        "esp_sync_timekeeping_timers"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_driver_spi",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_driver_uart",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:freertos",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_hw_support",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_gpio",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:driver",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_driver_dma",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_driver_ledc",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_driver_parlio",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 41,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/net/if.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 39,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "net/if.h"
+      ],
+      "top_declarations_sample": [
+        "socklen_t",
+        "if_nametoindex",
+        "if_indextoname",
+        "MSG_DONTROUTE",
+        "SOCK_SEQPACKET",
+        "MSG_EOR",
+        "SOMAXCONN",
+        "IPV6_UNICAST_HOPS"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 10
+        },
+        {
+          "scope": "comp:esp_http_server",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:tcp_transport",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:ethernet/ptp",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/linux_stubs",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 20,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/pthread.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 39,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "pthread.h"
+      ],
+      "top_declarations_sample": [
+        "pthread_condattr_getclock",
+        "pthread_condattr_setclock",
+        "pthread_getschedparam",
+        "pthread_setschedparam",
+        "pthread_setschedprio",
+        "sched_get_priority_min",
+        "sched_get_priority_max"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 17
+        },
+        {
+          "scope": "comp:pthread",
+          "file_count": 12
+        },
+        {
+          "scope": "comp:esp_coex",
+          "file_count": 11
+        },
+        {
+          "scope": "comp:esp_wifi",
+          "file_count": 10
+        },
+        {
+          "scope": "comp:freertos",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:log",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/pthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 69,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/semaphore.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 73,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "semaphore.h"
+      ],
+      "top_declarations_sample": [
+        "sem_t",
+        "sem_destroy",
+        "sem_init",
+        "sem_post",
+        "sem_timedwait",
+        "sem_trywait",
+        "sem_wait",
+        "sem_getvalue"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:pthread",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:ethernet/ptp",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 7,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/signal.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 24,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "signal.h"
+      ],
+      "top_declarations_sample": [
+        "pthread_sigmask"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 19
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:freertos",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_system",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 39,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/stdatomic.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 20,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "stdatomic.h"
+      ],
+      "top_declarations_sample": [
+        "ATOMIC_VAR_INIT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_hw_support",
+          "file_count": 23
+        },
+        {
+          "scope": "comp:esp_driver_isp",
+          "file_count": 8
+        },
+        {
+          "scope": "comp:esp_driver_dma",
+          "file_count": 6
+        },
+        {
+          "scope": "ex:peripherals/twai",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_adc",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_spi",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_twai",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_dac",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_driver_i2s",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 81,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/stdio.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 61,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "stdio.h"
+      ],
+      "top_declarations_sample": [
+        "cookie_io_functions_t",
+        "funopen",
+        "flockfile",
+        "funlockfile",
+        "open_memstream",
+        "fopencookie"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 415
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 129
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 127
+        },
+        {
+          "scope": "ex:bluetooth/bluedroid",
+          "file_count": 81
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 43
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 42
+        },
+        {
+          "scope": "comp:cmock",
+          "file_count": 35
+        },
+        {
+          "scope": "comp:unity",
+          "file_count": 34
+        },
+        {
+          "scope": "ex:system/ulp",
+          "file_count": 33
+        },
+        {
+          "scope": "comp:freertos",
+          "file_count": 29
+        },
+        {
+          "scope": "comp:esp_rom",
+          "file_count": 25
+        },
+        {
+          "scope": "comp:esp_hw_support",
+          "file_count": 23
+        }
+      ],
+      "idf_consumer_count": 1746,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/stdio_ext.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 16,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "stdio_ext.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:console",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/cdefs.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 23,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/cdefs.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_system",
+          "file_count": 12
+        },
+        {
+          "scope": "comp:esp_lcd",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:esp_rom",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:esp_eth",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_driver_dma",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_gpio",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_hw_support",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_rmt",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:console",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_adc",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 54,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/errno.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 37,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/errno.h"
+      ],
+      "top_declarations_sample": [
+        "ESHUTDOWN",
+        "EAI_SOCKTYPE",
+        "EAI_AGAIN",
+        "EAI_BADFLAGS"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:vfs",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_uart",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_driver_usb_serial_jtag",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_usb_cdc_rom_console",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_stdio",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:fatfs",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:spiffs",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:peripherals/uart",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 25,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/fcntl.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 13,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/fcntl.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:vfs",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:console",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_netif",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:network/simple_sniffer",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_driver_uart",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_driver_usb_serial_jtag",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_stdio",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_usb_cdc_rom_console",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:fatfs",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 29,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/ioctl.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 17,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/ioctl.h"
+      ],
+      "top_declarations_sample": [
+        "ioctl"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:vfs",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_netif",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:common_components/protocol_examples_tapif_io",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:ethernet/ptp",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/l2tap",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/linux_stubs",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 21,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/lock.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 59,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/lock.h"
+      ],
+      "top_declarations_sample": [
+        "_lock_t",
+        "_lock_init",
+        "_lock_init_recursive",
+        "_lock_close",
+        "_lock_close_recursive",
+        "_lock_acquire",
+        "_lock_acquire_recursive",
+        "_lock_try_acquire"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_hw_support",
+          "file_count": 26
+        },
+        {
+          "scope": "comp:esp_rom",
+          "file_count": 11
+        },
+        {
+          "scope": "comp:esp_driver_isp",
+          "file_count": 9
+        },
+        {
+          "scope": "ex:peripherals/lcd",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:driver",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_driver_i2s",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_driver_cam",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_dma",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_driver_gptimer",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_mm",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_phy",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 132,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/poll.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 40,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/poll.h"
+      ],
+      "top_declarations_sample": [
+        "nfds_t",
+        "poll",
+        "pollfd",
+        "POLLIN",
+        "POLLRDNORM",
+        "POLLRDBAND",
+        "POLLPRI",
+        "POLLOUT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:vfs",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:ethernet/ptp",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/random.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 22,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/random.h"
+      ],
+      "top_declarations_sample": [
+        "getrandom"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_http_server",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_hw_support",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:linux",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:tcp_transport",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 9,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/reent.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 41,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/reent.h"
+      ],
+      "top_declarations_sample": [
+        "__sinit",
+        "_system_r",
+        "_raise_r",
+        "_reent"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 9
+        },
+        {
+          "scope": "comp:vfs",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_gdbstub",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:xtensa",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:custom_bootloader/bootloader_multiboot",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:custom_bootloader/bootloader_override",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:peripherals/usb",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 18,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/select.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 46,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/select.h"
+      ],
+      "top_declarations_sample": [
+        "select",
+        "FD_SET",
+        "FD_CLR",
+        "FD_ISSET"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 18
+        },
+        {
+          "scope": "comp:vfs",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_stdio",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:freertos",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:tcp_transport",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:peripherals/uart",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/eventfd",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/select",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 32,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/termios.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 286,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/termios.h"
+      ],
+      "top_declarations_sample": [
+        "cc_t",
+        "speed_t",
+        "tcflag_t",
+        "cfgetispeed",
+        "cfgetospeed",
+        "cfsetispeed",
+        "cfsetospeed",
+        "tcdrain"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:vfs",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_driver_uart",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_driver_usb_serial_jtag",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/time.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 33,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/time.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_system",
+          "file_count": 14
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 14
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 11
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 9
+        },
+        {
+          "scope": "ex:bluetooth/bluedroid",
+          "file_count": 8
+        },
+        {
+          "scope": "comp:esp_driver_sdmmc",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:fatfs",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:esp_timer",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:ulp",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:console",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 125,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/timex.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 62,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/timex.h"
+      ],
+      "top_declarations_sample": [
+        "clock_adjtime",
+        "timex",
+        "ADJ_OFFSET",
+        "ADJ_FREQUENCY",
+        "ADJ_MICRO",
+        "ADJ_NANO",
+        "ADJ_OFFSET_SINGLESHOT",
+        "ADJ_OFFSET_SS_READ"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_eth",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:ethernet/ptp",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/uio.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 24,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/uio.h"
+      ],
+      "top_declarations_sample": [
+        "writev",
+        "readv"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:lwip",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/un.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 21,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/un.h"
+      ],
+      "top_declarations_sample": [
+        "sockaddr_un",
+        "AF_UNIX"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/unistd.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 28,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/unistd.h"
+      ],
+      "top_declarations_sample": [
+        "truncate",
+        "gethostname",
+        "getentropy"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/bluedroid",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:network/simple_sniffer",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:storage/sd_card",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_driver_sdmmc",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_driver_sdspi",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:spiffs",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:vfs",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:peripherals/i2s",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 31,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/sys/utime.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 27,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sys/utime.h"
+      ],
+      "top_declarations_sample": [
+        "utime",
+        "utimbuf"
+      ],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/esp_libc/platform_include/time.h",
+      "component": "esp_libc",
+      "sub_area": "esp_libc",
+      "loc": 31,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "time.h"
+      ],
+      "top_declarations_sample": [
+        "clock_settime",
+        "clock_gettime",
+        "clock_getres",
+        "CLOCK_MONOTONIC",
+        "CLOCK_BOOTTIME"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 20
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 16
+        },
+        {
+          "scope": "comp:esp_rom",
+          "file_count": 15
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 10
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 9
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 8
+        },
+        {
+          "scope": "ex:bluetooth/bluedroid",
+          "file_count": 8
+        },
+        {
+          "scope": "comp:fatfs",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:freertos",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:driver",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:rt",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 153,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/diskio/diskio_bdl.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 66,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "diskio_bdl.h"
+      ],
+      "top_declarations_sample": [
+        "ff_diskio_register_bdl",
+        "ff_diskio_get_pdrv_bdl",
+        "ff_diskio_clear_pdrv_bdl"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/diskio/diskio_impl.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 62,
+      "in_doxyfile": true,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "diskio_impl.h"
+      ],
+      "top_declarations_sample": [
+        "ff_diskio_impl_t",
+        "ff_diskio_register",
+        "ff_diskio_get_drive",
+        "FF_DRV_NOT_USED"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 14
+        },
+        {
+          "scope": "ex:peripherals/usb",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 16,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/diskio/diskio_rawflash.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 37,
+      "in_doxyfile": true,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "diskio_rawflash.h"
+      ],
+      "top_declarations_sample": [
+        "ff_diskio_register_raw_partition",
+        "ff_diskio_get_pdrv_raw"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/diskio/diskio_sdmmc.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 41,
+      "in_doxyfile": true,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "diskio_sdmmc.h"
+      ],
+      "top_declarations_sample": [
+        "ff_sdmmc_set_disk_status_check",
+        "ff_diskio_register_sdmmc",
+        "ff_diskio_get_pdrv_card"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:peripherals/usb",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/diskio/diskio_wl.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 39,
+      "in_doxyfile": true,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "diskio_wl.h"
+      ],
+      "top_declarations_sample": [
+        "ff_diskio_register_wl_partition",
+        "ff_diskio_get_pdrv_wl",
+        "ff_diskio_clear_pdrv_wl"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 6
+        }
+      ],
+      "idf_consumer_count": 6,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/src/diskio.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 79,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "diskio.h"
+      ],
+      "top_declarations_sample": [
+        "DSTATUS",
+        "DRESULT",
+        "disk_initialize",
+        "disk_status",
+        "disk_read",
+        "disk_write",
+        "disk_ioctl",
+        "STA_NOINIT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/src/ff.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 456,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "ff.h"
+      ],
+      "top_declarations_sample": [
+        "QWORD",
+        "UINT",
+        "BYTE",
+        "WORD",
+        "DWORD",
+        "WCHAR",
+        "FSIZE_t",
+        "LBA_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 23
+        },
+        {
+          "scope": "ex:peripherals/usb",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 24,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/src/ffconf.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 388,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "ffconf.h"
+      ],
+      "top_declarations_sample": [
+        "ff_memalloc",
+        "ff_memfree",
+        "FFCONF_DEF",
+        "FF_FS_READONLY",
+        "FF_FS_MINIMIZE",
+        "FF_USE_FIND",
+        "FF_USE_MKFS",
+        "FF_USE_FASTSEEK"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 6
+        },
+        {
+          "scope": "ex:peripherals/usb",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 8,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/fatfs/vfs/esp_vfs_fat.h",
+      "component": "fatfs",
+      "sub_area": "fatfs",
+      "loc": 537,
+      "in_doxyfile": true,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_vfs_fat.h"
+      ],
+      "top_declarations_sample": [
+        "vfs_fat_x_ctx_flags_t",
+        "esp_vfs_fat_pdrv_part_t",
+        "esp_vfs_fat_drive_divide_arr_t",
+        "esp_vfs_fat_conf_t",
+        "esp_vfs_fat_mount_config_t",
+        "esp_vfs_fat_sdmmc_mount_config_t",
+        "esp_vfs_fat_register",
+        "esp_vfs_fat_unregister_path"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:fatfs",
+          "file_count": 15
+        },
+        {
+          "scope": "ex:storage/fatfs",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:vfs",
+          "file_count": 3
+        },
+        {
+          "scope": "ex:peripherals/i2s",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:storage/sd_card",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:system/console",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:build_system/cmake",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:build_system/cmakev2",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:ethernet/iperf",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:ieee802154/ieee802154_cli",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:network/simple_sniffer",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:peripherals/parlio",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 42,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/pthread/include/esp_pthread.h",
+      "component": "pthread",
+      "sub_area": "pthread",
+      "loc": 95,
+      "in_doxyfile": true,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_pthread.h"
+      ],
+      "top_declarations_sample": [
+        "esp_pthread_cfg_t",
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg",
+        "esp_pthread_get_cfg",
+        "esp_pthread_init",
+        "PTHREAD_STACK_MIN"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:pthread",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:esp_libc",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:cxx/pthread",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/pthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 10,
+      "esp_wireless_ref_consumers": []
+    }
+  ]
+}

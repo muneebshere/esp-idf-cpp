@@ -1,0 +1,31 @@
+# .clangd configuration for ESP-IDF v6.1 C++26 (esp-clangd 21.1.3 + Xtensa GCC 15.2.0)
+CompileFlags:
+  Add: [-DESP_PLATFORM, -D__XTENSA__]
+  Remove:
+    - -fno-shrink-wrap
+    - -fstrict-volatile-bitfields
+    - -fno-tree-switch-conversion
+    - -fno-jump-tables
+    - -mlongcalls
+    - -fzero-init-padding-bits=all
+    - -fno-malloc-dce
+
+Index:
+  Background: Build
+  StandardLibrary: Yes
+
+Style:
+  FullyQualifiedNamespaces: No
+
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+  Designators: Yes
+
+Completion:
+  AllScopes: Yes

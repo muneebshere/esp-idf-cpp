@@ -1,0 +1,15 @@
+---
+# Unity test harness override for main/:
+# Inherits all Layer 2 safety/correctness checks while relaxing checks that
+# conflict with Unity macro-generated identifiers, hardware address assertions,
+# and intentional compile-time concept negative fixtures.
+InheritParentConfig: true
+Checks: >
+  -readability-identifier-naming,
+  -readability-static-accessed-through-instance,
+  -modernize-use-equals-default,
+  -performance-move-const-arg,
+  -performance-no-int-to-ptr,
+  -bugprone-sizeof-expression,
+  -bugprone-use-after-move
+...

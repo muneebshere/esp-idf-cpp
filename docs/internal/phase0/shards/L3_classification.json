@@ -1,0 +1,2131 @@
+[
+  {
+    "header_path": "components/mbedtls/esp_crt_bundle/include/esp_crt_bundle.h",
+    "component": "mbedtls",
+    "loc": 76,
+    "classification": "Include-Opt1",
+    "public_symbols_summary": [
+      "esp_crt_bundle_attach",
+      "esp_crt_bundle_detach",
+      "esp_crt_bundle_set",
+      "esp_crt_bundle_in_use"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls/esp_tls_mbedtls.c",
+      "components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c",
+      "examples/protocols/https_request",
+      "examples/protocols/https_x509_bundle",
+      "examples/system/ota",
+      "examples/protocols/mqtt"
+    ],
+    "proposed_cpp_surface": "idf_cpp::tls::CrtBundle (set_custom(std::span<const std::byte>) + esp-tls config use_crt_bundle() binding; excludes raw mbedtls_ssl_config* / mbedtls_x509_crt* vocabulary types from public .hpp)",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "First-party documented ESP-IDF X.509 certificate bundle API (Doxyfile + esp_crt_bundle.rst); active across S0+S1 and central to esp-tls/OTA/MQTT TLS verification. Bounded per AUD-L3L4-003 so raw mbedtls_ssl_config* (esp_crt_bundle_detach) and const mbedtls_x509_crt* (esp_crt_bundle_in_use) never leak into public C++26 .hpp signatures.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/build_info.h",
+    "component": "mbedtls",
+    "loc": 93,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "MBEDTLS_VERSION_MAJOR",
+      "MBEDTLS_VERSION_MINOR",
+      "MBEDTLS_VERSION_PATCH",
+      "MBEDTLS_VERSION_NUMBER",
+      "MBEDTLS_VERSION_STRING"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (76 internal files)",
+      "components/lwip (2 altcp_tls files)",
+      "components/openthread (vendored mbedtls, 165 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal compile-time build configuration aggregator (includes esp_config.h and config_adjust_*.h); transitive compiler plumbing with no runtime C++26 wrapper.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/debug.h",
+    "component": "mbedtls",
+    "loc": 120,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_debug_set_threshold",
+      "MBEDTLS_SSL_DEBUG_MSG",
+      "MBEDTLS_SSL_DEBUG_RET",
+      "MBEDTLS_SSL_DEBUG_BUF"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (15 files)",
+      "components/lwip (1 altcp_tls file)",
+      "components/wpa_supplicant (1 file)",
+      "components/openthread (vendored mbedtls, 17 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal SSL/TLS diagnostic logging macros coupled to mbedtls_ssl_context; TLS logging is configured via Kconfig/esp-tls.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/error.h",
+    "component": "mbedtls",
+    "loc": 39,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_strerror"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls (3 files)",
+      "components/protocomm (3 files)",
+      "components/wpa_supplicant (2 files)",
+      "components/esp_http_server (1 file)",
+      "components/mbedtls (43 files), components/openthread (vendored, 110 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Translates legacy MbedTLS -0xXXXX error codes (SSL/X509/PK/cipher) only\u2014does not cover PSA psa_status_t codes (error.c); esp-tls and idf_cpp::Error cover TLS/PSA error reporting.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/mbedtls_config.h",
+    "component": "mbedtls",
+    "loc": 1189,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "MBEDTLS_CONFIG_VERSION",
+      "MBEDTLS_NET_C",
+      "MBEDTLS_SSL_TLS_C",
+      "MBEDTLS_X509_CRT_PARSE_C"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (2 internal config includes)",
+      "components/openthread (vendored, 1 file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Upstream compile-time Kconfig/macro catalog overridden via port/include/mbedtls/esp_config.h; internal build configuration plumbing.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/net_sockets.h",
+    "component": "mbedtls",
+    "loc": 299,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_net_context",
+      "mbedtls_net_init",
+      "mbedtls_net_connect",
+      "mbedtls_net_bind",
+      "mbedtls_net_accept",
+      "mbedtls_net_free"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls (1 file)",
+      "components/lwip (1 file)",
+      "examples/protocols/https_mbedtls, examples/protocols/smtp_client",
+      "components/mbedtls (15 files), components/openthread (vendored, 17 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "MbedTLS BSD socket BIO adapter; superseded by first-party esp-tls (C10), tcp_transport (C13), and LwIP RAII sockets (C12).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/oid.h",
+    "component": "mbedtls",
+    "loc": 304,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_oid_get_numeric_string",
+      "mbedtls_oid_from_numeric_string",
+      "MBEDTLS_OID_ISO_MEMBER_BODIES"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (16 files)",
+      "components/wpa_supplicant (2 files)",
+      "components/openthread (vendored mbedtls, 21 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Low-level ASN.1 OID lookup tables used internally by X.509/PKCS7/PK; excluded alongside legacy X.509/ASN.1 (ADR-010).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/pkcs7.h",
+    "component": "mbedtls",
+    "loc": 240,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_pkcs7",
+      "mbedtls_pkcs7_init",
+      "mbedtls_pkcs7_parse_der",
+      "mbedtls_pkcs7_signed_data_verify",
+      "mbedtls_pkcs7_free"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (3 internal files)",
+      "components/openthread (vendored mbedtls, 3 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy X.509/ASN.1 PKCS#7 container parser coupled directly to mbedtls_x509_crt; zero non-mbedtls/openthread IDF consumers (ADR-010).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl.h",
+    "component": "mbedtls",
+    "loc": 5605,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_ssl_context",
+      "mbedtls_ssl_config",
+      "mbedtls_ssl_session",
+      "mbedtls_ssl_setup",
+      "mbedtls_ssl_handshake"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls (3 files)",
+      "components/lwip (3 altcp_tls files)",
+      "examples/protocols/https_mbedtls, examples/protocols/smtp_client",
+      "components/mbedtls (35 files), components/openthread (vendored, 35 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Raw MbedTLS SSL/TLS state machine explicitly excluded per ADR-010 because first-party esp-tls (C10) is ESP-IDF's documented public TLS boundary.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl_cache.h",
+    "component": "mbedtls",
+    "loc": 187,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_ssl_cache_context",
+      "mbedtls_ssl_cache_init",
+      "mbedtls_ssl_cache_get",
+      "mbedtls_ssl_cache_set"
+    ],
+    "idf_and_ref_consumers": [
+      "components/lwip (1 altcp_tls file)",
+      "components/mbedtls (6 files), components/openthread (vendored, 7 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Raw MbedTLS TLS server session cache coupled to mbedtls_ssl_config; covered at higher esp-tls/esp_https_server layers (ADR-010).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl_ciphersuites.h",
+    "component": "mbedtls",
+    "loc": 303,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_ssl_ciphersuite_t",
+      "mbedtls_ssl_list_ciphersuites",
+      "mbedtls_ssl_ciphersuite_from_string",
+      "mbedtls_ssl_ciphersuite_from_id"
+    ],
+    "idf_and_ref_consumers": [
+      "examples/protocols/https_server (1 file)",
+      "components/mbedtls (4 files), components/openthread (vendored, 5 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Raw MbedTLS TLS ciphersuite table tied to mbedtls_ssl_config; excluded alongside legacy SSL structs (ADR-010).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl_cookie.h",
+    "component": "mbedtls",
+    "loc": 90,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_ssl_cookie_ctx",
+      "mbedtls_ssl_cookie_init",
+      "mbedtls_ssl_cookie_setup",
+      "mbedtls_ssl_cookie_free"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (4 files)",
+      "components/openthread (vendored mbedtls, 6 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Raw MbedTLS DTLS cookie callback plumbing; zero non-mbedtls/openthread IDF consumers and excluded with raw SSL (ADR-010).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl_ticket.h",
+    "component": "mbedtls",
+    "loc": 186,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_ssl_ticket_context",
+      "mbedtls_ssl_ticket_init",
+      "mbedtls_ssl_ticket_setup",
+      "mbedtls_ssl_ticket_rotate",
+      "mbedtls_ssl_ticket_free"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls (2 files)",
+      "components/lwip (1 file)",
+      "components/mbedtls (3 files), components/openthread (vendored, 4 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Raw MbedTLS TLS session ticket callback implementation; managed internally by esp-tls (ADR-010).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/timing.h",
+    "component": "mbedtls",
+    "loc": 105,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_timing_delay_context",
+      "mbedtls_timing_get_timer",
+      "mbedtls_timing_set_delay",
+      "mbedtls_timing_get_delay"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (12 files incl. port/esp_timing.c)",
+      "components/openthread (vendored mbedtls, 13 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS DTLS polling/cycle timer internal port; superseded by ISO C++ <chrono> and esp_timer (C02B).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/version.h",
+    "component": "mbedtls",
+    "loc": 69,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "mbedtls_version_get_number",
+      "mbedtls_version_get_string",
+      "mbedtls_version_get_string_full",
+      "mbedtls_version_check_feature"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (8 internal files)",
+      "components/openthread (vendored mbedtls, 14 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Valid runtime MbedTLS version/feature query API with zero application, example, or motivating-firmware-project consumers; deferred past v1.0.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/x509.h",
+    "component": "mbedtls",
+    "loc": 503,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_x509_buf",
+      "mbedtls_x509_name",
+      "mbedtls_x509_time",
+      "mbedtls_x509_dn_gets"
+    ],
+    "idf_and_ref_consumers": [
+      "components/bootloader_support (1 file)",
+      "components/lwip (1 file)",
+      "components/mbedtls (15 files), components/openthread (vendored, 15 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS X.509 base types explicitly excluded by ADR-010 (TLS/certificate validation is handled at esp-tls + esp_crt_bundle boundary).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/x509_crl.h",
+    "component": "mbedtls",
+    "loc": 180,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_x509_crl",
+      "mbedtls_x509_crl_parse_der",
+      "mbedtls_x509_crl_parse",
+      "mbedtls_x509_crl_init",
+      "mbedtls_x509_crl_free"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (6 files)",
+      "components/openthread (vendored mbedtls, 8 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS X.509 CRL parser excluded per ADR-010 (esp-tls covers TLS/X.509).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/x509_crt.h",
+    "component": "mbedtls",
+    "loc": 1174,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_x509_crt",
+      "mbedtls_x509write_cert",
+      "mbedtls_x509_crt_parse",
+      "mbedtls_x509_crt_verify_chain"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls (1 file)",
+      "components/wpa_supplicant (1 file)",
+      "components/mbedtls (11 files), components/openthread (vendored, 14 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS X.509 certificate chain structs explicitly excluded per ADR-010; esp-tls and esp_crt_bundle manage certificates for applications.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/include/mbedtls/x509_csr.h",
+    "component": "mbedtls",
+    "loc": 368,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_x509_csr",
+      "mbedtls_x509write_csr",
+      "mbedtls_x509_csr_parse_der",
+      "mbedtls_x509_csr_parse"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (6 files)",
+      "components/openthread (vendored mbedtls, 8 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS X.509 CSR structs excluded per ADR-010; zero non-mbedtls/openthread IDF consumers.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/asn1.h",
+    "component": "mbedtls",
+    "loc": 623,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_asn1_buf",
+      "mbedtls_asn1_get_len",
+      "mbedtls_asn1_get_tag",
+      "mbedtls_asn1_get_int"
+    ],
+    "idf_and_ref_consumers": [
+      "components/bootloader_support (1 file)",
+      "components/mbedtls (24 files), components/openthread (vendored, 24 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Low-level ASN.1 DER parser plumbing used internally by X.509/PK/bootloader; excluded per ADR-010.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/asn1write.h",
+    "component": "mbedtls",
+    "loc": 397,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_asn1_write_len",
+      "mbedtls_asn1_write_tag",
+      "mbedtls_asn1_write_raw_buffer",
+      "mbedtls_asn1_write_oid"
+    ],
+    "idf_and_ref_consumers": [
+      "components/bootloader_support (1 file)",
+      "components/wpa_supplicant (1 file)",
+      "components/mbedtls (15 files), components/openthread (vendored, 14 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Low-level backward-cursor ASN.1 DER writer plumbing internal to X.509/PK/psa_util; excluded per ADR-010.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/base64.h",
+    "component": "mbedtls",
+    "loc": 81,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "mbedtls_base64_encode",
+      "mbedtls_base64_decode",
+      "mbedtls_base64_self_test",
+      "MBEDTLS_ERR_BASE64_INVALID_CHARACTER"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp_http_server/src/httpd_ws.c",
+      "components/esp-tls/esp-tls-crypto/esp_tls_crypto.c",
+      "examples/peripherals/jpeg",
+      "examples/protocols/smtp_client",
+      "components/openthread (vendored mbedtls, 10 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Confirmed Defer-Opt3 per Stage E ruling AUD-L3L4-008: standalone RFC 1521 Base64 utility outside ADR-010 Option 1 / Bounded PSA scope; esp_tls_crypto.h handles internal HTTP/TLS Base64 and motivating-firmware-project has 0 consumers.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/compat-3-crypto.h",
+    "component": "mbedtls",
+    "loc": 43,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL",
+      "MBEDTLS_ERR_ASN1_BUF_TOO_SMALL",
+      "MBEDTLS_ERR_PK_BUFFER_TOO_SMALL"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (6 internal includes)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS 3.x error-code compatibility aliases mapped onto PSA_ERROR_*; new C++26 code uses PSA status/idf_cpp::Error directly.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/constant_time.h",
+    "component": "mbedtls",
+    "loc": 36,
+    "classification": "Include-Micro",
+    "public_symbols_summary": [
+      "mbedtls_ct_memcmp"
+    ],
+    "idf_and_ref_consumers": [
+      "components/protocomm/src/security/security1.c",
+      "components/mbedtls (22 internal crypto/TLS files)",
+      "components/openthread (vendored mbedtls, 18 files)"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::constant_time_equal(std::span<const std::byte>, std::span<const std::byte>) (timing-safe comparison wrapping mbedtls_ct_memcmp)",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Confirmed Include-Micro (C10) per Stage E ruling AUD-L3L4-008: 36-LOC single-function header (mbedtls_ct_memcmp) with zero transitive bloat, eliminating timing side-channels vs std::memcmp/std::ranges::equal and directly consumed by protocomm/security1.c.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/lms.h",
+    "component": "mbedtls",
+    "loc": 431,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_lms_algorithm_type_t",
+      "mbedtls_lms_public_t",
+      "mbedtls_lms_private_t"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (4 internal files)",
+      "components/openthread (vendored mbedtls, 5 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Hard-disabled in ESP-IDF v6.1 (port/include/mbedtls/esp_config.h:2226 unconditionally executes #undef MBEDTLS_LMS_C) with zero non-internal consumers.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/md.h",
+    "component": "mbedtls",
+    "loc": 538,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_md_type_t",
+      "mbedtls_md_info_t",
+      "mbedtls_md_context_t",
+      "mbedtls_md_setup",
+      "mbedtls_md_hmac"
+    ],
+    "idf_and_ref_consumers": [
+      "components/bt (1 file)",
+      "components/lwip (1 file)",
+      "components/wpa_supplicant (1 file)",
+      "examples/security/hmac_soft_jtag (1 file)",
+      "components/mbedtls (23 files), components/openthread (vendored, 37 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS message-digest/HMAC wrapper; superseded in MbedTLS 4 by psa_hash_* and psa_mac_* in psa/crypto.h (Include-Bounded-PSA).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/memory_buffer_alloc.h",
+    "component": "mbedtls",
+    "loc": 142,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_memory_buffer_alloc_init",
+      "mbedtls_memory_buffer_alloc_free",
+      "mbedtls_memory_buffer_alloc_status"
+    ],
+    "idf_and_ref_consumers": [
+      "components/lwip (1 altcp_tls file)",
+      "components/mbedtls (6 files), components/openthread (vendored, 7 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Static-buffer replacement for MbedTLS global calloc/free; ESP-IDF configures memory allocation via heap_caps / Kconfig CONFIG_MBEDTLS_MEM_ALLOC_MODE.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/nist_kw.h",
+    "component": "mbedtls",
+    "loc": 106,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "mbedtls_nist_kw_mode_t",
+      "mbedtls_nist_kw_wrap",
+      "mbedtls_nist_kw_unwrap"
+    ],
+    "idf_and_ref_consumers": [
+      "components/wpa_supplicant/esp_supplicant/src/crypto/crypto_mbedtls.c",
+      "components/openthread (vendored mbedtls, 5 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Valid PSA-key-based AES-KW/KWP extension (takes mbedtls_svc_key_id_t), but CONFIG_MBEDTLS_NIST_KW_C defaults to n in Kconfig and has zero application/example/motivating-firmware-project consumers.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/pem.h",
+    "component": "mbedtls",
+    "loc": 157,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_pem_context",
+      "mbedtls_pem_init",
+      "mbedtls_pem_read_buffer",
+      "mbedtls_pem_write_buffer",
+      "mbedtls_pem_free"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (11 internal files)",
+      "components/openthread (vendored mbedtls, 16 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy PEM parser/writer tied to X.509/PK; excluded per ADR-010 (esp-tls handles PEM/DER certificates).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/pk.h",
+    "component": "mbedtls",
+    "loc": 888,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_pk_context",
+      "mbedtls_pk_sigalg_t",
+      "mbedtls_pk_init",
+      "mbedtls_pk_free",
+      "mbedtls_pk_parse_key"
+    ],
+    "idf_and_ref_consumers": [
+      "components/bootloader_support (1 legacy secure_boot_v1 file)",
+      "components/wpa_supplicant (3 files)",
+      "components/mbedtls (28 files + test_psa_rsa.c), components/openthread (vendored, 33 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS public-key abstraction bridging X.509/PK to PSA; superseded for user crypto by psa/crypto.h (PsaKeyHandle, psa_sign_hash, psa_verify_hash) and by esp-tls for TLS.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/platform.h",
+    "component": "mbedtls",
+    "loc": 513,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_platform_context",
+      "mbedtls_calloc",
+      "mbedtls_free",
+      "mbedtls_platform_set_calloc_free",
+      "mbedtls_platform_set_printf"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls (1 file)",
+      "components/lwip (2 files)",
+      "components/wpa_supplicant (2 files)",
+      "components/mbedtls (136 files), components/openthread (vendored, 150 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal OS libc/allocator platform abstraction configured globally by ESP-IDF Kconfig and port/esp_mem.c; superseded by standard C++ / heap_caps.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/platform_time.h",
+    "component": "mbedtls",
+    "loc": 79,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_time_t",
+      "mbedtls_ms_time_t",
+      "mbedtls_ms_time",
+      "mbedtls_platform_set_time"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (12 internal files incl. port/esp_platform_time.c)",
+      "components/openthread (vendored mbedtls, 10 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal MbedTLS time-source hook backed by port/esp_platform_time.c; superseded by ISO C++ <chrono> and esp_timer.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/platform_util.h",
+    "component": "mbedtls",
+    "loc": 197,
+    "classification": "Include-Bounded-PSA",
+    "public_symbols_summary": [
+      "mbedtls_platform_zeroize",
+      "mbedtls_platform_gmtime_r",
+      "MBEDTLS_CHECK_RETURN_CRITICAL",
+      "MBEDTLS_CHECK_RETURN_TYPICAL",
+      "MBEDTLS_CHECK_RETURN_OPTIONAL",
+      "MBEDTLS_IGNORE_RETURN"
+    ],
+    "idf_and_ref_consumers": [
+      "motivating-firmware-project/components/wifi-connection-manager/provisioning-security.cpp (5 calls to mbedtls_platform_zeroize)",
+      "components/mbedtls (97 files)",
+      "components/wpa_supplicant (2 files)",
+      "components/openthread (vendored mbedtls, 84 files)"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::zeroize(std::span<std::byte>), idf_cpp::sec::ZeroizedArray<N>, idf_cpp::sec::ZeroizedVector<T> (RAII wipe-on-drop eliminating ProvisioningSecurity manual zeroize boilerplate)",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Provides compiler-barriered mbedtls_platform_zeroize() used 5x in motivating-firmware-project ProvisioningSecurity to scrub sensitive key/DH/PSK/IV buffers on destruction/move; classified Include-Bounded-PSA verbatim per LAYER_C_AUDIT_RUBRIC.md \u00a72 and Stage E ruling AUD-L3L4-007.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/psa_util.h",
+    "component": "mbedtls",
+    "loc": 199,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "mbedtls_ecdsa_raw_to_der",
+      "mbedtls_ecdsa_der_to_raw",
+      "mbedtls_psa_get_random",
+      "MBEDTLS_ECDSA_DER_MAX_SIG_LEN",
+      "MBEDTLS_ECDSA_DER_MAX_LEN"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls/esp_tls_mbedtls.c",
+      "components/wpa_supplicant (5 files)",
+      "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "components/esp_tee (S3+)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Confirmed Defer-Opt3 per Stage E ruling AUD-L3L4-005: unconditionally #includes excluded mbedtls/asn1write.h, has 0 motivating-firmware-project hits, and primarily bridges legacy MbedTLS-3 f_rng/mbedtls_md_type_t signatures; raw (R||S) PSA signatures suffice for v1.0 Signer.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/threading.h",
+    "component": "mbedtls",
+    "loc": 412,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_platform_mutex_t",
+      "mbedtls_threading_mutex_t",
+      "mbedtls_threading_set_alt",
+      "mbedtls_mutex_init"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (18 internal files)",
+      "components/openthread (vendored mbedtls, 22 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal MbedTLS mutex/condition-variable abstraction configured via Kconfig CONFIG_MBEDTLS_THREADING_PTHREAD; superseded by <mutex> / idf_cpp::rtos.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto.h",
+    "component": "mbedtls",
+    "loc": 5999,
+    "classification": "Include-Bounded-PSA",
+    "public_symbols_summary": [
+      "psa_crypto_init",
+      "psa_generate_key",
+      "psa_import_key",
+      "psa_destroy_key",
+      "psa_export_public_key",
+      "psa_hash_compute",
+      "psa_mac_compute",
+      "psa_cipher_encrypt_setup",
+      "psa_aead_encrypt",
+      "psa_raw_key_agreement",
+      "psa_sign_hash",
+      "psa_verify_hash",
+      "psa_generate_random"
+    ],
+    "idf_and_ref_consumers": [
+      "motivating-firmware-project/components/wifi-connection-manager/provisioning-security.cpp",
+      "motivating-firmware-project/components/wifi-connection-manager/include/ProvisioningSecurity.hpp",
+      "motivating-firmware-project/components/wifi-connection-manager/wifi-nvs-store.cpp",
+      "motivating-firmware-project/components/wifi-connection-manager/WifiControllerTest.cpp",
+      "motivating-firmware-project/main/main.cpp",
+      "components/protocomm, components/esp-tls, components/wpa_supplicant, components/bt, components/bootloader_support"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::ensure_psa_initialized() (non-destroying idempotent check over psa_crypto_init(); NO global mbedtls_psa_crypto_free() teardown), idf_cpp::sec::PsaKeyHandle (RAII psa_destroy_key), HashOperation, MacOperation, CipherOperation, AeadOperation, KeyDerivation, key_agreement(), sign_hash()/verify_hash(), random_bytes() (bounded on-demand subset; explicit abort() on drop; excludes PAKE/interruptible ops)",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Primary MbedTLS 4 / TF-PSA-Crypto API (ADR-010). Directly replaces raw psa_key_id_t lifecycle and repeated psa_cipher_abort() cleanup paths observed in motivating-firmware-project ProvisioningSecurity/NvsWifiStore and enables S0 fallback for ADR-009 MacEngine/Signer.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_compat.h",
+    "component": "mbedtls",
+    "loc": 74,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "psa_can_do_hash",
+      "PSA_KEY_TYPE_DES",
+      "PSA_ALG_JPAKE_BETA",
+      "PSA_EXPORT_KEY_PAIR_OR_PUBLIC_MAX_SIZE"
+    ],
+    "idf_and_ref_consumers": [],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Explicitly marked backward-compatibility aliases that new applications must not use (0 IDF and 0 motivating-firmware-project consumers).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_config.h",
+    "component": "mbedtls",
+    "loc": 2052,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "TF_PSA_CRYPTO_CONFIG_VERSION",
+      "PSA_WANT_ALG_CBC_NO_PADDING",
+      "PSA_WANT_ALG_GCM",
+      "PSA_WANT_ALG_SHA_256"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (1 transitive build_info include)",
+      "components/openthread (vendored, 1 file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal TF-PSA-Crypto compile-time PSA_WANT_* macro catalog overridden via port/include/mbedtls/esp_config.h (TF_PSA_CRYPTO_USER_CONFIG_FILE).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_common.h",
+    "component": "mbedtls",
+    "loc": 42,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "psa_encrypt_or_decrypt_t"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (24 internal/driver files)",
+      "components/openthread (vendored mbedtls, 16 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal PSA Crypto Driver Model header ('not intended to be called by application developers').",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_contexts_composites.h",
+    "component": "mbedtls",
+    "loc": 202,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "psa_driver_mac_context_t",
+      "psa_driver_aead_context_t",
+      "psa_driver_sign_hash_interruptible_context_t"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_struct.h (transitive)",
+      "components/openthread (vendored, 1 file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal union of builtin and ESP driver contexts transitively included inside MBEDTLS_PRIVATE fields of psa_mac_operation_s / psa_aead_operation_s in crypto_struct.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_contexts_key_derivation.h",
+    "component": "mbedtls",
+    "loc": 54,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "psa_driver_key_derivation_context_t"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_struct.h (transitive)",
+      "components/openthread (vendored, 1 file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal driver-wrapper context union transitively included inside MBEDTLS_PRIVATE fields of psa_key_derivation_s in crypto_struct.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_contexts_primitives.h",
+    "component": "mbedtls",
+    "loc": 156,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "psa_driver_hash_context_t",
+      "psa_driver_xof_context_t",
+      "psa_driver_cipher_context_t"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_struct.h (transitive)",
+      "components/openthread (vendored, 1 file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal union of builtin and ESP driver contexts transitively included inside MBEDTLS_PRIVATE fields of psa_hash_operation_s / psa_cipher_operation_s in crypto_struct.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_random.h",
+    "component": "mbedtls",
+    "loc": 49,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "psa_driver_get_entropy_flags_t",
+      "PSA_DRIVER_GET_ENTROPY_FLAGS_NONE"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (3 internal platform/driver files)",
+      "components/openthread (vendored, 1 file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "PSA Crypto Driver Model entropy-provider interface ('not intended to be called by application developers').",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_extra.h",
+    "component": "mbedtls",
+    "loc": 2115,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_psa_crypto_free",
+      "mbedtls_psa_get_stats",
+      "mbedtls_psa_stats_t",
+      "psa_set_key_enrollment_algorithm",
+      "MBEDTLS_PSA_KEY_SLOT_COUNT"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto.h (transitive)",
+      "components/mbedtls/test_apps/mbedtls_ut"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "CRITICAL SAFETY FIX (AUD-L3L4-002): mbedtls_psa_crypto_free() is non-thread-safe and catastrophically wipes ALL system-wide PSA key slots owned by Wi-Fi/wpa_supplicant, esp-tls, NimBLE, and ProvisioningSecurity; components/mbedtls/port/esp_psa_crypto_init.c already initializes PSA globally at boot via ESP_SYSTEM_INIT_FN, and mbedtls_psa_stats_t is explicitly unstable/private (MBEDTLS_PRIVATE). Vendor PAKE/DSA extensions remain outside ADR-010 Bounded PSA.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_platform.h",
+    "component": "mbedtls",
+    "loc": 94,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_psa_external_random_context_t"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto.h (transitive)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Transitive platform typedef header (0 direct consumers); in ESP-IDF v6.1 all SPM/client/owner blocks are inactive and only opaque MBEDTLS_PRIVATE mbedtls_psa_external_random_context_t is active.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_sizes.h",
+    "component": "mbedtls",
+    "loc": 1301,
+    "classification": "Include-Bounded-PSA",
+    "public_symbols_summary": [
+      "PSA_BITS_TO_BYTES",
+      "PSA_HASH_LENGTH",
+      "PSA_HASH_MAX_SIZE",
+      "PSA_MAC_LENGTH",
+      "PSA_AEAD_ENCRYPT_OUTPUT_SIZE",
+      "PSA_KEY_EXPORT_ECC_PUBLIC_KEY_MAX_SIZE",
+      "PSA_SIGNATURE_MAX_SIZE"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto.h (transitive)",
+      "components/wpa_supplicant/esp_supplicant/src/crypto/crypto_mbedtls-ec.c",
+      "components/mbedtls (5 files)"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::sizes constexpr sizing utilities (hash_length, mac_length, aead_encrypt_output_size, export_key_max_size, signature_max_size) for fixed-capacity std::array buffers",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Provides compile-time buffer-sizing macros essential for heap-free std::array crypto output buffers in embedded C++26 wrappers (hash, AEAD, signatures, key export).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_struct.h",
+    "component": "mbedtls",
+    "loc": 638,
+    "classification": "Include-Bounded-PSA",
+    "public_symbols_summary": [
+      "psa_key_attributes_t",
+      "psa_hash_operation_s",
+      "psa_cipher_operation_s",
+      "psa_mac_operation_s",
+      "psa_aead_operation_s",
+      "psa_key_derivation_s",
+      "psa_key_attributes_init",
+      "psa_cipher_operation_init"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto.h (transitive)",
+      "examples/bluetooth/esp_ble_mesh/aligenie_demo/main/aligenie_demo.c"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::KeyAttributes (fluent builder with RAII psa_reset_key_attributes) and value-stored operation state members in HashOperation / MacOperation / CipherOperation / AeadOperation / KeyDerivation",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Required transitive backing for psa_key_attributes_t and multipart operation structs wrapped by C++26 stack-allocated RAII crypto operations.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_types.h",
+    "component": "mbedtls",
+    "loc": 466,
+    "classification": "Include-Bounded-PSA",
+    "public_symbols_summary": [
+      "psa_status_t",
+      "psa_key_type_t",
+      "psa_ecc_family_t",
+      "psa_dh_family_t",
+      "psa_algorithm_t",
+      "psa_key_lifetime_t",
+      "psa_key_usage_t",
+      "psa_key_id_t",
+      "psa_key_attributes_t"
+    ],
+    "idf_and_ref_consumers": [
+      "motivating-firmware-project/components/wifi-connection-manager/provisioning-security.cpp",
+      "motivating-firmware-project/components/wifi-connection-manager/wifi-nvs-store.cpp",
+      "motivating-firmware-project/main/main.cpp",
+      "components/mbedtls (7 files), components/openthread (3 files)"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::KeyType, idf_cpp::sec::Algorithm, idf_cpp::sec::KeyLifetime, idf_cpp::sec::EccFamily, idf_cpp::sec::DhFamily, idf_cpp::sec::PsaStatus -> idf_cpp::Error category adapter",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Defines all fundamental PSA Crypto scalar/handle type aliases directly referenced alongside psa/crypto.h in motivating-firmware-project and required for strongly typed C++26 wrappers.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_values.h",
+    "component": "mbedtls",
+    "loc": 2827,
+    "classification": "Include-Bounded-PSA",
+    "public_symbols_summary": [
+      "PSA_SUCCESS",
+      "PSA_ERROR_GENERIC_ERROR",
+      "PSA_ERROR_NOT_SUPPORTED",
+      "PSA_ERROR_BAD_STATE",
+      "PSA_ALG_SHA_256",
+      "PSA_ALG_CFB",
+      "PSA_ALG_FFDH",
+      "PSA_KEY_TYPE_AES",
+      "PSA_KEY_TYPE_DH_KEY_PAIR",
+      "PSA_KEY_USAGE_ENCRYPT",
+      "PSA_KEY_ID_NULL"
+    ],
+    "idf_and_ref_consumers": [
+      "motivating-firmware-project/components/wifi-connection-manager/provisioning-security.cpp",
+      "motivating-firmware-project/components/wifi-connection-manager/wifi-nvs-store.cpp",
+      "motivating-firmware-project/main/main.cpp",
+      "components/mbedtls (12 files), components/esp_tee (1 file)"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::KeyUsage (typed Flags enum), idf_cpp::sec::HashAlg, idf_cpp::sec::CipherAlg, idf_cpp::sec::AeadAlg, idf_cpp::sec::MacAlg, idf_cpp::sec::KeyAgreementAlg, idf_cpp::sec::PsaError mapping",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Defines all PSA status codes, algorithm identifiers, key types, and usage flags directly consumed in motivating-firmware-project and needed for type-safe C++26 enum/flag surfaces.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/tf-psa-crypto/build_info.h",
+    "component": "mbedtls",
+    "loc": 193,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "TF_PSA_CRYPTO_VERSION_MAJOR",
+      "TF_PSA_CRYPTO_VERSION_MINOR",
+      "TF_PSA_CRYPTO_VERSION_PATCH",
+      "TF_PSA_CRYPTO_CONFIG_IS_FINALIZED"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (75 internal build files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal TF-PSA-Crypto compile-time configuration finalizer (pulls esp_config.h and private/crypto_adjust_config_*.h); transitive compiler plumbing.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/tf-psa-crypto/version.h",
+    "component": "mbedtls",
+    "loc": 44,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "tf_psa_crypto_version_get_number",
+      "tf_psa_crypto_version_get_string",
+      "tf_psa_crypto_version_get_string_full"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (1 internal file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Valid runtime TF-PSA-Crypto version query API with zero application or motivating-firmware-project consumers; build-time version macros are already available if needed.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/aes/esp_aes.h",
+    "component": "mbedtls",
+    "loc": 350,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_aes_context",
+      "esp_aes_xts_context",
+      "esp_aes_acquire_hardware",
+      "esp_aes_release_hardware",
+      "esp_aes_crypt_ecb",
+      "esp_aes_crypt_cbc",
+      "esp_aes_crypt_xts"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (8 internal files + test_psa_aes_sha_rsa.c)",
+      "components/nvs_flash/private_include/nvs_xts_aes.h",
+      "components/esp_hal_security/test_apps/crypto",
+      "components/esp_tee (S3+)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Low-level hardware AES/XTS port primitive (in_doxyfile: false); superseded for applications by hardware-backed psa_cipher_* in psa/crypto.h (Include-Bounded-PSA).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/aes/esp_aes_gcm.h",
+    "component": "mbedtls",
+    "loc": 291,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_aes_gcm_state",
+      "esp_gcm_context",
+      "esp_aes_gcm_init",
+      "esp_aes_gcm_setkey",
+      "esp_aes_gcm_starts",
+      "esp_aes_gcm_finish"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (5 internal files)",
+      "components/esp_hal_security/test_apps/crypto/main/aes/test_aes.c"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1 (HW GCM/DMA on S1; SW fallback on S0)",
+    "rationale": "Low-level hardware AES-GCM port primitive (in_doxyfile: false); superseded for applications by hardware-backed psa_aead_* in psa/crypto.h (Include-Bounded-PSA).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/bignum_impl.h",
+    "component": "mbedtls",
+    "loc": 96,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_mpi_enable_hardware_hw_op",
+      "esp_mpi_disable_hardware_hw_op",
+      "esp_mpi_mul_mpi_mod_hw_op",
+      "esp_mpi_read_result_hw_op"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (2 internal bignum files)",
+      "components/protocomm/test_apps, components/wpa_supplicant/test_apps, components/esp_tee/test_apps"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Low-level MPI/RSA peripheral register-level helper functions internal to port/bignum/esp_bignum.c; legacy MPI excluded per ADR-010.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/ecc_impl.h",
+    "component": "mbedtls",
+    "loc": 67,
+    "classification": "Out-of-S1",
+    "public_symbols_summary": [
+      "ecc_point_t",
+      "esp_ecc_point_multiply",
+      "esp_ecc_point_verify"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/port/ecc/esp_ecc.c (gated on CONFIG_SOC_ECC_SUPPORTED)",
+      "components/esp_hal_security/test_apps/crypto/main/key_manager",
+      "components/esp_tee (S3+)",
+      "components/wpa_supplicant/esp_supplicant/src/crypto/crypto_mbedtls-ec.c (#if SOC_ECC_SUPPORTED)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred (S3+)",
+    "s0_s1_relevance": "Out-of-S1 (S2-S4)",
+    "rationale": "Hardware ECC peripheral wrapper compiled exclusively under CONFIG_SOC_ECC_SUPPORTED (CMakeLists.txt:462); soc_caps.h confirms SOC_ECC_SUPPORTED is absent on esp32 (S0), esp32s2 (S1), and esp32s3 (S1), active only on S2-S4 chips.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/entropy_poll.h",
+    "component": "mbedtls",
+    "loc": 27,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_hardware_poll"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (4 internal port/driver files)",
+      "components/openthread (vendored, 3 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal MbedTLS/PSA hardware TRNG entropy source hook; user RNG uses psa_generate_random() or esp_random()/esp_fill_random().",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/esp_crypto_dma.h",
+    "component": "mbedtls",
+    "loc": 53,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "crypto_dma_user_t",
+      "crypto_dma_desc_t",
+      "DMA_DESC_MEM_ALIGN_SIZE"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (11 internal AES/SHA DMA files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S1",
+    "rationale": "Internal crypto GDMA/Crypto-DMA descriptor typedefs for S1+ (SOC_AES_SUPPORT_DMA || SOC_SHA_SUPPORT_DMA) AES/SHA port drivers; zero external IDF consumers.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/esp_crypto_shared_gdma.h",
+    "component": "mbedtls",
+    "loc": 59,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_crypto_shared_gdma_start_axi_ahb",
+      "esp_crypto_shared_gdma_done",
+      "esp_crypto_shared_gdma_free"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (3 internal AES/SHA GDMA files; 0 callers for esp_crypto_shared_gdma_free)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S1 (esp32s3)",
+    "rationale": "Internal shared GDMA arbitration layer for S1 esp32s3+ (SOC_AES_GDMA || SOC_SHA_GDMA); esp_crypto_shared_gdma_free has 0 callers anywhere in ESP-IDF.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/esp_hmac_pbkdf2.h",
+    "component": "mbedtls",
+    "loc": 41,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "esp_hmac_derive_pbkdf2_key"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp_tee/subproject/components/tee_sec_storage/tee_sec_storage.c (S3+ only)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S1",
+    "rationale": "Compiles when CONFIG_SOC_HMAC_SUPPORTED (S1 esp32s2/s3), but has 0 S1/example/test callers (used solely by S3+ esp_tee), is omitted from hmac.rst/Doxyfile, and carries an upstream PSA migration TODO in esp_hmac_pbkdf2.c.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/esp_mem.h",
+    "component": "mbedtls",
+    "loc": 12,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_mbedtls_mem_calloc",
+      "esp_mbedtls_mem_free"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (2 internal port files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal MbedTLS allocator hooks wiring MBEDTLS_PLATFORM_CALLOC_MACRO / FREE_MACRO to ESP-IDF heap caps.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/mbedtls/bignum.h",
+    "component": "mbedtls",
+    "loc": 100,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_mpi_acquire_hardware",
+      "esp_mpi_release_hardware",
+      "esp_mpi_mul_mpi_mod",
+      "mbedtls_mpi_exp_mod_soft"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (11 files)",
+      "components/wpa_supplicant (4 files)",
+      "components/esp_hal_security (1 file)",
+      "components/openthread (vendored, 30 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "#include_next shim over private mbedtls/private/bignum.h exposing internal MPI HW lock/alt hooks; legacy MPI is explicitly excluded per ADR-010.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/mbedtls/ecp.h",
+    "component": "mbedtls",
+    "loc": 38,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "ecp_mul_restartable_internal",
+      "ecp_mul_restartable_internal_soft",
+      "mbedtls_ecp_check_pubkey_soft"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (6 files)",
+      "components/bt (6 files)",
+      "components/wpa_supplicant (3 files)",
+      "components/esp_hal_security (1 file)",
+      "components/openthread (vendored, 28 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "#include_next shim over private mbedtls/private/ecp.h; its HW ECC ALT hooks only activate under SOC_ECC_SUPPORTED (S2-S4), and legacy ECP is explicitly excluded per ADR-010.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/mbedtls/esp_config.h",
+    "component": "mbedtls",
+    "loc": 3212,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "ESP_AES_DRIVER_ENABLED",
+      "ESP_SHA_DRIVER_ENABLED",
+      "ESP_HMAC_OPAQUE_DRIVER_ENABLED",
+      "ESP_RSA_DS_DRIVER_ENABLED",
+      "ESP_ECDSA_DRIVER_ENABLED"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (4 internal build targets via MBEDTLS_CONFIG_FILE)",
+      "components/wpa_supplicant (3 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "ESP-IDF's 3,212-LOC Kconfig-to-MbedTLS/TF-PSA-Crypto macro mapping header (MBEDTLS_CONFIG_FILE / TF_PSA_CRYPTO_USER_CONFIG_FILE); build configuration plumbing, not a runtime API.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/mbedtls/esp_debug.h",
+    "component": "mbedtls",
+    "loc": 51,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_esp_enable_debug_log",
+      "mbedtls_esp_disable_debug_log"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls/private_include/esp_tls_private.h",
+      "components/wpa_supplicant/esp_supplicant/src/crypto/tls_mbedtls.c",
+      "examples/protocols/https_mbedtls, examples/protocols/smtp_client"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "TLS debug logger helper taking raw mbedtls_ssl_config*; invoked internally by esp-tls and excluded alongside raw SSL structs (ADR-010).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/mbedtls/esp_mbedtls_dynamic.h",
+    "component": "mbedtls",
+    "loc": 28,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_mbedtls_dynamic_set_rx_buf_static"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls/esp_tls_mbedtls.c",
+      "components/mbedtls/port/dynamic/esp_mbedtls_dynamic_impl.c"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal esp-tls RX buffer optimization taking raw mbedtls_ssl_context*; covered at esp-tls boundary (ADR-010).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/mbedtls/esp_mbedtls_random.h",
+    "component": "mbedtls",
+    "loc": 32,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "mbedtls_esp_random"
+    ],
+    "idf_and_ref_consumers": [
+      "components/bt/host/nimble/nimble/nimble/host/src/ble_sm_alg.c",
+      "components/wpa_supplicant (4 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Legacy MbedTLS f_rng callback adapter wrapping esp_fill_random(); superseded by psa_generate_random() in psa/crypto.h and esp_random/esp_fill_random.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/psa/error.h",
+    "component": "mbedtls",
+    "loc": 6,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "#include \"psa/crypto_values.h\" (forwarding stub, no unique symbols)"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (1 internal file)",
+      "components/openthread (vendored mbedtls, 4 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "6-LOC compatibility forwarding stub solely #including psa/crypto_values.h; declares zero symbols of its own.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/psa/initial_attestation.h",
+    "component": "mbedtls",
+    "loc": 71,
+    "classification": "Out-of-S1",
+    "public_symbols_summary": [
+      "psa_initial_attest_get_token",
+      "psa_initial_attest_get_token_size",
+      "PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE"
+    ],
+    "idf_and_ref_consumers": [
+      "docs/doxygen/Doxyfile_esp32c5",
+      "docs/doxygen/Doxyfile_esp32c6",
+      "docs/doxygen/Doxyfile_esp32c61",
+      "docs/doxygen/Doxyfile_esp32h2",
+      "components/esp_tee (test_apps & examples/security/tee/tee_attestation)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred (S3+)",
+    "s0_s1_relevance": "Out-of-S1 (S2-S4)",
+    "rationale": "Compiled only when CONFIG_SECURE_TEE_ATTESTATION (CMakeLists.txt:263); components/esp_tee/Kconfig.projbuild restricts ESP-TEE exclusively to esp32c5/c6/c61/h2 (confirmed by Doxyfile_esp32* entries), absent on S0+S1.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/psa/internal_trusted_storage.h",
+    "component": "mbedtls",
+    "loc": 6,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "psa_storage_uid_t",
+      "psa_storage_create_flags_t",
+      "psa_storage_info_t",
+      "psa_its_set",
+      "psa_its_get",
+      "psa_its_get_info",
+      "psa_its_remove"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/port/psa_crypto_storage/include/esp_psa_its.h",
+      "examples/security/psa_its_custom_backend/main/custom_nvs_its_backend.h",
+      "components/openthread (vendored mbedtls, 2 files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Confirmed Defer-Opt3 per Stage E ruling AUD-L3L4-008 (consistent with newly added esp_psa_its.h and esp_psa_key_file.h): 6-LOC forwarding header for PSA ITS custom storage backends when CONFIG_MBEDTLS_PSA_ITS_CUSTOM_STORAGE_BACKEND=y (default n; motivating-firmware-project uses NVS directly).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/sha/sha_core.h",
+    "component": "mbedtls",
+    "loc": 184,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_sha",
+      "esp_sha_set_mode",
+      "esp_sha_block",
+      "esp_sha_dma",
+      "esp_sha_acquire_hardware",
+      "esp_sha_release_hardware"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (6 internal files)",
+      "components/wpa_supplicant/esp_supplicant/src/crypto/fastpsk.c",
+      "components/esp_hal_security/test_apps/crypto, components/esp_tee (S3+)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S1",
+    "rationale": "Low-level S1+ (!SOC_SHA_SUPPORT_PARALLEL_ENG) hardware SHA/DMA block port primitives; superseded for user code by hardware-accelerated psa_hash_* in psa/crypto.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/include/sha/sha_parallel_engine.h",
+    "component": "mbedtls",
+    "loc": 204,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_sha",
+      "esp_sha_set_mode",
+      "esp_sha_block",
+      "esp_sha_lock_engine",
+      "esp_sha_unlock_engine"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (5 internal files + 2 test_apps)",
+      "components/wpa_supplicant/esp_supplicant/src/crypto/fastpsk.c"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0",
+    "rationale": "Low-level S0-only (SOC_SHA_SUPPORT_PARALLEL_ENG on esp32) hardware SHA parallel-engine primitives; superseded for user code by hardware-accelerated psa_hash_* in psa/crypto.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_crypto_storage/include/esp_psa_its.h",
+    "component": "mbedtls",
+    "loc": 122,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "esp_psa_its_custom_ops_t",
+      "esp_psa_its_register_custom_backend",
+      "esp_psa_its_unregister_custom_backend"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/CMakeLists.txt:64",
+      "docs/en/api-reference/protocols/mbedtls.rst:170-250",
+      "examples/security/psa_its_custom_backend/main/app_main.c"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Custom PSA ITS storage backend registration API (exported at components/mbedtls/CMakeLists.txt:64, documented in mbedtls.rst:170-250); CONFIG_MBEDTLS_PSA_ITS_CUSTOM_STORAGE_BACKEND defaults n and motivating-firmware-project uses NVS directly (0 ref consumers). Deferred alongside psa/internal_trusted_storage.h per Stage D audit remediation AUD-L3L4-001.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_crypto_storage/include/esp_psa_key_file.h",
+    "component": "mbedtls",
+    "loc": 87,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "esp_psa_key_file_size",
+      "esp_psa_key_file_pack",
+      "esp_psa_key_file_unpack"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/CMakeLists.txt:64",
+      "docs/en/api-reference/protocols/mbedtls.rst:170-250",
+      "components/mbedtls/port/psa_crypto_storage/src"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Custom PSA ITS key-file blob size/pack/unpack helpers (exported at components/mbedtls/CMakeLists.txt:64, documented in mbedtls.rst:170-250); supports CONFIG_MBEDTLS_PSA_ITS_CUSTOM_STORAGE_BACKEND (default n) with 0 motivating-firmware-project consumers. Deferred alongside esp_psa_its.h and psa/internal_trusted_storage.h per Stage D audit remediation AUD-L3L4-001.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_aes.h",
+    "component": "mbedtls",
+    "loc": 77,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_aes_cipher_encrypt",
+      "esp_aes_cipher_decrypt",
+      "esp_aes_cipher_encrypt_setup",
+      "esp_aes_cipher_update",
+      "esp_aes_cipher_finish"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (2 internal driver-wrapper files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent PSA AES cipher driver entrypoints invoked automatically by TF-PSA-Crypto dispatch; applications call psa_cipher_* in psa/crypto.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_aes_contexts.h",
+    "component": "mbedtls",
+    "loc": 41,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_aes_operation_t",
+      "esp_aes_gcm_operation_t",
+      "ESP_MBEDTLS_AES_MAX_BLOCK_LENGTH"
+    ],
+    "idf_and_ref_consumers": [
+      "docs/doxygen/Doxyfile",
+      "components/mbedtls (5 internal driver/crypto_struct context includes)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent driver operation contexts included transitively by psa/crypto_driver_contexts_{primitives,composites}.h into MBEDTLS_PRIVATE fields of psa_cipher/aead_operation_s; not directly user-facing.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_aes_gcm.h",
+    "component": "mbedtls",
+    "loc": 80,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_crypto_aes_gcm_encrypt_setup",
+      "esp_crypto_aes_gcm_decrypt_setup",
+      "esp_crypto_aes_gcm_encrypt",
+      "esp_crypto_aes_gcm_decrypt"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (1 internal driver-wrapper file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent PSA AES-GCM AEAD driver entrypoints invoked automatically by TF-PSA-Crypto dispatch; applications call psa_aead_* in psa/crypto.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_cmac.h",
+    "component": "mbedtls",
+    "loc": 52,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_cmac_compute",
+      "esp_cmac_setup",
+      "esp_cmac_update",
+      "esp_cmac_finish",
+      "esp_cmac_abort"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (1 internal driver-wrapper file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent PSA CMAC driver entrypoints invoked automatically by TF-PSA-Crypto dispatch; applications call psa_mac_* in psa/crypto.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_cmac_contexts.h",
+    "component": "mbedtls",
+    "loc": 48,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_cmac_operation_t",
+      "PSA_AES_BLOCK_SIZE",
+      "PSA_CMAC_MAX_BLOCK_SIZE"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (3 internal driver/crypto_struct context includes)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent CMAC driver context struct included transitively by psa/crypto_driver_contexts_composites.h; not directly user-facing.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_ecdsa.h",
+    "component": "mbedtls",
+    "loc": 249,
+    "classification": "Out-of-S1",
+    "public_symbols_summary": [
+      "PSA_KEY_LOCATION_ESP_ECDSA",
+      "PSA_KEY_LIFETIME_ESP_ECDSA",
+      "PSA_KEY_LIFETIME_ESP_ECDSA_VOLATILE",
+      "esp_ecdsa_opaque_sign_hash",
+      "esp_ecdsa_opaque_import_key",
+      "esp_ecdsa_transparent_verify_hash"
+    ],
+    "idf_and_ref_consumers": [
+      "components/esp-tls/esp_tls_mbedtls.c",
+      "examples/security/key_manager/main/key_mgr_sign_main.c",
+      "examples/security/tee/tee_secure_storage/main/tee_main.c",
+      "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred (S3+)",
+    "s0_s1_relevance": "Out-of-S1 (S2-S4)",
+    "rationale": "Gated by ESP_ECDSA_DRIVER_ENABLED (esp_config.h:260), which requires CONFIG_MBEDTLS_HARDWARE_ECDSA_* (depends on SOC_ECDSA_SUPPORTED) or CONFIG_MBEDTLS_TEE_SEC_STG_ECDSA_SIGN (depends on SECURE_ENABLE_TEE). Both capabilities are absent across all S0+S1 targets (esp32/s2/s3).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_ecdsa_contexts.h",
+    "component": "mbedtls",
+    "loc": 87,
+    "classification": "Out-of-S1",
+    "public_symbols_summary": [
+      "esp_ecdsa_curve_t",
+      "esp_ecdsa_opaque_key_t",
+      "esp_ecdsa_transparent_verify_hash_operation_t",
+      "esp_ecdsa_opaque_sign_hash_operation_t"
+    ],
+    "idf_and_ref_consumers": [
+      "docs/doxygen/Doxyfile",
+      "docs/en/api-reference/peripherals/ecdsa.rst",
+      "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_ecdsa.h",
+      "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred (S3+)",
+    "s0_s1_relevance": "Out-of-S1 (S2-S4)",
+    "rationale": "Companion contexts/opaque-key header for ESP ECDSA hardware PSA driver; all declarations are guarded by #if defined(ESP_ECDSA_DRIVER_ENABLED), which only activates on S2-S4 targets with SOC_ECDSA_SUPPORTED or SECURE_ENABLE_TEE.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_opaque.h",
+    "component": "mbedtls",
+    "loc": 106,
+    "classification": "Include-Opt1",
+    "public_symbols_summary": [
+      "PSA_KEY_LOCATION_ESP_HMAC",
+      "PSA_KEY_LIFETIME_ESP_HMAC",
+      "PSA_KEY_LIFETIME_ESP_HMAC_VOLATILE",
+      "esp_hmac_import_key_opaque",
+      "esp_hmac_compute_opaque",
+      "esp_hmac_setup_opaque"
+    ],
+    "idf_and_ref_consumers": [
+      "docs/en/api-reference/peripherals/hmac.rst",
+      "components/mbedtls/port/esp_hmac_pbkdf2.c",
+      "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "components/mbedtls/test_apps/persistent_storage_format/main/test_persistent_format.c",
+      "components/esp_tee (S3+)"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::HmacOpaqueLocation / idf_cpp::sec::EfuseHmacKeyLifetime (persistent & volatile) integrated into idf_cpp::sec::MacEngine (ADR-009 S1 HW backend)",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S1",
+    "rationale": "Documented user-facing PSA opaque lifetime macros for S1 eFuse HMAC hardware peripheral (SOC_HMAC_SUPPORTED on esp32s2/esp32s3; hmac.rst explicitly instructs users to include this header). Driver entrypoints themselves are internal to PSA dispatch.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_opaque_contexts.h",
+    "component": "mbedtls",
+    "loc": 50,
+    "classification": "Include-Opt1",
+    "public_symbols_summary": [
+      "esp_hmac_opaque_key_t",
+      "esp_hmac_opaque_operation_t",
+      "ESP_HMAC_RESULT_SIZE"
+    ],
+    "idf_and_ref_consumers": [
+      "docs/doxygen/Doxyfile",
+      "docs/en/api-reference/peripherals/hmac.rst",
+      "components/mbedtls/port/esp_hmac_pbkdf2.c",
+      "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_opaque.h"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::EfuseHmacKeyRef (type-safe wrapper over esp_hmac_opaque_key_t eFuse key block ID for PsaKeyHandle::import_opaque)",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S1",
+    "rationale": "In Doxyfile & hmac.rst API Reference; defines esp_hmac_opaque_key_t required by user code when importing S1 hardware eFuse HMAC keys into PSA Crypto (SOC_HMAC_SUPPORTED on esp32s2/esp32s3).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_transparent.h",
+    "component": "mbedtls",
+    "loc": 55,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_hmac_compute_transparent",
+      "esp_hmac_setup_transparent",
+      "esp_hmac_update_transparent",
+      "esp_hmac_finish_transparent"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (1 internal driver-wrapper file)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent PSA HMAC driver entrypoints invoked automatically by TF-PSA-Crypto dispatch; applications call psa_mac_* in psa/crypto.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_transparent_contexts.h",
+    "component": "mbedtls",
+    "loc": 32,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_hmac_transparent_operation_t"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (2 internal driver/crypto_struct context includes)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent HMAC driver context struct included transitively by psa/crypto_driver_contexts_composites.h; not directly user-facing.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_md5.h",
+    "component": "mbedtls",
+    "loc": 52,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_md5_hash_compute",
+      "esp_md5_hash_setup",
+      "esp_md5_hash_update",
+      "esp_md5_hash_finish"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (2 internal driver-wrapper files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent PSA ROM MD5 driver entrypoints invoked automatically by TF-PSA-Crypto dispatch; applications call psa_hash_* in psa/crypto.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_md5_contexts.h",
+    "component": "mbedtls",
+    "loc": 30,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_md5_hash_operation_t"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (3 internal driver/crypto_struct context includes)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent ROM MD5 driver context struct included transitively by psa/crypto_driver_contexts_primitives.h; not directly user-facing.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_opaque_common.h",
+    "component": "mbedtls",
+    "loc": 29,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_opaque_key_is_persistent"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/port/psa_driver (3 internal opaque driver .c files)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "29-LOC internal helper header used solely inside ESP opaque PSA driver implementations.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_rsa_ds.h",
+    "component": "mbedtls",
+    "loc": 281,
+    "classification": "Include-Opt1",
+    "public_symbols_summary": [
+      "PSA_KEY_LOCATION_ESP_RSA_DS",
+      "PSA_KEY_LIFETIME_ESP_RSA_DS",
+      "PSA_KEY_LIFETIME_ESP_RSA_DS_VOLATILE",
+      "esp_rsa_ds_persistent_key_buffer_size",
+      "esp_rsa_ds_format_persistent_key_buffer",
+      "esp_rsa_ds_parse_persistent_key_buffer",
+      "esp_rsa_ds_opaque_set_session_timeout"
+    ],
+    "idf_and_ref_consumers": [
+      "docs/en/api-reference/peripherals/ds.rst",
+      "components/esp-tls/esp_tls_mbedtls.c",
+      "examples/protocols/esp_http_client_mutual_auth/main/mutual_auth_example.c",
+      "components/mbedtls/test_apps/mbedtls_ut/main/test_ds_sign_and_decrypt.c",
+      "components/mbedtls/test_apps/persistent_storage_format/main/test_persistent_format.c"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::RsaDsOpaqueLocation / idf_cpp::sec::RsaDsSignerOptions (v1.0 scoped strictly to PSA_KEY_LIFETIME_ESP_RSA_DS* persistent/volatile lifetimes + esp_rsa_ds_opaque_set_session_timeout; defers custom ITS esp_rsa_ds_{format,parse}_persistent_key_buffer helpers until PSA ITS is promoted) integrated into idf_cpp::sec::Signer (ADR-009 S1 HW backend)",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S1",
+    "rationale": "Documented user-facing PSA opaque RSA Digital Signature peripheral API (SOC_DIG_SIGN_SUPPORTED on esp32s2/esp32s3; ds.rst directs users to include this header alongside psa/crypto.h). Bounded per AUD-L3L4-008 to exclude custom ITS serialization helpers (esp_rsa_ds_{format,parse}_persistent_key_buffer) while PSA ITS remains deferred.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_rsa_ds_contexts.h",
+    "component": "mbedtls",
+    "loc": 79,
+    "classification": "Include-Opt1",
+    "public_symbols_summary": [
+      "esp_rsa_ds_padding_t",
+      "esp_ds_data_ctx_t",
+      "esp_rsa_ds_opaque_key_t",
+      "esp_rsa_ds_opaque_sign_hash_operation_t"
+    ],
+    "idf_and_ref_consumers": [
+      "docs/doxygen/Doxyfile",
+      "docs/en/api-reference/peripherals/ds.rst",
+      "examples/protocols/esp_http_client_mutual_auth/main/mutual_auth_example.c",
+      "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_rsa_ds.h"
+    ],
+    "proposed_cpp_surface": "idf_cpp::sec::RsaDsDataContext / idf_cpp::sec::RsaDsOpaqueKeyRef (lifetime-pinned RAII wrapper around esp_ds_data_ctx_t and esp_rsa_ds_opaque_key_t)",
+    "target_chunk": "C10",
+    "s0_s1_relevance": "S1",
+    "rationale": "In Doxyfile & ds.rst API Reference and directly included by mutual_auth_example.c; defines esp_ds_data_ctx_t and esp_rsa_ds_opaque_key_t required to import S1 RSA-DS keys into PSA Crypto (SOC_DIG_SIGN_SUPPORTED).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_sha.h",
+    "component": "mbedtls",
+    "loc": 67,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_sha_hash_compute",
+      "esp_sha_hash_setup",
+      "esp_sha_hash_update",
+      "esp_sha_hash_finish",
+      "esp_internal_sha256_process"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls (8 internal files)",
+      "components/wpa_supplicant/esp_supplicant/src/crypto/fastpbkdf2.c",
+      "components/esp_tee (S3+)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent PSA SHA driver entrypoints invoked automatically by TF-PSA-Crypto dispatch; applications call psa_hash_* in psa/crypto.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_sha_contexts.h",
+    "component": "mbedtls",
+    "loc": 142,
+    "classification": "Exclude-Forever",
+    "public_symbols_summary": [
+      "esp_sha_operation_type_t",
+      "esp_sha1_context",
+      "esp_sha256_context",
+      "esp_sha512_context",
+      "esp_sha_hash_operation_t"
+    ],
+    "idf_and_ref_consumers": [
+      "docs/doxygen/Doxyfile",
+      "components/mbedtls (4 internal driver/crypto_struct context includes)",
+      "components/esp_tee (S3+)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Excluded",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Internal transparent SHA driver context structs explicitly documented as 'may not be included directly' (included via crypto_driver_contexts_primitives.h into MBEDTLS_PRIVATE fields of psa_hash_operation_s).",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_secure_element.h",
+    "component": "mbedtls",
+    "loc": 241,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "PSA_KEY_LOCATION_SECURE_ELEMENT",
+      "PSA_KEY_LIFETIME_SECURE_ELEMENT",
+      "PSA_KEY_LIFETIME_SECURE_ELEMENT_VOLATILE",
+      "secure_element_callbacks_t",
+      "secure_element_register_callbacks"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/port/psa_driver/secure_element/psa_crypto_driver_secure_element.c (0 external IDF callers)"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Optional external Secure Element callback interface (CONFIG_MBEDTLS_SECURE_ELEMENT_DRIVER_ENABLED, default n) for third-party chips like ATECC608A via external esp-cryptoauthlib; zero core IDF or motivating-firmware-project consumers.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_secure_element_contexts.h",
+    "component": "mbedtls",
+    "loc": 65,
+    "classification": "Defer-Opt3",
+    "public_symbols_summary": [
+      "secure_element_opaque_key_t",
+      "secure_element_transparent_verify_hash_operation_t",
+      "secure_element_opaque_sign_hash_operation_t",
+      "SECURE_ELEMENT_MAX_KEY_BYTES"
+    ],
+    "idf_and_ref_consumers": [
+      "components/mbedtls/port/psa_driver/include/psa_crypto_driver_secure_element.h"
+    ],
+    "proposed_cpp_surface": null,
+    "target_chunk": "Deferred",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Companion context/key structs for the optional external Secure Element PSA driver (default n, zero core IDF or motivating-firmware-project consumers); defer with psa_crypto_driver_secure_element.h.",
+    "escalation_flag": false,
+    "escalation_note": null
+  },
+  {
+    "header_path": "components/protobuf-c/protobuf-c/protobuf-c/protobuf-c.h",
+    "component": "protobuf-c",
+    "loc": 1110,
+    "classification": "Include-Micro",
+    "public_symbols_summary": [
+      "ProtobufCMessage",
+      "ProtobufCMessageDescriptor",
+      "ProtobufCAllocator",
+      "ProtobufCBinaryData",
+      "protobuf_c_message_unpack",
+      "protobuf_c_message_free_unpacked",
+      "protobuf_c_message_get_packed_size",
+      "protobuf_c_message_pack"
+    ],
+    "idf_and_ref_consumers": [
+      "components/protocomm (security1.c, security2.c, proto-c/*.pb-c.h)",
+      "components/esp_local_ctrl/proto-c/esp_local_ctrl.pb-c.h"
+    ],
+    "proposed_cpp_surface": "idf_cpp::prov::UniqueProtobufMessage<MsgT> (move-only RAII deleter calling protobuf_c_message_free_unpacked, span-safe unpack/pack helpers over descriptor)",
+    "target_chunk": "C13",
+    "s0_s1_relevance": "S0+S1",
+    "rationale": "Approved ADR-010 micro-item eliminating manual protobuf_c_message_free_unpacked() leak/double-free hazards across protocomm/esp_local_ctrl/network_provisioning seams without wrapping full RPC service descriptors.",
+    "escalation_flag": false,
+    "escalation_note": null
+  }
+]

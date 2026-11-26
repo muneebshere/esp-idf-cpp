@@ -1,0 +1,960 @@
+{
+  "schema_version": "1.0",
+  "chunk": "C01_core",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "esp_common",
+    "log"
+  ],
+  "source_files": [
+    "components/esp_common/test_apps/.build-test-rules.yml",
+    "components/esp_common/test_apps/esp_common/CMakeLists.txt",
+    "components/esp_common/test_apps/esp_common/README.md",
+    "components/esp_common/test_apps/esp_common/pytest_esp_common.py",
+    "components/esp_common/test_apps/esp_common/sdkconfig.defaults",
+    "components/esp_common/test_apps/esp_common/sdkconfig.ci.default",
+    "components/esp_common/test_apps/esp_common/sdkconfig.ci.psram",
+    "components/esp_common/test_apps/esp_common/sdkconfig.ci.psram_noinit",
+    "components/esp_common/test_apps/esp_common/sdkconfig.ci.xip_psram",
+    "components/esp_common/test_apps/esp_common/main/CMakeLists.txt",
+    "components/esp_common/test_apps/esp_common/main/test_app_main.c",
+    "components/esp_common/test_apps/esp_common/main/test_attr.c",
+    "components/esp_common/test_apps/esp_common/main/test_esp_check.c",
+    "components/esp_common/test_apps/esp_common/main/test_esp_macro.c",
+    "components/esp_common/test_apps/section_macros/CMakeLists.txt",
+    "components/esp_common/test_apps/section_macros/pytest_section_macros.py",
+    "components/esp_common/test_apps/section_macros/sdkconfig.defaults",
+    "components/esp_common/test_apps/section_macros/ld/test_section.ld",
+    "components/esp_common/test_apps/section_macros/main/CMakeLists.txt",
+    "components/esp_common/test_apps/section_macros/main/test_entries_a.c",
+    "components/esp_common/test_apps/section_macros/main/test_entries_b.c",
+    "components/esp_common/test_apps/section_macros/main/test_ptr_entry.h",
+    "components/esp_common/test_apps/section_macros/main/test_section_macros.c",
+    "components/log/test_apps/.build-test-rules.yml",
+    "components/log/test_apps/CMakeLists.txt",
+    "components/log/test_apps/README.md",
+    "components/log/test_apps/pytest_esp_log.py",
+    "components/log/test_apps/sdkconfig.defaults",
+    "components/log/test_apps/sdkconfig.ci.default",
+    "components/log/test_apps/sdkconfig.ci.v2_constrained_env_safe",
+    "components/log/test_apps/sdkconfig.ci.v2_constrained_env_unsafe",
+    "components/log/test_apps/main/CMakeLists.txt",
+    "components/log/test_apps/main/test_app_main.c",
+    "components/log/test_apps/main/test_log.c",
+    "components/log/test_apps/main/test_log_level.c",
+    "components/log/test_apps/main/test_log_perf.c"
+  ],
+  "test_case_counts": {
+    "literal_test_case_macros": 9,
+    "esp_common_literal_test_case_macros": 3,
+    "esp_common_multi_stage_test_case_macros": 1,
+    "log_literal_test_case_macros": 6,
+    "total_unity_test_cases": 10,
+    "non_unity_compile_time_units": 1,
+    "non_unity_host_test_apps": 1
+  },
+  "total_test_cases": 10,
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "component": "esp_common",
+      "source_file": "components/esp_common/test_apps/esp_common/main/test_attr.c",
+      "line": 59,
+      "name": "Attributes place variables into correct sections",
+      "tags": "[ld]",
+      "kconfig_guards": [
+        "CONFIG_ESP32_RTCDATA_IN_FAST_MEM || CONFIG_ESP32S2_RTCDATA_IN_FAST_MEM || CONFIG_ESP32S3_RTCDATA_IN_FAST_MEM (selects SOC_RTC_DRAM vs SOC_RTC_DATA bounds for s_rtc_data/s_rtc_rodata/s_rtc_noinit)",
+        "CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY (guards static EXT_RAM_NOINIT_ATTR s_noinit_ext declaration at line 48 and segment check at line 86)"
+      ],
+      "soc_guards": [
+        "SOC_RTC_MEM_SUPPORTED (guards RTC variable declarations at lines 41-47 and RTC segment/address-range assertions at lines 63-84)"
+      ],
+      "preconditions": [
+        "Static test variables placed at file scope with __NOINIT_ATTR (line 40), RTC_NOINIT_ATTR (line 42), RTC_DATA_ATTR (line 43), RTC_RODATA_ATTR (line 44), RTC_FAST_ATTR (line 45), RTC_SLOW_ATTR (line 46), and EXT_RAM_NOINIT_ATTR (line 49).",
+        "Linker symbols _noinit_start/_end, _rtc_noinit_start/_end, _rtc_data_start/_end, _rtc_force_fast_start/_end, _rtc_force_slow_start/_end, and _ext_ram_noinit_start/_end are provided by esp_system linker scripts.",
+        "ESP_LOG_ATTR_TAG(TAG, \"attr_test\") declared at line 22."
+      ],
+      "environmental_constraints": [
+        "Depends on esp_system for linker section placement (components/esp_common/test_apps/.build-test-rules.yml).",
+        "pytest_esp_common.py executes dut.run_all_single_board_cases() across supported_targets for config='default', and on SOC_SPIRAM_SUPPORTED==1 targets for configs 'psram', 'psram_noinit', and on SOC_SPIRAM_XIP_SUPPORTED==1 targets for config 'xip_psram'.",
+        "sdkconfig.defaults sets CONFIG_FREERTOS_HZ=1000 and CONFIG_ESP_TASK_WDT=n; CMakeLists.txt prepends tools/test_apps/configs/sdkconfig.debug_helpers.",
+        "sdkconfig.ci.psram enables CONFIG_SPIRAM=y and CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y.",
+        "sdkconfig.ci.psram_noinit enables CONFIG_SPIRAM=y, CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=y, and CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y.",
+        "sdkconfig.ci.xip_psram enables CONFIG_SPIRAM=y, CONFIG_SPIRAM_XIP_FROM_PSRAM=y, CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y, CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=y, and CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM=y."
+      ],
+      "stimuli": [
+        "1. Verify &s_noinit falls within [_noinit_start, _noinit_end) via data_in_segment().",
+        "2. If SOC_RTC_MEM_SUPPORTED, verify &s_rtc_noinit, &s_rtc_data, &s_rtc_rodata, &s_rtc_force_fast, and &s_rtc_force_slow fall within their respective linker symbol ranges (_rtc_noinit_*, _rtc_data_* for both rtc_data and rtc_rodata, _rtc_force_fast_*, _rtc_force_slow_*).",
+        "3. If SOC_RTC_MEM_SUPPORTED, verify &s_rtc_data, &s_rtc_rodata, and &s_rtc_noinit fall inside [SOC_RTC_DRAM_LOW, SOC_RTC_DRAM_HIGH) when RTCDATA_IN_FAST_MEM is enabled (ESP32/S2/S3), or [SOC_RTC_DATA_LOW, SOC_RTC_DATA_HIGH) otherwise; verify &s_rtc_force_fast is in [SOC_RTC_DRAM_LOW, SOC_RTC_DRAM_HIGH) and &s_rtc_force_slow is in [SOC_RTC_DATA_LOW, SOC_RTC_DATA_HIGH).",
+        "4. If CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY, verify &s_noinit_ext falls within [_ext_ram_noinit_start, _ext_ram_noinit_end)."
+      ],
+      "assertions": [
+        {
+          "line": 61,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_noinit, &_noinit_start, &_noinit_end)"
+        },
+        {
+          "line": 64,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_noinit, &_rtc_noinit_start, &_rtc_noinit_end) [#if SOC_RTC_MEM_SUPPORTED]"
+        },
+        {
+          "line": 65,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_data, &_rtc_data_start, &_rtc_data_end) [#if SOC_RTC_MEM_SUPPORTED]"
+        },
+        {
+          "line": 66,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_rodata, &_rtc_data_start, &_rtc_data_end) [#if SOC_RTC_MEM_SUPPORTED]"
+        },
+        {
+          "line": 67,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_force_fast, &_rtc_force_fast_start, &_rtc_force_fast_end) [#if SOC_RTC_MEM_SUPPORTED]"
+        },
+        {
+          "line": 68,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_force_slow, &_rtc_force_slow_start, &_rtc_force_slow_end) [#if SOC_RTC_MEM_SUPPORTED]"
+        },
+        {
+          "line": 73,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_data, (int*) SOC_RTC_DRAM_LOW, (int*) SOC_RTC_DRAM_HIGH) [#if SOC_RTC_MEM_SUPPORTED && CONFIG_ESP32*_RTCDATA_IN_FAST_MEM]"
+        },
+        {
+          "line": 74,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_rodata, (int*) SOC_RTC_DRAM_LOW, (int*) SOC_RTC_DRAM_HIGH) [#if SOC_RTC_MEM_SUPPORTED && CONFIG_ESP32*_RTCDATA_IN_FAST_MEM]"
+        },
+        {
+          "line": 75,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_noinit, (int*) SOC_RTC_DRAM_LOW, (int*) SOC_RTC_DRAM_HIGH) [#if SOC_RTC_MEM_SUPPORTED && CONFIG_ESP32*_RTCDATA_IN_FAST_MEM]"
+        },
+        {
+          "line": 77,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_data, (int*) SOC_RTC_DATA_LOW, (int*) SOC_RTC_DATA_HIGH) [#if SOC_RTC_MEM_SUPPORTED && !CONFIG_ESP32*_RTCDATA_IN_FAST_MEM]"
+        },
+        {
+          "line": 78,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_rodata, (int*) SOC_RTC_DATA_LOW, (int*) SOC_RTC_DATA_HIGH) [#if SOC_RTC_MEM_SUPPORTED && !CONFIG_ESP32*_RTCDATA_IN_FAST_MEM]"
+        },
+        {
+          "line": 79,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_noinit, (int*) SOC_RTC_DATA_LOW, (int*) SOC_RTC_DATA_HIGH) [#if SOC_RTC_MEM_SUPPORTED && !CONFIG_ESP32*_RTCDATA_IN_FAST_MEM]"
+        },
+        {
+          "line": 82,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_force_fast, (int*) SOC_RTC_DRAM_LOW, (int*) SOC_RTC_DRAM_HIGH) [#if SOC_RTC_MEM_SUPPORTED]"
+        },
+        {
+          "line": 83,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_rtc_force_slow, (int*) SOC_RTC_DATA_LOW, (int*) SOC_RTC_DATA_HIGH) [#if SOC_RTC_MEM_SUPPORTED]"
+        },
+        {
+          "line": 87,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_noinit_ext, &_ext_ram_noinit_start, &_ext_ram_noinit_end) [#if CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY]"
+        }
+      ],
+      "helper_functions_used": [
+        "data_in_segment (test_attr.c:52-57)"
+      ],
+      "cleanup_and_leak_checks": [
+        "test_app_main.c setUp()/tearDown() checks MALLOC_CAP_8BIT and MALLOC_CAP_32BIT heap free delta >= TEST_MEMORY_LEAK_THRESHOLD (-100) via TEST_ASSERT_MESSAGE(delta >= TEST_MEMORY_LEAK_THRESHOLD, \"memory leak\") at test_app_main.c:21."
+      ],
+      "c_api_symbols_exercised": [
+        "__NOINIT_ATTR",
+        "RTC_NOINIT_ATTR",
+        "RTC_DATA_ATTR",
+        "RTC_RODATA_ATTR",
+        "RTC_FAST_ATTR",
+        "RTC_SLOW_ATTR",
+        "EXT_RAM_NOINIT_ATTR",
+        "ESP_LOG_ATTR_TAG",
+        "ESP_LOGV"
+      ],
+      "notes": "Lines 73-75 and 77-79 are mutually exclusive #if/#else branches. data_in_segment() evaluates (intptr_t)ptr >= (intptr_t)seg_start && (intptr_t)ptr < (intptr_t)seg_end."
+    },
+    {
+      "id": "TC-02",
+      "component": "esp_common",
+      "source_file": "components/esp_common/test_apps/esp_common/main/test_attr.c",
+      "line": 131,
+      "name": "Spiram test noinit memory",
+      "tags": "[psram][ld]",
+      "kconfig_guards": [
+        "CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY (guards entire test and s_noinit_buffer at lines 91-133)",
+        "CONFIG_IDF_TARGET_ESP32 (selects esp_psram_extram_writeback_cache() vs esp_cache_msync() cache flush at lines 105-111)"
+      ],
+      "soc_guards": [
+        "SOC_SPIRAM_SUPPORTED == 1 (pytest_esp_common.py and .build-test-rules.yml disable psram_noinit/xip_psram configs when SOC_SPIRAM_SUPPORTED != 1)"
+      ],
+      "preconditions": [
+        "Static 16 KiB buffer s_noinit_buffer[16*1024/4] placed in external RAM noinit section via EXT_RAM_NOINIT_ATTR (line 94).",
+        "PSRAM initialized and mapped; sdkconfig.ci.psram_noinit (CONFIG_SPIRAM=y, CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=y, CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y) or sdkconfig.ci.xip_psram active."
+      ],
+      "environmental_constraints": [
+        "Multi-stage Unity test defined with TEST_CASE_MULTIPLE_STAGES (executed by pytest_esp_common.py test_esp_attr_psram_noinit_multiple_stages via case_tester.run_all_multi_stage_cases() under config='psram_noinit').",
+        "Requires physical/emulated external PSRAM retention across software reset (esp_restart()).",
+        "On non-ESP32 targets (e.g. S2/S3), requires cache line alignment via cache_hal_get_cache_line_size(CACHE_LL_LEVEL_EXT_MEM, CACHE_TYPE_DATA) and ALIGN_UP() before esp_cache_msync()."
+      ],
+      "stimuli": [
+        "1. Stage 1 (write_spiram_and_reset, line 96): Fill all 4096 uint32_t words of s_noinit_buffer[i] with pattern (i ^ 0x55555555U).",
+        "2. Flush data cache to external PSRAM: call esp_psram_extram_writeback_cache() on ESP32, or query cache line size via cache_hal_get_cache_line_size(CACHE_LL_LEVEL_EXT_MEM, CACHE_TYPE_DATA) and call esp_cache_msync(&s_noinit_buffer, ALIGN_UP(sizeof(s_noinit_buffer), psram_alignment), ESP_CACHE_MSYNC_FLAG_DIR_C2M) on other chips.",
+        "3. Call esp_restart() to perform software reset.",
+        "4. Stage 2 (check_spiram_contents, line 118): After reboot, scan all 4096 uint32_t words of s_noinit_buffer[i] and count mismatches against (i ^ 0x55555555U)."
+      ],
+      "assertions": [
+        {
+          "line": 110,
+          "macro": "TEST_ESP_OK",
+          "expression": "esp_cache_msync(&s_noinit_buffer, ALIGN_UP(ext_noinit_size, psram_alignment), ESP_CACHE_MSYNC_FLAG_DIR_C2M) [#if !CONFIG_IDF_TARGET_ESP32]"
+        },
+        {
+          "line": 128,
+          "macro": "TEST_ASSERT",
+          "expression": "error_count == 0"
+        }
+      ],
+      "helper_functions_used": [
+        "write_spiram_and_reset (test_attr.c:96-116)",
+        "check_spiram_contents (test_attr.c:118-129)",
+        "ALIGN_UP macro (test_attr.c:20)"
+      ],
+      "cleanup_and_leak_checks": [
+        "test_app_main.c setUp()/tearDown() checks MALLOC_CAP_8BIT and MALLOC_CAP_32BIT heap free delta >= TEST_MEMORY_LEAK_THRESHOLD (-100) via TEST_ASSERT_MESSAGE(delta >= TEST_MEMORY_LEAK_THRESHOLD, \"memory leak\") at test_app_main.c:21."
+      ],
+      "c_api_symbols_exercised": [
+        "EXT_RAM_NOINIT_ATTR",
+        "esp_psram_extram_writeback_cache",
+        "cache_hal_get_cache_line_size",
+        "esp_cache_msync",
+        "esp_restart"
+      ],
+      "notes": "Defined with TEST_CASE_MULTIPLE_STAGES(...) rather than TEST_CASE(...). On xip_psram builds where CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=y, test_esp_attr_xip_psram's dut.run_all_single_board_cases() will not run multi-stage cases unless invoked by case_tester; psram_noinit explicitly runs case_tester.run_all_multi_stage_cases()."
+    },
+    {
+      "id": "TC-03",
+      "component": "esp_common",
+      "source_file": "components/esp_common/test_apps/esp_common/main/test_attr.c",
+      "line": 139,
+      "name": "Test variables placed in external .bss segment",
+      "tags": "[psram][ld]",
+      "kconfig_guards": [
+        "CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY (guards s_bss_buffer and test case at lines 135-146)"
+      ],
+      "soc_guards": [
+        "SOC_SPIRAM_SUPPORTED == 1 (psram, psram_noinit) and SOC_SPIRAM_XIP_SUPPORTED == 1 (xip_psram) in pytest_esp_common.py and .build-test-rules.yml"
+      ],
+      "preconditions": [
+        "Static 1 MiB array s_bss_buffer[256 * 1024] (uint32_t) placed with EXT_RAM_BSS_ATTR at line 137.",
+        "PSRAM enabled and external .bss segment zero-initialized before app_main()."
+      ],
+      "environmental_constraints": [
+        "Requires >= 1 MiB external PSRAM free for .ext_ram.bss segment.",
+        "Executed in pytest_esp_common.py under configs 'psram', 'psram_noinit', and 'xip_psram'."
+      ],
+      "stimuli": [
+        "1. Iterate i from 0 to TEST_BSS_NUM - 1 (262,144 elements = 1 MiB).",
+        "2. Verify every element address &s_bss_buffer[i] lies inside [_ext_ram_bss_start, _ext_ram_bss_end) and equals 0."
+      ],
+      "assertions": [
+        {
+          "line": 142,
+          "macro": "TEST_ASSERT",
+          "expression": "data_in_segment(&s_bss_buffer[i], &_ext_ram_bss_start, &_ext_ram_bss_end) [looped i=0..262143]"
+        },
+        {
+          "line": 143,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "0, s_bss_buffer[i] [looped i=0..262143]"
+        }
+      ],
+      "helper_functions_used": [
+        "data_in_segment (test_attr.c:52-57)"
+      ],
+      "cleanup_and_leak_checks": [
+        "test_app_main.c setUp()/tearDown() checks MALLOC_CAP_8BIT and MALLOC_CAP_32BIT heap free delta >= TEST_MEMORY_LEAK_THRESHOLD (-100) via TEST_ASSERT_MESSAGE(delta >= TEST_MEMORY_LEAK_THRESHOLD, \"memory leak\") at test_app_main.c:21."
+      ],
+      "c_api_symbols_exercised": [
+        "EXT_RAM_BSS_ATTR"
+      ],
+      "notes": "262,144 iterations * 2 assertions = 524,288 runtime checks; verifies startup zero-initialization and linker placement across the entire 1 MiB external BSS array."
+    },
+    {
+      "id": "TC-04",
+      "component": "esp_common",
+      "source_file": "components/esp_common/test_apps/esp_common/main/test_esp_check.c",
+      "line": 64,
+      "name": "Tests of example ESP_RETURN_ON_ERROR_CLEANUP",
+      "tags": "[esp_check]",
+      "kconfig_guards": [],
+      "soc_guards": [],
+      "preconditions": [
+        "Static state variable where_to_fail initialized to 0 at start of test case (line 66).",
+        "Helper test_esp_checks(esp_err_t error) contains 4 sequential ESP_RETURN_ON_ERROR_CLEANUP sites gated by where_to_fail == 0..3."
+      ],
+      "environmental_constraints": [
+        "Runs on all supported_targets under pytest_esp_common.py config='default' (and PSRAM configs when built).",
+        "Logs via ESP_LOGI / ESP_LOGE and prints via printf during cleanup paths."
+      ],
+      "stimuli": [
+        "1. Reset where_to_fail = 0.",
+        "2. Call test_esp_checks(ESP_FAIL): hits where_to_fail==0, increments to 1, executes ESP_RETURN_ON_ERROR_CLEANUP(error) with zero cleanup expressions; expect return ESP_FAIL.",
+        "3. Call test_esp_checks(ESP_ERR_NOT_SUPPORTED): hits where_to_fail==1, increments to 2, executes ESP_RETURN_ON_ERROR_CLEANUP(error, close_device()) with single cleanup expression; expect return ESP_ERR_NOT_SUPPORTED.",
+        "4. Call test_esp_checks(ESP_ERR_NO_MEM): hits where_to_fail==2, increments to 3, executes ESP_RETURN_ON_ERROR_CLEANUP(error, free_buffer(), printf(\"Failed to initialize sensor: %s\\n\", esp_err_to_name(err_rc_))) using multiple comma-separated cleanup expressions and err_rc_; expect return ESP_ERR_NO_MEM.",
+        "5. Call test_esp_checks(ESP_ERR_NOT_FINISHED): hits where_to_fail==3, increments to 4, executes ESP_RETURN_ON_ERROR_CLEANUP(error, do { if (err_rc_ == ESP_ERR_NOT_FINISHED) ESP_LOGE(...); free_buffer(); close_device(); ESP_LOGE(...); } while (0)); expect return ESP_ERR_NOT_FINISHED.",
+        "6. Call test_esp_checks(ESP_FAIL): where_to_fail==4 skips all 4 guards and returns ESP_OK."
+      ],
+      "assertions": [
+        {
+          "line": 67,
+          "macro": "TEST_ESP_ERR",
+          "expression": "test_esp_checks(ESP_FAIL), ESP_FAIL"
+        },
+        {
+          "line": 68,
+          "macro": "TEST_ESP_ERR",
+          "expression": "test_esp_checks(ESP_ERR_NOT_SUPPORTED), ESP_ERR_NOT_SUPPORTED"
+        },
+        {
+          "line": 69,
+          "macro": "TEST_ESP_ERR",
+          "expression": "test_esp_checks(ESP_ERR_NO_MEM), ESP_ERR_NO_MEM"
+        },
+        {
+          "line": 70,
+          "macro": "TEST_ESP_ERR",
+          "expression": "test_esp_checks(ESP_ERR_NOT_FINISHED), ESP_ERR_NOT_FINISHED"
+        },
+        {
+          "line": 71,
+          "macro": "TEST_ESP_ERR",
+          "expression": "test_esp_checks(ESP_FAIL), ESP_OK"
+        }
+      ],
+      "helper_functions_used": [
+        "test_esp_checks (test_esp_check.c:26-62)",
+        "close_device (test_esp_check.c:14-17)",
+        "free_buffer (test_esp_check.c:19-22)"
+      ],
+      "cleanup_and_leak_checks": [
+        "test_app_main.c setUp()/tearDown() checks MALLOC_CAP_8BIT and MALLOC_CAP_32BIT heap free delta >= TEST_MEMORY_LEAK_THRESHOLD (-100) via TEST_ASSERT_MESSAGE(delta >= TEST_MEMORY_LEAK_THRESHOLD, \"memory leak\") at test_app_main.c:21."
+      ],
+      "c_api_symbols_exercised": [
+        "ESP_RETURN_ON_ERROR_CLEANUP",
+        "esp_err_to_name",
+        "ESP_OK",
+        "ESP_FAIL",
+        "ESP_ERR_NOT_SUPPORTED",
+        "ESP_ERR_NO_MEM",
+        "ESP_ERR_NOT_FINISHED",
+        "ESP_LOGI",
+        "ESP_LOGE"
+      ],
+      "notes": "Tests only ESP_RETURN_ON_ERROR_CLEANUP from esp_check.h (specifically the 0-arg, 1-arg, multi-arg, and do-while block forms with err_rc_ access, plus pass-through when none trigger). Does not assert cleanup side-effect call counts directly; relies on non-crash and return codes. Note: other esp_check.h macros (ESP_RETURN_ON_ERROR, ESP_GOTO_ON_ERROR, ESP_RETURN_ON_FALSE, etc.) have no dedicated tests in esp_common/test_apps."
+    },
+    {
+      "id": "TC-05",
+      "component": "log",
+      "source_file": "components/log/test_apps/main/test_log.c",
+      "line": 46,
+      "name": "test master logging level performance",
+      "tags": "[log]",
+      "kconfig_guards": [
+        "CONFIG_LOG_API_CONSTRAINED_ENV_SAFE (guards entire file contents lines 16-77; compiled out under sdkconfig.ci.v2_constrained_env_unsafe)",
+        "CONFIG_LOG_TAG_LEVEL_IMPL_NONE (selects EXPECTED_US=3, DELTA_US=3 vs EXPECTED_US=11, DELTA_US=5 at lines 18-24)",
+        "CONFIG_LOG_MASTER_LEVEL (enabled in sdkconfig.defaults; selects master-level timing check at lines 51-66 and restores master level at lines 69-71)",
+        "ESP_LOG_VERSION == 1 vs 2 (selects typical_value=150 us for v1, 400 us for v2 with CONFIG_LOG_API_CONSTRAINED_ENV_SAFE, 250 us otherwise at lines 53-61)"
+      ],
+      "soc_guards": [
+        "IDF_TARGET == esp32 (components/log/test_apps/.build-test-rules.yml and pytest_esp_log.py restrict test_apps execution to esp32)"
+      ],
+      "preconditions": [
+        "CONFIG_ESP_TASK_WDT_INIT=n and CONFIG_LOG_MASTER_LEVEL=y via components/log/test_apps/sdkconfig.defaults.",
+        "esp_timer initialized for esp_timer_get_time() microsecond measurements."
+      ],
+      "environmental_constraints": [
+        "Run in pytest_esp_log.py for target='esp32' under configs 'default', 'v2_constrained_env_safe' (CONFIG_LOG_VERSION_2=y), and 'v2_constrained_env_unsafe' (CONFIG_LOG_VERSION_2=y, CONFIG_LOG_API_CONSTRAINED_ENV_SAFE=n \u2014 where this test is excluded by #if).",
+        "Strict microsecond performance bounds calibrated to esp32 CPU speed: 1000 suppressed calls within typical_value +/- 100 us (150 +/- 100 us for log v1, 400 +/- 100 us for log v2 constrained_env_safe); tag-suppressed calls within 11 +/- 5 us/call (or 3 +/- 3 us/call if CONFIG_LOG_TAG_LEVEL_IMPL_NONE)."
+      ],
+      "stimuli": [
+        "1. Emit initial ESP_LOGI(TAG, \"Start\").",
+        "2. If CONFIG_LOG_MASTER_LEVEL: call esp_log_set_level_master(ESP_LOG_NONE), run calc_time_of_logging(1000) (2 passes of 1000 ESP_LOGI calls with 3 int args, returning second pass elapsed us), and assert total us is within +/-100 of typical_value.",
+        "3. Else: call esp_log_level_set(\"*\", ESP_LOG_NONE), run calc_time_of_logging(1000), and assert per-call us (diff / 1000) is within DELTA_US of EXPECTED_US.",
+        "4. Call esp_log_level_set(\"*\", ESP_LOG_NONE) and (if CONFIG_LOG_MASTER_LEVEL) esp_log_set_level_master(ESP_LOG_DEBUG).",
+        "5. Run calc_time_of_logging(1000) and assert per-call us (diff / 1000) is within DELTA_US of EXPECTED_US.",
+        "6. Restore esp_log_level_set(\"*\", ESP_LOG_INFO) and emit ESP_LOGI(TAG, \"End\")."
+      ],
+      "assertions": [
+        {
+          "line": 62,
+          "macro": "TEST_ASSERT_INT_WITHIN",
+          "expression": "100, typical_value, calc_time_of_logging(ITERATIONS) [#ifdef CONFIG_LOG_MASTER_LEVEL]"
+        },
+        {
+          "line": 65,
+          "macro": "TEST_ASSERT_INT_WITHIN",
+          "expression": "DELTA_US, EXPECTED_US, calc_time_of_logging(ITERATIONS) / ITERATIONS [#ifndef CONFIG_LOG_MASTER_LEVEL]"
+        },
+        {
+          "line": 72,
+          "macro": "TEST_ASSERT_INT_WITHIN",
+          "expression": "DELTA_US, EXPECTED_US, calc_time_of_logging(ITERATIONS) / ITERATIONS"
+        }
+      ],
+      "helper_functions_used": [
+        "calc_time_of_logging (test_log.c:28-44)"
+      ],
+      "cleanup_and_leak_checks": [
+        "Restores esp_log_level_set(\"*\", ESP_LOG_INFO) at line 74 (and esp_log_set_level_master(ESP_LOG_DEBUG) at line 70 under CONFIG_LOG_MASTER_LEVEL). Note: components/log/test_apps/main/test_app_main.c has no setUp()/tearDown() heap leak check."
+      ],
+      "c_api_symbols_exercised": [
+        "ESP_LOGI",
+        "esp_log_set_level_master",
+        "esp_log_level_set",
+        "esp_timer_get_time"
+      ],
+      "notes": "Uses 2 attempts inside calc_time_of_logging() so instruction/tag caches warm up on attempt 1 before timing attempt 2."
+    },
+    {
+      "id": "TC-06",
+      "component": "log",
+      "source_file": "components/log/test_apps/main/test_log_level.c",
+      "line": 65,
+      "name": "LOG_LOCAL_LEVEL can be re-defined",
+      "tags": "[log]",
+      "kconfig_guards": [
+        "CONFIG_LOG_DEFAULT_LEVEL == ESP_LOG_INFO (asserted at line 67)",
+        "CONFIG_LOG_MAXIMUM_LEVEL == ESP_LOG_INFO (asserted at line 68)",
+        "CONFIG_LOG_MASTER_LEVEL (guards esp_log_set_level_master(ESP_LOG_VERBOSE) at lines 69-72)"
+      ],
+      "soc_guards": [
+        "IDF_TARGET == esp32 (components/log/test_apps/.build-test-rules.yml and pytest_esp_log.py)"
+      ],
+      "preconditions": [
+        "#define LOG_LOCAL_LEVEL (ESP_LOG_DEBUG) defined at line 22 prior to #include \"esp_log.h\" at line 23, raising compile-time per-TU log level above CONFIG_LOG_MAXIMUM_LEVEL (ESP_LOG_INFO) to ESP_LOG_DEBUG while keeping ESP_LOG_VERBOSE compiled out.",
+        "Static capture buffer s_print_buffer[256] and counter s_counter.",
+        "Master log level raised to ESP_LOG_VERBOSE if CONFIG_LOG_MASTER_LEVEL is enabled."
+      ],
+      "environmental_constraints": [
+        "Installs custom vprintf hook print_to_buffer() via esp_log_set_vprintf() for ESP_LOGx tests, then custom ROM channel-1 putc hook putc_to_buffer() via esp_rom_install_channel_putc(1, putc_to_buffer) for ESP_EARLY_LOGx tests.",
+        "Capture buffer capacity is 256 bytes (assert(s_counter < BUFFER_SIZE) at line 61); formatted log lines for debug/info/error are asserted to exceed 17 bytes (get_counter() > 17).",
+        "Runs across all 3 pytest_esp_log.py configs ('default', 'v2_constrained_env_safe', 'v2_constrained_env_unsafe') on esp32."
+      ],
+      "stimuli": [
+        "1. Assert CONFIG_LOG_DEFAULT_LEVEL == ESP_LOG_INFO and CONFIG_LOG_MAXIMUM_LEVEL == ESP_LOG_INFO; if CONFIG_LOG_MASTER_LEVEL, set master level to ESP_LOG_VERBOSE.",
+        "2. Redirect ESP_LOGx output to print_to_buffer via esp_log_set_vprintf(print_to_buffer).",
+        "3. Call ESP_LOGV(TAG1, \"No VERBOSE log\") -> expect 0 bytes (compile-time filtered by LOG_LOCAL_LEVEL=DEBUG).",
+        "4. Call ESP_LOGD(TAG1, \"There is a debug log\") at default runtime level INFO -> expect 0 bytes.",
+        "5. Call esp_log_level_set(\"*\", ESP_LOG_DEBUG); call ESP_LOGD(TAG1, \"There is a debug log\") -> expect >17 bytes containing substring.",
+        "6. Call ESP_LOGI(TAG1, \"There is an info log\") -> expect >17 bytes containing substring.",
+        "7. Call esp_log_level_set(\"*\", ESP_LOG_INFO) and esp_log_level_set(TAG1, ESP_LOG_DEBUG); emit two ESP_LOGD(TAG1, ...) messages -> expect both substrings captured.",
+        "8. Call esp_log_level_set(\"*\", ESP_LOG_ERROR); emit ESP_LOGI(TAG1, ...) (expect 0 bytes) then ESP_LOGE(TAG1, ...) (expect >17 bytes containing substring).",
+        "9. Restore old vprintf via esp_log_set_vprintf(old_vprintf) and reset esp_log_level_set(\"*\", ESP_LOG_INFO).",
+        "10. Install ROM putc hook via esp_rom_install_channel_putc(1, putc_to_buffer).",
+        "11. Call ESP_EARLY_LOGV(TAG2, \"No VERBOSE log\") -> expect 0 bytes.",
+        "12. Call ESP_EARLY_LOGD(TAG1, \"There is a debug log\") at INFO level -> expect 0 bytes.",
+        "13. Call esp_log_level_set(\"*\", ESP_LOG_DEBUG); call ESP_EARLY_LOGD(TAG1, \"There is a debug log\") and ESP_EARLY_LOGI(TAG2, \"There is an info log\") -> expect >17 bytes and matching substrings.",
+        "14. Call esp_log_level_set(\"*\", ESP_LOG_ERROR); call ESP_EARLY_LOGI(TAG2, ...) (expect 0 bytes) then ESP_EARLY_LOGE(TAG2, ...) (expect >17 bytes containing substring).",
+        "15. Restore ROM output via esp_rom_install_uart_printf() and reset esp_log_level_set(\"*\", ESP_LOG_INFO)."
+      ],
+      "assertions": [
+        {
+          "line": 67,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "CONFIG_LOG_DEFAULT_LEVEL, ESP_LOG_INFO"
+        },
+        {
+          "line": 68,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "CONFIG_LOG_MAXIMUM_LEVEL, ESP_LOG_INFO"
+        },
+        {
+          "line": 84,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "0, get_counter() [after ESP_LOGV]"
+        },
+        {
+          "line": 88,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "0, get_counter() [after ESP_LOGD at default INFO level]"
+        },
+        {
+          "line": 93,
+          "macro": "TEST_ASSERT_GREATER_THAN",
+          "expression": "17, get_counter() [after ESP_LOGD with '*'=DEBUG]"
+        },
+        {
+          "line": 94,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"There is a debug log\")"
+        },
+        {
+          "line": 98,
+          "macro": "TEST_ASSERT_GREATER_THAN",
+          "expression": "17, get_counter() [after ESP_LOGI with '*'=DEBUG]"
+        },
+        {
+          "line": 99,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"There is an info log\")"
+        },
+        {
+          "line": 105,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"There is a debug log\") [with '*'=INFO, TAG1=DEBUG]"
+        },
+        {
+          "line": 109,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"There is 2nd debug log\") [with '*'=INFO, TAG1=DEBUG]"
+        },
+        {
+          "line": 114,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "0, get_counter() [after ESP_LOGI with '*'=ERROR]"
+        },
+        {
+          "line": 118,
+          "macro": "TEST_ASSERT_GREATER_THAN",
+          "expression": "17, get_counter() [after ESP_LOGE with '*'=ERROR]"
+        },
+        {
+          "line": 119,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"There is an error log\")"
+        },
+        {
+          "line": 127,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "0, get_counter() [after ESP_EARLY_LOGV]"
+        },
+        {
+          "line": 131,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "0, get_counter() [after ESP_EARLY_LOGD at INFO level]"
+        },
+        {
+          "line": 136,
+          "macro": "TEST_ASSERT_GREATER_THAN",
+          "expression": "17, get_counter() [after ESP_EARLY_LOGD with '*'=DEBUG]"
+        },
+        {
+          "line": 137,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"There is a debug log\")"
+        },
+        {
+          "line": 141,
+          "macro": "TEST_ASSERT_GREATER_THAN",
+          "expression": "17, get_counter() [after ESP_EARLY_LOGI with '*'=DEBUG]"
+        },
+        {
+          "line": 142,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"There is an info log\")"
+        },
+        {
+          "line": 147,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "0, get_counter() [after ESP_EARLY_LOGI with '*'=ERROR]"
+        },
+        {
+          "line": 151,
+          "macro": "TEST_ASSERT_GREATER_THAN",
+          "expression": "17, get_counter() [after ESP_EARLY_LOGE with '*'=ERROR]"
+        },
+        {
+          "line": 152,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"There is an error log\")"
+        }
+      ],
+      "helper_functions_used": [
+        "reset_buffer (test_log_level.c:32-36)",
+        "get_counter (test_log_level.c:38-41)",
+        "get_buffer (test_log_level.c:43-46)",
+        "putc_to_buffer (test_log_level.c:48-55)",
+        "print_to_buffer (test_log_level.c:57-63; contains assert(s_counter < BUFFER_SIZE) at line 61)"
+      ],
+      "cleanup_and_leak_checks": [
+        "Restores esp_log_set_vprintf(old_vprintf) at line 120, esp_rom_install_uart_printf() at line 153, and esp_log_level_set(\"*\", ESP_LOG_INFO) at lines 121 and 154. Note: does not explicitly restore master level back to initial value if modified at line 71; test_app_main.c has no setUp()/tearDown() leak check."
+      ],
+      "c_api_symbols_exercised": [
+        "LOG_LOCAL_LEVEL",
+        "esp_log_set_level_master",
+        "esp_log_set_vprintf",
+        "esp_log_level_set",
+        "ESP_LOGV",
+        "ESP_LOGD",
+        "ESP_LOGI",
+        "ESP_LOGE",
+        "ESP_EARLY_LOGV",
+        "ESP_EARLY_LOGD",
+        "ESP_EARLY_LOGI",
+        "ESP_EARLY_LOGE",
+        "esp_rom_install_channel_putc",
+        "esp_rom_install_uart_printf"
+      ],
+      "notes": "Demonstrates that LOG_LOCAL_LEVEL can exceed CONFIG_LOG_MAXIMUM_LEVEL per translation unit while still respecting runtime tag/wildcard level filtering."
+    },
+    {
+      "id": "TC-07",
+      "component": "log",
+      "source_file": "components/log/test_apps/main/test_log_level.c",
+      "line": 177,
+      "name": "ESP_LOG constrained_env uses rom vprintf only when constrained_env_safe is enabled",
+      "tags": "[log]",
+      "kconfig_guards": [
+        "CONFIG_LOG_VERSION_2 (guards lines 157-235; excluded under config='default')",
+        "CONFIG_LOG_API_CONSTRAINED_ENV_SAFE (switches expected assertion between lines 196 and 199 for v2_constrained_env_safe vs v2_constrained_env_unsafe)"
+      ],
+      "soc_guards": [
+        "IDF_TARGET == esp32 (components/log/test_apps/.build-test-rules.yml and pytest_esp_log.py)"
+      ],
+      "preconditions": [
+        "Log v2 active (CONFIG_LOG_VERSION_2=y).",
+        "Default log level >= ESP_LOG_INFO for TAG1 (\"ESP_LOG\").",
+        "Custom vprintf hook print_to_buffer installed via esp_log_set_vprintf(print_to_buffer).",
+        "ROM UART putc channel 1 reset to esp_rom_output_putc and esp_rom_install_uart_printf() so esp_rom_vprintf bypasses putc_to_buffer."
+      ],
+      "environmental_constraints": [
+        "Exercises both sdkconfig.ci.v2_constrained_env_safe (CONFIG_LOG_VERSION_2=y) and sdkconfig.ci.v2_constrained_env_unsafe (CONFIG_LOG_VERSION_2=y, CONFIG_LOG_API_CONSTRAINED_ENV_SAFE=n) in pytest_esp_log.py.",
+        "Relies on explicit esp_rom_install_channel_putc(1, esp_rom_output_putc) before esp_rom_install_uart_printf() because esp_rom_install_uart_printf() alone does not reset software _putc1 on chips without ESP_ROM_HAS_ETS_PRINTF_BUG (such as ESP32)."
+      ],
+      "stimuli": [
+        "1. Install print_to_buffer via esp_log_set_vprintf(print_to_buffer).",
+        "2. Construct esp_log_config_t cfg = ESP_LOG_CONFIG_INIT(ESP_LOG_INFO | ESP_LOG_CONFIG_CONSTRAINED_ENV).",
+        "3. Restore ROM channel-1 putc to esp_rom_output_putc and call esp_rom_install_uart_printf(); call reset_buffer().",
+        "4. Call esp_log(cfg, TAG1, \"constrained %d\", 42).",
+        "5. Check s_print_buffer: empty when CONFIG_LOG_API_CONSTRAINED_ENV_SAFE is enabled (routed to esp_rom_vprintf), or contains \"constrained 42\" when disabled (routed to vprintf hook).",
+        "6. Restore esp_log_set_vprintf(old_vprintf) and esp_log_level_set(\"*\", ESP_LOG_INFO)."
+      ],
+      "assertions": [
+        {
+          "line": 196,
+          "macro": "TEST_ASSERT_EQUAL",
+          "expression": "0, get_counter() [#if CONFIG_LOG_API_CONSTRAINED_ENV_SAFE]"
+        },
+        {
+          "line": 199,
+          "macro": "TEST_ASSERT_NOT_NULL",
+          "expression": "strstr(get_buffer(), \"constrained 42\") [#else]"
+        }
+      ],
+      "helper_functions_used": [
+        "print_to_buffer (test_log_level.c:57-63)",
+        "reset_buffer (test_log_level.c:32-36)",
+        "get_counter (test_log_level.c:38-41)",
+        "get_buffer (test_log_level.c:43-46)"
+      ],
+      "cleanup_and_leak_checks": [
+        "Restores esp_log_set_vprintf(old_vprintf) at line 203 and esp_log_level_set(\"*\", ESP_LOG_INFO) at line 204."
+      ],
+      "c_api_symbols_exercised": [
+        "esp_log",
+        "esp_log_config_t",
+        "ESP_LOG_CONFIG_INIT",
+        "ESP_LOG_CONFIG_CONSTRAINED_ENV",
+        "esp_log_set_vprintf",
+        "esp_log_level_set",
+        "esp_rom_install_channel_putc",
+        "esp_rom_output_putc",
+        "esp_rom_install_uart_printf"
+      ],
+      "notes": "Note that without esp_log(cfg, ...) formatting flags like ESP_LOG_CONFIG_REQUIRE_FORMATTING, esp_log() still routes through esp_rom_vprintf vs vprintf based on ESP_LOG_CONFIG_CONSTRAINED_ENV and CONFIG_LOG_API_CONSTRAINED_ENV_SAFE."
+    },
+    {
+      "id": "TC-08",
+      "component": "log",
+      "source_file": "components/log/test_apps/main/test_log_level.c",
+      "line": 228,
+      "name": "ESP_LOG with constrained_env_safe works when cache is disabled",
+      "tags": "[log]",
+      "kconfig_guards": [
+        "CONFIG_LOG_VERSION_2 (guards lines 157-235)",
+        "CONFIG_LOG_API_CONSTRAINED_ENV_SAFE (guards lines 207-234; compiled only in sdkconfig.ci.v2_constrained_env_safe)"
+      ],
+      "soc_guards": [
+        "IDF_TARGET == esp32 (components/log/test_apps/.build-test-rules.yml and pytest_esp_log.py)"
+      ],
+      "preconditions": [
+        "Log v2 enabled with CONFIG_LOG_API_CONSTRAINED_ENV_SAFE=y and LOG_IN_IRAM=y (default).",
+        "Callback test_log_cache_disabled_cb placed in IRAM via IRAM_ATTR (line 218).",
+        "Log tag (\"test\") and format string (\"cache_off %d\\n\") placed in DRAM via static const DRAM_ATTR char arrays (lines 221-222)."
+      ],
+      "environmental_constraints": [
+        "SPI flash cache is disabled during execution of test_log_cache_disabled_cb via unity_utils_run_cache_disable_stub().",
+        "All executed code (esp_log path and callback) and referenced strings (tag, format) MUST reside in IRAM/DRAM/ROM; any Flash access or Flash-resident vprintf dispatch causes an immediate hardware cache-disabled fault/crash."
+      ],
+      "stimuli": [
+        "1. Invoke unity_utils_run_cache_disable_stub(test_log_cache_disabled_cb, NULL).",
+        "2. Inside IRAM_ATTR callback with flash cache disabled, construct esp_log_config_t cfg = ESP_LOG_CONFIG_INIT(ESP_LOG_INFO | ESP_LOG_CONFIG_CONSTRAINED_ENV).",
+        "3. Call esp_log(cfg, tag, fmt, 99) using DRAM_ATTR tag and fmt.",
+        "4. Return cleanly from stub and re-enable flash cache."
+      ],
+      "assertions": [],
+      "helper_functions_used": [
+        "test_log_cache_disabled_cb (IRAM_ATTR, test_log_level.c:218-226)",
+        "unity_utils_run_cache_disable_stub (unity_test_utils.h)"
+      ],
+      "cleanup_and_leak_checks": [
+        "Cache re-enabled automatically by unity_utils_run_cache_disable_stub() upon callback return."
+      ],
+      "c_api_symbols_exercised": [
+        "esp_log",
+        "esp_log_config_t",
+        "ESP_LOG_CONFIG_INIT",
+        "ESP_LOG_CONFIG_CONSTRAINED_ENV",
+        "IRAM_ATTR",
+        "DRAM_ATTR"
+      ],
+      "notes": "Contains zero TEST_ASSERT_* macros; returning from unity_utils_run_cache_disable_stub() without crashing or panicking is the pass criterion proving IRAM/DRAM/ROM safety."
+    },
+    {
+      "id": "TC-09",
+      "component": "log",
+      "source_file": "components/log/test_apps/main/test_log_perf.c",
+      "line": 122,
+      "name": "Stack usage for log APIs",
+      "tags": "[log]",
+      "kconfig_guards": [],
+      "soc_guards": [
+        "IDF_TARGET == esp32 (components/log/test_apps/.build-test-rules.yml and pytest_esp_log.py)"
+      ],
+      "preconditions": [
+        "FreeRTOS scheduler running; caller task priority retrieved via uxTaskPriorityGet(NULL).",
+        "Binary semaphore args.done created before task loop."
+      ],
+      "environmental_constraints": [
+        "Spawns 7 sequential FreeRTOS tasks pinned to Core 0 (xTaskCreatePinnedToCore(..., core=0)), each with 4095-byte stack and priority = current + 1.",
+        "Each worker task disables all CPU interrupts via esp_cpu_intr_disable(0xFFFFFFFF) while measuring uxTaskGetStackHighWaterMark(NULL) delta.",
+        "Semaphore synchronization timeout is 100 ms (100 / portTICK_PERIOD_MS).",
+        "Runs under all 3 pytest_esp_log.py configs ('default', 'v2_constrained_env_safe', 'v2_constrained_env_unsafe') on esp32."
+      ],
+      "stimuli": [
+        "1. Create binary semaphore args.done = xSemaphoreCreateBinary().",
+        "2. For each of 7 APIs (esp_rom_printf, esp_rom_vprintf, ESP_EARLY_LOGI, ESP_DRAM_LOGI, printf, vprintf, ESP_LOGI):",
+        "   a. Create pinned Core-0 task log_stack_usage_task with 4095-byte stack and priority uxTaskPriorityGet(NULL)+1.",
+        "   b. Inside task, disable all CPU interrupts, compute uxTaskGetStackHighWaterMark(NULL) before - after invoking the log API with one int arg, re-enable interrupts, give args.done, and self-delete via vTaskDelete(NULL).",
+        "   c. Main task waits up to 100 ms on args.done and records stack_usage.",
+        "3. Print formatted stack usage report for CONFIG_IDF_TARGET.",
+        "4. Delete semaphore vSemaphoreDelete(args.done)."
+      ],
+      "assertions": [
+        {
+          "line": 118,
+          "macro": "TEST_ASSERT",
+          "expression": "xSemaphoreGive(a->done) [inside log_stack_usage_task worker]"
+        },
+        {
+          "line": 149,
+          "macro": "TEST_ASSERT",
+          "expression": "xTaskCreatePinnedToCore(log_stack_usage_task, test_cases[i].name, 4095, &args, priority, NULL, 0) [7 iterations]"
+        },
+        {
+          "line": 150,
+          "macro": "TEST_ASSERT",
+          "expression": "xSemaphoreTake(args.done, 100 / portTICK_PERIOD_MS) [7 iterations]"
+        }
+      ],
+      "helper_functions_used": [
+        "log_stack_usage_task (test_log_perf.c:109-120)",
+        "test_stack_usage_esp_rom_printf (test_log_perf.c:46-53)",
+        "test_stack_usage_esp_rom_vprintf (test_log_perf.c:55-62)",
+        "test_stack_usage_early_log (test_log_perf.c:64-71)",
+        "test_stack_usage_dram_log (test_log_perf.c:73-80)",
+        "test_stack_usage_printf (test_log_perf.c:82-89)",
+        "test_stack_usage_vprintf (test_log_perf.c:91-98)",
+        "test_stack_usage_esp_log (test_log_perf.c:100-107)",
+        "print_via_vprintf (test_log_perf.c:30-36)",
+        "print_via_esp_rom_vprintf (test_log_perf.c:38-44)"
+      ],
+      "cleanup_and_leak_checks": [
+        "Worker task calls vTaskDelete(NULL) at line 119; main test calls vSemaphoreDelete(args.done) at line 159."
+      ],
+      "c_api_symbols_exercised": [
+        "esp_rom_printf",
+        "esp_rom_vprintf",
+        "ESP_EARLY_LOGI",
+        "ESP_DRAM_LOGI",
+        "ESP_LOGI",
+        "esp_cpu_intr_get_enabled_mask",
+        "esp_cpu_intr_disable",
+        "esp_cpu_intr_enable"
+      ],
+      "notes": "Does not assert a numeric byte ceiling on stack_usage; prints stack high-water-mark deltas for manual/CI observation and verifies each log API completes within a 4095-byte task stack and 100 ms under disabled interrupts without crashing or deadlocking."
+    },
+    {
+      "id": "TC-10",
+      "component": "log",
+      "source_file": "components/log/test_apps/main/test_log_perf.c",
+      "line": 317,
+      "name": "Performance measurement for log APIs",
+      "tags": "[log]",
+      "kconfig_guards": [
+        "ESP_LOG_VERSION == 2 (sets count_prints=3 vs 1 at lines 319-323 for display summary)"
+      ],
+      "soc_guards": [
+        "IDF_TARGET == esp32 (components/log/test_apps/.build-test-rules.yml and pytest_esp_log.py)"
+      ],
+      "preconditions": [
+        "esp_timer initialized for esp_timer_get_time() timing.",
+        "max_loops = 5 iterations per measurement."
+      ],
+      "environmental_constraints": [
+        "Disables all CPU interrupts across the entire benchmark block via esp_cpu_intr_disable(0xFFFFFFFF) (line 326) until esp_cpu_intr_enable(mask) (line 349).",
+        "Installs mock_putc via esp_rom_install_channel_putc(1, mock_putc) when measuring ESP_EARLY_LOGI / ESP_DRAM_LOGI without_output, and installs mock_vprintf via esp_log_set_vprintf(mock_vprintf) when measuring ESP_LOGI without_output.",
+        "Runs under all 3 pytest_esp_log.py configs ('default', 'v2_constrained_env_safe', 'v2_constrained_env_unsafe') on esp32."
+      ],
+      "stimuli": [
+        "1. Save interrupt mask and disable all CPU interrupts via esp_cpu_intr_disable(0xFFFFFFFF).",
+        "2. For each of 7 APIs (esp_rom_printf, esp_rom_vprintf, ESP_EARLY_LOGI, ESP_DRAM_LOGI, printf, vprintf, ESP_LOGI), run 5 iterations measuring min esp_timer_get_time() elapsed us first with without_output=true (minimal \"\\r\"/\"\" and mock_putc/mock_vprintf hooks) and then with without_output=false (formatted \"test msg %d\" output).",
+        "3. Restore CPU interrupt mask via esp_cpu_intr_enable(mask).",
+        "4. Print timing comparison table via esp_rom_printf()."
+      ],
+      "assertions": [],
+      "helper_functions_used": [
+        "mock_putc (test_log_perf.c:162-165)",
+        "mock_vprintf (test_log_perf.c:167-170)",
+        "measuring_execution_time_esp_rom_printf (test_log_perf.c:172-188)",
+        "measuring_execution_time_esp_rom_vprintf (test_log_perf.c:190-206)",
+        "measuring_execution_time_early_log (test_log_perf.c:208-230)",
+        "measuring_execution_time_dram_log (test_log_perf.c:232-254)",
+        "measuring_execution_time_printf (test_log_perf.c:256-272)",
+        "measuring_execution_time_vprintf (test_log_perf.c:274-290)",
+        "measuring_execution_time_esp_log_macro (test_log_perf.c:292-315)"
+      ],
+      "cleanup_and_leak_checks": [
+        "Restores esp_rom_install_channel_putc(1, esp_rom_output_putc) after early_log/dram_log without_output runs (lines 227, 251), restores esp_log_set_vprintf(original_vprintf) after esp_log_macro without_output run (line 312), and restores interrupt mask at line 349."
+      ],
+      "c_api_symbols_exercised": [
+        "esp_rom_printf",
+        "esp_rom_vprintf",
+        "ESP_EARLY_LOGI",
+        "ESP_DRAM_LOGI",
+        "ESP_LOGI",
+        "esp_rom_install_channel_putc",
+        "esp_rom_output_putc",
+        "esp_log_set_vprintf",
+        "esp_timer_get_time",
+        "esp_cpu_intr_get_enabled_mask",
+        "esp_cpu_intr_disable",
+        "esp_cpu_intr_enable"
+      ],
+      "notes": "Benchmark/diagnostic test with zero TEST_ASSERT_* macros; verifies all 7 logging paths execute safely with interrupts disabled (including ESP_LOGI under disabled interrupts) and prints min microsecond latency with and without output."
+    }
+  ],
+  "non_unity_tests": [
+    {
+      "id": "NU-01",
+      "kind": "compile_time_static_assert",
+      "component": "esp_common",
+      "source_file": "components/esp_common/test_apps/esp_common/main/test_esp_macro.c",
+      "line": 17,
+      "name": "CHOOSE_MACRO_VA_ARG variadic argument dispatch compile-time assertions",
+      "kconfig_guards": [],
+      "soc_guards": [
+        "__cplusplus > 201703L (guards __VA_OPT__ macro branch at line 11-12 and 2-arg assertion at lines 19-21)"
+      ],
+      "environmental_constraints": [
+        "Compiled as a C translation unit in components/esp_common/test_apps/esp_common/main/CMakeLists.txt; therefore the #if defined(__cplusplus) && (__cplusplus > 201703L) branch is inactive during normal C build, exercising the GNU ##__VA_ARGS__ branch at line 14 and 0-arg/1-arg checks at lines 17-18."
+      ],
+      "assertions": [
+        {
+          "line": 17,
+          "macro": "ESP_STATIC_ASSERT",
+          "expression": "foo() == 2, \"CHOOSE_MACRO_VA_ARG() result does not match for 0 arguments\""
+        },
+        {
+          "line": 18,
+          "macro": "ESP_STATIC_ASSERT",
+          "expression": "foo(42) == 1, \"CHOOSE_MACRO_VA_ARG() result does not match for 1 argument\""
+        },
+        {
+          "line": 20,
+          "macro": "ESP_STATIC_ASSERT",
+          "expression": "foo(42, 87) == 1, \"CHOOSE_MACRO_VA_ARG() result does not match for n arguments\" [#if defined(__cplusplus) && (__cplusplus > 201703L)]"
+        }
+      ],
+      "c_api_symbols_exercised": [
+        "CHOOSE_MACRO_VA_ARG",
+        "ESP_STATIC_ASSERT"
+      ]
+    },
+    {
+      "id": "NU-02",
+      "kind": "standalone_host_app",
+      "component": "esp_common",
+      "source_file": "components/esp_common/test_apps/section_macros/main/test_section_macros.c",
+      "line": 39,
+      "name": "Portable link-time section macros (app_main host test)",
+      "kconfig_guards": [
+        "CONFIG_IDF_TARGET=\"linux\" (sdkconfig.defaults; .build-test-rules.yml enables only when IDF_TARGET == \"linux\")",
+        "CONFIG_IDF_TARGET_LINUX && !Darwin (main/CMakeLists.txt passes -Wl,-T,${CMAKE_CURRENT_LIST_DIR}/../ld/test_section.ld)"
+      ],
+      "soc_guards": [
+        "IDF_TARGET == linux (pytest_section_macros.py test_section_macros and test_section_macros_macos)"
+      ],
+      "environmental_constraints": [
+        "Linux ELF (GNU ld -T ../ld/test_section.ld) and macOS Mach-O (__DATA segment constructor via getsectiondata()).",
+        "Entries placed across two separate translation units (test_entries_a.c and test_entries_b.c) using PLACE_IN_SECTION().",
+        "pytest_section_macros.py asserts stdout contains 'SUCCESS: All 5 section entries verified.' and 'SUCCESS: All 3 pointer section entries verified.'."
+      ],
+      "stimuli": [
+        "1. Iterate uint32_t entries in section \"test_data_table\" from _SECTION_START(test_data_table) to _SECTION_END(test_data_table) across test_entries_a.c (0xDEADBEEF, 0xCAFEBABE, 0x12345678) and test_entries_b.c (0xAAAAAAAA, 0x55555555).",
+        "2. Verify entry count == 5, every expected value is present, and no unexpected value is present; exit(1) on mismatch.",
+        "3. Iterate test_ptr_entry_t entries in section \"test_ptr_table\" across test_entries_a.c (ptr_a1, ptr_a2) and test_entries_b.c (ptr_b1).",
+        "4. Verify entry count == 3, every entry's name pointer is non-NULL, and all fields (name, u32, u16, u8) match expected values without alignment/padding corruption; exit(1) on mismatch."
+      ],
+      "assertions": [
+        {
+          "line": 48,
+          "macro": "if/exit(1)",
+          "expression": "count == EXPECTED_COUNT (5)"
+        },
+        {
+          "line": 62,
+          "macro": "if/exit(1)",
+          "expression": "every expected_values[0..4] present in test_data_table"
+        },
+        {
+          "line": 77,
+          "macro": "if/exit(1)",
+          "expression": "no unexpected value present in test_data_table"
+        },
+        {
+          "line": 104,
+          "macro": "if/exit(1)",
+          "expression": "pcount == EXPECTED_PTR_COUNT (3)"
+        },
+        {
+          "line": 114,
+          "macro": "if/exit(1)",
+          "expression": "pstart[j].name != NULL (alignment check)"
+        },
+        {
+          "line": 126,
+          "macro": "if/exit(1)",
+          "expression": "every expected_ptr[0..2] (name, u32, u16, u8) found intact in test_ptr_table"
+        }
+      ],
+      "c_api_symbols_exercised": [
+        "PLACE_IN_SECTION",
+        "_SECTION_ATTR_SYMBOL_DECL_GENERIC",
+        "_SECTION_START",
+        "_SECTION_END"
+      ]
+    }
+  ]
+}

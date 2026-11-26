@@ -1,0 +1,3479 @@
+{
+  "metadata": {
+    "shard_id": "L1",
+    "description": "NimBLE Host, Services & ESP Porting (Target Chunk Hint: C17B)",
+    "total_headers": 104,
+    "total_loc": 29469,
+    "counts_by_sub_area": {
+      "nimble_core": 5,
+      "nimble_host": 27,
+      "nimble_mesh": 19,
+      "nimble_port": 32,
+      "nimble_services": 18,
+      "nimble_store_util": 3
+    },
+    "headers_with_esp_wireless_ref_hits": 7,
+    "esp_wireless_ref_hit_headers": [
+      "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs.h",
+      "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_stop.h",
+      "components/bt/host/nimble/nimble/nimble/host/include/host/ble_store.h",
+      "components/bt/host/nimble/nimble/nimble/host/services/gap/include/services/gap/ble_svc_gap.h",
+      "components/bt/host/nimble/nimble/porting/nimble/include/nimble/nimble_port.h",
+      "components/bt/host/nimble/nimble/porting/npl/esp-idf/include/nimble/nimble_port_freertos.h",
+      "components/bt/host/nimble/nimble/porting/npl/freertos/include/nimble/nimble_port_freertos.h"
+    ],
+    "codebase_memory_probes": {
+      "wref_nimble_port": {
+        "files": [
+          "components/wifi-connection-manager/provisioning-client.cpp"
+        ],
+        "directories": {
+          "components/": 1
+        },
+        "total_grep_matches": 1,
+        "total_results": 1,
+        "raw_match_count": 0,
+        "total_relation": "eq",
+        "result_offset": 0,
+        "results_returned": 1,
+        "has_more": false,
+        "raw_returned": 0,
+        "raw_has_more": false,
+        "directories_total": 1,
+        "directories_returned": 1,
+        "directories_has_more": false,
+        "truncated": false,
+        "elapsed_ms": 1511,
+        "dedup_ratio": "1.0x"
+      },
+      "idf_os_mbuf": {
+        "files": [
+          "components/bt/common/ble_log/deprecated/ble_log_spi_out.c",
+          "components/bt/common/ble_log/src/ble_log_lbm.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/ascs.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/bass.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/csis.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/has.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/mcs.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/mics.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/pacs.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/tbs.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/tmas.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/profiles/vcs.c",
+          "components/bt/esp_ble_audio/host/adapter/nimble/server.c",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/glue.h",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/mesh.h",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/src/access.c",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/src/beacon.c",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/src/mesh.c",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/src/net.c",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/src/pb_adv.c",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/src/beacon.h",
+          "components/bt/host/nimble/nimble/nimble/host/mesh/src/prov.h",
+          "components/bt/porting/transport/driver/uart/hci_driver_uart.h"
+        ],
+        "directories": {
+          "components/": 45
+        },
+        "total_grep_matches": 48,
+        "total_results": 45,
+        "raw_match_count": 3,
+        "total_relation": "eq",
+        "result_offset": 0,
+        "results_returned": 20,
+        "has_more": true,
+        "next_offset": 20,
+        "raw_returned": 3,
+        "raw_has_more": false,
+        "directories_total": 1,
+        "directories_returned": 1,
+        "directories_has_more": false,
+        "truncated": true,
+        "elapsed_ms": 22766,
+        "dedup_ratio": "1.0x",
+        "warnings": [
+          "search took 22766ms (>5s); narrow file_pattern/path_filter or use a more specific pattern"
+        ]
+      }
+    }
+  },
+  "headers": [
+    {
+      "header_path": "components/bt/host/nimble/esp-hci/include/esp_nimble_hci.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 52,
+      "in_doxyfile": true,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_nimble_hci.h"
+      ],
+      "top_declarations_sample": [
+        "esp_nimble_hci_init",
+        "esp_nimble_hci_deinit",
+        "BLE_HCI_UART_H4_NONE",
+        "BLE_HCI_UART_H4_CMD",
+        "BLE_HCI_UART_H4_ACL",
+        "BLE_HCI_UART_H4_SCO",
+        "BLE_HCI_UART_H4_EVT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_aes_ccm.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 37,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_aes_ccm.h"
+      ],
+      "top_declarations_sample": [
+        "ble_aes_ccm_hex",
+        "ble_aes_ccm_encrypt_be",
+        "ble_aes_ccm_decrypt",
+        "ble_aes_ccm_encrypt"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_att.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 361,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_att.h"
+      ],
+      "top_declarations_sample": [
+        "ble_att_svr_read_local",
+        "ble_att_svr_write_local",
+        "ble_att_mtu",
+        "ble_att_preferred_mtu",
+        "ble_att_set_preferred_mtu",
+        "ble_att_set_default_bearer_using_cid",
+        "ble_att_get_default_bearer_cid",
+        "H_BLE_ATT_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 24
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 27,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_cs.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 96,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_cs.h"
+      ],
+      "top_declarations_sample": [
+        "ble_cs_state_ensure_init",
+        "ble_cs_state_deinit",
+        "ble_cs_initiator_procedure_start",
+        "ble_cs_initiator_procedure_terminate",
+        "ble_cs_reflector_setup",
+        "ble_cs_event",
+        "ble_cs_initiator_procedure_start_params",
+        "ble_cs_reflector_setup_params"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_dtm.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 126,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_dtm.h"
+      ],
+      "top_declarations_sample": [
+        "ble_dtm_rx_start",
+        "ble_dtm_tx_start",
+        "ble_dtm_stop",
+        "ble_dtm_rx_params",
+        "ble_dtm_tx_params",
+        "H_BLE_DTM_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_ead.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 130,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_ead.h"
+      ],
+      "top_declarations_sample": [
+        "ble_ead_encrypt",
+        "ble_ead_decrypt",
+        "key_material",
+        "H_BLE_EAD_",
+        "BLE_EAD_RANDOMIZER_SIZE",
+        "BLE_EAD_KEY_SIZE",
+        "BLE_EAD_IV_SIZE",
+        "BLE_EAD_MIC_SIZE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 4
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 7,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_eddystone.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 134,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_eddystone.h"
+      ],
+      "top_declarations_sample": [
+        "ble_eddystone_ensure_ctx_init",
+        "ble_eddystone_ctx_deinit",
+        "ble_eddystone_set_adv_data_uid",
+        "ble_eddystone_set_adv_data_url",
+        "H_BLE_EDDYSTONE_",
+        "BLE_EDDYSTONE_MAX_UUIDS16",
+        "BLE_EDDYSTONE_URL_MAX_LEN",
+        "BLE_EDDYSTONE_URL_SCHEME_HTTP_WWW"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_esp_gap.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 375,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_esp_gap.h"
+      ],
+      "top_declarations_sample": [
+        "gap_status_t",
+        "ble_hs_hci_util_set_data_len",
+        "ble_hs_hci_util_read_sugg_def_data_len",
+        "ble_hs_hci_util_write_sugg_def_data_len",
+        "ble_gap_wl_tx_rmv",
+        "ble_gap_wl_tx_add",
+        "ble_gap_wl_tx_clear",
+        "ble_gap_wl_read_size"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_esp_gatt.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 24,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_esp_gatt.h"
+      ],
+      "top_declarations_sample": [
+        "ble_gatts_stop",
+        "H_BLE_ESP_GATT_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_esp_gattc_cache.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 262,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_esp_gattc_cache.h"
+      ],
+      "top_declarations_sample": [
+        "esp_ble_gatt_db_attr_type_t",
+        "ble_gattc_service_elem_t",
+        "ble_gattc_included_svc_elem_t",
+        "ble_gattc_char_elem_t",
+        "ble_gattc_descr_elem_t",
+        "ble_gattc_get_service",
+        "ble_gattc_get_all_char",
+        "ble_gattc_get_all_descr"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_esp_hs.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 56,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_esp_hs.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_deinit",
+        "ble_adv_list_init",
+        "ble_adv_list_deinit",
+        "ble_adv_list_add_packet",
+        "ble_get_adv_list_length",
+        "ble_adv_list_refresh",
+        "ble_check_adv_list",
+        "H_BLE_ESP_HS_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_gap.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 4267,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_gap.h"
+      ],
+      "top_declarations_sample": [
+        "ble_gap_conn_find",
+        "ble_gap_conn_find_by_addr",
+        "ble_gap_set_event_cb",
+        "ble_gap_adv_start",
+        "ble_gap_adv_stop",
+        "ble_gap_adv_active",
+        "ble_gap_adv_set_data",
+        "ble_gap_adv_rsp_set_data"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 41
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 13
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 5
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 5
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_device",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_host",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 72,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_gatt.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 1552,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_gatt.h"
+      ],
+      "top_declarations_sample": [
+        "ble_gatt_svc_foreach_fn",
+        "ble_gatt_chr_flags",
+        "ble_gattc_exchange_mtu",
+        "ble_gattc_disc_all_svcs",
+        "ble_gattc_disc_svc_by_uuid",
+        "ble_gattc_find_inc_svcs",
+        "ble_gattc_disc_all_chrs",
+        "ble_gattc_disc_chrs_by_uuid"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 38
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 43,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 532,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_is_enabled",
+        "ble_hs_synced",
+        "ble_hs_start",
+        "ble_hs_sched_start",
+        "ble_hs_sched_reset",
+        "ble_hs_evq_set",
+        "ble_hs_init",
+        "ble_hs_shutdown"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 86
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 59
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 11
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 4
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_device",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_host",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/blufi",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 174,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-client.cpp"
+      ]
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_adv.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 244,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_adv.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_adv_parse_func_t",
+        "ble_hs_adv_set_fields_mbuf",
+        "ble_hs_adv_set_fields",
+        "ble_hs_adv_parse_fields",
+        "ble_hs_adv_parse",
+        "ble_hs_adv_find_field",
+        "ble_hs_adv_parse_free",
+        "ble_hs_adv_field"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 15
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_device",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_host",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 21,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_hci.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 143,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_hci.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_hci_read_chan_map",
+        "ble_hs_hci_set_chan_class",
+        "ble_hs_hci_util_rand",
+        "ble_hs_hci_send_vs_cmd",
+        "ble_hs_hci_set_host_feature",
+        "H_BLE_HS_HCI_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 9,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_id.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 132,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_id.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_id_gen_rnd",
+        "ble_hs_id_set_rnd",
+        "ble_hs_id_copy_addr",
+        "ble_hs_id_infer_auto",
+        "H_BLE_HS_ID_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 8
+        }
+      ],
+      "idf_consumer_count": 8,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_iso.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 38,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_iso.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_iso_pkt_rx_fn",
+        "ble_hs_hci_set_iso_buf_sz",
+        "ble_hs_hci_get_iso_buf_size",
+        "ble_hs_hci_add_iso_avail_pkts",
+        "ble_hs_hci_iso_tx",
+        "ble_hs_iso_pkt_rx_cb_set",
+        "ble_hs_rx_iso_data",
+        "H_BLE_HS_ISO_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 5
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_iso_hci.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 120,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_iso_hci.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_hci_iso_disconnect",
+        "ble_hs_hci_read_local_supp_codec",
+        "ble_hs_hci_read_local_supp_codec_caps",
+        "ble_hs_hci_read_local_supp_controller_delay",
+        "ble_hs_hci_cfg_data_path",
+        "ble_hs_hci_read_buf_sz_v2",
+        "ble_hs_hci_read_iso_tx_sync",
+        "ble_hs_hci_set_cig_params"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_log.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 108,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_log.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_log_mbuf",
+        "ble_hs_log_flat_buf",
+        "H_BLE_HS_LOG_",
+        "BLE_HS_LOG",
+        "BLE_HS_LOG_ADDR"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 69
+        }
+      ],
+      "idf_consumer_count": 69,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_mbuf.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 82,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_mbuf.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_mbuf_att_pkt",
+        "ble_hs_mbuf_from_flat",
+        "ble_hs_mbuf_to_flat",
+        "H_BLE_HS_MBUF_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 18
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 20,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_pvcy.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 78,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_pvcy.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_pvcy_rpa_config",
+        "ble_hs_resolv_deinit",
+        "ble_hs_pvcy_set_resolve_enabled",
+        "ble_hs_set_rpa_timeout",
+        "H_BLE_HS_PVCY_",
+        "NIMBLE_HOST_DISABLE_PRIVACY",
+        "NIMBLE_HOST_ENABLE_RPA",
+        "NIMBLE_HOST_ENABLE_NRPA"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_stop.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 86,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_hs_stop.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_stop",
+        "ble_hs_stop_listener",
+        "H_BLE_HS_STOP_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-client.cpp"
+      ]
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_ibeacon.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 34,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_ibeacon.h"
+      ],
+      "top_declarations_sample": [
+        "ble_ibeacon_set_adv_data",
+        "H_BLE_IBEACON_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_l2cap.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 630,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_l2cap.h"
+      ],
+      "top_declarations_sample": [
+        "ble_l2cap_sig_update",
+        "ble_l2cap_get_conn_handle",
+        "ble_l2cap_create_server",
+        "ble_l2cap_connect",
+        "ble_l2cap_disconnect",
+        "ble_l2cap_send",
+        "ble_l2cap_recv_ready",
+        "ble_l2cap_get_chan_info"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 13
+        }
+      ],
+      "idf_consumer_count": 13,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_sm.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 168,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_sm.h"
+      ],
+      "top_declarations_sample": [
+        "ble_sm_sc_oob_generate_data",
+        "ble_sm_inject_io",
+        "ble_sm_configure_static_passkey",
+        "ble_sm_get_static_passkey_config",
+        "ble_sm_proc_deinit",
+        "ble_sm_sc_oob_data",
+        "ble_sm_io",
+        "H_BLE_SM_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 12
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_device",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_host",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 16,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_store.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 460,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_store.h"
+      ],
+      "top_declarations_sample": [
+        "ble_store_read",
+        "ble_store_write",
+        "ble_store_delete",
+        "ble_store_overflow_event",
+        "ble_store_full_event",
+        "ble_store_read_our_sec",
+        "ble_store_write_our_sec",
+        "ble_store_delete_our_sec"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 6
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 6
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 14,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-client.cpp"
+      ]
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_uuid.h",
+      "component": "bt",
+      "sub_area": "nimble_host",
+      "loc": 283,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/ble_uuid.h"
+      ],
+      "top_declarations_sample": [
+        "ble_uuid_t",
+        "ble_uuid16_t",
+        "ble_uuid32_t",
+        "ble_uuid128_t",
+        "ble_uuid_any_t",
+        "ble_uuid_init_from_buf",
+        "ble_uuid_cmp",
+        "ble_uuid_copy"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 44
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 14
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 64,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/access.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 628,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/access.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_model_send",
+        "bt_mesh_model_publish",
+        "bt_mesh_model_elem",
+        "bt_mesh_model_find",
+        "bt_mesh_model_find_vnd",
+        "bt_mesh_model_data_store",
+        "bt_mesh_model_extend",
+        "bt_mesh_model_is_extended"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 25
+        }
+      ],
+      "idf_consumer_count": 25,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/atomic.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 409,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/atomic.h"
+      ],
+      "top_declarations_sample": [
+        "atomic_t",
+        "atomic_val_t",
+        "ATOMIC_INIT",
+        "ATOMIC_BITS",
+        "ATOMIC_MASK",
+        "ATOMIC_ELEM",
+        "ATOMIC_DEFINE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 12
+        }
+      ],
+      "idf_consumer_count": 12,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/cdb.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 265,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/cdb.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_cdb_node_func_t",
+        "bt_mesh_cdb_create",
+        "bt_mesh_cdb_clear",
+        "bt_mesh_cdb_iv_update",
+        "bt_mesh_cdb_node_alloc",
+        "bt_mesh_cdb_node_del",
+        "bt_mesh_cdb_node_get",
+        "bt_mesh_cdb_node_store"
+      ],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/cfg.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 491,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/cfg.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_beacon_set",
+        "bt_mesh_beacon_enabled",
+        "bt_mesh_default_ttl_set",
+        "bt_mesh_default_ttl_get",
+        "bt_mesh_net_transmit_set",
+        "bt_mesh_net_transmit_get",
+        "bt_mesh_relay_set",
+        "bt_mesh_relay_get"
+      ],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/cfg_cli.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 345,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/cfg_cli.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_cfg_node_reset",
+        "bt_mesh_cfg_comp_data_get",
+        "bt_mesh_cfg_beacon_get",
+        "bt_mesh_cfg_krp_get",
+        "bt_mesh_cfg_krp_set",
+        "bt_mesh_cfg_beacon_set",
+        "bt_mesh_cfg_ttl_get",
+        "bt_mesh_cfg_ttl_set"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/cfg_srv.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 40,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/cfg_srv.h"
+      ],
+      "top_declarations_sample": [
+        "BT_MESH_MODEL_CFG_SRV"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 7
+        }
+      ],
+      "idf_consumer_count": 7,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/glue.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 702,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/glue.h"
+      ],
+      "top_declarations_sample": [
+        "bt_dh_key_cb_t",
+        "bt_addr_le_t",
+        "net_buf_put",
+        "net_buf_ref",
+        "net_buf_unref",
+        "net_buf_simple_pull_le16",
+        "net_buf_simple_pull_be16",
+        "net_buf_simple_pull_le24"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 24
+        }
+      ],
+      "idf_consumer_count": 24,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/health_cli.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 77,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/health_cli.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_health_cli_set",
+        "bt_mesh_health_fault_get",
+        "bt_mesh_health_fault_clear",
+        "bt_mesh_health_fault_test",
+        "bt_mesh_health_period_get",
+        "bt_mesh_health_period_set",
+        "bt_mesh_health_attention_get",
+        "bt_mesh_health_attention_set"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/health_srv.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 100,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/health_srv.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_fault_update",
+        "bt_mesh_health_srv_cb",
+        "bt_mesh_health_srv",
+        "BT_MESH_HEALTH_FAULT_MSG",
+        "BT_MESH_MODEL_HEALTH_SRV"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/heartbeat.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 123,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/heartbeat.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_hb_pub_get",
+        "bt_mesh_hb_sub_get",
+        "bt_mesh_hb_pub",
+        "bt_mesh_hb_sub",
+        "bt_mesh_hb_cb"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/main.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 589,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/main.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_output_action_t",
+        "bt_mesh_input_action_t",
+        "bt_mesh_prov_bearer_t",
+        "bt_mesh_prov_oob_info_t",
+        "bt_mesh_input_string",
+        "bt_mesh_input_number",
+        "bt_mesh_prov_remote_pub_key_set",
+        "bt_mesh_auth_method_set_input"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 21
+        }
+      ],
+      "idf_consumer_count": 21,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/mesh.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 33,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/mesh.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 54
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 55,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/model_cli.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 49,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/model_cli.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_gen_onoff_get",
+        "bt_mesh_gen_onoff_set",
+        "bt_mesh_gen_level_get",
+        "bt_mesh_gen_level_set",
+        "bt_mesh_gen_model_cli",
+        "BT_MESH_MODEL_GEN_ONOFF_CLI",
+        "BT_MESH_MODEL_GEN_LEVEL_CLI"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/model_srv.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 67,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/model_srv.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_set_gen_onoff_srv_cb",
+        "bt_mesh_set_gen_level_srv_cb",
+        "bt_mesh_set_light_lightness_srv_cb",
+        "bt_mesh_gen_onoff_srv",
+        "bt_mesh_gen_level_srv",
+        "bt_mesh_light_lightness_srv",
+        "BT_MESH_MODEL_GEN_ONOFF_SRV",
+        "BT_MESH_MODEL_GEN_LEVEL_SRV"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/msg.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 225,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/msg.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_model_msg_init",
+        "bt_mesh_msg_ack_ctx_clear",
+        "bt_mesh_msg_ack_ctx_prepare",
+        "bt_mesh_msg_ack_ctx_wait",
+        "bt_mesh_msg_ack_ctx_match",
+        "bt_mesh_msg_ctx",
+        "bt_mesh_msg_ack_ctx",
+        "BT_MESH_MIC_SHORT"
+      ],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/porting.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 27,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/porting.h"
+      ],
+      "top_declarations_sample": [
+        "mesh_adv_thread"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/proxy.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 43,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/proxy.h"
+      ],
+      "top_declarations_sample": [
+        "bt_mesh_proxy_identity_enable"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/slist.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 468,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/slist.h"
+      ],
+      "top_declarations_sample": [
+        "sys_snode_t",
+        "sys_slist_t",
+        "_snode",
+        "_slist",
+        "SYS_SLIST_FOR_EACH_NODE",
+        "SYS_SLIST_ITERATE_FROM_NODE",
+        "SYS_SLIST_FOR_EACH_NODE_SAFE",
+        "SYS_SLIST_CONTAINER"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 13
+        }
+      ],
+      "idf_consumer_count": 13,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/mesh/include/mesh/testing.h",
+      "component": "bt",
+      "sub_area": "nimble_mesh",
+      "loc": 105,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "mesh/testing.h"
+      ],
+      "top_declarations_sample": [
+        "bt_test_cb_register",
+        "bt_test_cb_unregister",
+        "bt_test_mesh_lpn_group_add",
+        "bt_test_mesh_lpn_group_remove",
+        "bt_test_mesh_rpl_clear",
+        "mod_bind",
+        "mod_unbind",
+        "cmd_mesh_init"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 5
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/ans/include/services/ans/ble_svc_ans.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 97,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/ans/ble_svc_ans.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_ans_on_gap_connect",
+        "ble_svc_ans_new_alert_add",
+        "ble_svc_ans_unr_alert_add",
+        "ble_svc_ans_init",
+        "ble_svc_ans_ensure_ctx_init",
+        "ble_svc_ans_ctx_deinit",
+        "H_BLE_SVC_ANS_",
+        "BLE_SVC_ANS_UUID16"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 9
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 12,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/bas/include/services/bas/ble_svc_bas.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 42,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/bas/ble_svc_bas.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_bas_battery_level_set",
+        "ble_svc_bas_init",
+        "ble_svc_bas_deinit",
+        "H_BLE_SVC_BAS_",
+        "BLE_SVC_BAS_UUID16",
+        "BLE_SVC_BAS_CHR_UUID16_BATTERY_LEVEL"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/bleuart/include/bleuart/bleuart.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 42,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "bleuart.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/cte/include/services/cte/ble_svc_cte.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 44,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/cte/ble_svc_cte.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_cte_init",
+        "H_BLE_SVC_CTE_",
+        "BLE_SVC_CTE_UUID16",
+        "BLE_SVC_CTE_CHR_UUID16_ENABLE",
+        "BLE_SVC_CTE_CHR_UUID16_MINIMUM_LENGTH",
+        "BLE_SVC_CTE_CHR_UUID16_MINIMUM_TRANSMIT_COUNT",
+        "BLE_SVC_CTE_CHR_UUID16_TRANSMIT_DURATION",
+        "BLE_SVC_CTE_CHR_UUID16_INTERVAL"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/cts/include/services/cts/ble_svc_cts.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 168,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/cts/ble_svc_cts.h"
+      ],
+      "top_declarations_sample": [
+        "date_time",
+        "day_date_time",
+        "exact_time_256",
+        "ble_svc_cts_curr_time",
+        "ble_svc_cts_local_time_info",
+        "ble_svc_cts_reference_time_info",
+        "ble_svc_cts_cfg",
+        "H_BLE_SVC_CTS_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/dis/include/services/dis/ble_svc_dis.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 159,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/dis/ble_svc_dis.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_dis_init",
+        "ble_svc_dis_deinit",
+        "ble_svc_dis_included_init",
+        "ble_svc_dis_model_number",
+        "ble_svc_dis_model_number_set",
+        "ble_svc_dis_serial_number",
+        "ble_svc_dis_serial_number_set",
+        "ble_svc_dis_firmware_revision"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/gap/include/services/gap/ble_svc_gap.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 71,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/gap/ble_svc_gap.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_gap_set_chr_changed_cb",
+        "ble_svc_gap_device_appearance",
+        "ble_svc_gap_init",
+        "ble_svc_gap_device_name_set",
+        "ble_svc_gap_device_name",
+        "ble_svc_gap_device_appearance_set",
+        "ble_svc_gap_device_key_material_set",
+        "ble_svc_gap_deinit"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 53
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 27
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 9
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 4
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/blufi",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 102,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-client.cpp"
+      ]
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/gatt/include/services/gatt/ble_svc_gatt.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 59,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/gatt/ble_svc_gatt.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_gatt_changed_handle",
+        "ble_svc_gatt_hash_handle",
+        "ble_svc_gatt_csf_handle",
+        "ble_svc_gatt_get_csfs",
+        "ble_svc_gatt_get_local_cl_supported_feat",
+        "ble_svc_gatt_changed",
+        "ble_svc_gatt_init",
+        "ble_svc_gatt_deinit"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 21
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 21
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/blufi",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 52,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/hid/include/services/hid/ble_svc_hid.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 129,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/hid/ble_svc_hid.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_hid_report_write_cb_t",
+        "ble_svc_hid_char_write_cb_t",
+        "ble_svc_hid_init",
+        "ble_svc_hid_deinit",
+        "ble_svc_hid_add",
+        "ble_svc_hid_reset",
+        "ble_svc_hid_register_report_write_cb",
+        "ble_svc_hid_register_char_write_cb"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/hr/include/services/hr/ble_svc_hr.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 37,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/hr/ble_svc_hr.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_hr_on_gap_connect",
+        "ble_svc_hr_on_gap_disconnect",
+        "ble_svc_hr_init",
+        "H_BLE_SVC_HR_",
+        "BLE_SVC_HR_UUID16",
+        "BLE_SVC_HR_CHR_UUID16_MEASUREMENT",
+        "BLE_SVC_HR_CHR_UUID16_BODY_SENSOR_LOC",
+        "BLE_SVC_HR_CHR_UUID16_CTRL_PT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/htp/include/services/htp/ble_svc_htp.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 63,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/htp/ble_svc_htp.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_htp_on_disconnect",
+        "ble_svc_htp_is_subscribed",
+        "ble_svc_htp_subscribe",
+        "ble_svc_htp_indicate",
+        "ble_svc_htp_notify",
+        "ble_svc_htp_init",
+        "ble_svc_htp_ensure_ctx_init",
+        "ble_svc_htp_ctx_deinit"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/ias/include/services/ias/ble_svc_ias.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 45,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/ias/ble_svc_ias.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_ias_set_cb",
+        "ble_svc_ias_init",
+        "H_BLE_SVC_IAS_",
+        "BLE_SVC_IAS_UUID16",
+        "BLE_SVC_IAS_CHR_UUID16_ALERT_LEVEL",
+        "BLE_SVC_IAS_ALERT_LEVEL_NO_ALERT",
+        "BLE_SVC_IAS_ALERT_LEVEL_MILD_ALERT",
+        "BLE_SVC_IAS_ALERT_LEVEL_HIGH_ALERT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/ipss/include/services/ipss/ble_svc_ipss.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 38,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/ipss/ble_svc_ipss.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_ipss_init",
+        "H_BLE_SVC_IPSS_",
+        "BLE_SVC_IPSS_UUID16"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/lls/include/services/lls/ble_svc_lls.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 51,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/lls/ble_svc_lls.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_lls_alert_level_get",
+        "ble_svc_lls_alert_level_set",
+        "ble_svc_lls_on_gap_disconnect",
+        "ble_svc_lls_set_cb",
+        "ble_svc_lls_init",
+        "H_BLE_SVC_LLS_",
+        "BLE_SVC_LLS_UUID16",
+        "BLE_SVC_LLS_CHR_UUID16_ALERT_LEVEL"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/prox/include/services/prox/ble_svc_prox.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 44,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/prox/ble_svc_prox.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_prox_ensure_ctx_init",
+        "ble_svc_prox_ctx_deinit",
+        "ble_svc_prox_init",
+        "H_BLE_SVC_PROX_",
+        "BLE_SVC_IMMEDIATE_ALERT_UUID16",
+        "BLE_SVC_LINK_LOSS_UUID16",
+        "BLE_SVC_TX_POWER_UUID16",
+        "BLE_SVC_PROX_CHR_UUID16_ALERT_LVL"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/ras/include/services/ras/ble_svc_ras.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 232,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/ras/ble_svc_ras.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_ras_ensure_ctx_init",
+        "ble_svc_ras_ctx_deinit",
+        "ble_gatts_indicate_ranging_data_ready",
+        "ble_gatts_store_ranging_data",
+        "ble_gatts_indicate_control_point_response",
+        "ranging_buffer_alloc",
+        "ble_svc_ras_init",
+        "rascp_opcode"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 7,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/sps/include/services/sps/ble_svc_sps.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 47,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/sps/ble_svc_sps.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_sps_scan_refresh",
+        "ble_svc_sps_init",
+        "ble_svc_sps_deinit",
+        "ble_svc_sps_set_cb",
+        "ble_svc_sps_reset",
+        "H_BLE_SVC_SPS_",
+        "BLE_SVC_SPS_UUID16",
+        "BLE_SVC_SPS_CHR_UUID16_SCAN_ITVL_WINDOW"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/services/tps/include/services/tps/ble_svc_tps.h",
+      "component": "bt",
+      "sub_area": "nimble_services",
+      "loc": 38,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "services/tps/ble_svc_tps.h"
+      ],
+      "top_declarations_sample": [
+        "ble_svc_tps_init",
+        "H_BLE_SVC_TPS_",
+        "BLE_SVC_TPS_UUID16",
+        "BLE_SVC_TPS_CHR_UUID16_TX_POWER_LEVEL"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/store/config/include/store/config/ble_store_config.h",
+      "component": "bt",
+      "sub_area": "nimble_store_util",
+      "loc": 39,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "store/config/ble_store_config.h"
+      ],
+      "top_declarations_sample": [
+        "ble_store_config_read",
+        "ble_store_config_write",
+        "ble_store_config_delete",
+        "H_BLE_STORE_CONFIG_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 5
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/store/ram/include/store/ram/ble_store_ram.h",
+      "component": "bt",
+      "sub_area": "nimble_store_util",
+      "loc": 44,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "store/ram/ble_store_ram.h"
+      ],
+      "top_declarations_sample": [
+        "ble_store_ram_read",
+        "ble_store_ram_write",
+        "ble_store_ram_delete",
+        "H_BLE_STORE_RAM_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/host/util/include/host/util/util.h",
+      "component": "bt",
+      "sub_area": "nimble_store_util",
+      "loc": 46,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "host/util/util.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hs_util_ensure_addr",
+        "H_HOST_UTIL_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 39
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 17
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/blufi",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 67,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/include/nimble/ble.h",
+      "component": "bt",
+      "sub_area": "nimble_core",
+      "loc": 318,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/ble.h"
+      ],
+      "top_declarations_sample": [
+        "ble_addr_t",
+        "ble_encryption_block",
+        "ble_mbuf_hdr_rxinfo",
+        "ble_mbuf_hdr_txinfo",
+        "ble_mbuf_hdr_txiso",
+        "ble_mbuf_hdr",
+        "ble_error_codes",
+        "H_BLE_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 90
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 22
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 4
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_host",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_device",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 122,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/include/nimble/hci_common.h",
+      "component": "bt",
+      "sub_area": "nimble_core",
+      "loc": 2931,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/hci_common.h"
+      ],
+      "top_declarations_sample": [
+        "ble_hci_cmd",
+        "ble_hci_ev",
+        "ble_hci_lc_disconnect_cp",
+        "ble_hci_rd_rem_ver_info_cp",
+        "ble_hci_cb_set_event_mask_cp",
+        "ble_hci_cb_read_tx_pwr_cp",
+        "ble_hci_cb_read_tx_pwr_rp",
+        "ble_hci_cb_ctlr_to_host_fc_cp"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 55
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 56,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/include/nimble/nimble_npl.h",
+      "component": "bt",
+      "sub_area": "nimble_core",
+      "loc": 180,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/nimble_npl.h"
+      ],
+      "top_declarations_sample": [
+        "ble_npl_error_t",
+        "ble_npl_os_started",
+        "ble_npl_get_current_task_id",
+        "ble_npl_eventq_init",
+        "ble_npl_eventq_deinit",
+        "ble_npl_eventq_get",
+        "ble_npl_eventq_put",
+        "ble_npl_eventq_remove"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 52
+        }
+      ],
+      "idf_consumer_count": 52,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/include/nimble/nimble_opt.h",
+      "component": "bt",
+      "sub_area": "nimble_core",
+      "loc": 34,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/nimble_opt.h"
+      ],
+      "top_declarations_sample": [
+        "H_NIMBLE_OPT_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 37
+        },
+        {
+          "scope": "comp:esp_hid",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 39,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/nimble/include/nimble/nimble_opt_auto.h",
+      "component": "bt",
+      "sub_area": "nimble_core",
+      "loc": 129,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/nimble_opt_auto.h"
+      ],
+      "top_declarations_sample": [
+        "H_NIMBLE_OPT_AUTO_",
+        "NIMBLE_BLE_ADVERTISE",
+        "NIMBLE_BLE_SCAN",
+        "NIMBLE_BLE_CONNECT",
+        "NIMBLE_BLE_ATT_CLT_FIND_INFO",
+        "NIMBLE_BLE_ATT_CLT_FIND_TYPE",
+        "NIMBLE_BLE_ATT_CLT_READ_TYPE",
+        "NIMBLE_BLE_ATT_CLT_READ"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/hal/hal_gpio.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 170,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "hal/hal_gpio.h"
+      ],
+      "top_declarations_sample": [
+        "hal_gpio_irq_handler_t",
+        "hal_gpio_mode_t",
+        "hal_gpio_pull_t",
+        "hal_gpio_irq_trig_t",
+        "hal_gpio_init_in",
+        "hal_gpio_init_out",
+        "hal_gpio_deinit",
+        "hal_gpio_write"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 18
+        }
+      ],
+      "idf_consumer_count": 18,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/hal/hal_os_tick.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 53,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "hal/hal_os_tick.h"
+      ],
+      "top_declarations_sample": [
+        "os_time_t",
+        "hal_rtc_intr_init",
+        "bleonly_os_tick_init",
+        "os_tick_idle",
+        "H_HAL_OS_TICK_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/hal/hal_system.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 96,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "hal/hal_system.h"
+      ],
+      "top_declarations_sample": [
+        "hal_system_reset",
+        "hal_system_start",
+        "hal_system_restart",
+        "hal_debugger_connected",
+        "hal_reset_cause",
+        "hal_reset_cause_str",
+        "hal_system_clock_start",
+        "hal_system_reset_cb"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 8
+        }
+      ],
+      "idf_consumer_count": 8,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/hal/hal_timer.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 173,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "hal/hal_timer.h"
+      ],
+      "top_declarations_sample": [
+        "hal_timer_cb",
+        "hal_timer_init",
+        "hal_timer_deinit",
+        "hal_timer_config",
+        "hal_timer_get_resolution",
+        "hal_timer_read",
+        "hal_timer_delay",
+        "hal_timer_set_cb"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 5
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/hal/hal_uart.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 146,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "hal/hal_uart.h"
+      ],
+      "top_declarations_sample": [
+        "hal_uart_tx_char",
+        "hal_uart_tx_done",
+        "hal_uart_rx_char",
+        "hal_uart_init_cbs",
+        "hal_uart_deinit_cbs",
+        "hal_uart_init",
+        "hal_uart_config",
+        "hal_uart_close"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 5
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/hal/hal_watchdog.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 55,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "hal/hal_watchdog.h"
+      ],
+      "top_declarations_sample": [
+        "hal_watchdog_init",
+        "hal_watchdog_enable",
+        "hal_watchdog_tickle"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/log/log.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 34,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "log/log.h"
+      ],
+      "top_declarations_sample": [
+        "log"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 13
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 14,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/log_common/ignore.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 64,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "log_common/ignore.h"
+      ],
+      "top_declarations_sample": [
+        "H_IGNORE_",
+        "IGN_1",
+        "IGN_2",
+        "IGN_3",
+        "IGN_4",
+        "IGN_5",
+        "IGN_6",
+        "IGN_7"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/log_common/log_common.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 145,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "log_common/log_common.h"
+      ],
+      "top_declarations_sample": [
+        "log_info",
+        "H_LOG_COMMON_",
+        "LOG_VERSION_V3",
+        "LOG_TYPE_STREAM",
+        "LOG_TYPE_MEMORY",
+        "LOG_TYPE_STORAGE",
+        "LOG_LEVEL_DEBUG",
+        "LOG_LEVEL_INFO"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 7
+        }
+      ],
+      "idf_consumer_count": 7,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/logcfg/logcfg.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 176,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "logcfg/logcfg.h"
+      ],
+      "top_declarations_sample": [
+        "H_LOGCFG_",
+        "BLE_HS_LOG_DEBUG",
+        "BLE_HS_LOG_INFO",
+        "BLE_HS_LOG_WARN",
+        "BLE_HS_LOG_ERROR",
+        "BLE_HS_LOG_CRITICAL",
+        "BLE_HS_LOG_DISABLED",
+        "BLE_MESH_ACCESS_LOG_DEBUG"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/mem/mem.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 107,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mem/mem.h"
+      ],
+      "top_declarations_sample": [
+        "r_mem_malloc_mempool",
+        "r_mem_malloc_mempool_ext",
+        "r_mem_malloc_mbuf_pool",
+        "r_mem_malloc_mbufpkt_pool",
+        "r_mem_init_mbuf_pool",
+        "mem_malloc_mempool",
+        "mem_malloc_mempool_ext",
+        "mem_malloc_mbuf_pool"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 10
+        }
+      ],
+      "idf_consumer_count": 10,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/modlog/modlog.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 110,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "modlog/modlog.h"
+      ],
+      "top_declarations_sample": [
+        "H_MODLOG_",
+        "MODLOG_MODULE_DFLT",
+        "MODLOG_ESP_LOCAL",
+        "MODLOG_DEBUG",
+        "MODLOG_INFO",
+        "MODLOG_WARN",
+        "MODLOG_ERROR",
+        "MODLOG_CRITICAL"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 34
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 20
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 55,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/nimble/nimble_port.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 83,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/nimble_port.h"
+      ],
+      "top_declarations_sample": [
+        "nimble_port_init",
+        "nimble_port_deinit",
+        "nimble_port_run",
+        "nimble_port_stop",
+        "esp_nimble_init",
+        "esp_nimble_deinit",
+        "nimble_port_get_dflt_eventq",
+        "nimble_port_ll_task_func"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 40
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 22
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 4
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_device",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_host",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/blufi",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 77,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-client.cpp"
+      ]
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/nimble/storage_port.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 51,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/storage_port.h"
+      ],
+      "top_declarations_sample": [
+        "open_cache",
+        "close_cache",
+        "erase_all_cache",
+        "erase_key",
+        "write_cache",
+        "read_cache",
+        "commit_cache",
+        "open_mode_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/os/endian.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 400,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "os/endian.h"
+      ],
+      "top_declarations_sample": [
+        "r_put_le16",
+        "r_put_le24",
+        "r_put_le32",
+        "r_put_le64",
+        "r_get_le16",
+        "r_get_le24",
+        "r_get_le32",
+        "r_get_le64"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 11
+        }
+      ],
+      "idf_consumer_count": 11,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/os/os.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 59,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "os/os.h"
+      ],
+      "top_declarations_sample": [
+        "os_sr_t",
+        "OS_ALIGN",
+        "OS_ALIGNMENT",
+        "OS_ENTER_CRITICAL",
+        "OS_EXIT_CRITICAL",
+        "OS_ASSERT_CRITICAL"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 73
+        }
+      ],
+      "idf_consumer_count": 73,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/os/os_cputime.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 240,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "os/os_cputime.h"
+      ],
+      "top_declarations_sample": [
+        "os_cputime_init",
+        "os_cputime_get32",
+        "os_cputime_nsecs_to_ticks",
+        "os_cputime_ticks_to_nsecs",
+        "os_cputime_delay_nsecs",
+        "os_cputime_usecs_to_ticks",
+        "os_cputime_ticks_to_usecs",
+        "os_cputime_delay_ticks"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 6
+        }
+      ],
+      "idf_consumer_count": 6,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/os/os_error.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 62,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "os/os_error.h"
+      ],
+      "top_declarations_sample": [
+        "os_error_t",
+        "os_error_to_sys",
+        "os_error",
+        "H_OS_ERROR_"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/os/os_mbuf.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 1750,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "os/os_mbuf.h"
+      ],
+      "top_declarations_sample": [
+        "r_os_mqueue_init",
+        "r_os_mqueue_get",
+        "r_os_mqueue_put",
+        "r_os_msys_register",
+        "r_os_msys_get",
+        "r_os_msys_reset",
+        "r_os_msys_get_pkthdr",
+        "r_os_msys_count"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 48
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 52,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/os/os_trace_api.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 277,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "os/os_trace_api.h"
+      ],
+      "top_declarations_sample": [
+        "os_trace_module_t",
+        "OS_TRACE_ID_EVENTQ_PUT",
+        "OS_TRACE_ID_EVENTQ_GET_NO_WAIT",
+        "OS_TRACE_ID_EVENTQ_GET",
+        "OS_TRACE_ID_EVENTQ_REMOVE",
+        "OS_TRACE_ID_EVENTQ_POLL_0TIMO",
+        "OS_TRACE_ID_EVENTQ_POLL",
+        "OS_TRACE_ID_MUTEX_INIT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 9
+        }
+      ],
+      "idf_consumer_count": 9,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/os/queue.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 218,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "os/queue.h"
+      ],
+      "top_declarations_sample": [
+        "CIRCLEQ_HEAD",
+        "CIRCLEQ_HEAD_INITIALIZER",
+        "CIRCLEQ_ENTRY",
+        "CIRCLEQ_EMPTY",
+        "CIRCLEQ_FIRST",
+        "CIRCLEQ_FOREACH",
+        "CIRCLEQ_FOREACH_REVERSE",
+        "CIRCLEQ_INIT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 12
+        }
+      ],
+      "idf_consumer_count": 12,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/os/util.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 38,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "os/util.h"
+      ],
+      "top_declarations_sample": [
+        "H_OS_UTIL_",
+        "POINTER_TO_UINT",
+        "UINT_TO_POINTER",
+        "POINTER_TO_INT",
+        "INT_TO_POINTER",
+        "CONTAINER_OF",
+        "ARRAY_SIZE"
+      ],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/stats/stats.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 80,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "stats/stats.h"
+      ],
+      "top_declarations_sample": [
+        "STATS_SECT_DECL",
+        "STATS_SECT_END",
+        "STATS_SECT_START",
+        "STATS_SECT_VAR",
+        "STATS_HDR",
+        "STATS_SECT_ENTRY",
+        "STATS_SECT_ENTRY16",
+        "STATS_SECT_ENTRY32"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 15
+        }
+      ],
+      "idf_consumer_count": 15,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/syscfg/syscfg.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 1611,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "syscfg/syscfg.h"
+      ],
+      "top_declarations_sample": [
+        "H_SYSCFG_",
+        "MYNEWT_VAL",
+        "MYNEWT_VAL_CHOICE",
+        "MYNEWT_VAL_TINYCRYPT_SYSINIT_STAGE",
+        "MYNEWT_VAL_TINYCRYPT_UECC_RNG_TRNG_DEV_NAME",
+        "MYNEWT_VAL_TINYCRYPT_UECC_RNG_USE_TRNG",
+        "MYNEWT_VAL_BSP_SIMULATED",
+        "MYNEWT_VAL_HAL_ENABLE_SOFTWARE_BREAKPOINTS"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 165
+        }
+      ],
+      "idf_consumer_count": 165,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/sysflash/sysflash.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 47,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "sysflash/sysflash.h"
+      ],
+      "top_declarations_sample": [
+        "H_MYNEWT_SYSFLASH_",
+        "FLASH_AREA_BOOTLOADER",
+        "FLASH_AREA_BOOTLOADER_DEVICE",
+        "FLASH_AREA_BOOTLOADER_OFFSET",
+        "FLASH_AREA_BOOTLOADER_SIZE",
+        "FLASH_AREA_IMAGE_0",
+        "FLASH_AREA_IMAGE_0_DEVICE",
+        "FLASH_AREA_IMAGE_0_OFFSET"
+      ],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/nimble/include/sysinit/sysinit.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 38,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "sysinit/sysinit.h"
+      ],
+      "top_declarations_sample": [
+        "SYSINIT_ASSERT_ACTIVE",
+        "SYSINIT_PANIC_ASSERT",
+        "SYSINIT_PANIC_ASSERT_MSG"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 50
+        }
+      ],
+      "idf_consumer_count": 50,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/npl/esp-idf/include/nimble/nimble_port_freertos.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 41,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/nimble_port_freertos.h"
+      ],
+      "top_declarations_sample": [
+        "nimble_port_freertos_init",
+        "nimble_port_freertos_deinit",
+        "esp_nimble_enable",
+        "esp_nimble_disable"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 40
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 8
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/blufi",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_device",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_host",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 61,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-client.cpp"
+      ]
+    },
+    {
+      "header_path": "components/bt/host/nimble/nimble/porting/npl/freertos/include/nimble/nimble_port_freertos.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 57,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "nimble/nimble_port_freertos.h"
+      ],
+      "top_declarations_sample": [
+        "esp_nimble_enable",
+        "esp_nimble_disable",
+        "nimble_port_freertos_init",
+        "nimble_port_freertos_deinit",
+        "npl_freertos_funcs_init",
+        "npl_freertos_funcs_deinit",
+        "npl_freertos_mempool_init",
+        "npl_freertos_mempool_deinit"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 40
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 8
+        },
+        {
+          "scope": "ex:bluetooth/ble_get_started",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/blufi",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/common",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_audio",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_iso",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_device",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_hid_host",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 61,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-client.cpp"
+      ]
+    },
+    {
+      "header_path": "components/bt/host/nimble/port/include/console/console.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 14,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "console/console.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 47
+        },
+        {
+          "scope": "ex:bluetooth/nimble",
+          "file_count": 27
+        },
+        {
+          "scope": "ex:bluetooth/blufi",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 77,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/port/include/esp_nimble_cfg.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 2393,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_nimble_cfg.h"
+      ],
+      "top_declarations_sample": [
+        "MYNEWT_VAL",
+        "MYNEWT_VAL_CHOICE",
+        "IRAM_ATTR_64MCPU",
+        "NIMBLE_CFG_CONTROLLER",
+        "MYNEWT_VAL_MSYS_1_BLOCK_COUNT",
+        "MYNEWT_VAL_MSYS_1_BLOCK_SIZE",
+        "MYNEWT_VAL_MSYS_2_BLOCK_COUNT",
+        "MYNEWT_VAL_MSYS_2_BLOCK_SIZE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 5
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/bt/host/nimble/port/include/esp_nimble_mem.h",
+      "component": "bt",
+      "sub_area": "nimble_port",
+      "loc": 158,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_nimble_mem.h"
+      ],
+      "top_declarations_sample": [
+        "nimble_mem_malloc",
+        "nimble_mem_calloc",
+        "nimble_mem_free",
+        "nimble_mem_used_size_get",
+        "nimble_mem_dbg_init",
+        "nimble_mem_dbg_record",
+        "nimble_mem_dbg_clean",
+        "nimble_mem_dbg_show"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:bt",
+          "file_count": 50
+        }
+      ],
+      "idf_consumer_count": 50,
+      "esp_wireless_ref_consumers": []
+    }
+  ]
+}

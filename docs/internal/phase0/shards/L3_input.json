@@ -1,0 +1,3359 @@
+{
+  "metadata": {
+    "shard_id": "L3",
+    "description": "MbedTLS 4 + TF-PSA-Crypto + ESP Port / CRT Bundle / PSA Driver + protobuf-c (Target Chunk Hint: C10 / C13)",
+    "total_headers": 94,
+    "total_loc": 40388,
+    "counts_by_sub_area": {
+      "mbedtls_port": 43,
+      "mbedtls_upstream": 18,
+      "protobuf_c": 1,
+      "tf_psa_crypto": 32
+    },
+    "headers_with_esp_wireless_ref_hits": 4,
+    "esp_wireless_ref_hit_headers": [
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/platform_util.h",
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto.h",
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_types.h",
+      "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_values.h"
+    ],
+    "codebase_memory_probes": {
+      "wref_psa_crypto": {
+        "files": [
+          "components/wifi-connection-manager/wifi-nvs-store.cpp",
+          "components/wifi-connection-manager/WifiControllerTest.cpp",
+          "components/wifi-connection-manager/include/ProvisioningSecurity.hpp",
+          "main/main.cpp"
+        ],
+        "directories": {
+          "components/": 3,
+          "main/": 1
+        },
+        "total_grep_matches": 4,
+        "total_results": 4,
+        "raw_match_count": 0,
+        "total_relation": "eq",
+        "result_offset": 0,
+        "results_returned": 4,
+        "has_more": false,
+        "raw_returned": 0,
+        "raw_has_more": false,
+        "directories_total": 2,
+        "directories_returned": 2,
+        "directories_has_more": false,
+        "truncated": false,
+        "elapsed_ms": 2088,
+        "dedup_ratio": "1.0x"
+      },
+      "wref_mbedtls_zeroize": {
+        "files": [
+          "components/wifi-connection-manager/provisioning-security.cpp"
+        ],
+        "directories": {
+          "components/": 1
+        },
+        "total_grep_matches": 5,
+        "total_results": 1,
+        "raw_match_count": 0,
+        "total_relation": "eq",
+        "result_offset": 0,
+        "results_returned": 1,
+        "has_more": false,
+        "raw_returned": 0,
+        "raw_has_more": false,
+        "directories_total": 1,
+        "directories_returned": 1,
+        "directories_has_more": false,
+        "truncated": false,
+        "elapsed_ms": 1531,
+        "dedup_ratio": "5.0x"
+      },
+      "idf_esp_crt_bundle": {
+        "files": [
+          "components/esp-tls/esp_tls_mbedtls.c",
+          "components/mbedtls/esp_crt_bundle/esp_crt_bundle.c",
+          "components/mbedtls/port/dynamic/esp_mbedtls_dynamic_impl.c",
+          "components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c",
+          "components/esp_tee/test_apps/tee_cli_app/main/tee_srv_ota.c",
+          "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c"
+        ],
+        "directories": {
+          "components/": 6
+        },
+        "total_grep_matches": 6,
+        "total_results": 6,
+        "raw_match_count": 0,
+        "total_relation": "eq",
+        "result_offset": 0,
+        "results_returned": 6,
+        "has_more": false,
+        "raw_returned": 0,
+        "raw_has_more": false,
+        "directories_total": 1,
+        "directories_returned": 1,
+        "directories_has_more": false,
+        "truncated": false,
+        "elapsed_ms": 23050,
+        "dedup_ratio": "1.0x",
+        "warnings": [
+          "search took 23050ms (>5s); narrow file_pattern/path_filter or use a more specific pattern"
+        ]
+      },
+      "idf_protobuf_c": {
+        "files": [
+          "components/protobuf-c/protobuf-c/protoc-c/c_file.cc",
+          "components/protobuf-c/protobuf-c/README.md",
+          "components/protobuf-c/protobuf-c/build-cmake/CMakeLists.txt",
+          "components/protobuf-c/protobuf-c/protobuf-c/protobuf-c.c",
+          "components/protobuf-c/protobuf-c/t/version/version.c",
+          "components/esp_local_ctrl/proto-c/esp_local_ctrl.pb-c.h",
+          "components/protocomm/proto-c/constants.pb-c.h",
+          "components/protocomm/proto-c/sec0.pb-c.h",
+          "components/protocomm/proto-c/sec1.pb-c.h",
+          "components/protocomm/proto-c/sec2.pb-c.h"
+        ],
+        "directories": {
+          "components/": 6
+        },
+        "total_grep_matches": 14,
+        "total_results": 6,
+        "raw_match_count": 6,
+        "total_relation": "eq",
+        "result_offset": 0,
+        "results_returned": 6,
+        "has_more": false,
+        "raw_returned": 5,
+        "raw_has_more": true,
+        "raw_next_offset": 5,
+        "directories_total": 1,
+        "directories_returned": 1,
+        "directories_has_more": false,
+        "truncated": true,
+        "elapsed_ms": 22264,
+        "dedup_ratio": "1.2x",
+        "warnings": [
+          "search took 22264ms (>5s); narrow file_pattern/path_filter or use a more specific pattern"
+        ]
+      }
+    }
+  },
+  "headers": [
+    {
+      "header_path": "components/mbedtls/esp_crt_bundle/include/esp_crt_bundle.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 76,
+      "in_doxyfile": true,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_crt_bundle.h"
+      ],
+      "top_declarations_sample": [
+        "esp_crt_bundle_attach",
+        "esp_crt_bundle_detach",
+        "esp_crt_bundle_set",
+        "esp_crt_bundle_in_use"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "ex:system/ota",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/dns_over_https",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/esp_http_client",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/https_mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/https_request",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/https_x509_bundle",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/mqtt",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/mqtt5",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 17,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/build_info.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 93,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/build_info.h"
+      ],
+      "top_declarations_sample": [
+        "MBEDTLS_VERSION_MAJOR",
+        "MBEDTLS_VERSION_MINOR",
+        "MBEDTLS_VERSION_PATCH",
+        "MBEDTLS_VERSION_NUMBER",
+        "MBEDTLS_VERSION_STRING",
+        "MBEDTLS_VERSION_STRING_FULL",
+        "MBEDTLS_CONFIG_FILES_READ",
+        "MBEDTLS_CONFIG_IS_FINALIZED"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 165
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 76
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 243,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/debug.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 120,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/debug.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_debug_set_threshold",
+        "MBEDTLS_DEBUG_STRIP_PARENS",
+        "MBEDTLS_SSL_DEBUG_MSG",
+        "MBEDTLS_SSL_DEBUG_RET",
+        "MBEDTLS_SSL_DEBUG_BUF",
+        "MBEDTLS_SSL_DEBUG_CRT",
+        "MBEDTLS_SSL_DEBUG_ECP",
+        "MBEDTLS_PRINTF_ATTRIBUTE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 17
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 15
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 34,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/error.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 39,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/error.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_strerror"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 110
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 43
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_http_server",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/https_mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/smtp_client",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 165,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/mbedtls_config.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 1189,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/mbedtls_config.h"
+      ],
+      "top_declarations_sample": [
+        "MBEDTLS_CONFIG_VERSION",
+        "MBEDTLS_NET_C",
+        "MBEDTLS_TIMING_C",
+        "MBEDTLS_ERROR_C",
+        "MBEDTLS_ERROR_STRERROR_DUMMY",
+        "MBEDTLS_VERSION_C",
+        "MBEDTLS_VERSION_FEATURES",
+        "MBEDTLS_DEBUG_C"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/net_sockets.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 299,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/net_sockets.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_net_context",
+        "mbedtls_net_init",
+        "mbedtls_net_connect",
+        "mbedtls_net_bind",
+        "mbedtls_net_accept",
+        "mbedtls_net_poll",
+        "mbedtls_net_set_block",
+        "mbedtls_net_set_nonblock"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 17
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 15
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/https_mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/smtp_client",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 36,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/oid.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 304,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/oid.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_oid_get_numeric_string",
+        "mbedtls_oid_from_numeric_string",
+        "MBEDTLS_OID_ISO_MEMBER_BODIES",
+        "MBEDTLS_OID_ISO_IDENTIFIED_ORG",
+        "MBEDTLS_OID_ISO_CCITT_DS",
+        "MBEDTLS_OID_ISO_ITU_COUNTRY",
+        "MBEDTLS_OID_COUNTRY_US",
+        "MBEDTLS_OID_ORG_RSA_DATA_SECURITY"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 21
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 16
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 39,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/pkcs7.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 240,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/pkcs7.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_pkcs7_buf",
+        "mbedtls_pkcs7_name",
+        "mbedtls_pkcs7_sequence",
+        "mbedtls_pkcs7_type",
+        "mbedtls_pkcs7_signer_info",
+        "mbedtls_pkcs7_signed_data",
+        "mbedtls_pkcs7",
+        "mbedtls_pkcs7_init"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 6,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 5605,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/ssl.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_ssl_hs_cb_t",
+        "mbedtls_ssl_states",
+        "mbedtls_ssl_early_data_status",
+        "mbedtls_ssl_session",
+        "mbedtls_ssl_context",
+        "mbedtls_ssl_config",
+        "mbedtls_ssl_transform",
+        "mbedtls_ssl_handshake_params"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 35
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 35
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 3
+        },
+        {
+          "scope": "ex:protocols/https_mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/smtp_client",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 78,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl_cache.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 187,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/ssl_cache.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_ssl_cache_context",
+        "mbedtls_ssl_cache_entry",
+        "mbedtls_ssl_cache_init",
+        "mbedtls_ssl_cache_get",
+        "mbedtls_ssl_cache_set",
+        "mbedtls_ssl_cache_remove",
+        "mbedtls_ssl_cache_set_timeout",
+        "mbedtls_ssl_cache_set_max_entries"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 14,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl_ciphersuites.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 303,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/ssl_ciphersuites.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_key_exchange_type_t",
+        "mbedtls_ssl_ciphersuite_t",
+        "mbedtls_ssl_list_ciphersuites",
+        "mbedtls_ssl_ciphersuite_from_string",
+        "mbedtls_ssl_ciphersuite_from_id",
+        "mbedtls_ssl_ciphersuite_get_cipher_key_bitlen",
+        "MBEDTLS_TLS_PSK_WITH_NULL_SHA",
+        "MBEDTLS_TLS_PSK_WITH_AES_128_CBC_SHA"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 4
+        },
+        {
+          "scope": "ex:protocols/https_server",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 10,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl_cookie.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 90,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/ssl_cookie.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_ssl_cookie_ctx",
+        "mbedtls_ssl_cookie_init",
+        "mbedtls_ssl_cookie_setup",
+        "mbedtls_ssl_cookie_set_timeout",
+        "mbedtls_ssl_cookie_free",
+        "MBEDTLS_SSL_COOKIE_TIMEOUT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 10,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/ssl_ticket.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 186,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/ssl_ticket.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_ssl_ticket_key",
+        "mbedtls_ssl_ticket_context",
+        "mbedtls_ssl_ticket_init",
+        "mbedtls_ssl_ticket_setup",
+        "mbedtls_ssl_ticket_rotate",
+        "mbedtls_ssl_ticket_free",
+        "MBEDTLS_SSL_TICKET_MAX_KEY_BYTES",
+        "MBEDTLS_SSL_TICKET_KEY_NAME_BYTES"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 10,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/timing.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 105,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/timing.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_timing_delay_context",
+        "mbedtls_timing_get_timer",
+        "mbedtls_timing_set_delay",
+        "mbedtls_timing_get_delay",
+        "mbedtls_timing_get_final_delay",
+        "mbedtls_timing_hr_time"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 13
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 12
+        }
+      ],
+      "idf_consumer_count": 25,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/version.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 69,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/version.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_version_get_number",
+        "mbedtls_version_get_string",
+        "mbedtls_version_get_string_full",
+        "mbedtls_version_check_feature"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 14
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 8
+        }
+      ],
+      "idf_consumer_count": 22,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/x509.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 503,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/x509.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_x509_buf",
+        "mbedtls_x509_bitstring",
+        "mbedtls_x509_name",
+        "mbedtls_x509_sequence",
+        "mbedtls_x509_authority",
+        "mbedtls_x509_time",
+        "mbedtls_x509_san_list",
+        "mbedtls_x509_dn_gets"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 15
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 15
+        },
+        {
+          "scope": "comp:bootloader_support",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 32,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/x509_crl.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 180,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/x509_crl.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_x509_crl_entry",
+        "mbedtls_x509_crl",
+        "mbedtls_x509_crl_parse_der",
+        "mbedtls_x509_crl_parse",
+        "mbedtls_x509_crl_parse_file",
+        "mbedtls_x509_crl_info",
+        "mbedtls_x509_crl_init",
+        "mbedtls_x509_crl_free"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 8
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        }
+      ],
+      "idf_consumer_count": 14,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/x509_crt.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 1174,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/x509_crt.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_x509_crt_ext_cb_t",
+        "mbedtls_x509_crt_ca_cb_t",
+        "mbedtls_x509_crt_profile",
+        "mbedtls_x509write_cert",
+        "mbedtls_x509_crt_verify_chain_item",
+        "mbedtls_x509_crt_verify_chain",
+        "mbedtls_x509_crt_restart_ctx",
+        "mbedtls_x509write_crt_set_subject_alternative_name"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 14
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 11
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 27,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/include/mbedtls/x509_csr.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_upstream",
+      "loc": 368,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/x509_csr.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_x509_csr_ext_cb_t",
+        "mbedtls_x509_csr",
+        "mbedtls_x509write_csr",
+        "mbedtls_x509_csr_parse_der",
+        "mbedtls_x509_csr_parse_der_with_ext_cb",
+        "mbedtls_x509_csr_parse",
+        "mbedtls_x509_csr_parse_file",
+        "mbedtls_x509_csr_info"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 8
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        }
+      ],
+      "idf_consumer_count": 14,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/asn1.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 623,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/asn1.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_asn1_buf",
+        "mbedtls_asn1_bitstring",
+        "mbedtls_asn1_sequence",
+        "mbedtls_asn1_named_data",
+        "mbedtls_asn1_get_len",
+        "mbedtls_asn1_get_tag",
+        "mbedtls_asn1_get_bool",
+        "mbedtls_asn1_get_int"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 24
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 24
+        },
+        {
+          "scope": "comp:bootloader_support",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 49,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/asn1write.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 397,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/asn1write.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_asn1_write_len",
+        "mbedtls_asn1_write_tag",
+        "mbedtls_asn1_write_raw_buffer",
+        "mbedtls_asn1_write_null",
+        "mbedtls_asn1_write_oid",
+        "mbedtls_asn1_write_algorithm_identifier",
+        "mbedtls_asn1_write_algorithm_identifier_ext",
+        "mbedtls_asn1_write_bool"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 15
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 14
+        },
+        {
+          "scope": "comp:bootloader_support",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 31,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/base64.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 81,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/base64.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_base64_encode",
+        "mbedtls_base64_decode",
+        "mbedtls_base64_self_test",
+        "MBEDTLS_ERR_BASE64_INVALID_CHARACTER"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 10
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 8
+        },
+        {
+          "scope": "ex:peripherals/jpeg",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_http_server",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:peripherals/dma",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/smtp_client",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 24,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/compat-3-crypto.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 43,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/compat-3-crypto.h"
+      ],
+      "top_declarations_sample": [
+        "MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL",
+        "MBEDTLS_ERR_ASN1_BUF_TOO_SMALL",
+        "MBEDTLS_ERR_LMS_BUFFER_TOO_SMALL",
+        "MBEDTLS_ERR_PK_BUFFER_TOO_SMALL",
+        "MBEDTLS_ERR_PK_ALLOC_FAILED",
+        "MBEDTLS_ERR_PEM_ALLOC_FAILED",
+        "MBEDTLS_ERR_ASN1_ALLOC_FAILED",
+        "MBEDTLS_ERR_LMS_ALLOC_FAILED"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        }
+      ],
+      "idf_consumer_count": 6,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/constant_time.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 36,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/constant_time.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_ct_memcmp"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 22
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 18
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 41,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/lms.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 431,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/lms.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_lms_algorithm_type_t",
+        "mbedtls_lmots_algorithm_type_t",
+        "mbedtls_lmots_parameters_t",
+        "mbedtls_lmots_public_t",
+        "mbedtls_lmots_private_t",
+        "mbedtls_lms_parameters_t",
+        "mbedtls_lms_public_t",
+        "mbedtls_lms_private_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 9,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/md.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 538,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/md.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_md_type_t",
+        "mbedtls_md_info_t",
+        "mbedtls_md_engine_t",
+        "mbedtls_md_context_t",
+        "mbedtls_md_info_from_type",
+        "mbedtls_md_init",
+        "mbedtls_md_free",
+        "mbedtls_md_setup"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 37
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 23
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:security/hmac_soft_jtag",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 64,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/memory_buffer_alloc.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 142,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/memory_buffer_alloc.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_memory_buffer_alloc_init",
+        "mbedtls_memory_buffer_alloc_free",
+        "mbedtls_memory_buffer_set_verify",
+        "mbedtls_memory_buffer_alloc_status",
+        "mbedtls_memory_buffer_alloc_count_get",
+        "mbedtls_memory_buffer_alloc_max_get",
+        "mbedtls_memory_buffer_alloc_max_reset",
+        "mbedtls_memory_buffer_alloc_cur_get"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 14,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/nist_kw.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 106,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/nist_kw.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_nist_kw_mode_t",
+        "mbedtls_nist_kw_wrap",
+        "mbedtls_nist_kw_unwrap"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 8,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/pem.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 157,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/pem.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_pem_context",
+        "mbedtls_pem_init",
+        "mbedtls_pem_read_buffer",
+        "mbedtls_pem_free",
+        "mbedtls_pem_write_buffer",
+        "MBEDTLS_ERR_PEM_NO_HEADER_FOOTER_PRESENT",
+        "MBEDTLS_ERR_PEM_INVALID_DATA",
+        "MBEDTLS_ERR_PEM_INVALID_ENC_IV"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 16
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 11
+        }
+      ],
+      "idf_consumer_count": 27,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/pk.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 888,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/pk.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_pk_sigalg_t",
+        "mbedtls_pk_info_t",
+        "mbedtls_pk_context",
+        "mbedtls_pk_restart_ctx",
+        "mbedtls_pk_init",
+        "mbedtls_pk_free",
+        "mbedtls_pk_restart_init",
+        "mbedtls_pk_restart_free"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 33
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 28
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:bootloader_support",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 65,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/platform.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 513,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/platform.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_platform_context",
+        "mbedtls_calloc",
+        "mbedtls_free",
+        "mbedtls_platform_set_calloc_free",
+        "mbedtls_platform_set_fprintf",
+        "mbedtls_platform_set_printf",
+        "mbedtls_platform_set_snprintf",
+        "mbedtls_platform_set_vsnprintf"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 150
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 136
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/https_mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/smtp_client",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 293,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/platform_time.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 79,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/platform_time.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_time_t",
+        "mbedtls_ms_time_t",
+        "mbedtls_ms_time",
+        "mbedtls_platform_set_time"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 12
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 10
+        }
+      ],
+      "idf_consumer_count": 22,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/platform_util.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 197,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/platform_util.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_deprecated_string_constant_t",
+        "mbedtls_deprecated_numeric_constant_t",
+        "mbedtls_platform_zeroize",
+        "mbedtls_platform_gmtime_r",
+        "MBEDTLS_CHECK_RETURN_CRITICAL",
+        "MBEDTLS_CHECK_RETURN_TYPICAL",
+        "MBEDTLS_CHECK_RETURN_OPTIONAL",
+        "MBEDTLS_IGNORE_RETURN"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 97
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 84
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 184,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-security.cpp"
+      ]
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/psa_util.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 199,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/psa_util.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_psa_get_random",
+        "mbedtls_ecdsa_raw_to_der",
+        "mbedtls_ecdsa_der_to_raw",
+        "MBEDTLS_PSA_RANDOM_STATE",
+        "MBEDTLS_ECDSA_DER_MAX_SIG_LEN",
+        "MBEDTLS_ECDSA_DER_MAX_LEN"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 24
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 20
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 51,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/threading.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 412,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/threading.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_platform_mutex_t",
+        "mbedtls_platform_condition_variable_t",
+        "mbedtls_threading_mutex_t",
+        "mbedtls_threading_condition_variable_t",
+        "mbedtls_threading_set_alt",
+        "mbedtls_threading_free_alt",
+        "mbedtls_mutex_init",
+        "mbedtls_mutex_free"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 22
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 18
+        }
+      ],
+      "idf_consumer_count": 40,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 5999,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto.h"
+      ],
+      "top_declarations_sample": [
+        "psa_hash_operation_t",
+        "psa_xof_operation_t",
+        "psa_mac_operation_t",
+        "psa_cipher_operation_t",
+        "psa_aead_operation_t",
+        "psa_key_derivation_operation_t",
+        "psa_sign_hash_interruptible_operation_t",
+        "psa_verify_hash_interruptible_operation_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 158
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 89
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 13
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 12
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 8
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:bootloader_support",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 4
+        },
+        {
+          "scope": "ex:security/tee",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:lwip",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:bluetooth/bluedroid",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:security/psa_its_custom_backend",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 312,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-security.cpp",
+        "components/wifi-connection-manager/wifi-nvs-store.cpp",
+        "components/wifi-connection-manager/WifiControllerTest.cpp",
+        "components/wifi-connection-manager/include/ProvisioningSecurity.hpp",
+        "main/main.cpp"
+      ]
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_compat.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 74,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_compat.h"
+      ],
+      "top_declarations_sample": [
+        "psa_can_do_hash",
+        "PSA_KEY_TYPE_DES",
+        "PSA_ALG_JPAKE_BETA",
+        "PSA_EXPORT_KEY_PAIR_OR_PUBLIC_MAX_SIZE"
+      ],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_config.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 2052,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_config.h"
+      ],
+      "top_declarations_sample": [
+        "TF_PSA_CRYPTO_CONFIG_VERSION",
+        "PSA_WANT_ALG_CBC_NO_PADDING",
+        "PSA_WANT_ALG_CBC_PKCS7",
+        "PSA_WANT_ALG_CCM",
+        "PSA_WANT_ALG_CCM_STAR_NO_TAG",
+        "PSA_WANT_ALG_CMAC",
+        "PSA_WANT_ALG_CFB",
+        "PSA_WANT_ALG_CHACHA20_POLY1305"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_common.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 42,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_driver_common.h"
+      ],
+      "top_declarations_sample": [
+        "psa_encrypt_or_decrypt_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 24
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 16
+        }
+      ],
+      "idf_consumer_count": 40,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_contexts_composites.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 202,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_driver_contexts_composites.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_transparent_test_driver_mac_operation_t",
+        "mbedtls_opaque_test_driver_mac_operation_t",
+        "mbedtls_transparent_test_driver_aead_operation_t",
+        "mbedtls_transparent_test_driver_pake_operation_t",
+        "mbedtls_opaque_test_driver_pake_operation_t",
+        "psa_driver_mac_context_t",
+        "psa_driver_aead_context_t",
+        "psa_driver_sign_hash_interruptible_context_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_contexts_key_derivation.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 54,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_driver_contexts_key_derivation.h"
+      ],
+      "top_declarations_sample": [
+        "psa_driver_key_derivation_context_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_contexts_primitives.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 156,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_driver_contexts_primitives.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_transparent_test_driver_cipher_operation_t",
+        "mbedtls_transparent_test_driver_hash_operation_t",
+        "mbedtls_transparent_test_driver_xof_operation_t",
+        "mbedtls_opaque_test_driver_cipher_operation_t",
+        "psa_driver_hash_context_t",
+        "psa_driver_xof_context_t",
+        "psa_driver_cipher_context_t",
+        "MBEDTLS_TRANSPARENT_TEST_DRIVER_CIPHER_OPERATION_INIT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_driver_random.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 49,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_driver_random.h"
+      ],
+      "top_declarations_sample": [
+        "psa_driver_get_entropy_flags_t",
+        "PSA_DRIVER_GET_ENTROPY_FLAGS_NONE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_extra.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 2115,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_extra.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_psa_stats_t",
+        "psa_drv_slot_number_t",
+        "psa_pake_role_t",
+        "psa_pake_step_t",
+        "psa_pake_primitive_type_t",
+        "psa_pake_family_t",
+        "psa_pake_primitive_t",
+        "psa_crypto_driver_pake_step_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_platform.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 94,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_platform.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_key_owner_id_t",
+        "mbedtls_psa_external_random_context_t",
+        "mbedtls_psa_client_handle_t",
+        "PSA_CRYPTO_SECURE"
+      ],
+      "idf_include_consumers": [],
+      "idf_consumer_count": 0,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_sizes.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 1301,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_sizes.h"
+      ],
+      "top_declarations_sample": [
+        "PSA_BITS_TO_BYTES",
+        "PSA_BYTES_TO_BITS",
+        "PSA_MAX_OF_THREE",
+        "PSA_ROUND_UP_TO_MULTIPLE",
+        "PSA_HASH_LENGTH",
+        "PSA_HASH_BLOCK_LENGTH",
+        "PSA_HMAC_MAX_HASH_BLOCK_SIZE",
+        "PSA_HASH_MAX_SIZE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 8,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_struct.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 638,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_struct.h"
+      ],
+      "top_declarations_sample": [
+        "psa_key_policy_t",
+        "psa_key_bits_t",
+        "psa_hash_operation_s",
+        "psa_xof_operation_s",
+        "psa_cipher_operation_s",
+        "psa_mac_operation_s",
+        "psa_aead_operation_s",
+        "psa_key_derivation_s"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_types.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 466,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_types.h"
+      ],
+      "top_declarations_sample": [
+        "psa_status_t",
+        "psa_key_type_t",
+        "psa_ecc_family_t",
+        "psa_dh_family_t",
+        "psa_algorithm_t",
+        "psa_key_lifetime_t",
+        "psa_key_persistence_t",
+        "psa_key_location_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 10,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-security.cpp",
+        "components/wifi-connection-manager/wifi-nvs-store.cpp",
+        "main/main.cpp"
+      ]
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_values.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 2827,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/crypto_values.h"
+      ],
+      "top_declarations_sample": [
+        "PSA_SUCCESS",
+        "PSA_ERROR_GENERIC_ERROR",
+        "PSA_ERROR_NOT_SUPPORTED",
+        "PSA_ERROR_NOT_PERMITTED",
+        "PSA_ERROR_BUFFER_TOO_SMALL",
+        "PSA_ERROR_ALREADY_EXISTS",
+        "PSA_ERROR_DOES_NOT_EXIST",
+        "PSA_ERROR_BAD_STATE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 12
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:bluetooth/esp_ble_mesh",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 17,
+      "esp_wireless_ref_consumers": [
+        "components/wifi-connection-manager/provisioning-security.cpp",
+        "components/wifi-connection-manager/wifi-nvs-store.cpp",
+        "main/main.cpp"
+      ]
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/tf-psa-crypto/build_info.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 193,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "tf-psa-crypto/build_info.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_iso_c_forbids_empty_translation_units",
+        "TF_PSA_CRYPTO_VERSION_MAJOR",
+        "TF_PSA_CRYPTO_VERSION_MINOR",
+        "TF_PSA_CRYPTO_VERSION_PATCH",
+        "TF_PSA_CRYPTO_VERSION_NUMBER",
+        "TF_PSA_CRYPTO_VERSION_STRING",
+        "TF_PSA_CRYPTO_VERSION_STRING_FULL",
+        "MBEDTLS_ARCH_IS_ARM64"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 75
+        }
+      ],
+      "idf_consumer_count": 75,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/mbedtls/tf-psa-crypto/include/tf-psa-crypto/version.h",
+      "component": "mbedtls",
+      "sub_area": "tf_psa_crypto",
+      "loc": 44,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "tf-psa-crypto/version.h"
+      ],
+      "top_declarations_sample": [
+        "tf_psa_crypto_version_get_number",
+        "tf_psa_crypto_version_get_string",
+        "tf_psa_crypto_version_get_string_full"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/aes/esp_aes.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 350,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "aes/esp_aes.h"
+      ],
+      "top_declarations_sample": [
+        "esp_aes_context",
+        "esp_aes_xts_context",
+        "esp_aes_acquire_hardware",
+        "esp_aes_release_hardware",
+        "esp_aes_init",
+        "esp_aes_free",
+        "esp_aes_xts_init",
+        "esp_aes_xts_free"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_hal_security",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:nvs_flash",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 9,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/aes/esp_aes_gcm.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 291,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "aes/esp_aes_gcm.h"
+      ],
+      "top_declarations_sample": [
+        "esp_aes_gcm_state",
+        "esp_gcm_context",
+        "esp_aes_gcm_init",
+        "esp_aes_gcm_setkey",
+        "esp_aes_gcm_starts",
+        "esp_aes_gcm_update_ad",
+        "esp_aes_gcm_update",
+        "esp_aes_gcm_finish"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_hal_security",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/bignum_impl.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 96,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "bignum_impl.h"
+      ],
+      "top_declarations_sample": [
+        "esp_mpi_enable_hardware_hw_op",
+        "esp_mpi_disable_hardware_hw_op",
+        "esp_mpi_hardware_words",
+        "esp_mpi_mul_mpi_mod_hw_op",
+        "esp_mpi_mul_mpi_hw_op",
+        "esp_mpi_mult_mpi_failover_mod_mult_hw_op",
+        "esp_mpi_read_result_hw_op",
+        "esp_mont_hw_op"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/ecc_impl.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 67,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "ecc_impl.h"
+      ],
+      "top_declarations_sample": [
+        "ecc_point_t",
+        "esp_ecc_point_multiply",
+        "esp_ecc_point_verify",
+        "P256_LEN",
+        "P192_LEN",
+        "P384_LEN",
+        "MAX_SIZE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_hal_security",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 8,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/entropy_poll.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 27,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "entropy_poll.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_hardware_poll"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 7,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/esp_crypto_dma.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 53,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_crypto_dma.h"
+      ],
+      "top_declarations_sample": [
+        "crypto_dma_user_t",
+        "crypto_dma_desc_t",
+        "DMA_DESC_MEM_ALIGN_SIZE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 11
+        }
+      ],
+      "idf_consumer_count": 11,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/esp_crypto_shared_gdma.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 59,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_crypto_shared_gdma.h"
+      ],
+      "top_declarations_sample": [
+        "esp_crypto_shared_gdma_start_axi_ahb",
+        "esp_crypto_shared_gdma_done",
+        "esp_crypto_shared_gdma_free"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/esp_hmac_pbkdf2.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 41,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_hmac_pbkdf2.h"
+      ],
+      "top_declarations_sample": [
+        "esp_hmac_derive_pbkdf2_key"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/esp_mem.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 12,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_mem.h"
+      ],
+      "top_declarations_sample": [
+        "esp_mbedtls_mem_calloc",
+        "esp_mbedtls_mem_free"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/mbedtls/bignum.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 100,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/bignum.h"
+      ],
+      "top_declarations_sample": [
+        "esp_mpi_acquire_hardware",
+        "esp_mpi_release_hardware",
+        "esp_mpi_mul_mpi_mod",
+        "mbedtls_mpi_exp_mod_soft",
+        "MBEDTLS_DECLARE_PRIVATE_IDENTIFIERS"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 30
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 11
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_hal_security",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 46,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/mbedtls/ecp.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 38,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/ecp.h"
+      ],
+      "top_declarations_sample": [
+        "ecp_mul_restartable_internal",
+        "ecp_mul_restartable_internal_soft",
+        "mbedtls_ecp_check_pubkey_soft",
+        "MBEDTLS_DECLARE_PRIVATE_IDENTIFIERS"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 28
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_hal_security",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 44,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/mbedtls/esp_config.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 3212,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/esp_config.h"
+      ],
+      "top_declarations_sample": [
+        "MBEDTLS_ALLOW_PRIVATE_ACCESS",
+        "MBEDTLS_PSA_DRIVER_GET_ENTROPY",
+        "MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG",
+        "MBEDTLS_PSA_ASSUME_EXCLUSIVE_BUFFERS",
+        "MBEDTLS_HAVE_TIME",
+        "MBEDTLS_PLATFORM_MS_TIME_ALT",
+        "MBEDTLS_HAVE_TIME_DATE",
+        "MBEDTLS_PLATFORM_TIME_ALT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 7,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/mbedtls/esp_debug.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 51,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/esp_debug.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_esp_enable_debug_log",
+        "mbedtls_esp_disable_debug_log"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/https_mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:protocols/smtp_client",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 6,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/mbedtls/esp_mbedtls_dynamic.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 28,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/esp_mbedtls_dynamic.h"
+      ],
+      "top_declarations_sample": [
+        "esp_mbedtls_dynamic_set_rx_buf_static"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/mbedtls/esp_mbedtls_random.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 32,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "mbedtls/esp_mbedtls_random.h"
+      ],
+      "top_declarations_sample": [
+        "mbedtls_esp_random"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:bt",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/psa/error.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 6,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/error.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:openthread",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/psa/initial_attestation.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 71,
+      "in_doxyfile": true,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/initial_attestation.h"
+      ],
+      "top_declarations_sample": [
+        "psa_initial_attest_get_token",
+        "psa_initial_attest_get_token_size",
+        "PSA_INITIAL_ATTEST_API_VERSION_MAJOR",
+        "PSA_INITIAL_ATTEST_API_VERSION_MINOR",
+        "PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE",
+        "PSA_INITIAL_ATTEST_CHALLENGE_SIZE_32",
+        "PSA_INITIAL_ATTEST_CHALLENGE_SIZE_48",
+        "PSA_INITIAL_ATTEST_CHALLENGE_SIZE_64"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:security/tee",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 8,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/psa/internal_trusted_storage.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 6,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "psa/internal_trusted_storage.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:openthread",
+          "file_count": 2
+        },
+        {
+          "scope": "ex:security/psa_its_custom_backend",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/sha/sha_core.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 184,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "sha/sha_core.h"
+      ],
+      "top_declarations_sample": [
+        "esp_sha",
+        "esp_sha_set_mode",
+        "esp_sha_block",
+        "esp_sha_dma",
+        "esp_sha_read_digest_state",
+        "esp_sha_write_digest_state",
+        "esp_sha_acquire_hardware",
+        "esp_sha_release_hardware"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 6
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_hal_security",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 13,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/include/sha/sha_parallel_engine.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 204,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "sha/sha_parallel_engine.h"
+      ],
+      "top_declarations_sample": [
+        "esp_sha",
+        "esp_sha_set_mode",
+        "esp_sha_block",
+        "esp_sha_read_digest_state",
+        "esp_sha_lock_engine",
+        "esp_sha_try_lock_engine",
+        "esp_sha_unlock_engine",
+        "esp_sha_lock_memory_block"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 7
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 2
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:protocomm",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 12,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_crypto_storage/include/esp_psa_its.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 122,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_psa_its.h"
+      ],
+      "top_declarations_sample": [
+        "esp_psa_its_custom_ops_t",
+        "esp_psa_its_register_custom_backend",
+        "esp_psa_its_unregister_custom_backend"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:security/psa_its_custom_backend",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_crypto_storage/include/esp_psa_key_file.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 87,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "esp_psa_key_file.h"
+      ],
+      "top_declarations_sample": [
+        "esp_psa_key_file_size",
+        "esp_psa_key_file_pack",
+        "esp_psa_key_file_unpack"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_aes.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 77,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_aes.h"
+      ],
+      "top_declarations_sample": [
+        "esp_aes_cipher_encrypt",
+        "esp_aes_cipher_decrypt",
+        "esp_aes_cipher_decrypt_setup",
+        "esp_aes_cipher_encrypt_setup",
+        "esp_aes_cipher_set_iv",
+        "esp_aes_cipher_update",
+        "esp_aes_cipher_finish",
+        "esp_aes_cipher_abort"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_aes_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 41,
+      "in_doxyfile": true,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_aes_contexts.h"
+      ],
+      "top_declarations_sample": [
+        "esp_aes_operation_t",
+        "esp_aes_gcm_operation_t",
+        "ESP_MBEDTLS_AES_MAX_BLOCK_LENGTH",
+        "ESP_MBEDTLS_AES_MAX_IV_LENGTH"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 5
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_aes_gcm.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 80,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_aes_gcm.h"
+      ],
+      "top_declarations_sample": [
+        "esp_crypto_aes_gcm_encrypt_setup",
+        "esp_crypto_aes_gcm_decrypt_setup",
+        "esp_crypto_aes_gcm_set_nonce",
+        "esp_crypto_aes_gcm_update_ad",
+        "esp_crypto_aes_gcm_update",
+        "esp_crypto_aes_gcm_finish",
+        "esp_crypto_aes_gcm_abort",
+        "esp_crypto_aes_gcm_encrypt"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_cmac.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 52,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_cmac.h"
+      ],
+      "top_declarations_sample": [
+        "esp_cmac_compute",
+        "esp_cmac_abort",
+        "esp_cmac_setup",
+        "esp_cmac_update",
+        "esp_cmac_finish",
+        "esp_cmac_verify_finish"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_cmac_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 48,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_cmac_contexts.h"
+      ],
+      "top_declarations_sample": [
+        "esp_cmac_operation_t",
+        "PSA_AES_BLOCK_SIZE",
+        "PSA_CMAC_MAX_BLOCK_SIZE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_ecdsa.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 249,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_ecdsa.h"
+      ],
+      "top_declarations_sample": [
+        "esp_ecdsa_opaque_sign_hash",
+        "esp_ecdsa_opaque_import_key",
+        "esp_ecdsa_opaque_export_public_key",
+        "esp_ecdsa_opaque_size_function",
+        "esp_ecdsa_transparent_verify_hash",
+        "esp_ecdsa_transparent_verify_hash_start",
+        "esp_ecdsa_transparent_verify_hash_complete",
+        "esp_ecdsa_transparent_verify_hash_abort"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:security/key_manager",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:security/tee",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 7,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_ecdsa_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 87,
+      "in_doxyfile": true,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_ecdsa_contexts.h"
+      ],
+      "top_declarations_sample": [
+        "esp_ecdsa_curve_t",
+        "esp_ecdsa_opaque_key_t",
+        "esp_ecdsa_transparent_verify_hash_operation_t",
+        "esp_ecdsa_opaque_sign_hash_operation_t",
+        "MAX_ECDSA_COMPONENT_LEN",
+        "MAX_ECDSA_SHA_LEN",
+        "ECDSA_SHA_LEN",
+        "ECDSA_SHA_LEN_P384"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 4
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_opaque.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 106,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_hmac_opaque.h"
+      ],
+      "top_declarations_sample": [
+        "esp_hmac_import_key_opaque",
+        "esp_hmac_opaque_size_function",
+        "esp_hmac_compute_opaque",
+        "esp_hmac_abort_opaque",
+        "esp_hmac_setup_opaque",
+        "esp_hmac_update_opaque",
+        "esp_hmac_finish_opaque",
+        "esp_hmac_verify_finish_opaque"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 4
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_opaque_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 50,
+      "in_doxyfile": true,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_hmac_opaque_contexts.h"
+      ],
+      "top_declarations_sample": [
+        "esp_hmac_opaque_key_t",
+        "esp_hmac_opaque_operation_t",
+        "ESP_HMAC_RESULT_SIZE"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_transparent.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 55,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_hmac_transparent.h"
+      ],
+      "top_declarations_sample": [
+        "esp_hmac_compute_transparent",
+        "esp_hmac_abort_transparent",
+        "esp_hmac_setup_transparent",
+        "esp_hmac_update_transparent",
+        "esp_hmac_finish_transparent",
+        "esp_hmac_verify_finish_transparent",
+        "PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_transparent_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 32,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_hmac_transparent_contexts.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_md5.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 52,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_md5.h"
+      ],
+      "top_declarations_sample": [
+        "esp_md5_hash_compute",
+        "esp_md5_hash_setup",
+        "esp_md5_hash_update",
+        "esp_md5_hash_finish",
+        "esp_md5_hash_abort",
+        "esp_md5_hash_clone",
+        "PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 2
+        }
+      ],
+      "idf_consumer_count": 2,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_md5_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 30,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_md5_contexts.h"
+      ],
+      "top_declarations_sample": [
+        "esp_md5_hash_operation_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_opaque_common.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 29,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_opaque_common.h"
+      ],
+      "top_declarations_sample": [],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        }
+      ],
+      "idf_consumer_count": 3,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_rsa_ds.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 281,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_rsa_ds.h"
+      ],
+      "top_declarations_sample": [
+        "esp_rsa_ds_persistent_key_buffer_size",
+        "esp_rsa_ds_format_persistent_key_buffer",
+        "esp_rsa_ds_parse_persistent_key_buffer",
+        "esp_rsa_ds_opaque_sign_hash_start",
+        "esp_rsa_ds_opaque_sign_hash_complete",
+        "esp_rsa_ds_opaque_sign_hash_abort",
+        "esp_rsa_ds_opaque_signature_sign_hash",
+        "esp_rsa_ds_opaque_import_key"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp-tls",
+          "file_count": 1
+        },
+        {
+          "scope": "ex:security/key_manager",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 5,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_rsa_ds_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 79,
+      "in_doxyfile": true,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_rsa_ds_contexts.h"
+      ],
+      "top_declarations_sample": [
+        "esp_rsa_ds_padding_t",
+        "esp_ds_data_ctx_t",
+        "esp_rsa_ds_opaque_key_t",
+        "esp_rsa_ds_opaque_sign_hash_operation_t"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "ex:protocols/esp_http_client_mutual_auth",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_sha.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 67,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_sha.h"
+      ],
+      "top_declarations_sample": [
+        "esp_sha_hash_compute",
+        "esp_sha_hash_setup",
+        "esp_sha_hash_update",
+        "esp_sha_hash_finish",
+        "esp_sha_hash_abort",
+        "esp_sha_hash_clone",
+        "esp_internal_sha1_process",
+        "esp_internal_sha256_process"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 8
+        },
+        {
+          "scope": "comp:wpa_supplicant",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 9,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_sha_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 142,
+      "in_doxyfile": true,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_esp_sha_contexts.h"
+      ],
+      "top_declarations_sample": [
+        "esp_sha_operation_type_t",
+        "esp_sha1_state",
+        "esp_sha256_state",
+        "esp_sha512_state",
+        "esp_sha_mode_t",
+        "esp_sha1_context",
+        "esp_sha256_context",
+        "esp_sha512_context"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 3
+        },
+        {
+          "scope": "comp:esp_tee",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 4,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_secure_element.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 241,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_secure_element.h"
+      ],
+      "top_declarations_sample": [
+        "secure_element_sign_cb_t",
+        "secure_element_export_pubkey_cb_t",
+        "secure_element_verify_cb_t",
+        "secure_element_callbacks_t",
+        "secure_element_register_callbacks",
+        "secure_element_opaque_sign_hash",
+        "secure_element_opaque_import_key",
+        "secure_element_opaque_export_public_key"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_secure_element_contexts.h",
+      "component": "mbedtls",
+      "sub_area": "mbedtls_port",
+      "loc": 65,
+      "in_doxyfile": false,
+      "is_internal_subdir": true,
+      "include_keys": [
+        "psa_crypto_driver_secure_element_contexts.h"
+      ],
+      "top_declarations_sample": [
+        "secure_element_opaque_key_t",
+        "secure_element_transparent_verify_hash_operation_t",
+        "secure_element_opaque_sign_hash_operation_t",
+        "SECURE_ELEMENT_MAX_KEY_BYTES"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:mbedtls",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 1,
+      "esp_wireless_ref_consumers": []
+    },
+    {
+      "header_path": "components/protobuf-c/protobuf-c/protobuf-c/protobuf-c.h",
+      "component": "protobuf-c",
+      "sub_area": "protobuf_c",
+      "loc": 1110,
+      "in_doxyfile": false,
+      "is_internal_subdir": false,
+      "include_keys": [
+        "protobuf-c/protobuf-c.h"
+      ],
+      "top_declarations_sample": [
+        "ProtobufCClosure",
+        "ProtobufCMessageInit",
+        "ProtobufCServiceDestroy",
+        "ProtobufCFieldFlag",
+        "ProtobufCLabel",
+        "ProtobufCType",
+        "ProtobufCWireType",
+        "ProtobufCAllocator"
+      ],
+      "idf_include_consumers": [
+        {
+          "scope": "comp:protocomm",
+          "file_count": 5
+        },
+        {
+          "scope": "comp:esp_local_ctrl",
+          "file_count": 1
+        }
+      ],
+      "idf_consumer_count": 6,
+      "esp_wireless_ref_consumers": []
+    }
+  ]
+}
