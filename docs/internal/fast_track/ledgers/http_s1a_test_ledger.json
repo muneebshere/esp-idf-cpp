@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "fast_track_key": "http_s1a",
+  "stage": "1A",
+  "wave": "1A.2",
+  "chunk": "C13",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "esp_http_server"
+  ],
+  "source_files": [
+    "components/esp_http_server/test_apps/main/test_http_server.c"
+  ],
+  "pytest_files": [
+    "components/esp_http_server/test_apps/pytest_esp_http_server_ut.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 10,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 10,
+    "s2_s4_deferred": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {},
+    "assigned_active_s1_s0_compatible": 10,
+    "layer_c_s0_compatible": 0,
+    "total_test_cases_in_scope": 10,
+    "static_assert_candidates": 0
+  },
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 183,
+      "name": "Leak Test",
+      "tags": "[HTTP SERVER]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "lwIP TCP/IP stack initialized via test_case_uses_tcpip()",
+        "CONFIG_LWIP_MAX_SOCKETS sufficient for 2 concurrent httpd instances"
+      ],
+      "c_api_symbols": [
+        "httpd_start",
+        "httpd_stop",
+        "httpd_config_t",
+        "HTTPD_DEFAULT_CONFIG",
+        "httpd_handle_t",
+        "test_case_uses_tcpip"
+      ],
+      "summary": "Starts 2 HTTP server instances sequentially on separate server/ctrl ports and stops both, verifying FreeRTOS task count increases by 1 on each start and returns to baseline on each stop.",
+      "assertions_summary": "Asserts httpd_start == ESP_OK for 2 instances, uxTaskGetNumberOfTasks() increments by 1 per start, httpd_stop == ESP_OK for both, uxTaskGetNumberOfTasks() decrements by 1 per stop, and final res == true.",
+      "preconditions": [
+        "test_case_uses_tcpip() called",
+        "HTTPD_DEFAULT_CONFIG() with max_uri_handlers=8, server_port += id, ctrl_port += id for id in 0..1"
+      ],
+      "assertions": [
+        "TEST_ASSERT(httpd_start(&hd, &config) == ESP_OK) in test_httpd_start(i) for i in 0..1",
+        "uxTaskGetNumberOfTasks() == task_count + 1 after each start + vTaskDelay(10)",
+        "httpd_stop(hd[i]) == ESP_OK for i in 0..1",
+        "uxTaskGetNumberOfTasks() == task_count - 1 after each stop + vTaskDelay(10)",
+        "TEST_ASSERT(res == true)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Requires lwIP socket/netif initialization (test_case_uses_tcpip); qemu_compatible if lwIP TCP/IP stack is initialized.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 226,
+      "name": "Basic Functionality Tests",
+      "tags": "[HTTP SERVER]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "lwIP TCP/IP stack initialized via test_case_uses_tcpip()",
+        "Optional: CONFIG_HTTPD_WS_SUPPORT (enables WS subprotocol heap leak sub-check in test_handler_limit)"
+      ],
+      "c_api_symbols": [
+        "httpd_start",
+        "httpd_stop",
+        "httpd_register_uri_handler",
+        "httpd_unregister_uri_handler",
+        "httpd_config_t",
+        "HTTPD_DEFAULT_CONFIG",
+        "httpd_uri_t",
+        "test_case_uses_tcpip"
+      ],
+      "summary": "Starts a default HTTP server, exercises URI handler registration limit (max 8), overflow rejection, unregister, missing-handler unregister failure, re-register, duplicate registration failure, full unregistration, and (when CONFIG_HTTPD_WS_SUPPORT is enabled) WebSocket supported_subprotocol heap leak verification, then stops the server.",
+      "assertions_summary": "Asserts start/stop ESP_OK, 8 registrations succeed, 9th fails, unregister succeeds once and fails on repeat, re-register succeeds and duplicate fails, full unregister succeeds, and if CONFIG_HTTPD_WS_SUPPORT then 8 WS register/unregister cycles leak <= 0 bytes on MALLOC_CAP_8BIT.",
+      "preconditions": [
+        "test_case_uses_tcpip() called",
+        "HTTPD_DEFAULT_CONFIG() (max_uri_handlers=8)"
+      ],
+      "assertions": [
+        "TEST_ASSERT(httpd_start(&hd, &config) == ESP_OK)",
+        "TEST_ASSERT(httpd_register_uri_handler(hd, &uris[i]) == ESP_OK) for i in 0..7",
+        "TEST_ASSERT(httpd_register_uri_handler(hd, &uris[8]) != ESP_OK)",
+        "TEST_ASSERT(httpd_unregister_uri_handler(hd, uris[0].uri, uris[0].method) == ESP_OK)",
+        "TEST_ASSERT(httpd_unregister_uri_handler(hd, uris[0].uri, uris[0].method) != ESP_OK)",
+        "TEST_ASSERT(httpd_register_uri_handler(hd, &uris[0]) == ESP_OK)",
+        "TEST_ASSERT(httpd_register_uri_handler(hd, &uris[0]) != ESP_OK)",
+        "TEST_ASSERT(httpd_register_uri_handler(hd, &uris[8]) != ESP_OK)",
+        "TEST_ASSERT(httpd_unregister_uri_handler(hd, uris[i].uri, uris[i].method) == ESP_OK) for i in 0..7",
+        "[#ifdef CONFIG_HTTPD_WS_SUPPORT] 8 WS handlers with supported_subprotocol=\"chat\" register/unregister ESP_OK and TEST_ASSERT_MESSAGE(leaked <= 0, \"Heap leaked after WS handler unregister\")",
+        "TEST_ASSERT(httpd_stop(hd) == ESP_OK)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime URI table state-machine and heap-leak test.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 238,
+      "name": "URI Wildcard Matcher Tests",
+      "tags": "[HTTP SERVER]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "httpd_uri_match_wildcard"
+      ],
+      "summary": "Tests httpd_uri_match_wildcard against 37 template/URI test vectors covering exact matches, empty strings, trailing slashes, '?', '*', '?*', '*?', and literal mid-path '*'.",
+      "assertions_summary": "Iterates all 37 entries in uris[] and asserts httpd_uri_match_wildcard(ut->template, ut->uri, strlen(ut->uri)) == ut->matches.",
+      "preconditions": [
+        "None (pure matching function; no TCP/IP or server instance required)"
+      ],
+      "assertions": [
+        "TEST_ASSERT(httpd_uri_match_wildcard(ut->template, ut->uri, strlen(ut->uri)) == ut->matches) for all 37 test vectors"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure CPU string-matching test; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 303,
+      "name": "Max Allowed Sockets Test",
+      "tags": "[HTTP SERVER]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "lwIP TCP/IP stack initialized via test_case_uses_tcpip()",
+        "CONFIG_LWIP_MAX_SOCKETS (default 10; HTTPD_DEFAULT_CONFIG sets max_open_sockets=7 plus 3 internal sockets)"
+      ],
+      "c_api_symbols": [
+        "httpd_start",
+        "httpd_stop",
+        "httpd_config_t",
+        "HTTPD_DEFAULT_CONFIG",
+        "test_case_uses_tcpip"
+      ],
+      "summary": "Verifies httpd_start succeeds with default max_open_sockets and fails when max_open_sockets is incremented beyond the lwIP maximum socket limit.",
+      "assertions_summary": "Asserts httpd_start/httpd_stop == ESP_OK with default config, then increments config.max_open_sockets += 1 and asserts httpd_start != ESP_OK.",
+      "preconditions": [
+        "test_case_uses_tcpip() called",
+        "HTTPD_DEFAULT_CONFIG() max_open_sockets equals lwIP limit minus 3 internal sockets"
+      ],
+      "assertions": [
+        "TEST_ASSERT(httpd_start(&hd, &config) == ESP_OK)",
+        "TEST_ASSERT(httpd_stop(hd) == ESP_OK)",
+        "config.max_open_sockets += 1; TEST_ASSERT(httpd_start(&hd, &config) != ESP_OK)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime config limit check against CONFIG_LWIP_MAX_SOCKETS.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 322,
+      "name": "Interface Binding Test",
+      "tags": "[HTTP SERVER]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "lwIP TCP/IP stack initialized via test_case_uses_tcpip()",
+        "struct ifreq (<net/if.h>)"
+      ],
+      "c_api_symbols": [
+        "httpd_start",
+        "httpd_stop",
+        "httpd_config_t",
+        "HTTPD_DEFAULT_CONFIG",
+        "ESP_HTTPD_DEF_CTRL_PORT",
+        "test_case_uses_tcpip"
+      ],
+      "summary": "Tests HTTP server startup across 5 interface-binding scenarios: NULL if_name (INADDR_ANY), 'lo0' loopback interface (graceful pass or fail), empty if_name string (ignored, binds INADDR_ANY), nonexistent interface 'nonex' (fails cleanly), and two concurrent server instances without interface binding.",
+      "assertions_summary": "Asserts NULL if_name == ESP_OK, 'lo0' stops cleanly if start succeeds, empty if_name == ESP_OK, 'nonex' start != ESP_OK, and two simultaneous instances on ports 8084/8085 start and stop with ESP_OK.",
+      "preconditions": [
+        "test_case_uses_tcpip() called",
+        "Distinct server_port (8080..8085) and ctrl_port offsets"
+      ],
+      "assertions": [
+        "TEST_ASSERT(config.if_name == NULL)",
+        "TEST_ASSERT(httpd_start(&hd, &config) == ESP_OK) and TEST_ASSERT(httpd_stop(hd) == ESP_OK) on port 8080",
+        "if_name=\"lo0\" on port 8081: if ret == ESP_OK then TEST_ASSERT(httpd_stop(hd) == ESP_OK)",
+        "if_name=\"\" on port 8082: TEST_ASSERT(httpd_start(&hd, &config) == ESP_OK) and TEST_ASSERT(httpd_stop(hd) == ESP_OK)",
+        "if_name=\"nonex\" on port 8083: TEST_ASSERT(httpd_start(&hd, &config) != ESP_OK)",
+        "Two instances (ports 8084/8085, ctrl_ports +1/+2): TEST_ASSERT(httpd_start(...) == ESP_OK) and TEST_ASSERT(httpd_stop(...) == ESP_OK) for both"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime socket/SO_BINDTODEVICE binding behavior.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 395,
+      "name": "httpd_resp_set_hdr rejects CRLF in header field and value",
+      "tags": "[HTTP SERVER][security]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "httpd_resp_set_hdr",
+        "httpd_req_t"
+      ],
+      "summary": "Verifies httpd_resp_set_hdr rejects CRLF (\\r\\n) and bare LF (\\n) in response header values and CRLF in header field names with ESP_ERR_INVALID_ARG.",
+      "assertions_summary": "Calls httpd_resp_set_hdr on a zero-initialized httpd_req_t with \\r\\n in value, \\n in value, and \\r\\n in field name, asserting ESP_ERR_INVALID_ARG for all three.",
+      "preconditions": [
+        "Zero-initialized httpd_req_t fake_req = {0}"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, httpd_resp_set_hdr(&fake_req, \"X-Field\", \"val\\r\\nX-Injected: pwned\"))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, httpd_resp_set_hdr(&fake_req, \"X-Field\", \"val\\nX-Injected: pwned\"))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, httpd_resp_set_hdr(&fake_req, \"X-Field\\r\\nX-Injected: pwned\", \"val\"))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime CRLF injection sanitization check on dynamic header strings; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-007",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 410,
+      "name": "httpd_resp_set_status rejects CRLF in status string",
+      "tags": "[HTTP SERVER][security]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "httpd_resp_set_status",
+        "httpd_req_t"
+      ],
+      "summary": "Verifies httpd_resp_set_status rejects CRLF (\\r\\n) and bare LF (\\n) in HTTP status strings with ESP_ERR_INVALID_ARG.",
+      "assertions_summary": "Calls httpd_resp_set_status on a zero-initialized httpd_req_t with \\r\\n and \\n in status strings, asserting ESP_ERR_INVALID_ARG for both.",
+      "preconditions": [
+        "Zero-initialized httpd_req_t fake_req = {0}"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, httpd_resp_set_status(&fake_req, \"200 OK\\r\\nX-Injected: pwned\"))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, httpd_resp_set_status(&fake_req, \"200 OK\\nX-Injected: pwned\"))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime CRLF injection sanitization check on dynamic status strings; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-008",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 420,
+      "name": "httpd_resp_set_type rejects CRLF in content type",
+      "tags": "[HTTP SERVER][security]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "httpd_resp_set_type",
+        "httpd_req_t"
+      ],
+      "summary": "Verifies httpd_resp_set_type rejects CRLF (\\r\\n) and bare LF (\\n) in Content-Type strings with ESP_ERR_INVALID_ARG.",
+      "assertions_summary": "Calls httpd_resp_set_type on a zero-initialized httpd_req_t with \\r\\n and \\n in content-type strings, asserting ESP_ERR_INVALID_ARG for both.",
+      "preconditions": [
+        "Zero-initialized httpd_req_t fake_req = {0}"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, httpd_resp_set_type(&fake_req, \"text/html\\r\\nX-Injected: pwned\"))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, httpd_resp_set_type(&fake_req, \"text/html\\nX-Injected: pwned\"))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime CRLF injection sanitization check on dynamic content-type strings; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-009",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 449,
+      "name": "httpd_queue_work fast-fails on ctrl mbox saturation",
+      "tags": "[HTTP SERVER]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "lwIP TCP/IP stack initialized via test_case_uses_tcpip()",
+        "!CONFIG_HTTPD_QUEUE_WORK_BLOCKING (default fast-fail non-blocking mode)",
+        "CONFIG_LWIP_UDP_RECVMBOX_SIZE"
+      ],
+      "c_api_symbols": [
+        "httpd_start",
+        "httpd_stop",
+        "httpd_queue_work",
+        "httpd_config_t",
+        "HTTPD_DEFAULT_CONFIG",
+        "test_case_uses_tcpip"
+      ],
+      "summary": "Parks the httpd task in a semaphore-blocked work item, floods httpd_queue_work with CONFIG_LWIP_UDP_RECVMBOX_SIZE*2+4 counting work items, verifies accepted count is in (0, CONFIG_LWIP_UDP_RECVMBOX_SIZE] and excess items fast-fail synchronously with ESP_FAIL, then unblocks and verifies all accepted items execute.",
+      "assertions_summary": "Asserts httpd_start == ESP_OK, initial blocking work queued == ESP_OK, excess queued work returns ESP_FAIL with 0 < ok_count <= CONFIG_LWIP_UDP_RECVMBOX_SIZE and fail_count > 0, s_qw_work_runs == ok_count after unblocking, and httpd_stop == ESP_OK.",
+      "preconditions": [
+        "test_case_uses_tcpip() called",
+        "CONFIG_HTTPD_QUEUE_WORK_BLOCKING disabled (default)",
+        "Binary semaphore s_qw_gate created"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, httpd_start(&hd, &config))",
+        "TEST_ASSERT_NOT_NULL(s_qw_gate)",
+        "TEST_ASSERT_EQUAL(ESP_OK, httpd_queue_work(hd, qw_blocking_work, s_qw_gate))",
+        "TEST_ASSERT_EQUAL(ESP_FAIL, err) for non-ESP_OK returns in saturation loop",
+        "TEST_ASSERT_GREATER_THAN(0, ok_count)",
+        "TEST_ASSERT_LESS_OR_EQUAL(CONFIG_LWIP_UDP_RECVMBOX_SIZE, ok_count)",
+        "TEST_ASSERT_GREATER_THAN(0, fail_count)",
+        "TEST_ASSERT_EQUAL(ok_count, s_qw_work_runs) after xSemaphoreGive(s_qw_gate) + 300ms delay",
+        "TEST_ASSERT_EQUAL(ESP_OK, httpd_stop(hd))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime control-socket backpressure concurrency test.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-010",
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "source_file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 493,
+      "name": "WS recv failure marks close without dispatching handler",
+      "tags": "[HTTP SERVER][websocket]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HTTPD_WS_SUPPORT"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_HTTPD_WS_SUPPORT=y",
+        "Internal private header components/esp_http_server/src/esp_httpd_priv.h"
+      ],
+      "c_api_symbols": [
+        "httpd_req_new",
+        "httpd_data",
+        "sock_db",
+        "httpd_config_t",
+        "HTTPD_DEFAULT_CONFIG",
+        "HTTPD_SOCK_ERR_FAIL",
+        "HTTPD_WS_TYPE_CLOSE"
+      ],
+      "summary": "White-box unit test using private structs (httpd_data, sock_db) and internal httpd_req_new(): simulates recv failure (HTTPD_SOCK_ERR_FAIL) on a handshaked WebSocket session and verifies httpd_req_new returns ESP_OK without calling ws_handler while marking session.ws_close=true and ws_type=HTTPD_WS_TYPE_CLOSE.",
+      "assertions_summary": "Allocates resp_hdrs, configures handshaked WS sock_db with failing recv_fn and counting ws_handler, calls httpd_req_new(&hd, &session), and asserts ESP_OK, call count == 0, session.ws_close == true, and ws_type == HTTPD_WS_TYPE_CLOSE.",
+      "preconditions": [
+        "CONFIG_HTTPD_WS_SUPPORT enabled",
+        "Internal private header esp_httpd_priv.h included",
+        "hd.hd_req_aux.resp_hdrs allocated via calloc(config.max_resp_headers, ...)"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(hd.hd_req_aux.resp_hdrs)",
+        "TEST_ASSERT_EQUAL(ESP_OK, httpd_req_new(&hd, &session))",
+        "TEST_ASSERT_EQUAL(0, ws_recv_fail_handler_calls)",
+        "TEST_ASSERT_TRUE(session.ws_close)",
+        "TEST_ASSERT_EQUAL(HTTPD_WS_TYPE_CLOSE, hd.hd_req_aux.ws_type)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "White-box test against internal esp_httpd_priv.h (httpd_req_new); qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [],
+  "other_unity_tests": []
+}

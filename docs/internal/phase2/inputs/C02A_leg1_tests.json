@@ -1,0 +1,1688 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C02A",
+  "manifest_chunk_id": "C02A",
+  "wave": "2A",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "components": [
+    "esp_system",
+    "freertos"
+  ],
+  "test_apps_roots": [
+    "components/esp_system/test_apps",
+    "components/freertos/test_apps"
+  ],
+  "subapps": [
+    "components/esp_system/test_apps/esp_system_unity_tests",
+    "components/freertos/test_apps/build_tests/freertos_build_test",
+    "components/freertos/test_apps/build_tests/orig_inc_path",
+    "components/freertos/test_apps/freertos"
+  ],
+  "source_files": [
+    "components/esp_system/test_apps/esp_system_unity_tests/main/port/arch/riscv/test_ipc_isr.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+    "components/freertos/test_apps/build_tests/freertos_build_test/main/test_main.c",
+    "components/freertos/test_apps/build_tests/orig_inc_path/main/test_main.c",
+    "components/freertos/test_apps/freertos/kernel/freertos_test_utils.c",
+    "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+    "components/freertos/test_apps/freertos/kernel/queue/test_freertos_debug_functions.c",
+    "components/freertos/test_apps/freertos/kernel/queue/test_freertos_mutex.c",
+    "components/freertos/test_apps/freertos/kernel/queue/test_queuesets.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_app_task_tag.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_eTaskGetState.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_hooks.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_psram.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_scheduling_round_robin.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_delete.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_utilities.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_trace_utilities.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_preemption.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_priority_scheduling.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_priority_scheduling_smp.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_task_delay.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_task_priorities.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+    "components/freertos/test_apps/freertos/main/test_freertos_main.c",
+    "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+    "components/freertos/test_apps/freertos/misc/test_newlib_reent.c",
+    "components/freertos/test_apps/freertos/misc/test_tickless_idle.c",
+    "components/freertos/test_apps/freertos/performance/test_freertos_api_performance.c",
+    "components/freertos/test_apps/freertos/performance/test_freertos_scheduling_time.c",
+    "components/freertos/test_apps/freertos/performance/test_isr_latency.c",
+    "components/freertos/test_apps/freertos/port/test_context_save_clobber.c",
+    "components/freertos/test_apps/freertos/port/test_dsp_in_task.c",
+    "components/freertos/test_apps/freertos/port/test_fpu_in_isr.c",
+    "components/freertos/test_apps/freertos/port/test_fpu_in_task.c",
+    "components/freertos/test_apps/freertos/port/test_fpu_watermark.c",
+    "components/freertos/test_apps/freertos/port/test_freertos_isinisrcontext.c",
+    "components/freertos/test_apps/freertos/port/test_hwlp.c",
+    "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+    "components/freertos/test_apps/freertos/port/test_pie_watermark.c",
+    "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+    "components/freertos/test_apps/freertos/port/test_thread_local.c",
+    "components/freertos/test_apps/freertos/port/test_tlsp_del_cb.c",
+    "components/freertos/test_apps/freertos/port/test_xtensa_lcount_isr.c",
+    "components/freertos/test_apps/freertos/port/test_xtensa_loadstore_handler.c"
+  ],
+  "shared_harness_files": [
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_app_main.c"
+  ],
+  "pytest_files": [
+    "components/esp_system/test_apps/esp_system_unity_tests/pytest_esp_system_unity_tests.py",
+    "components/freertos/test_apps/freertos/pytest_freertos.py"
+  ],
+  "build_test_rules_files": [
+    "components/esp_system/test_apps/.build-test-rules.yml",
+    "components/freertos/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 107,
+    "s0_compatible": 107,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 107,
+    "assigned_active_s1_s0_compatible": 107,
+    "layer_c_s0_compatible": 0,
+    "other_unity_macros_in_scope": 1,
+    "other_unity_macros_manifest_total": 1,
+    "other_unity_macros_by_kind": {
+      "TEST_CASE_MULTIPLE_STAGES": 1
+    },
+    "other_unity_macros_manifest_by_kind": {
+      "TEST_CASE_MULTIPLE_STAGES": 1
+    },
+    "macro_expansion_tests": {}
+  },
+  "excluded_already_in_phase1": null,
+  "test_cases": [
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 28,
+      "name": "Test blocking IPC function call",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 60,
+      "name": "Test ipc_task works with the priority of the caller's task",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#ifdef CONFIG_ESP_IPC_USES_CALLERS_PRIORITY"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 110,
+      "name": "Test multiple ipc_calls",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#ifdef CONFIG_ESP_IPC_USES_CALLERS_PRIORITY"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 154,
+      "name": "Test ipc_task can not wake up blocking task early",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 166,
+      "name": "Test ipc call nonblocking",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 190,
+      "name": "Test ipc call nonblocking when FreeRTOS Scheduler is suspended",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 229,
+      "name": "Test recursion IPC call",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 28,
+      "name": "Test ipc_isr blocking IPC function calls a ASM function",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 37,
+      "name": "Test ipc_isr blocking IPC function calls get_other_core_id",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 60,
+      "name": "Test ipc_isr blocking IPC function calls get_cycle_count_other_cpu",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 88,
+      "name": "Test ipc_isr two tasks use IPC function calls",
+      "tags": "[ipc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+      "line": 59,
+      "name": "Test FreeRTOS backported timer functions",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+      "line": 96,
+      "name": "Test FreeRTOS backported Queue and Semphr functions",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+      "line": 179,
+      "name": "Test FreeRTOS static task allocation",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+      "line": 202,
+      "name": "Test FreeRTOS backported eventgroup functions",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_debug_functions.c",
+      "line": 62,
+      "name": "Test FreeRTOS Queue Registry",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if (CONFIG_FREERTOS_QUEUE_REGISTRY_SIZE > 0)"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/queue/test_queuesets.c",
+      "line": 61,
+      "name": "Test Queue sets",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/queue/test_queuesets.c",
+      "line": 140,
+      "name": "Test queue sets multi-core",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_app_task_tag.c",
+      "line": 22,
+      "name": "Test application task tag",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_FREERTOS_USE_APPLICATION_TASK_TAG"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_eTaskGetState.c",
+      "line": 51,
+      "name": "Test eTaskGetState",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_hooks.c",
+      "line": 34,
+      "name": "FreeRTOS idle hook",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_USE_IDLE_HOOK"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_hooks.c",
+      "line": 55,
+      "name": "FreeRTOS tick hook",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_USE_TICK_HOOK"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_hooks.c",
+      "line": 82,
+      "name": "static task cleanup hook is called based on config",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_FREERTOS_TASK_PRE_DELETION_HOOK"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_psram.c",
+      "line": 65,
+      "name": "Out of memory failure",
+      "tags": "[freertos][psram]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_SPIRAM"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_psram.c",
+      "line": 81,
+      "name": "Task with stack memory in PSRAM",
+      "tags": "[freertos][psram]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_SPIRAM"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_psram.c",
+      "line": 118,
+      "name": "Task on specific core works",
+      "tags": "[freertos][psram]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_SPIRAM",
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_scheduling_round_robin.c",
+      "line": 103,
+      "name": "Test FreeRTOS Scheduling Round Robin",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !defined(CONFIG_FREERTOS_UNICORE) && (defined(CONFIG_FREERTOS_CORETIMER_0) || defined(CONFIG_FREERTOS_CORETIMER_1))"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_delete.c",
+      "line": 55,
+      "name": "FreeRTOS Delete Tasks",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_delete.c",
+      "line": 117,
+      "name": "FreeRTOS Delete Blocked Tasks",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+      "line": 156,
+      "name": "Test Task_Notify",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_GPTIMER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+      "line": 206,
+      "name": "Notify too high index fails",
+      "tags": "[ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+      "line": 215,
+      "name": "Notify Wait too high index fails",
+      "tags": "[ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+      "line": 234,
+      "name": "Notify to different indexes works",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_FREERTOS_TASK_NOTIFICATION_ARRAY_ENTRIES > 1"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_utilities.c",
+      "line": 26,
+      "name": "FreeRTOS xTaskGetHandle()",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_utilities.c",
+      "line": 79,
+      "name": "FreeRTOS xTaskAbortDelay()",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_trace_utilities.c",
+      "line": 64,
+      "name": "Test freertos trace facility functions",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_FREERTOS_USE_TRACE_FACILITY"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_trace_utilities.c",
+      "line": 102,
+      "name": "Test freertos uxTaskGetSystemState",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_FREERTOS_USE_TRACE_FACILITY"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_preemption.c",
+      "line": 58,
+      "name": "Yield from lower priority task, same CPU",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_preemption.c",
+      "line": 89,
+      "name": "Yield from lower priority task, other CPU",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if (CONFIG_FREERTOS_NUMBER_OF_CORES == 2) && CONFIG_FREERTOS_IN_IRAM"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_priority_scheduling.c",
+      "line": 57,
+      "name": "Tasks: Test priority scheduling",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if ( CONFIG_FREERTOS_NUMBER_OF_CORES == 1 )"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_priority_scheduling_smp.c",
+      "line": 62,
+      "name": "Tasks: Test priority scheduling (SMP)",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if ( defined( CONFIG_FREERTOS_SMP ) && ( CONFIG_FREERTOS_NUMBER_OF_CORES > 1 ) && ( configRUN_MULTIPLE_PRIORITIES == 1 ) ) || ( !defined( CONFIG_FREERTOS_SMP ) && ( CONFIG_FREERTOS_NUMBER_OF_CORES > 1 ) )"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_delay.c",
+      "line": 80,
+      "name": "Tasks: Test vTaskDelay",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_GPTIMER_SUPPORTED",
+        "#if ( INCLUDE_vTaskDelay == 1 )"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_delay.c",
+      "line": 167,
+      "name": "Tasks: Test vTaskDelayUntil",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_GPTIMER_SUPPORTED",
+        "#if ( INCLUDE_xTaskDelayUntil == 1 )"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_priorities.c",
+      "line": 28,
+      "name": "Get/Set Priorities",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 72,
+      "name": "Suspend/resume task on same core",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 88,
+      "name": "Suspend/resume task on other core",
+      "tags": "[freertos][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 104,
+      "name": "Suspend the current running task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 197,
+      "name": "Resume task from ISR (same core)",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_GPTIMER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 203,
+      "name": "Resume task from ISR (other core)",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_GPTIMER_SUPPORTED",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 106,
+      "name": "Test vTaskSuspendAll and xTaskResumeAll basic",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 211,
+      "name": "Test vTaskSuspendAll() and xTaskResumeAll() multicore",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 385,
+      "name": "Test vTaskSuspendAll allows scheduling on other cores",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#if SOC_GPTIMER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 505,
+      "name": "Test vTaskSuspendAll doesn't block unpinned tasks from being scheduled on other cores",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 655,
+      "name": "Test xTaskResumeAll resumes pended tasks",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if SOC_GPTIMER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 734,
+      "name": "Test xTaskSuspendAll on all cores pends all tasks and xTaskResumeAll on all cores resumes all tasks",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#if SOC_GPTIMER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 882,
+      "name": "Test vTaskSuspendAll pinned task scheduling",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 97,
+      "name": "Task yield must run the next ready task of the same priority",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 189,
+      "name": "Task yield must not run a blocked task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 301,
+      "name": "Task yield must not happen when scheduler is suspended",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 360,
+      "name": "Task yield must happen when a task creates a higher priority task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 417,
+      "name": "Task yield must happed when a task raises the priority of another priority task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 504,
+      "name": "Task yield must happen when issued from another core",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if (CONFIG_FREERTOS_NUMBER_OF_CORES > 1) && !(CONFIG_FREERTOS_UNICORE)"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 623,
+      "name": "Task yield on other core must not happen when scheduler is suspended",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if (CONFIG_FREERTOS_NUMBER_OF_CORES > 1) && !(CONFIG_FREERTOS_UNICORE)",
+        "#if !CONFIG_FREERTOS_SMP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 56,
+      "name": "IDF additions: Task creation with memory caps and deletion from another task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 75,
+      "name": "IDF additions: Task creation with memory caps and self deletion",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 94,
+      "name": "IDF additions: Task creation with SPIRAM memory caps and self deletion stress test",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 136,
+      "name": "IDF additions: Task creation with memory caps and deletion from another core",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if ( CONFIG_FREERTOS_NUMBER_OF_CORES > 1 )"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 157,
+      "name": "IDF additions: Queue creation with memory caps",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 174,
+      "name": "IDF additions: Semaphore creation with memory caps",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 216,
+      "name": "IDF additions: Stream & message buffer creation with memory caps",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 247,
+      "name": "IDF additions: Event group creation with memory caps",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 348,
+      "name": "IDF additions: IDF tick hooks during scheduler suspension",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_newlib_reent.c",
+      "line": 46,
+      "name": "Test for per-task non-reentrant tasks",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/misc/test_tickless_idle.c",
+      "line": 67,
+      "name": "Test semaphore timeout during tickless idle",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_FREERTOS_USE_TICKLESS_IDLE && CONFIG_PM_ENABLE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/performance/test_freertos_api_performance.c",
+      "line": 67,
+      "name": "freertos api performance test",
+      "tags": "[freertos][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/performance/test_freertos_scheduling_time.c",
+      "line": 73,
+      "name": "scheduling time test",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/performance/test_isr_latency.c",
+      "line": 89,
+      "name": "isr latency test vport-yield-from-isr with no parameter",
+      "tags": "[freertos] [ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifndef __riscv"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/performance/test_isr_latency.c",
+      "line": 109,
+      "name": "isr latency test vport-yield-from-isr with parameter",
+      "tags": "[freertos][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifndef __riscv"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_context_save_clobber.c",
+      "line": 33,
+      "name": "context save doesn't corrupt return address register",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if defined(__XTENSA__) && CONFIG_FREERTOS_CORETIMER_0",
+        "#if defined(XCHAL_HAVE_WINDOWED)"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_dsp_in_task.c",
+      "line": 52,
+      "name": "DSP: Usage in task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_DSP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_fpu_in_isr.c",
+      "line": 60,
+      "name": "FPU: Usage in level 1 ISR",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_FPU && CONFIG_FREERTOS_FPU_IN_ISR"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_fpu_in_isr.c",
+      "line": 156,
+      "name": "FPU: Level 1 ISR does not affect unpinned task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_FPU && CONFIG_FREERTOS_FPU_IN_ISR"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_fpu_in_task.c",
+      "line": 65,
+      "name": "FPU: Usage in task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_FPU"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_fpu_in_task.c",
+      "line": 180,
+      "name": "FPU: Usage in unpinned task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_FPU",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_fpu_in_task.c",
+      "line": 234,
+      "name": "FPU: Unsolicited context switch between tasks using FPU",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_FPU",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_fpu_watermark.c",
+      "line": 44,
+      "name": "FPU: Context save does not affect stack watermark",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_RISCV && SOC_CPU_COPROC_NUM > 0"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_freertos_isinisrcontext.c",
+      "line": 50,
+      "name": "xPortInIsrContext test",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_FREERTOS_CORETIMER_0"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_freertos_isinisrcontext.c",
+      "line": 70,
+      "name": "port must assert if in ISR context",
+      "tags": "[ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_hwlp.c",
+      "line": 24,
+      "name": "HWLP: Context save does not affect stack watermark",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_HWLOOP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_hwlp.c",
+      "line": 75,
+      "name": "HWLP: Unsolicited context switch between tasks using HWLP",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_HWLOOP",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 88,
+      "name": "PIE: Usage in task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_PIE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 196,
+      "name": "PIE: Usage in unpinned task",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_PIE",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 239,
+      "name": "PIE: Unsolicited context switch between tasks using the PIE",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_PIE",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 292,
+      "name": "PIE: Usage in a task that owns the FPU on core 0",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_PIE",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1",
+        "#if CONFIG_IDF_TARGET_ESP32S31"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 339,
+      "name": "PIE: Core 0 parses PIE instructions properly",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_PIE",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1",
+        "#if CONFIG_IDF_TARGET_ESP32S31"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_pie_watermark.c",
+      "line": 47,
+      "name": "PIE: Context save does not affect stack watermark",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_CPU_HAS_PIE"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 42,
+      "name": "portMUX spinlocks (no contention)",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 64,
+      "name": "portMUX recursive locks (no contention)",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 109,
+      "name": "portMUX cross-core locking",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES == 2"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 166,
+      "name": "portMUX high contention",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES == 2"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 172,
+      "name": "portMUX high contention, PSRAM",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES == 2",
+        "#if CONFIG_SPIRAM_USE_MALLOC || CONFIG_SPIRAM_USE_CAPS_ALLOC"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_thread_local.c",
+      "line": 106,
+      "name": "TLS test",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_tlsp_del_cb.c",
+      "line": 61,
+      "name": "Test TLSP deletion callbacks",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_xtensa_lcount_isr.c",
+      "line": 99,
+      "name": "Xtensa: ISR does not inherit active ZOL state",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA",
+        "#if XCHAL_HAVE_LOOPS"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_xtensa_loadstore_handler.c",
+      "line": 42,
+      "name": "LoadStore Exception handler",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA && CONFIG_ESP32_IRAM_AS_8BIT_ACCESSIBLE_MEMORY"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_xtensa_loadstore_handler.c",
+      "line": 205,
+      "name": "LoadStore: 8/16-bit field access in IRAM from ISRs when pending interrupts are present",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA && CONFIG_ESP32_IRAM_AS_8BIT_ACCESSIBLE_MEMORY"
+      ]
+    },
+    {
+      "component": "freertos",
+      "subapp": "components/freertos/test_apps/freertos",
+      "file": "components/freertos/test_apps/freertos/port/test_xtensa_loadstore_handler.c",
+      "line": 222,
+      "name": "LoadStore: zero-overhead loop continues after IRAM 8-bit store",
+      "tags": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA && CONFIG_ESP32_IRAM_AS_8BIT_ACCESSIBLE_MEMORY"
+      ]
+    }
+  ],
+  "other_unity_macros": [
+    {
+      "component": "freertos",
+      "file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_mutex.c",
+      "line": 71,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "mutex released not by owner causes an assert",
+      "arg1": "[freertos]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02A"
+    }
+  ]
+}

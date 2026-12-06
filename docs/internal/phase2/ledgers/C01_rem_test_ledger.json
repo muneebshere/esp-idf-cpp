@@ -1,0 +1,2554 @@
+{
+  "schema_version": "1.0",
+  "chunk": "C01_rem",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "console",
+    "efuse",
+    "esp_app_format",
+    "esp_bootloader_format",
+    "esp_stdio",
+    "esp_system",
+    "esp_usb_cdc_rom_console"
+  ],
+  "source_files": [
+    "components/console/test_apps/console/main/test_app_main.c",
+    "components/console/test_apps/console/main/test_console.c",
+    "components/console/test_apps/usb_serial_jtag_repl_no_input/main/app_main.c",
+    "components/efuse/test_apps/main/one_key_block/esp_efuse_test_table.c",
+    "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+    "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+    "components/efuse/test_apps/main/test_app_main.c",
+    "components/efuse/test_apps/main/test_efuse.c",
+    "components/efuse/test_apps/main/three_key_blocks/esp_efuse_test_table.c",
+    "components/efuse/test_apps/main/three_key_blocks/test_efuse.c",
+    "components/efuse/test_apps/main/three_key_blocks/test_efuse_coding_scheme.c",
+    "components/efuse/test_apps/main/with_key_purposes/esp_efuse_test_table.c",
+    "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+    "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+    "components/esp_app_format/test_apps/main/test_app_desc.c",
+    "components/esp_bootloader_format/test_apps/main/test_bootloader_desc.c",
+    "components/esp_stdio/test_apps/stdio/main/test_app_main.c",
+    "components/esp_system/test_apps/cache_panic/main/test_app_main.c",
+    "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_app_main.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_delay.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_panic.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_shared_stack_printf.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_stack_check.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_system_time.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_systick_etm.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+    "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+    "components/esp_system/test_apps/sys_init_fn/main/test_init_fn_defs.c",
+    "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+    "components/esp_usb_cdc_rom_console/test_apps/usb_cdc_vfs/main/test_app_main.c"
+  ],
+  "pytest_files": [
+    "components/console/test_apps/console/pytest_console.py",
+    "components/efuse/test_apps/pytest_efuse.py",
+    "components/esp_app_format/test_apps/pytest_esp_app_format.py",
+    "components/esp_bootloader_format/test_apps/pytest_esp_bootloader_format.py",
+    "components/esp_stdio/test_apps/stdio/pytest_esp_stdio_tests.py",
+    "components/esp_system/test_apps/cache_panic/pytest_cache_panic_test.py",
+    "components/esp_system/test_apps/esp_system_unity_tests/pytest_esp_system_unity_tests.py",
+    "components/esp_system/test_apps/linux_apis/pytest_esp_system_linux.py",
+    "components/esp_system/test_apps/sys_init_fn/pytest_sys_init_fn.py",
+    "components/esp_usb_cdc_rom_console/test_apps/usb_cdc_vfs/pytest_usb_cdc_vfs.py"
+  ],
+  "excluded_already_in_phase1": {
+    "reference_ledger": "docs/phase1/C01_core_test_ledger.json",
+    "components_covered": [
+      "esp_common",
+      "log"
+    ],
+    "excluded_literal_test_cases": 9,
+    "excluded_other_unity_macros": 1,
+    "excluded_non_unity_tests": 2,
+    "excluded_by_component": {
+      "esp_common": {
+        "literal_test_cases": 3,
+        "multi_stage_macros": 1,
+        "non_unity_tests": 2
+      },
+      "log": {
+        "literal_test_cases": 6,
+        "multi_stage_macros": 0
+      }
+    }
+  },
+  "test_case_counts": {
+    "s0_compatible": 103,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 103,
+    "s2_s4_deferred": 2,
+    "total_test_cases_in_scope": 105,
+    "other_unity_macros_in_scope": 30,
+    "other_unity_macros_by_kind": {
+      "TEST": 2,
+      "TEST_CASE_MULTIPLE_STAGES": 28
+    },
+    "other_unity_macros_manifest_total": 31,
+    "static_assert_candidates": 16,
+    "non_unity_tests_in_scope": 3
+  },
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 79,
+      "name": "esp console register with normal and context aware functions set fails",
+      "tags": "[console]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ESP_CONSOLE_CONFIG_DEFAULT",
+        "esp_console_init",
+        "esp_console_cmd_t",
+        "esp_console_cmd_register",
+        "esp_console_deinit"
+      ],
+      "assertions_summary": "Initializes console, registers cmd with both .func and .func_w_context non-NULL, asserts ESP_ERR_INVALID_ARG, deinitializes (leak threshold 150B).",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Mutually exclusive handler fields (.func and .func_w_context both set) can be rejected at compile time via std::variant or distinct Command overloads."
+    },
+    {
+      "id": "TC-02",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 94,
+      "name": "esp console register with normal and context aware function set to NULL fails",
+      "tags": "[console]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ESP_CONSOLE_CONFIG_DEFAULT",
+        "esp_console_init",
+        "esp_console_cmd_t",
+        "esp_console_cmd_register",
+        "esp_console_deinit"
+      ],
+      "assertions_summary": "Asserts esp_console_cmd_register returns ESP_ERR_INVALID_ARG then deinitializes (note: upstream C body copy-pastes both .func and .func_w_context non-NULL despite test name saying NULL).",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Both intended (missing/null handler) and actual body (both handlers set) invalid handler states can be eliminated at compile time by non-null CommandHandler/variant types."
+    },
+    {
+      "id": "TC-03",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 109,
+      "name": "esp console init function NULL param fails",
+      "tags": "[console]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ESP_CONSOLE_REPL_CONFIG_DEFAULT",
+        "esp_console_new_repl_stdio"
+      ],
+      "assertions_summary": "Asserts esp_console_new_repl_stdio(NULL, &s_repl) == ESP_ERR_INVALID_ARG and esp_console_new_repl_stdio(&repl_config, NULL) == ESP_ERR_INVALID_ARG.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing NULL config pointer or NULL output handle pointer is eliminated at compile time by const ReplConfig& parameter and Result<Repl> return."
+    },
+    {
+      "id": "TC-04",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 116,
+      "name": "esp console init/deinit test",
+      "tags": "[console]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ESP_CONSOLE_CONFIG_DEFAULT",
+        "esp_console_init",
+        "esp_console_cmd_register",
+        "esp_console_deinit"
+      ],
+      "assertions_summary": "Initializes console, registers stateless command twice (idempotent re-register returns ESP_OK), deinitializes with ESP_OK and leak check <=150B.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-05",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 132,
+      "name": "esp console init/deinit with context test",
+      "tags": "[console]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ESP_CONSOLE_CONFIG_DEFAULT",
+        "esp_console_init",
+        "esp_console_cmd_register",
+        "esp_console_deinit"
+      ],
+      "assertions_summary": "Initializes console, registers context-aware command (.func_w_context + .context=&dummy) twice (ESP_OK), deinitializes with ESP_OK.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-06",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 174,
+      "name": "esp console repl test",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ESP_CONSOLE_REPL_CONFIG_DEFAULT",
+        "esp_console_new_repl_stdio",
+        "esp_console_cmd_register",
+        "esp_console_start_repl",
+        "esp_console_stop_repl"
+      ],
+      "assertions_summary": "Sets leak threshold 248B, starts stdio REPL with 'quit' cmd, waits for pytest 'quit' input setting mutex-guarded flag, stops REPL cleanly and prints ByeBye.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-07",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 210,
+      "name": "esp console repl deinit",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ESP_CONSOLE_REPL_CONFIG_DEFAULT",
+        "esp_console_new_repl_stdio",
+        "esp_console_start_repl",
+        "esp_console_stop_repl"
+      ],
+      "assertions_summary": "Sets leak threshold 248B, starts stdio REPL, delays 500ms so REPL blocks in linenoise/select, calls esp_console_stop_repl and asserts ESP_OK after 500ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-08",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 265,
+      "name": "esp console help command - sorted registration",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_TARGET_LINUX selects esp_console_new_repl_uart vs esp_console_new_repl_stdio"
+      ],
+      "c_api_symbols": [
+        "esp_console_new_repl_uart",
+        "esp_console_new_repl_stdio",
+        "esp_console_cmd_register",
+        "esp_console_register_help_command",
+        "esp_console_start_repl"
+      ],
+      "assertions_summary": "Inits REPL, registers aaa, help, quit, zzz in sorted order, starts REPL; pytest runs 'help' and 'help quit' verifying alphabetical command output.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-09",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 282,
+      "name": "esp console help command - reverse registration",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_TARGET_LINUX selects esp_console_new_repl_uart vs esp_console_new_repl_stdio"
+      ],
+      "c_api_symbols": [
+        "esp_console_new_repl_uart",
+        "esp_console_new_repl_stdio",
+        "esp_console_cmd_register",
+        "esp_console_register_help_command",
+        "esp_console_start_repl"
+      ],
+      "assertions_summary": "Inits REPL, registers zzz, quit, help, aaa in reverse order, starts REPL; pytest verifies help output matches registration vs sorted config.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-10",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 295,
+      "name": "esp console init/deinit test, minimal config",
+      "tags": "[console]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_console_init",
+        "esp_console_cmd_register",
+        "esp_console_deinit"
+      ],
+      "assertions_summary": "Initializes console with minimal config (.max_cmdline_length=100 only), registers command twice (ESP_OK), deinitializes (ESP_OK).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-11",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 316,
+      "name": "esp console test with context",
+      "tags": "[console]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_console_init",
+        "esp_console_cmd_register",
+        "esp_console_run",
+        "esp_console_deinit"
+      ],
+      "assertions_summary": "Registers hello-c1 and hello-c2 with separate context pointers, invokes esp_console_run for both, asserts ret==0 and context.out==context.in.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-12",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 367,
+      "name": "esp console help command - set verbose level = 0",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_console_new_repl_stdio",
+        "esp_console_register_help_command",
+        "esp_console_set_help_verbose_level",
+        "esp_console_start_repl"
+      ],
+      "assertions_summary": "Asserts esp_console_set_help_verbose_level(ESP_CONSOLE_HELP_VERBOSE_LEVEL_MAX_NUM)==ESP_ERR_INVALID_ARG, sets LEVEL_0 (ESP_OK), starts REPL for pytest check.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing out-of-range sentinel ESP_CONSOLE_HELP_VERBOSE_LEVEL_MAX_NUM is rejected at compile time by a scoped enum class HelpVerboseLevel."
+    },
+    {
+      "id": "TC-13",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 378,
+      "name": "esp console help command - set verbose level = 1",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_console_new_repl_stdio",
+        "esp_console_register_help_command",
+        "esp_console_set_help_verbose_level",
+        "esp_console_start_repl"
+      ],
+      "assertions_summary": "Asserts esp_console_set_help_verbose_level(ESP_CONSOLE_HELP_VERBOSE_LEVEL_MAX_NUM)==ESP_ERR_INVALID_ARG, sets LEVEL_1 (ESP_OK), starts REPL for pytest check.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing out-of-range sentinel ESP_CONSOLE_HELP_VERBOSE_LEVEL_MAX_NUM is rejected at compile time by a scoped enum class HelpVerboseLevel."
+    },
+    {
+      "id": "TC-14",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 389,
+      "name": "esp console help command - --verbose sub command",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_console_new_repl_stdio",
+        "esp_console_register_help_command",
+        "esp_console_start_repl"
+      ],
+      "assertions_summary": "Inits stdio REPL and registers help command; pytest runs 'help --verbose=0' and 'help --verbose=1' verifying verbose summary suppression/display.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-15",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 398,
+      "name": "esp console deregister commands",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_console_new_repl_stdio",
+        "esp_console_cmd_register",
+        "esp_console_register_help_command",
+        "esp_console_cmd_deregister",
+        "esp_console_start_repl"
+      ],
+      "assertions_summary": "Registers aaa, quit, help, zzz; asserts deregister('abcdefg')==ESP_ERR_INVALID_ARG, deregisters aaa (ESP_OK), starts REPL for pytest help check.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-16",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 415,
+      "name": "esp console re-register commands",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_console_new_repl_stdio",
+        "esp_console_cmd_register",
+        "esp_console_register_help_command",
+        "esp_console_cmd_deregister",
+        "esp_console_start_repl"
+      ],
+      "assertions_summary": "Registers aaa, quit, zzz, help; deregisters zzz and aaa (ESP_OK); re-registers zzz and aaa (ESP_OK); starts REPL for pytest help check.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-17",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 438,
+      "name": "esp console repl custom_uart test",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_TARGET_LINUX"
+      ],
+      "c_api_symbols": [
+        "ESP_CONSOLE_DEV_UART_CONFIG_DEFAULT",
+        "esp_console_new_repl_uart",
+        "esp_console_cmd_register",
+        "esp_console_start_repl",
+        "esp_console_stop_repl"
+      ],
+      "assertions_summary": "Sets leak threshold 248B, creates UART1 REPL via esp_console_new_repl_uart, starts REPL 300ms, stops REPL (ESP_OK), prints ByeBye without disrupting stdout.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-18",
+      "component": "console",
+      "source_file": "components/console/test_apps/console/main/test_console.c",
+      "line": 466,
+      "name": "esp console repl config respects max_cmdline_args and max_cmdline_length",
+      "tags": "[console][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_console_new_repl_stdio",
+        "esp_console_cmd_register",
+        "esp_console_run",
+        "esp_console_start_repl",
+        "esp_console_stop_repl"
+      ],
+      "assertions_summary": "With max_cmdline_args=4 and max_cmdline_length=20, runs 'capture arg1 arg2 arg3' (asserts argc==3) and 'capture longarg12345' (asserts argc==2, last_arg=='longarg1234'), then starts/stops REPL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-19",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 29,
+      "name": "Test a write protection",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_set_write_protect",
+        "esp_efuse_set_read_protect",
+        "esp_efuse_read_field_cnt",
+        "ESP_EFUSE_WR_DIS",
+        "EFUSE_BLK_KEY0"
+      ],
+      "assertions_summary": "Asserts write/read protect on EFUSE_BLK0 returns ESP_ERR_NOT_SUPPORTED; sets write protect on KEY0 incrementing ESP_EFUSE_WR_DIS from 0 to 1; repeat call returns ESP_ERR_EFUSE_CNT_IS_FULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-20",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 52,
+      "name": "Test a read protection",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_field_bit",
+        "esp_efuse_read_field_cnt",
+        "esp_efuse_set_read_protect",
+        "ESP_EFUSE_XTS_KEY_LENGTH_256",
+        "ESP_EFUSE_RD_DIS"
+      ],
+      "assertions_summary": "Sets XTS_KEY_LENGTH_256, checks ESP_EFUSE_RD_DIS==0, sets read protect on EFUSE_BLK_KEY0, asserts RD_DIS count becomes 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-21",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 73,
+      "name": "Test a key read protection 1",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_read_field_cnt",
+        "esp_efuse_get_key_dis_read",
+        "esp_efuse_set_key_dis_read",
+        "ESP_EFUSE_RD_DIS"
+      ],
+      "assertions_summary": "Checks RD_DIS==0 and get_key_dis_read(KEY0)==false, calls set_key_dis_read(KEY0) (ESP_OK), asserts get_key_dis_read==true and RD_DIS==1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-22",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 96,
+      "name": "Test a key read protection 2",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_field_bit",
+        "esp_efuse_read_field_cnt",
+        "esp_efuse_get_key_dis_read",
+        "esp_efuse_set_key_dis_read"
+      ],
+      "assertions_summary": "Sets XTS_KEY_LENGTH_256, verifies get_key_dis_read(KEY0) false->true via set_key_dis_read and RD_DIS count increases from 0 to 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-23",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 123,
+      "name": "Test a real write (FPGA)2",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_FPGA_TEST",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_read_field_blob",
+        "esp_efuse_write_field_blob",
+        "esp_efuse_set_read_protect",
+        "ESP_EFUSE_KEY0"
+      ],
+      "assertions_summary": "Asserts KEY0 initial zeros, writes 256-bit key and verifies readback, enables KEY0 read protection and checks readback is 0 on FPGA (or key in virtual mode).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-24",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 23,
+      "name": "Test keys and purposes, rd, wr, wr_key_purposes are in the initial state",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_read_field_blob",
+        "esp_efuse_get_key_dis_read",
+        "esp_efuse_get_key_dis_write",
+        "esp_efuse_get_key_purpose",
+        "esp_efuse_find_purpose"
+      ],
+      "assertions_summary": "Checks initial virtual state for EFUSE_BLK_KEY0: 32 zero bytes, dis_read/dis_write false, purpose XTS_AES_128_KEY_DERIVED_FROM_128_EFUSE_BITS, find_purpose(USER) returns true & BLK_KEY0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-25",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 110,
+      "name": "Test esp_efuse_write_key for virt mode",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "#ifndef CONFIG_EFUSE_FPGA_TEST",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_key",
+        "esp_efuse_write_field_bit",
+        "esp_efuse_block_is_empty",
+        "esp_efuse_key_block_unused",
+        "esp_efuse_read_block"
+      ],
+      "assertions_summary": "Asserts ESP_ERR_INVALID_ARG for len=33, key=NULL, BLK3, BLK0; writes every purpose to BLK_KEY0 checking double-write ESP_ERR_INVALID_STATE, dis_write/dis_read, and readback.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL key pointer, non-key blocks (EFUSE_BLK0/EFUSE_BLK3), and oversized length (>32B) can be rejected at compile time via KeyBlockId type and bounded std::span."
+    },
+    {
+      "id": "TC-26",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 140,
+      "name": "Test 1 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_key_block_unused",
+        "esp_efuse_block_is_empty",
+        "esp_efuse_find_purpose",
+        "esp_efuse_write_key"
+      ],
+      "assertions_summary": "Writes 16B key with XTS_AES_128_KEY_DERIVED_FROM_128_EFUSE_BITS to KEY0, verifies ESP_ERR_INVALID_STATE on rewrite, write/read protection bits, and empty/unused status.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-27",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 163,
+      "name": "Test 2 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_key_block_unused",
+        "esp_efuse_block_is_empty",
+        "esp_efuse_find_purpose",
+        "esp_efuse_write_key"
+      ],
+      "assertions_summary": "Writes 16B key with ESP_EFUSE_KEY_PURPOSE_SECURE_BOOT_V2 to KEY0 (upper 16 bytes), checks rewrite ESP_ERR_INVALID_STATE, dis_write=true, and non-empty block state.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-28",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 182,
+      "name": "Test 3 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_field_bit",
+        "esp_efuse_find_purpose",
+        "esp_efuse_write_key"
+      ],
+      "assertions_summary": "Burns XTS_KEY_LENGTH_256 bit, verifies find_purpose(XTS_AES_128_KEY), writes 32B key to KEY0, checks dis_write/dis_read and rewrite ESP_ERR_INVALID_STATE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-29",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 207,
+      "name": "Test esp_efuse_write_keys",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_keys",
+        "esp_efuse_find_purpose",
+        "esp_efuse_key_block_unused",
+        "esp_efuse_block_is_empty"
+      ],
+      "assertions_summary": "Writes 2 keys (128-bit XTS + SecureBootV2) sharing KEY0 via esp_efuse_write_keys (ESP_OK), checks both halves and protections, asserts subsequent write returns ESP_ERR_INVALID_STATE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-30",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 252,
+      "name": "Test esp_efuse_write_keys for returned errors",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_keys",
+        "esp_efuse_key_block_unused",
+        "esp_efuse_block_is_empty"
+      ],
+      "assertions_summary": "Asserts ESP_ERR_INVALID_ARG for purposes=NULL, keys=NULL, ESP_EFUSE_KEY_PURPOSE_MAX, and count=3; verifies block remains unused/empty before writing 1 valid key (ESP_OK).",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL array pointers and invalid enum sentinel ESP_EFUSE_KEY_PURPOSE_MAX are rejected at compile time by std::span and scoped KeyPurpose enum."
+    },
+    {
+      "id": "TC-31",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 72,
+      "name": "efuse test read_field_blob",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_IDF_TARGET_ESP32 guards MAC_FACTORY_CRC check"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_read_field_blob",
+        "esp_efuse_get_field_size",
+        "esp_rom_efuse_mac_address_crc8"
+      ],
+      "assertions_summary": "Reads MAC_FACTORY (48b) and CRC8 (ESP32), asserts ESP_ERR_INVALID_ARG for dst=NULL or dst_size_bits=0, verifies 4-bit partial read and 7-byte read zero-padding.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL destination buffer and zero-length output span can be rejected at compile time by non-null std::span<uint8_t>."
+    },
+    {
+      "id": "TC-32",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 100,
+      "name": "efuse test read_field_cnt",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_efuse_read_field_cnt",
+        "esp_efuse_read_field_blob"
+      ],
+      "assertions_summary": "Asserts esp_efuse_read_field_cnt(ESP_EFUSE_MAC_FACTORY, NULL)==ESP_ERR_INVALID_ARG, then checks bit count equals __builtin_popcount sum of MAC_FACTORY bytes.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL out-pointer (esp_efuse_read_field_cnt(..., NULL)) is eliminated at compile time by returning Result<size_t>."
+    },
+    {
+      "id": "TC-33",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 176,
+      "name": "efuse test write_field_blob",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_coding_scheme",
+        "esp_efuse_write_field_blob",
+        "esp_efuse_read_field_blob"
+      ],
+      "assertions_summary": "Asserts ESP_ERR_INVALID_ARG for size=0 or src=NULL; tests partial writes, ESP_ERR_EFUSE_REPEATED_PROG, coding-scheme ESP_ERR_CODING, clamped bit size, and 1-bit field writes.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL source buffer pointer and zero-size buffer can be rejected at compile time by non-null std::span<const uint8_t>."
+    },
+    {
+      "id": "TC-34",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 280,
+      "name": "efuse test write_field_cnt",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_coding_scheme",
+        "esp_efuse_write_field_cnt",
+        "esp_efuse_read_field_cnt",
+        "esp_efuse_get_field_size"
+      ],
+      "assertions_summary": "Asserts ESP_ERR_INVALID_ARG for cnt=0 or field=NULL; writes incremental bit counts up to full 182-bit field, checks ESP_ERR_EFUSE_CNT_IS_FULL, 1-bit field, and 16-bit mask 0x07FF.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL field descriptor pointer (esp_efuse_write_field_cnt(NULL, 5)) is eliminated at compile time by non-null FieldRef/span."
+    },
+    {
+      "id": "TC-35",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 285,
+      "name": "efuse test single bit functions",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_read_field_blob",
+        "esp_efuse_read_field_bit",
+        "esp_efuse_write_field_bit"
+      ],
+      "assertions_summary": "Verifies single-bit field starts 0, becomes 1 via esp_efuse_write_field_bit, matches read_field_blob/read_field_bit, and re-writing returns ESP_OK idempotently.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-36",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 521,
+      "name": "efuse esp_efuse_table_test",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_coding_scheme",
+        "esp_efuse_get_field_size",
+        "esp_efuse_write_field_blob",
+        "esp_efuse_read_field_blob",
+        "esp_efuse_write_field_cnt",
+        "esp_efuse_read_field_cnt"
+      ],
+      "assertions_summary": "When EFUSE_BLK2 uses EFUSE_CODING_SCHEME_NONE, runs 2 randomized cycles of full/partial blob and bit-count read/write verification across ESP_EFUSE_TEST1..TEST6 fields.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-37",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 534,
+      "name": "Test esp_efuse_read_block esp_efuse_write_block functions",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_coding_scheme",
+        "esp_efuse_write_block",
+        "esp_efuse_read_block"
+      ],
+      "assertions_summary": "Writes and reads back full useful register span and half-offset span in EFUSE_BLK2 via esp_efuse_write_block/read_block according to active coding scheme.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-38",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 590,
+      "name": "Test Bits are not empty. Write operation is forbidden",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_coding_scheme",
+        "esp_efuse_read_block",
+        "esp_efuse_write_block"
+      ],
+      "assertions_summary": "Under non-NONE coding scheme, locates a non-empty key block with an empty bit and asserts writing 1 bit into it returns ESP_ERR_CODING.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-39",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 704,
+      "name": "Batch mode is thread-safe",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_batch_write_begin",
+        "esp_efuse_batch_write_cancel",
+        "esp_efuse_read_field_blob",
+        "esp_efuse_write_field_cnt"
+      ],
+      "assertions_summary": "Core 0 holds batch_write_begin for 2100ms then cancels; verifies concurrent Core 1 read completes within delay_ms while concurrent Core 1 write blocks > delay_ms until batch ends.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-40",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 764,
+      "name": "Check a case when ESP_ERR_DAMAGED_READING occurs and read and burn are not blocked",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "#if !CONFIG_IDF_TARGET_LINUX"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_field_cnt",
+        "esp_efuse_read_field_blob"
+      ],
+      "assertions_summary": "Runs concurrent burn and read tasks on Core 0 for ~300ms while cycling reader priority 2..3; asserts both finish cleanly with ESP_OK and no deadlock on damaged reading.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-41",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 807,
+      "name": "Check a case when ESP_ERR_DAMAGED_READING occurs during reading efuses",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_read_field_blob",
+        "esp_efuse_utility_reset"
+      ],
+      "assertions_summary": "Core 1 continuously resets virtual/cached efuse registers while Core 0 reads MAC_FACTORY 1000 times, asserting every read returns ESP_OK with identical MAC bytes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-42",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 831,
+      "name": "Test a real write (FPGA)",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_FPGA_TEST"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_read_field_blob",
+        "esp_efuse_write_field_blob",
+        "esp_efuse_get_field_size",
+        "esp_efuse_write_field_cnt",
+        "esp_efuse_read_field_cnt"
+      ],
+      "assertions_summary": "On FPGA, writes MAC_FACTORY if zero and verifies readback, then increments ESP_EFUSE_SECURE_VERSION bit-by-bit asserting read_field_cnt == i+1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-43",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 867,
+      "name": "Test chip_ver_pkg APIs return the same value",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_efuse_get_pkg_ver",
+        "efuse_ll_get_chip_ver_pkg"
+      ],
+      "assertions_summary": "Updates virtual blocks and asserts esp_efuse_get_pkg_ver() equals efuse_ll_get_chip_ver_pkg().",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-44",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 873,
+      "name": "Test deferred WR_DIS programming",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_efuse_batch_write_begin",
+        "esp_efuse_set_write_protect",
+        "esp_efuse_set_read_protect",
+        "esp_efuse_batch_write_commit",
+        "esp_efuse_get_key_dis_write",
+        "esp_efuse_get_key_dis_read"
+      ],
+      "assertions_summary": "Sets both write and read protection on EFUSE_BLK_KEY0 inside batch_write_begin/commit, then asserts get_key_dis_write and get_key_dis_read are both true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-45",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/three_key_blocks/test_efuse.c",
+      "line": 52,
+      "name": "Test a write/read protection",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && !CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_set_write_protect",
+        "esp_efuse_set_read_protect",
+        "esp_efuse_read_field_cnt"
+      ],
+      "assertions_summary": "Asserts BLK0 write/read protect return ESP_ERR_NOT_SUPPORTED; exercises WR_DIS and RD_DIS on BLK1..BLK3 and verifies repeated calls return ESP_ERR_EFUSE_CNT_IS_FULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-46",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/three_key_blocks/test_efuse_coding_scheme.c",
+      "line": 82,
+      "name": "Test 3/4 Coding Scheme Algorithm",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && !CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_utility_apply_34_encoding"
+      ],
+      "assertions_summary": "Verifies esp_efuse_utility_apply_34_encoding against 14 golden 24B->32B vectors both as full 24B blocks and 6B chunks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-47",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/three_key_blocks/test_efuse_coding_scheme.c",
+      "line": 104,
+      "name": "Test Coding Scheme for efuse manager",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && !CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_coding_scheme",
+        "esp_efuse_utility_apply_new_coding_scheme",
+        "esp_efuse_utility_apply_34_encoding"
+      ],
+      "assertions_summary": "Runs 10 random payloads written to EFUSE_BLK2_WDATA*, invokes apply_new_coding_scheme() (ESP_OK), and asserts WDATA regs match input buf for NONE/3_4/REPEAT schemes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-48",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/three_key_blocks/test_efuse_coding_scheme.c",
+      "line": 180,
+      "name": "Test data does not match the coding scheme",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: !CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD && !CONFIG_SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_coding_scheme",
+        "esp_efuse_utility_write_reg",
+        "esp_efuse_utility_apply_new_coding_scheme"
+      ],
+      "assertions_summary": "Writes beyond useful register count into BLK2 parity/unused register and asserts apply_new_coding_scheme() returns ESP_ERR_CODING (or ESP_OK for NONE).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-49",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+      "line": 52,
+      "name": "Test a write/read protection",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_set_write_protect",
+        "esp_efuse_set_read_protect",
+        "esp_efuse_read_field_cnt"
+      ],
+      "assertions_summary": "Asserts BLK0 write/read protect return ESP_ERR_NOT_SUPPORTED; verifies WR_DIS on BLK1..3 and RD_DIS on BLK4..6 with repeat ESP_ERR_EFUSE_CNT_IS_FULL checks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-50",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+      "line": 86,
+      "name": "Test a real write (FPGA)2",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_FPGA_TEST",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_read_field_blob",
+        "esp_efuse_write_field_blob",
+        "esp_efuse_set_read_protect",
+        "ESP_EFUSE_KEY3"
+      ],
+      "assertions_summary": "Asserts KEY3 initially zeros, writes 256-bit key and verifies readback, enables KEY3 read protect and verifies zeros on FPGA (or key in virtual mode).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-51",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+      "line": 117,
+      "name": "Test writing order is BLK_MAX->BLK0",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_FPGA_TEST || CONFIG_EFUSE_VIRTUAL",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_batch_write_begin",
+        "esp_efuse_write_field_blob",
+        "esp_efuse_set_write_protect",
+        "esp_efuse_batch_write_commit",
+        "esp_efuse_read_field_blob"
+      ],
+      "assertions_summary": "Writes KEY4 and sets BLK_KEY4 write protection in one batch; commits and asserts KEY4 readback matches written key (proving BLK_MAX->BLK0 burn order).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-52",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+      "line": 141,
+      "name": "Test reading inside of batch mode in a nested way",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_FPGA_TEST || CONFIG_EFUSE_VIRTUAL",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_batch_write_begin",
+        "esp_efuse_batch_write_commit",
+        "esp_efuse_batch_write_cancel",
+        "esp_efuse_write_field_blob",
+        "esp_efuse_read_field_blob"
+      ],
+      "assertions_summary": "Verifies 3-level nested batch defers burn until outer commit, 4-level nested read sees burned key, and unmatched commit/cancel return ESP_ERR_INVALID_STATE.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Calling batch_write_commit() or batch_write_cancel() outside an active batch transaction is eliminated at compile time by an RAII BatchTransaction guard."
+    },
+    {
+      "id": "TC-53",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 25,
+      "name": "Test keys and purposes, rd, wr, wr_key_purposes are in the initial state",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_key",
+        "esp_efuse_read_field_blob",
+        "esp_efuse_get_key_dis_read",
+        "esp_efuse_get_key_dis_write",
+        "esp_efuse_get_key_purpose",
+        "esp_efuse_get_keypurpose_dis_write",
+        "esp_efuse_find_purpose",
+        "esp_efuse_find_unused_key_block"
+      ],
+      "assertions_summary": "Checks all key blocks BLK_KEY0..MAX-1 start zeroed with dis_read/dis_write/keypurpose_dis_write false, purpose USER, and find_unused_key_block==BLK_KEY0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-54",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 56,
+      "name": "Test efuse API blocks burning XTS and ECDSA keys into BLOCK9",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "#if SOC_EFUSE_BLOCK9_KEY_PURPOSE_QUIRK",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_key"
+      ],
+      "assertions_summary": "Asserts esp_efuse_write_key(EFUSE_BLK9, ...) returns ESP_ERR_NOT_SUPPORTED for XTS_AES_128, XTS_AES_256_1/2, and ECDSA_KEY on quirked SoCs (ESP32-S3).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-55",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 161,
+      "name": "Test esp_efuse_write_key for virt mode",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "#ifndef CONFIG_EFUSE_FPGA_TEST",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_key",
+        "esp_efuse_count_unused_key_blocks",
+        "esp_efuse_find_purpose",
+        "esp_efuse_get_key_purpose",
+        "esp_efuse_get_keypurpose_dis_write"
+      ],
+      "assertions_summary": "Asserts ESP_ERR_INVALID_ARG for BLK3, len=33, BLK_SYS_DATA_PART2; writes every purpose across all key blocks checking BLK9 quirk, rewrite ESP_ERR_INVALID_STATE, and protections.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing non-key blocks (EFUSE_BLK3, EFUSE_BLK_SYS_DATA_PART2) or oversized key length (>32B) is eliminated at compile time by KeyBlockId type and bounded std::span."
+    },
+    {
+      "id": "TC-56",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 216,
+      "name": "Test 1 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_count_unused_key_blocks",
+        "esp_efuse_write_key",
+        "esp_efuse_find_purpose"
+      ],
+      "assertions_summary": "Sequentially burns USER/ECDSA/XTS/HMAC keys across all BLK_KEY0..MAX-1 blocks, verifying unused count decrements, purpose lookup, and protections.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-57",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 262,
+      "name": "Test 2 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_find_unused_key_block",
+        "esp_efuse_count_unused_key_blocks",
+        "esp_efuse_write_key",
+        "esp_efuse_find_purpose"
+      ],
+      "assertions_summary": "Sequentially burns HMAC/SECURE_BOOT_DIGEST0..2 keys across all key blocks, asserting find_unused_key_block advances sequentially until EFUSE_BLK_KEY_MAX.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-58",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 307,
+      "name": "Test esp_efuse_write_keys",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_keys",
+        "esp_efuse_find_purpose",
+        "esp_efuse_count_unused_key_blocks"
+      ],
+      "assertions_summary": "Burns a 2-key batch then a 3-key batch via esp_efuse_write_keys, verifying sequential KEY0..KEY4 assignment, key data/protections, and unused block counts.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-59",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 389,
+      "name": "Test esp_efuse_write_keys for returned errors",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_keys",
+        "esp_efuse_count_unused_key_blocks"
+      ],
+      "assertions_summary": "Asserts ESP_ERR_INVALID_ARG for purposes=NULL, keys=NULL, oversized count, and ESP_EFUSE_KEY_PURPOSE_MAX with zero blocks consumed; writes 3 keys then asserts unused+1 gives ESP_ERR_NOT_ENOUGH_UNUSED_KEY_BLOCKS.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL pointers (purposes/keys) and invalid enum sentinel ESP_EFUSE_KEY_PURPOSE_MAX are rejected at compile time by std::span and scoped KeyPurpose enum."
+    },
+    {
+      "id": "TC-60",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 422,
+      "name": "Test revocation APIs",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "#if SOC_SUPPORT_SECURE_BOOT_REVOKE_KEY",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_digest_revoke",
+        "esp_efuse_set_digest_revoke",
+        "esp_efuse_get_write_protect_of_digest_revoke",
+        "esp_efuse_set_write_protect_of_digest_revoke"
+      ],
+      "assertions_summary": "Checks digest revoke & write-protect bits 0..2 start false, set to true cleanly, and index 3 returns ESP_ERR_INVALID_ARG on both set APIs.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Out-of-range digest slot index 3 (>=3) is rejected at compile time by a scoped DigestSlot enum or bounded slot type."
+    },
+    {
+      "id": "TC-61",
+      "component": "efuse",
+      "source_file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 462,
+      "name": "Test set_write_protect_of_digest_revoke",
+      "tags": "[efuse]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "#if SOC_SUPPORT_SECURE_BOOT_REVOKE_KEY",
+        "CMake: CONFIG_SOC_EFUSE_KEY_PURPOSE_FIELD"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_get_digest_revoke",
+        "esp_efuse_get_write_protect_of_digest_revoke",
+        "esp_efuse_set_write_protect_of_digest_revoke",
+        "esp_efuse_set_digest_revoke"
+      ],
+      "assertions_summary": "Enables write-protection on digest revoke bits 0..2; asserts set_digest_revoke succeeds in virtual mode but returns ESP_FAIL leaving bits false on FPGA hardware.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-62",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+      "line": 38,
+      "name": "spi_flash_cache_enabled() works on both CPUs",
+      "tags": "[spi_flash][esp_flash]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "spi_flash_disable_interrupts_caches_and_other_cpu",
+        "spi_flash_cache_enabled",
+        "spi_flash_enable_interrupts_caches_and_other_cpu"
+      ],
+      "assertions_summary": "Runs IRAM task on each core (0..CORES-1) with and without cache disabled; asserts spi_flash_cache_enabled() returns !do_disable on every core.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-63",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 129,
+      "name": "Test esp_backtrace_print_all_tasks()",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA"
+      ],
+      "c_api_symbols": [
+        "esp_backtrace_print_all_tasks"
+      ],
+      "assertions_summary": "Spawns 2 suspended tasks at higher priorities, invokes esp_backtrace_print_all_tasks(3) to dump stacks without crash, then deletes both tasks cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-64",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 164,
+      "name": "Backtrace detects ROM functions",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_SYSTEM_USE_FRAME_POINTER"
+      ],
+      "c_api_symbols": [
+        "esp_rom_install_channel_putc",
+        "esp_rom_output_putc",
+        "esp_rom_printf"
+      ],
+      "assertions_summary": "Installs ROM channel-1 putc hook that faults at address 1 during esp_rom_printf('foo'); pytest asserts 2-frame Guru Meditation backtrace and reboot.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-65",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 192,
+      "name": "Backtrace detects corrupted frames",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_SYSTEM_USE_FRAME_POINTER"
+      ],
+      "c_api_symbols": [],
+      "assertions_summary": "Calls naked non_framed_function setting s0=0x42 and faulting on store; pytest asserts single-entry Guru Meditation backtrace without unwinding exception.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-66",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_delay.c",
+      "line": 47,
+      "name": "esp_rom_delay_us produces correct delay on CPUs",
+      "tags": "[delay]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_rom_delay_us",
+        "ref_clock_init",
+        "ref_clock_get",
+        "ref_clock_deinit"
+      ],
+      "assertions_summary": "Measures esp_rom_delay_us(50000) via ref_clock on Core 0 (and Core 1 if dual-core), asserting elapsed time is 50000 +/- 1000 us.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-67",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_delay.c",
+      "line": 70,
+      "name": "vTaskDelay produces correct delay on CPUs",
+      "tags": "[delay]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "vTaskDelay",
+        "ref_clock_init",
+        "ref_clock_get",
+        "ref_clock_deinit"
+      ],
+      "assertions_summary": "Measures vTaskDelay(50ms) via ref_clock on Core 0 (and Core 1 if dual-core), asserting elapsed time is 50000 +/- 1000 us.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-68",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 40,
+      "name": "reset reason ESP_RST_POWERON",
+      "tags": "[reset][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_reset_reason"
+      ],
+      "assertions_summary": "Asserts esp_reset_reason() == ESP_RST_POWERON after cold power-on reset.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-69",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_shared_stack_printf.c",
+      "line": 47,
+      "name": "test printf using shared buffer stack",
+      "tags": "[shared_stack]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !TEMPORARY_DISABLED_FOR_TARGETS(ESP32P4)"
+      ],
+      "c_api_symbols": [
+        "esp_execute_shared_stack_function",
+        "esp_cpu_get_sp"
+      ],
+      "assertions_summary": "Executes asprintf formatting check and taskYIELD callback on an 8192B mutex-guarded shared stack, asserting SP lies within allocated buffer bounds.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-70",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 57,
+      "name": "wake up from light sleep using timer",
+      "tags": "[lightsleep]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_clk_tree_lp_slow_get_freq_hz",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Asserts UINT64_MAX and max+1 return ESP_ERR_INVALID_ARG while max_allowed returns ESP_OK; sleeps 2000ms and asserts elapsed gettimeofday is 2000 +/- 500 ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-71",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 87,
+      "name": "light sleep stress test",
+      "tags": "[lightsleep]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED",
+        "#if !(CONFIG_SPIRAM) || (CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL >= 16384)"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Spawns tasks on Core 0 (and Core 1 if dual-core) each performing 1000 iterations of 1ms light sleep with printf/fflush and waiting on counting semaphore.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-72",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 108,
+      "name": "light sleep stress test with periodic esp_timer",
+      "tags": "[lightsleep]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED",
+        "#if !(CONFIG_SPIRAM) || (CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL >= 16384)"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_light_sleep_start",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Runs 1000-iteration light sleep stress tasks concurrently with a 500us periodic esp_timer executing 50us busy delay, then cleanly stops/deletes timer.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-73",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 139,
+      "name": "light sleep duration is correct",
+      "tags": "[lightsleep][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_pd_config",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start",
+        "esp_clk_rtc_time",
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Keeps XTAL powered on, sweeps 17 intervals (1..500ms) x 5 repeats, asserting RTC and esp_timer durations stay within MAX(sleep_time/100, 100/200us).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-74",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 178,
+      "name": "light sleep and frequency switching",
+      "tags": "[lightsleep]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_cpu_freq_get_config",
+        "rtc_clk_cpu_freq_mhz_to_config",
+        "rtc_clk_cpu_freq_set_config_fast",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Routes console UART to REF_TICK/XTAL if !CONFIG_PM_ENABLE, toggles CPU freq between XTAL and default across 1000 1ms light sleep cycles without hang or output loss.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-75",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 239,
+      "name": "disable source trigger behavior",
+      "tags": "[lightsleep]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED",
+        "#if SOC_RTCIO_INPUT_OUTPUT_SUPPORTED",
+        "#if !TEMPORARY_DISABLED_FOR_TARGETS(ESP32S2, ESP32S3) && SOC_PM_SUPPORT_EXT0_WAKEUP"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_ext0_wakeup",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start",
+        "esp_sleep_disable_wakeup_source"
+      ],
+      "assertions_summary": "Verifies EXT0 (GPIO13 pullup) preempts 2s timer, disabling EXT0 allows timer wakeup, disabling timer restores EXT0 wakeup, and disabling already-disabled TIMER returns ESP_ERR_INVALID_STATE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-76",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+      "line": 16,
+      "name": "esp_sleep_set_console_uart_handling_mode parameter validation",
+      "tags": "[sleep_uart]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_sleep_set_console_uart_handling_mode"
+      ],
+      "assertions_summary": "Asserts esp_sleep_set_console_uart_handling_mode(ESP_SLEEP_NO_HANDLING + 1) == ESP_ERR_INVALID_ARG, checks all 5 valid enum modes return ESP_OK, and restores default.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing out-of-range integer arithmetic (ESP_SLEEP_NO_HANDLING + 1) is rejected at compile time by a C++26 scoped enum class."
+    },
+    {
+      "id": "TC-77",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+      "line": 40,
+      "name": "UART flush mode output verification",
+      "tags": "[sleep_uart_output]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_set_console_uart_handling_mode",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Sets ESP_SLEEP_ALWAYS_FLUSH_UART, prints FLUSH_START/DATA_0..9/FLUSH_SLEEP, sleeps 1s, prints FLUSH_END; pytest verifies ordered complete output before sleep.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-78",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+      "line": 63,
+      "name": "UART suspend mode output verification",
+      "tags": "[sleep_uart_output]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_set_console_uart_handling_mode",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Sets ESP_SLEEP_ALWAYS_SUSPEND_UART, prints SUSPEND_START/DATA_0..9/SUSPEND_SLEEP, sleeps 1s, prints SUSPEND_END; pytest verifies >=1.0s sleep delay and intact TX resume.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-79",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+      "line": 87,
+      "name": "UART discard mode output verification",
+      "tags": "[sleep_uart_output]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_set_console_uart_handling_mode",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Sets ESP_SLEEP_ALWAYS_DISCARD_UART, flushes DISCARD_START, prints buffered lines before 1s sleep, prints DISCARD_END; pytest checks buffered FIFO output discarded.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-80",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_stack_check.c",
+      "line": 28,
+      "name": "stack smashing protection",
+      "tags": "[stack_check] [ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_COMPILER_STACK_CHECK"
+      ],
+      "c_api_symbols": [],
+      "assertions_summary": "Overruns 50-byte stack buffer by 10 bytes in recur_and_smash(); pytest asserts 'Stack smashing protect failure!' and 'Rebooting...'.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-81",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_system_time.c",
+      "line": 12,
+      "name": "Test effect of rtc clk calibration compensation on system time",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_clk_slowclk_cal_get",
+        "esp_clk_slowclk_cal_set",
+        "esp_system_get_time"
+      ],
+      "assertions_summary": "Halves RTC slow-clock calibration factor and then restores it, asserting esp_system_get_time() remains monotonically increasing (> t1) across both transitions.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-82",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 35,
+      "name": "Task WDT task timeout",
+      "tags": "[task_wdt]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ],
+      "c_api_symbols": [
+        "esp_task_wdt_init",
+        "esp_task_wdt_add",
+        "esp_task_wdt_isr_user_handler",
+        "esp_task_wdt_delete",
+        "esp_task_wdt_deinit"
+      ],
+      "assertions_summary": "Initializes non-panicking 1000ms TWDT, adds current task, busy-waits 1000ms, asserts esp_task_wdt_isr_user_handler set timeout_flag==true, then deletes and deinits.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-83",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 53,
+      "name": "Task WDT task timeout after peripheral powerdown lightsleep",
+      "tags": "[task_wdt]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN",
+        "#if CONFIG_PM_POWER_DOWN_PERIPHERAL_IN_LIGHT_SLEEP && SOC_MWDT_SUPPORT_SLEEP_RETENTION && SOC_LIGHT_SLEEP_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_task_wdt_init",
+        "esp_task_wdt_add",
+        "sleep_cpu_configure",
+        "esp_sleep_set_sleep_context",
+        "esp_light_sleep_start",
+        "esp_task_wdt_delete",
+        "esp_task_wdt_deinit"
+      ],
+      "assertions_summary": "Runs 10ms peripheral-powerdown light sleep (asserts PMU_SLEEP_PD_TOP & request_result==0) while TWDT watches task, then waits 1000ms asserting timeout_flag==true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-84",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 92,
+      "name": "Task WDT task timeout - CPU Frequency changed",
+      "tags": "[task_wdt]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN",
+        "#if SOC_MWDT_SUPPORT_XTAL"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_cpu_freq_get_config",
+        "rtc_clk_cpu_freq_mhz_to_config",
+        "rtc_clk_cpu_freq_set_config",
+        "esp_task_wdt_init",
+        "esp_task_wdt_add",
+        "esp_task_wdt_delete",
+        "esp_task_wdt_deinit"
+      ],
+      "assertions_summary": "Switches CPU freq to 40MHz (48MHz on H2/H21/H4), runs 1000ms TWDT timeout asserting timeout_flag==true (XTAL-clocked MWDT unaffected), then restores CPU freq.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-85",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 119,
+      "name": "Task WDT inactive when no task to watch",
+      "tags": "[task_wdt]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ],
+      "c_api_symbols": [
+        "esp_task_wdt_init",
+        "esp_task_wdt_add",
+        "esp_task_wdt_delete",
+        "esp_task_wdt_deinit"
+      ],
+      "assertions_summary": "Waits 2000ms with no watched task (timeout_flag==false), adds task and waits 1000ms (true), deletes task and waits 2000ms (false), then deinits.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-86",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 144,
+      "name": "Task WDT can be reconfigured",
+      "tags": "[task_wdt]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ],
+      "c_api_symbols": [
+        "esp_task_wdt_init",
+        "esp_task_wdt_add",
+        "esp_task_wdt_reconfigure",
+        "esp_task_wdt_delete",
+        "esp_task_wdt_deinit"
+      ],
+      "assertions_summary": "Triggers 500ms timeout, reconfigures TWDT to 1000ms (restarting timer), asserts no timeout at 501ms and timeout at 1002ms, then cleans up.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-87",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 173,
+      "name": "Task WDT task feed",
+      "tags": "[task_wdt]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ],
+      "c_api_symbols": [
+        "esp_task_wdt_init",
+        "esp_task_wdt_add",
+        "esp_task_wdt_reset",
+        "esp_task_wdt_delete",
+        "esp_task_wdt_deinit"
+      ],
+      "assertions_summary": "Adds current task to 1000ms TWDT, waits 500ms, calls esp_task_wdt_reset(), waits 500ms, asserts timeout_flag==false, then deletes and deinits.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-88",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 192,
+      "name": "Task WDT user timeout",
+      "tags": "[task_wdt]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ],
+      "c_api_symbols": [
+        "esp_task_wdt_init",
+        "esp_task_wdt_add_user",
+        "esp_task_wdt_delete_user",
+        "esp_task_wdt_deinit"
+      ],
+      "assertions_summary": "Initializes 1000ms TWDT, registers named user via esp_task_wdt_add_user, waits 1000ms asserting timeout_flag==true, deletes user and deinits.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-89",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 211,
+      "name": "Task WDT user feed",
+      "tags": "[task_wdt]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ],
+      "c_api_symbols": [
+        "esp_task_wdt_init",
+        "esp_task_wdt_add_user",
+        "esp_task_wdt_reset_user",
+        "esp_task_wdt_delete_user",
+        "esp_task_wdt_deinit"
+      ],
+      "assertions_summary": "Registers named user on 1000ms TWDT, waits 500ms, feeds via esp_task_wdt_reset_user, waits 500ms asserting timeout_flag==false, deletes user and deinits.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-90",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 44,
+      "name": "reset_reason",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_reset_reason"
+      ],
+      "assertions_summary": "Asserts esp_reset_reason() == ESP_RST_POWERON on Linux host stub.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-91",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 49,
+      "name": "unregister_handler_works",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_register_shutdown_handler",
+        "esp_unregister_shutdown_handler",
+        "esp_restart"
+      ],
+      "assertions_summary": "Registers jump_back and action shutdown handlers, unregisters action, invokes esp_restart() catching via setjmp/longjmp, asserts action did not run (token==0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-92",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 68,
+      "name": "register_shutdown_handler_twice_fails",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_register_shutdown_handler",
+        "esp_unregister_shutdown_handler"
+      ],
+      "assertions_summary": "Registers same shutdown handler twice, asserts second call returns ESP_ERR_INVALID_STATE, then cleans up.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-93",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 76,
+      "name": "register_shutdown_handler_works",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_register_shutdown_handler",
+        "esp_restart",
+        "esp_unregister_shutdown_handler"
+      ],
+      "assertions_summary": "Registers jump_back and action shutdown handlers, triggers esp_restart() via setjmp/longjmp, asserts action ran once (token==1).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-94",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 91,
+      "name": "register_too_many_shutdown_handler_fails",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_register_shutdown_handler",
+        "esp_unregister_shutdown_handler"
+      ],
+      "assertions_summary": "Registers 5 distinct shutdown handlers (ESP_OK) then asserts registering a 6th handler returns ESP_ERR_NO_MEM; cleans up all.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-95",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 104,
+      "name": "heap_size_stubs",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_get_free_heap_size",
+        "esp_get_free_internal_heap_size",
+        "esp_get_minimum_free_heap_size"
+      ],
+      "assertions_summary": "Asserts Linux host stubs esp_get_free_heap_size(), esp_get_free_internal_heap_size(), and esp_get_minimum_free_heap_size() all return UINT32_MAX.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-96",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 121,
+      "name": "ESP_ERROR_CHECK_WITHOUT_ABORT",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "ESP_ERROR_CHECK_WITHOUT_ABORT"
+      ],
+      "assertions_summary": "Invokes ESP_ERROR_CHECK_WITHOUT_ABORT on ESP_OK and ESP_FAIL return values verifying execution continues without aborting.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-97",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 127,
+      "name": "ESP_ERROR_CHECK",
+      "tags": "[esp_system]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "ESP_ERROR_CHECK"
+      ],
+      "assertions_summary": "Invokes ESP_ERROR_CHECK(ESP_OK) verifying normal continuation without abort.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-98",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 27,
+      "name": "CORE init functions executed",
+      "tags": "[sys_init_fn]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "host_test: IDF_TARGET == linux (Linux/macOS)"
+      ],
+      "c_api_symbols": [
+        "ESP_SYSTEM_INIT_FN"
+      ],
+      "assertions_summary": "Asserts CORE-stage ESP_SYSTEM_INIT_FN hooks (prio 200 and 250 from test_init_fn_defs.c) set their execution flags before app_main.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-99",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 35,
+      "name": "SECONDARY init functions executed",
+      "tags": "[sys_init_fn]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "host_test: IDF_TARGET == linux (Linux/macOS)"
+      ],
+      "c_api_symbols": [
+        "ESP_SYSTEM_INIT_FN"
+      ],
+      "assertions_summary": "Asserts SECONDARY-stage ESP_SYSTEM_INIT_FN hooks (prio 200 and 250 from test_init_fn_defs.c) set their execution flags before app_main.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-100",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 43,
+      "name": "all four init functions traced",
+      "tags": "[sys_init_fn]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "host_test: IDF_TARGET == linux (Linux/macOS)"
+      ],
+      "c_api_symbols": [
+        "ESP_SYSTEM_INIT_FN"
+      ],
+      "assertions_summary": "Asserts trace_count >= 4 confirming all 4 registered init functions executed without silent drop.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-101",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 50,
+      "name": "CORE stage runs before SECONDARY stage",
+      "tags": "[sys_init_fn]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "host_test: IDF_TARGET == linux (Linux/macOS)"
+      ],
+      "c_api_symbols": [
+        "ESP_SYSTEM_INIT_FN"
+      ],
+      "assertions_summary": "Scans startup trace_log verifying last CORE entry index < first SECONDARY entry index.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-102",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 74,
+      "name": "priority ordering within CORE stage",
+      "tags": "[sys_init_fn]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "host_test: IDF_TARGET == linux (Linux/macOS)"
+      ],
+      "c_api_symbols": [
+        "ESP_SYSTEM_INIT_FN"
+      ],
+      "assertions_summary": "Scans startup trace_log verifying CORE priority-200 entry executed before CORE priority-250 entry (pos_200 < pos_250).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-103",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 98,
+      "name": "priority ordering within SECONDARY stage",
+      "tags": "[sys_init_fn]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "host_test: IDF_TARGET == linux (Linux/macOS)"
+      ],
+      "c_api_symbols": [
+        "ESP_SYSTEM_INIT_FN"
+      ],
+      "assertions_summary": "Scans startup trace_log verifying SECONDARY priority-200 entry (tag 1200) executed before SECONDARY priority-250 entry (tag 1250).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [
+    {
+      "id": "DTC-01",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_panic.c",
+      "line": 30,
+      "name": "CPU lockup output",
+      "tags": "[cpu_lockup][ignore]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if SOC_CPU_LOCKUP_DEBUG_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_panic_handler"
+      ],
+      "assertions_summary": "Triggers nested unimp exception inside __wrap_esp_panic_handler causing hardware CPU lockup reset; pytest verifies ROM/bootloader trap chain output (ESP32-H4/S31).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DTC-02",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_systick_etm.c",
+      "line": 18,
+      "name": "rtos_systick_etm_event",
+      "tags": "[etm]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "CMake: CONFIG_SOC_SYSTIMER_SUPPORT_ETM"
+      ],
+      "c_api_symbols": [
+        "esp_etm_new_channel",
+        "gpio_new_etm_task",
+        "gpio_etm_task_add_gpio",
+        "esp_systick_new_etm_alarm_event",
+        "esp_etm_channel_connect",
+        "esp_etm_channel_enable",
+        "esp_etm_channel_disable",
+        "esp_etm_del_channel",
+        "esp_etm_del_event",
+        "esp_etm_del_task"
+      ],
+      "assertions_summary": "Connects systick ETM alarm event to GPIO1 toggle ETM task for 1000ms and tears down channel/event/task/GPIO cleanly (SOC_SYSTIMER_SUPPORT_ETM chips only).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "other_unity_tests": [
+    {
+      "file": "components/esp_app_format/test_apps/main/test_app_desc.c",
+      "line": 24,
+      "macro": "TEST",
+      "name": "esp_app_get_elf_sha256_test",
+      "tags": "group=esp_app_format",
+      "summary": "Verifies esp_app_get_elf_sha256() and esp_app_get_elf_sha256_str() against esp_app_get_description()->app_elf_sha256 across lengths 0..max+1, canary byte preservation, and dst=NULL returning 0."
+    },
+    {
+      "file": "components/esp_bootloader_format/test_apps/main/test_bootloader_desc.c",
+      "line": 25,
+      "macro": "TEST",
+      "name": "esp_ota_get_bootloader_description",
+      "tags": "group=esp_bootloader_format",
+      "summary": "Calls esp_ota_get_bootloader_description(NULL, &desc) (ESP_OK) and asserts magic_byte==ESP_BOOTLOADER_DESC_MAGIC_BYTE, version==CONFIG_BOOTLOADER_PROJECT_VER, and idf_ver==IDF_VER."
+    },
+    {
+      "file": "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+      "line": 107,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "invalid access to cache raises panic (PRO CPU)",
+      "tags": "[mspi][reset=]",
+      "summary": "Guard !TEMPORARY_DISABLED_FOR_TARGETS(ESP32S2); expanded [reset=CACHE_ERROR_REASON]. Stage 1 reads DROM rodata on Core 0 with cache disabled causing panic; Stage 2 asserts ESP_RST_PANIC."
+    },
+    {
+      "file": "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+      "line": 117,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "invalid access to cache raises panic (APP CPU)",
+      "tags": "[mspi][reset=]",
+      "summary": "Guard !TEMPORARY_DISABLED_FOR_TARGETS(ESP32S2) && !CONFIG_FREERTOS_UNICORE; expanded [reset=CACHE_ERROR_REASON]. Stage 1 reads DROM rodata on Core 1 with cache disabled; Stage 2 asserts ESP_RST_PANIC."
+    },
+    {
+      "file": "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+      "line": 151,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "invalid access to axi bus",
+      "tags": "[mspi][reset=]",
+      "summary": "Guard MSPI_LL_AXI_DISABLE_SUPPORTED (S2-S4 P4/S31). Stage 1 disables flash/PSRAM AXI access and reads rodata causing reset; Stage 2 asserts esp_reset_reason()==AXI_RESET_REASON."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 83,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test backtrace from abort",
+      "tags": "[reset_reason][reset=abort,SW_CPU_RESET]",
+      "summary": "Guard CONFIG_IDF_TARGET_ARCH_XTENSA. Stage 1 allocates L1/L3 SW ISRs, recurses depth 3, calls abort() in L3 ISR; Stage 2 asserts ESP_RST_PANIC."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 101,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test backtrace from interrupt watchdog timeout",
+      "tags": "[reset_reason][reset=Interrupt wdt timeout on CPU0,SW_CPU_RESET]",
+      "summary": "Guard CONFIG_IDF_TARGET_ARCH_XTENSA. Stage 1 enters nested L1->L3 SW ISRs, disables interrupts and spins until int WDT fires; Stage 2 asserts ESP_RST_INT_WDT."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 117,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test backtrace with a ROM function",
+      "tags": "[reset_reason][reset=StoreProhibited,SW_CPU_RESET]",
+      "summary": "Guard CONFIG_IDF_TARGET_ARCH_XTENSA. Stage 1 installs ROM putc hook writing 0x00000001 and calls esp_rom_printf; Stage 2 asserts ESP_RST_PANIC."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 54,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test ipc_isr exception in asm func leads to StoreProhibited not to Unhandled debug exception",
+      "tags": "[ipc][reset=,SW_CPU_RESET]",
+      "summary": "Guard CONFIG_ESP_IPC_ISR_ENABLE; expanded [reset=STORE_ERROR,SW_CPU_RESET]. Stage 1 runs esp_ipc_isr_call_blocking(esp_test_ipc_isr_callback, NULL) faulting on NULL write; Stage 2 asserts ESP_RST_PANIC."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 103,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_DEEPSLEEP",
+      "tags": "[reset_reason]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED. Stage 1 populates noinit/RTC vars and enters 10ms deep sleep; Stage 2 asserts ESP_RST_DEEPSLEEP and RTC RAM retention."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 140,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_PANIC after exception",
+      "tags": "[reset_reason]",
+      "summary": "Stage 1 initializes noinit/RTC vars and executes ill/unimp; Stage 2 asserts ESP_RST_PANIC, noinit/rtc_noinit/rtc_rodata retained, and rtc_data/bss/force_* cleared to 0."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 144,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_PANIC after abort",
+      "tags": "[reset_reason]",
+      "summary": "Stage 1 initializes noinit/RTC vars and calls abort(); Stage 2 asserts ESP_RST_PANIC and noinit/RTC retention/re-init invariants."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 178,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_SW after restart",
+      "tags": "[reset_reason]",
+      "summary": "Stage 1 initializes noinit/RTC vars and calls esp_restart(); Stage 2 asserts ESP_RST_SW and noinit/RTC retention/re-init invariants."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 183,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_SW after restart from APP CPU",
+      "tags": "[reset_reason]",
+      "summary": "Guard CONFIG_FREERTOS_NUMBER_OF_CORES > 1. Stage 1 calls esp_restart() from Core 1 task; Stage 2 asserts ESP_RST_SW and noinit/RTC invariants."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 227,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_INT_WDT after interrupt watchdog (panic)",
+      "tags": "[reset_reason]",
+      "summary": "Stage 1 disables interrupts via FreeRTOS mask and spins triggering SW int WDT panic; Stage 2 asserts ESP_RST_INT_WDT and s_rtc_noinit_val retention."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 232,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_INT_WDT after interrupt watchdog (hw)",
+      "tags": "[reset_reason]",
+      "summary": "Stage 1 raises int level to NMILEVEL (or global disable) and spins triggering HW int WDT reset; Stage 2 asserts INT_WDT_HW_ESP_RST and s_rtc_noinit_val retention."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 265,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_TASK_WDT after task watchdog",
+      "tags": "[reset_reason]",
+      "summary": "Guard CONFIG_ESP_TASK_WDT_EN. Stage 1 inits 1s panicking TWDT watching Core 0 idle and spins; Stage 2 asserts ESP_RST_TASK_WDT and noinit/RTC invariants."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 293,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_WDT after RTC watchdog",
+      "tags": "[reset_reason]",
+      "summary": "Stage 1 arms RTC WDT via wdt_hal for 0.1s system reset and spins; Stage 2 asserts ESP_RST_WDT and s_rtc_noinit_val retention."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 320,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_BROWNOUT after brownout event",
+      "tags": "[reset_reason][ignore]",
+      "summary": "Stage 1 initializes noinit/RTC vars and suspends awaiting manual voltage brownout; Stage 2 asserts ESP_RST_BROWNOUT and noinit/RTC invariants."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 431,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_SW after restart in a task with spiram stack",
+      "tags": "[spiram_stack]",
+      "summary": "Guard CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM && ((XTENSA && !UNICORE) || RISCV). Stage 1 runs static task on SPIRAM stack (fibonacci(35) on Xtensa) then calls esp_restart(); Stage 2 asserts ESP_RST_SW."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 435,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "reset reason ESP_RST_PANIC after an exception in a task with spiram stack",
+      "tags": "[spiram_stack]",
+      "summary": "Guard CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM && ((XTENSA && !UNICORE) || RISCV). Stage 1 faults at addr 0x01 from SPIRAM-backed task stack; Stage 2 asserts ESP_RST_PANIC."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 362,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test PSRAM survives after lightsleep",
+      "tags": "[lightsleep]",
+      "summary": "Guard SOC_LIGHT_SLEEP_SUPPORTED && CONFIG_SPIRAM. Stage 1 writes/checks 1 MiB PSRAM pattern across 5x 100ms light sleeps, runs esp_psram_extram_test(), restarts; Stage 2 asserts ESP_RST_SW."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 401,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "enter deep sleep on APP CPU and wake up using timer",
+      "tags": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED && !CONFIG_FREERTOS_UNICORE. Stage 1 starts 2s deep sleep from Core 1 task while Core 0 disables preemption/scheduler in busy loop; Stage 2 asserts ESP_RST_DEEPSLEEP."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 413,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "wake up from deep sleep using timer",
+      "tags": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED. Stage 1 enables 2s timer wakeup and calls esp_deep_sleep_start(); Stage 2 asserts ESP_RST_DEEPSLEEP."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 424,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "light sleep followed by deep sleep",
+      "tags": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED. Stage 1 enables 1s timer wakeup, runs esp_light_sleep_start() then esp_deep_sleep_start(); Stage 2 asserts ESP_RST_DEEPSLEEP."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 441,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "enter deep sleep more than once",
+      "tags": "[deepsleep][reset=DEEPSLEEP_RESET,DEEPSLEEP_RESET,DEEPSLEEP_RESET]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED. 4-stage test entering 100ms deep sleep 3 consecutive times and asserting ESP_RST_DEEPSLEEP after each wakeup."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 459,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "enter deep sleep after abort",
+      "tags": "[deepsleep][reset=abort,SW_CPU_RESET,DEEPSLEEP_RESET]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED. 3-stage test: abort() -> check ESP_RST_PANIC & 100ms deep sleep -> check ESP_RST_DEEPSLEEP."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 490,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "can set sleep wake stub",
+      "tags": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED && ESP_ROM_SUPPORT_DEEP_SLEEP_WAKEUP_STUB. Stage 1 sets RTC_IRAM wake_stub and enters 100ms deep sleep; Stage 2 checks ESP_RST_DEEPSLEEP, s_wake_stub_var, and cleared stub ptr."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 552,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "can set sleep wake stub from stack in RTC RAM",
+      "tags": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED && ESP_ROM_SUPPORT_DEEP_SLEEP_WAKEUP_STUB && CONFIG_ESP_SYSTEM_ALLOW_RTC_FAST_MEM_AS_HEAP. Stage 1 sets wake stub from static RTC-RAM task stack under 200us RTC write timer; Stage 2 checks wake stub."
+    },
+    {
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 649,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "check a time after wakeup from deep sleep",
+      "tags": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "summary": "Guard SOC_DEEP_SLEEP_SUPPORTED. Stage 1 halves slowclk cal, waits 10s, persists gettimeofday to NVS, sleeps 5ms; Stage 2 asserts RESET_REASON_CORE_DEEP_SLEEP and positive dt_ms."
+    }
+  ],
+  "non_unity_tests": [
+    {
+      "id": "NU-01",
+      "kind": "standalone_repro_app",
+      "component": "console",
+      "source_file": "components/console/test_apps/usb_serial_jtag_repl_no_input/main/app_main.c",
+      "line": 72,
+      "name": "USB-Serial-JTAG REPL no-input repro",
+      "guards": [
+        "#if SOC_USB_SERIAL_JTAG_SUPPORTED",
+        ".build-test-rules: IDF_TARGET == esp32c6"
+      ],
+      "c_api_symbols": [
+        "esp_console_new_repl_usb_serial_jtag",
+        "esp_console_start_repl",
+        "esp_rom_output_set_as_console",
+        "esp_rom_install_channel_putc"
+      ],
+      "summary": "Initializes UART0 ROM console output, creates blinker/verbose tasks around esp_console_new_repl_usb_serial_jtag and esp_console_start_repl to reproduce/verify USB-Serial-JTAG REPL operation."
+    },
+    {
+      "id": "NU-02",
+      "kind": "standalone_pytest_app",
+      "component": "esp_stdio",
+      "source_file": "components/esp_stdio/test_apps/stdio/main/test_app_main.c",
+      "line": 148,
+      "name": "esp_stdio VFS console fd/select/forwarding suite",
+      "guards": [
+        "#if CONFIG_VFS_SUPPORT_IO",
+        "#if CONFIG_VFS_SUPPORT_SELECT && CONFIG_ESP_CONSOLE_UART",
+        "#if CONFIG_ESP_CONSOLE_NONE"
+      ],
+      "c_api_symbols": [
+        "open",
+        "/dev/null",
+        "/dev/console",
+        "fileno",
+        "select",
+        "fsync",
+        "uart_driver_install"
+      ],
+      "summary": "Asserts /dev/null fd > 2, stdin/stdout/stderr fds == 0/1/2, select() write-readiness on stdout/stderr with UART driver, /dev/console open/write/fsync/close unique fds, and raw UART output under CONFIG_ESP_CONSOLE_NONE."
+    },
+    {
+      "id": "NU-03",
+      "kind": "standalone_pytest_app",
+      "component": "esp_usb_cdc_rom_console",
+      "source_file": "components/esp_usb_cdc_rom_console/test_apps/usb_cdc_vfs/main/test_app_main.c",
+      "line": 305,
+      "name": "usb_cdc_vfs POSIX/select/IRAM suite",
+      "guards": [
+        "#if CONFIG_ESP_CONSOLE_USB_CDC_SUPPORT_ETS_PRINTF",
+        "pytest: target == esp32s3"
+      ],
+      "c_api_symbols": [
+        "esp_vfs_dev_cdcacm_register",
+        "esp_vfs_dev_cdcacm_set_rx_line_endings",
+        "esp_vfs_dev_cdcacm_set_tx_line_endings",
+        "esp_rom_printf",
+        "unity_utils_run_cache_disable_stub"
+      ],
+      "summary": "Runs 5 sequential USB CDC ACM VFS tests driven by pytest on ESP32-S3: select() timeout/read echo, non-blocking read EWOULDBLOCK->ready, blocking read, newline non-early-return, and esp_rom_printf under disabled flash cache."
+    }
+  ]
+}

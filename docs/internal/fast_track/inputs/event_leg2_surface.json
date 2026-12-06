@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "event",
+  "stage": "1A",
+  "wave": "1A.1",
+  "tier": "Pre-Arbitrated (C02B)",
+  "chunk_origin": "C02B (Seam #2)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "event",
+    "component": "idf_cpp_event",
+    "namespace": "idf_cpp::event",
+    "idf_requires": [
+      "idf_cpp_core",
+      "esp_event"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "EventLoop (Seam #2, ParentAnchor), DefaultEventLoop / ScopedDefaultEventLoop, EventLoopView (non-owning, default-invalid), self-unregister UAF-safe refcounted EventSubscription, aligned stack std::memcpy payload dispatch, post / post_from_isr",
+    "pre_arbitrated_doc": "docs/phase2/audits/C02B_audit_or_arbiter.md"
+  },
+  "header_accounting": {
+    "active_headers_count": 2,
+    "active_headers_loc": 542,
+    "deprecated_skipped_count": 1,
+    "deprecated_skipped_loc": 11,
+    "layer_c_included_count": 0,
+    "layer_c_included_loc": 0,
+    "total_in_scope_headers": 2,
+    "total_in_scope_loc": 542
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/system/esp_event.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_event/include/esp_event.h",
+      "idf_component": "esp_event",
+      "loc": 508,
+      "size_bytes": 24912,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "event",
+      "target_component": "idf_cpp_event",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_event/include/esp_event_base.h",
+      "idf_component": "esp_event",
+      "loc": 34,
+      "size_bytes": 1303,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "event",
+      "target_component": "idf_cpp_event",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [
+    {
+      "path": "components/esp_event/include/esp_event_loop.h",
+      "idf_component": "esp_event",
+      "loc": 11,
+      "reason": "Deprecated-Skip per C02B_audit_or_arbiter.md \u00a75.2/\u00a76.1 (#warning breaks -Werror; subsumed by esp_event.h)"
+    }
+  ],
+  "layer_c_headers": []
+}

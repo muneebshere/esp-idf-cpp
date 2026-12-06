@@ -1,0 +1,1053 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C08",
+  "manifest_chunk_id": "C08",
+  "wave": "2D",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "components": [
+    "esp_driver_i2s",
+    "esp_lcd"
+  ],
+  "test_apps_roots": [
+    "components/esp_driver_i2s/test_apps",
+    "components/esp_lcd/test_apps"
+  ],
+  "subapps": [
+    "components/esp_driver_i2s/test_apps/i2s",
+    "components/esp_driver_i2s/test_apps/i2s_multi_dev",
+    "components/esp_driver_i2s/test_apps/lp_i2s",
+    "components/esp_lcd/test_apps/i2c_lcd",
+    "components/esp_lcd/test_apps/i80_lcd",
+    "components/esp_lcd/test_apps/mipi_dsi_lcd",
+    "components/esp_lcd/test_apps/parlio_lcd",
+    "components/esp_lcd/test_apps/rgb_lcd",
+    "components/esp_lcd/test_apps/spi_lcd"
+  ],
+  "source_files": [
+    "components/esp_driver_i2s/test_apps/i2s/main/test_app_main.c",
+    "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+    "components/esp_driver_i2s/test_apps/i2s/main/test_i2s_etm.c",
+    "components/esp_driver_i2s/test_apps/i2s/main/test_i2s_iram.c",
+    "components/esp_driver_i2s/test_apps/i2s/main/test_i2s_sleep.c",
+    "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_app_main.c",
+    "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_i2s_multi_dev.c",
+    "components/esp_driver_i2s/test_apps/lp_i2s/main/test_app_main.c",
+    "components/esp_driver_i2s/test_apps/lp_i2s/main/test_lp_i2s.c",
+    "components/esp_lcd/test_apps/i2c_lcd/main/test_app_main.c",
+    "components/esp_lcd/test_apps/i2c_lcd/main/test_i2c_lcd_panel.cpp",
+    "components/esp_lcd/test_apps/i80_lcd/main/test_app_main.c",
+    "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+    "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel_sleep.c",
+    "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_app_main.c",
+    "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_board.c",
+    "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_iram.c",
+    "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_panel.c",
+    "components/esp_lcd/test_apps/parlio_lcd/main/test_app_main.c",
+    "components/esp_lcd/test_apps/parlio_lcd/main/test_parlio_lcd_panel.c",
+    "components/esp_lcd/test_apps/rgb_lcd/main/test_app_main.c",
+    "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+    "components/esp_lcd/test_apps/rgb_lcd/main/test_yuv_rgb_conv.c",
+    "components/esp_lcd/test_apps/spi_lcd/main/test_app_main.c",
+    "components/esp_lcd/test_apps/spi_lcd/main/test_spi_lcd_panel.c"
+  ],
+  "shared_harness_files": [],
+  "pytest_files": [
+    "components/esp_driver_i2s/test_apps/i2s/pytest_i2s.py",
+    "components/esp_driver_i2s/test_apps/i2s_multi_dev/pytest_i2s_multi_dev.py",
+    "components/esp_driver_i2s/test_apps/lp_i2s/pytest_lp_i2s.py",
+    "components/esp_lcd/test_apps/i2c_lcd/pytest_i2c_lcd.py",
+    "components/esp_lcd/test_apps/i80_lcd/pytest_i80_lcd.py",
+    "components/esp_lcd/test_apps/mipi_dsi_lcd/pytest_mipi_dsi_lcd.py",
+    "components/esp_lcd/test_apps/parlio_lcd/pytest_parlio_lcd.py",
+    "components/esp_lcd/test_apps/rgb_lcd/pytest_rgb_lcd.py",
+    "components/esp_lcd/test_apps/spi_lcd/pytest_spi_lcd.py"
+  ],
+  "build_test_rules_files": [
+    "components/esp_driver_i2s/test_apps/.build-test-rules.yml",
+    "components/esp_lcd/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 51,
+    "s0_compatible": 38,
+    "s1_only": 13,
+    "s2_s4_deferred": 14,
+    "total_test_cases_in_scope": 65,
+    "assigned_active_s1_s0_compatible": 38,
+    "layer_c_s0_compatible": 0,
+    "other_unity_macros_in_scope": 7,
+    "other_unity_macros_manifest_total": 7,
+    "other_unity_macros_by_kind": {
+      "TEST_CASE_MULTIPLE_DEVICES": 7
+    },
+    "other_unity_macros_manifest_by_kind": {
+      "TEST_CASE_MULTIPLE_DEVICES": 7
+    },
+    "macro_expansion_tests": {}
+  },
+  "excluded_already_in_phase1": null,
+  "test_cases": [
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 146,
+      "name": "I2S_basic_channel_allocation_reconfig_deleting_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 252,
+      "name": "I2S_lazy_duplex_constitution_boundary_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_I2S_HW_VERSION_2 && SOC_I2S_SUPPORTS_TDM"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 457,
+      "name": "I2S_thread_concurrent_safety_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 510,
+      "name": "I2S_lazy_duplex_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 665,
+      "name": "I2S_mono_stereo_loopback_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 842,
+      "name": "I2S_memory_leak_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 882,
+      "name": "I2S_loopback_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 910,
+      "name": "I2S_master_write_slave_read_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if I2S_LL_GET(INST_NUM) > 1 && !CONFIG_ESP32P4_SELECTS_REV_LESS_V3"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 947,
+      "name": "I2S_master_read_slave_write_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if I2S_LL_GET(INST_NUM) > 1 && !CONFIG_ESP32P4_SELECTS_REV_LESS_V3"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1061,
+      "name": "I2S_default_PLL_clock_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_PCNT_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1087,
+      "name": "I2S_APLL_clock_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_PCNT_SUPPORTED",
+        "#if SOC_I2S_SUPPORTS_APLL"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1115,
+      "name": "I2S_package_lost_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1219,
+      "name": "I2S_asynchronous_read_write",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1268,
+      "name": "I2S_PDM2PCM_existence_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_I2S_SUPPORTS_PDM2PCM"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1297,
+      "name": "I2S_rate_tunning",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1395,
+      "name": "I2S TX sync callback can be registered while running",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_I2S_SUPPORTS_TX_FIFO_SYNC"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1430,
+      "name": "I2S TX sync callback is triggered by GPTimer ETM alarm",
+      "tags": "[i2s][etm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_I2S_SUPPORTS_TX_FIFO_SYNC"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s.c",
+      "line": 1544,
+      "name": "i2s_destination_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s_etm.c",
+      "line": 98,
+      "name": "i2s_etm_event_test",
+      "tags": "[etm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_test_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s_etm.c",
+      "line": 162,
+      "name": "i2s_etm_task_test",
+      "tags": "[etm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_test_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s_iram.c",
+      "line": 56,
+      "name": "i2s_iram_interrupt_safe",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_I2S_ISR_IRAM_SAFE"
+      ]
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s/main/test_i2s_sleep.c",
+      "line": 138,
+      "name": "I2S_light_sleep_usability_test",
+      "tags": "[i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/lp_i2s",
+      "file": "components/esp_driver_i2s/test_apps/lp_i2s/main/test_lp_i2s.c",
+      "line": 33,
+      "name": "LP I2S exhausted allocation test",
+      "tags": "[lp_i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/lp_i2s",
+      "file": "components/esp_driver_i2s/test_apps/lp_i2s/main/test_lp_i2s.c",
+      "line": 186,
+      "name": "test LP I2S read for STD",
+      "tags": "[lp_i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/lp_i2s",
+      "file": "components/esp_driver_i2s/test_apps/lp_i2s/main/test_lp_i2s.c",
+      "line": 242,
+      "name": "test LP I2S read from ISR for STD",
+      "tags": "[lp_i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_i2s",
+      "subapp": "components/esp_driver_i2s/test_apps/lp_i2s",
+      "file": "components/esp_driver_i2s/test_apps/lp_i2s/main/test_lp_i2s.c",
+      "line": 272,
+      "name": "test lp_i2s_channel_read_until_bytes",
+      "tags": "[lp_i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i2c_lcd",
+      "file": "components/esp_lcd/test_apps/i2c_lcd/main/test_i2c_lcd_panel.cpp",
+      "line": 17,
+      "name": "lcd_panel_with_i2c_interface_(ssd1306)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+      "line": 25,
+      "name": "i80_and_i2s_driver_co-existence",
+      "tags": "[lcd][i2s]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_HAS(I2S_I80_LCD)"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+      "line": 58,
+      "name": "lcd_i80_device_swap_color_bytes",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_LCDCAM_I80_LCD_SUPPORTED",
+      "if_guards": [
+        "#if SOC_LCDCAM_I80_LCD_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+      "line": 121,
+      "name": "lcd_i80_device_clock_mode",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_LCDCAM_I80_LCD_SUPPORTED",
+      "if_guards": [
+        "#if SOC_LCDCAM_I80_LCD_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+      "line": 181,
+      "name": "lcd_i80_bus_and_device_allocation",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+      "line": 231,
+      "name": "lcd_i80_bus_exclusively_owned_by_one_device",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+      "line": 267,
+      "name": "lcd_panel_i80_io_test",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+      "line": 366,
+      "name": "lcd_panel_with_i80_interface (st7789, 8bits)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel.c",
+      "line": 453,
+      "name": "i80_lcd_send_colors_to_fixed_region",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !SOC_HAS(I2S_I80_LCD)"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/i80_lcd",
+      "file": "components/esp_lcd/test_apps/i80_lcd/main/test_i80_lcd_panel_sleep.c",
+      "line": 147,
+      "name": "i80_lcd light sleep",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/mipi_dsi_lcd",
+      "file": "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_iram.c",
+      "line": 35,
+      "name": "MIPI DSI draw bitmap (EK79007) IRAM Safe",
+      "tags": "[mipi_dsi]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/mipi_dsi_lcd",
+      "file": "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_panel.c",
+      "line": 25,
+      "name": "MIPI DSI Pattern Generator (EK79007)",
+      "tags": "[mipi_dsi]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/mipi_dsi_lcd",
+      "file": "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_panel.c",
+      "line": 96,
+      "name": "MIPI DSI draw RGB bitmap (EK79007)",
+      "tags": "[mipi_dsi]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/mipi_dsi_lcd",
+      "file": "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_panel.c",
+      "line": 171,
+      "name": "MIPI DSI use DMA2D (EK79007)",
+      "tags": "[mipi_dsi]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": [
+        "#if SOC_HAS(DMA2D)"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/mipi_dsi_lcd",
+      "file": "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_panel.c",
+      "line": 363,
+      "name": "MIPI DSI use PPA (EK79007)",
+      "tags": "[mipi_dsi]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": [
+        "#if SOC_HAS(PPA)"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/mipi_dsi_lcd",
+      "file": "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_panel.c",
+      "line": 482,
+      "name": "MIPI DSI use multiple frame buffers (EK79007)",
+      "tags": "[mipi_dsi]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/mipi_dsi_lcd",
+      "file": "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_panel.c",
+      "line": 561,
+      "name": "MIPI DSI draw YUV422 image (EK79007)",
+      "tags": "[mipi_dsi]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/mipi_dsi_lcd",
+      "file": "components/esp_lcd/test_apps/mipi_dsi_lcd/main/test_mipi_dsi_panel.c",
+      "line": 649,
+      "name": "MIPI DSI draw Gray8 image (EK79007)",
+      "tags": "[mipi_dsi]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": [
+        "#if !CONFIG_ESP32P4_SELECTS_REV_LESS_V3"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/parlio_lcd",
+      "file": "components/esp_lcd/test_apps/parlio_lcd/main/test_parlio_lcd_panel.c",
+      "line": 72,
+      "name": "lcd_panel_simulate_SPI_interface(st7789)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/parlio_lcd",
+      "file": "components/esp_lcd/test_apps/parlio_lcd/main/test_parlio_lcd_panel.c",
+      "line": 101,
+      "name": "lcd_panel_simulate_I80_interface(st7789)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": [
+        "#if SOC_PARLIO_SUPPORT_I80_LCD"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/parlio_lcd",
+      "file": "components/esp_lcd/test_apps/parlio_lcd/main/test_parlio_lcd_panel.c",
+      "line": 252,
+      "name": "lcd_parlio_send_colors_to_fixed_region(SPI)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/parlio_lcd",
+      "file": "components/esp_lcd/test_apps/parlio_lcd/main/test_parlio_lcd_panel.c",
+      "line": 258,
+      "name": "lcd_parlio_send_colors_to_fixed_region(I80)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_subapp",
+      "if_guards": [
+        "#if SOC_PARLIO_SUPPORT_I80_LCD"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 94,
+      "name": "lcd_rgb_panel_stream_mode",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 115,
+      "name": "lcd_rgb_panel_8bit_interface",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 143,
+      "name": "lcd_rgb_panel_refresh_on_demand",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 168,
+      "name": "lcd_rgb_panel_bounce_buffer",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 192,
+      "name": "lcd_rgb_panel_update_pclk",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 220,
+      "name": "lcd_rgb_panel_restart",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 252,
+      "name": "lcd_rgb_panel_rotate",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 282,
+      "name": "lcd_rgb_panel_user_frame_buffer",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 311,
+      "name": "lcd_rgb_panel_use_apll",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": [
+        "#if SOC_CLK_APLL_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_rgb_panel.c",
+      "line": 355,
+      "name": "lcd_rgb_panel_iram_safe",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": [
+        "#if CONFIG_LCD_RGB_ISR_IRAM_SAFE"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/rgb_lcd",
+      "file": "components/esp_lcd/test_apps/rgb_lcd/main/test_yuv_rgb_conv.c",
+      "line": 25,
+      "name": "lcd_rgb_panel_yuv422_conversion",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_subapp_or_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/spi_lcd",
+      "file": "components/esp_lcd/test_apps/spi_lcd/main/test_spi_lcd_panel.c",
+      "line": 121,
+      "name": "lcd_panel_spi_io_test",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/spi_lcd",
+      "file": "components/esp_lcd/test_apps/spi_lcd/main/test_spi_lcd_panel.c",
+      "line": 168,
+      "name": "lcd_panel_with_8-line_spi_interface_(st7789)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_SPI_SUPPORT_OCT"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/spi_lcd",
+      "file": "components/esp_lcd/test_apps/spi_lcd/main/test_spi_lcd_panel.c",
+      "line": 190,
+      "name": "lcd_panel_with_8-line_spi_interface_(nt35510)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_SPI_SUPPORT_OCT"
+      ]
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/spi_lcd",
+      "file": "components/esp_lcd/test_apps/spi_lcd/main/test_spi_lcd_panel.c",
+      "line": 213,
+      "name": "lcd_panel_with_1-line_spi_interface_(st7789)",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/spi_lcd",
+      "file": "components/esp_lcd/test_apps/spi_lcd/main/test_spi_lcd_panel.c",
+      "line": 235,
+      "name": "spi_lcd_send_colors_to_fixed_region",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_lcd",
+      "subapp": "components/esp_lcd/test_apps/spi_lcd",
+      "file": "components/esp_lcd/test_apps/spi_lcd/main/test_spi_lcd_panel.c",
+      "line": 331,
+      "name": "spi_lcd_safe_with_another_device_polling_on_same_bus",
+      "tags": "[lcd]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    }
+  ],
+  "other_unity_macros": [
+    {
+      "component": "esp_driver_i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_i2s_multi_dev.c",
+      "line": 267,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "arg0": "I2S_TDM_full_duplex_test_in_48k_32bits_4slots",
+      "arg1": "[I2S_TDM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08"
+    },
+    {
+      "component": "esp_driver_i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_i2s_multi_dev.c",
+      "line": 280,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "arg0": "I2S_TDM_full_duplex_test_in_48k_16bits_4slots",
+      "arg1": "[I2S_TDM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08"
+    },
+    {
+      "component": "esp_driver_i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_i2s_multi_dev.c",
+      "line": 293,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "arg0": "I2S_TDM_full_duplex_test_in_48k_8bits_4slots",
+      "arg1": "[I2S_TDM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08"
+    },
+    {
+      "component": "esp_driver_i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_i2s_multi_dev.c",
+      "line": 312,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "arg0": "I2S_TDM_full_duplex_test_in_48k_16bits_8slots",
+      "arg1": "[I2S_TDM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08"
+    },
+    {
+      "component": "esp_driver_i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_i2s_multi_dev.c",
+      "line": 325,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "arg0": "I2S_TDM_full_duplex_test_in_96k_16bits_4slots",
+      "arg1": "[I2S_TDM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08"
+    },
+    {
+      "component": "esp_driver_i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_i2s_multi_dev.c",
+      "line": 441,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "arg0": "I2S_external_clock_master_output_slave_input",
+      "arg1": "[I2S]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08"
+    },
+    {
+      "component": "esp_driver_i2s",
+      "file": "components/esp_driver_i2s/test_apps/i2s_multi_dev/main/test_i2s_multi_dev.c",
+      "line": 454,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "arg0": "I2S_external_clock_master_input_slave_output",
+      "arg1": "[I2S]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C08"
+    }
+  ]
+}

@@ -1,0 +1,2625 @@
+{
+  "schema_version": "1.0",
+  "chunk": "C02A",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "esp_system",
+    "freertos"
+  ],
+  "source_files": [
+    "components/esp_system/test_apps/esp_system_unity_tests/main/port/arch/riscv/test_ipc_isr.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+    "components/freertos/test_apps/build_tests/freertos_build_test/main/test_main.c",
+    "components/freertos/test_apps/build_tests/orig_inc_path/main/test_main.c",
+    "components/freertos/test_apps/freertos/kernel/freertos_test_utils.c",
+    "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+    "components/freertos/test_apps/freertos/kernel/queue/test_freertos_debug_functions.c",
+    "components/freertos/test_apps/freertos/kernel/queue/test_freertos_mutex.c",
+    "components/freertos/test_apps/freertos/kernel/queue/test_queuesets.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_app_task_tag.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_eTaskGetState.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_hooks.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_psram.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_scheduling_round_robin.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_delete.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_utilities.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_trace_utilities.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_preemption.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_priority_scheduling.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_priority_scheduling_smp.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_task_delay.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_task_priorities.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+    "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+    "components/freertos/test_apps/freertos/main/test_freertos_main.c",
+    "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+    "components/freertos/test_apps/freertos/misc/test_newlib_reent.c",
+    "components/freertos/test_apps/freertos/misc/test_tickless_idle.c",
+    "components/freertos/test_apps/freertos/performance/test_freertos_api_performance.c",
+    "components/freertos/test_apps/freertos/performance/test_freertos_scheduling_time.c",
+    "components/freertos/test_apps/freertos/performance/test_isr_latency.c",
+    "components/freertos/test_apps/freertos/port/test_context_save_clobber.c",
+    "components/freertos/test_apps/freertos/port/test_dsp_in_task.c",
+    "components/freertos/test_apps/freertos/port/test_fpu_in_isr.c",
+    "components/freertos/test_apps/freertos/port/test_fpu_in_task.c",
+    "components/freertos/test_apps/freertos/port/test_fpu_watermark.c",
+    "components/freertos/test_apps/freertos/port/test_freertos_isinisrcontext.c",
+    "components/freertos/test_apps/freertos/port/test_hwlp.c",
+    "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+    "components/freertos/test_apps/freertos/port/test_pie_watermark.c",
+    "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+    "components/freertos/test_apps/freertos/port/test_thread_local.c",
+    "components/freertos/test_apps/freertos/port/test_tlsp_del_cb.c",
+    "components/freertos/test_apps/freertos/port/test_xtensa_lcount_isr.c",
+    "components/freertos/test_apps/freertos/port/test_xtensa_loadstore_handler.c"
+  ],
+  "pytest_files": [
+    "components/esp_system/test_apps/esp_system_unity_tests/pytest_esp_system_unity_tests.py",
+    "components/freertos/test_apps/freertos/pytest_freertos.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 107,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 107,
+    "s2_s4_deferred": 0,
+    "other_unity_macros_in_scope": 2,
+    "other_unity_macros_manifest_expected": 1,
+    "other_unity_macros_by_kind": {
+      "TEST_CASE_MULTIPLE_STAGES": 2
+    },
+    "manifest_discrepancy": "C02A_leg1_tests.json reported other_unity_macros_in_scope=1 (test_freertos_mutex.c:71) and omitted test_ipc_isr.c:54 TEST_CASE_MULTIPLE_STAGES because its 2nd argument uses C string concatenation \"[ipc][reset=\"STORE_ERROR\",SW_CPU_RESET]\". All 107 TEST_CASE entries match 100%."
+  },
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 28,
+      "name": "Test blocking IPC function call",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_call_blocking",
+        "xPortGetCoreID",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Calls esp_ipc_call_blocking(!xPortGetCoreID(), test_func_ipc_cb, &val); callback delays 50 ticks and writes 0xa5a5; TEST_ASSERT_EQUAL_HEX(val, 0xa5a5).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 60,
+      "name": "Test ipc_task works with the priority of the caller's task",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#ifdef CONFIG_ESP_IPC_USES_CALLERS_PRIORITY"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_call",
+        "xTaskCreatePinnedToCore",
+        "vTaskPrioritySet",
+        "uxTaskPriorityGet",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreTake",
+        "xSemaphoreGive",
+        "vSemaphoreDelete"
+      ],
+      "assertions_summary": "Caller at prio 18 spawns busy task on core 1 at prio 20 and invokes esp_ipc_call(1, ...); waits 4s, stops busy task, takes done semaphore, restores prio 5, asserts func_ipc_priority == 18.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 110,
+      "name": "Test multiple ipc_calls",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#ifdef CONFIG_ESP_IPC_USES_CALLERS_PRIORITY"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_call_blocking",
+        "xTaskCreatePinnedToCore",
+        "uxTaskPriorityGet",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "xPortGetCoreID"
+      ],
+      "assertions_summary": "Spawns 5 tasks per core with ascending priorities; all concurrently call esp_ipc_call_blocking(!xPortGetCoreID(), ...); verifies all 10 complete via done semaphores without deadlock/crash.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 154,
+      "name": "Test ipc_task can not wake up blocking task early",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_call",
+        "esp_ipc_call_blocking",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Issues esp_ipc_call(1, cb2, &val1) (100ms delay) and asserts val1 == 20 immediately; then issues esp_ipc_call_blocking(1, cb3, &val2) (500ms delay) and asserts val1 == 21 and val2 == 31 after completion.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 166,
+      "name": "Test ipc call nonblocking",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_call_nonblocking",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Asserts first esp_ipc_call_nonblocking returns ESP_OK and val1 == 20 before completion; second concurrent call returns ESP_FAIL; after 150ms asserts val1 == 21 and subsequent nonblocking call returns ESP_OK yielding val2 == 31 after 550ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 190,
+      "name": "Test ipc call nonblocking when FreeRTOS Scheduler is suspended",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_call_nonblocking",
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vTaskPreemptionDisable",
+        "vTaskPreemptionEnable"
+      ],
+      "assertions_summary": "Suspends local scheduler (or preemption in SMP), asserts esp_ipc_call_nonblocking(1, cb4, &value) == ESP_OK, spin-waits until value == 21, asserts value == 21, resumes scheduler.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-007",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc.c",
+      "line": 229,
+      "name": "Test recursion IPC call",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_call",
+        "esp_ipc_call_blocking",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Tests all 4 combinations of nested esp_ipc_call and esp_ipc_call_blocking across core 0 and core 1; asserts target integer increments by 1 on every outer+inner invocation.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-008",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 28,
+      "name": "Test ipc_isr blocking IPC function calls a ASM function",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_isr_call_blocking"
+      ],
+      "assertions_summary": "Calls esp_ipc_isr_call_blocking(esp_test_ipc_isr_callback, &val); asserts val becomes 0xa5a5.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-009",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 37,
+      "name": "Test ipc_isr blocking IPC function calls get_other_core_id",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_isr_call_blocking"
+      ],
+      "assertions_summary": "Calls esp_ipc_isr_call_blocking(esp_test_ipc_isr_get_other_core_id, &val); asserts returned core ID equals 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-010",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 60,
+      "name": "Test ipc_isr blocking IPC function calls get_cycle_count_other_cpu",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_isr_call_blocking",
+        "esp_cpu_get_cycle_count",
+        "esp_rom_printf"
+      ],
+      "assertions_summary": "Calls esp_ipc_isr_call_blocking(esp_test_ipc_isr_get_cycle_count_other_cpu, &val) and prints CPU0/CPU1 cycle counts without crash (zero TEST_ASSERT macros).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-011",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 88,
+      "name": "Test ipc_isr two tasks use IPC function calls",
+      "tags": "[ipc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_isr_call_blocking",
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Runs two tasks pinned to cores 0 and 1 calling esp_ipc_isr_call_blocking in a 100ms loop; each asserts val == 0xa5a5 every iteration and counter > 1000.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-012",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+      "line": 59,
+      "name": "Test FreeRTOS backported timer functions",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTimerCreateStatic",
+        "xTimerGetPeriod",
+        "vTimerSetTimerID",
+        "pvTimerGetTimerID",
+        "xTimerStart",
+        "xTaskGetTickCount",
+        "xTimerGetExpiryTime",
+        "xTimerDelete",
+        "StaticTimer_t"
+      ],
+      "assertions_summary": "Creates one-shot StaticTimer_t (period 10), asserts period==10, sets/gets timer ID 0xFF, starts timer, asserts expiry and callback firing within +/-5 ticks, deletes timer (pdPASS).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-013",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+      "line": 96,
+      "name": "Test FreeRTOS backported Queue and Semphr functions",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xQueueCreateStatic",
+        "xQueueSendToBack",
+        "xQueueReceive",
+        "vQueueDelete",
+        "xSemaphoreCreateBinaryStatic",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "xSemaphoreCreateCountingStatic",
+        "uxSemaphoreGetCount",
+        "xSemaphoreCreateMutexStatic",
+        "xSemaphoreGetMutexHolder",
+        "xSemaphoreCreateRecursiveMutexStatic",
+        "xSemaphoreTakeRecursive",
+        "xSemaphoreGiveRecursive",
+        "StaticQueue_t"
+      ],
+      "assertions_summary": "Exercises static queue (3x3B send/recv), static binary semaphore, static counting semaphore (max 3, count assertions), static mutex (holder check), and static recursive mutex (depth 3, holder check).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-014",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+      "line": 179,
+      "name": "Test FreeRTOS static task allocation",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreateStaticPinnedToCore",
+        "xPortGetCoreID",
+        "vTaskDelete",
+        "StaticTask_t",
+        "StackType_t"
+      ],
+      "assertions_summary": "For each core 0..N-1, creates static task pinned to core with StaticTask_t and StackType_t[2048]; delays 5 ticks; asserts non-NULL handle and has_run[core] == true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-015",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_backported_functions.c",
+      "line": 202,
+      "name": "Test FreeRTOS backported eventgroup functions",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xEventGroupCreateStatic",
+        "xEventGroupSetBits",
+        "xEventGroupWaitBits",
+        "vEventGroupDelete",
+        "StaticEventGroup_t"
+      ],
+      "assertions_summary": "Creates StaticEventGroup_t via xEventGroupCreateStatic, sets bit 0x01, asserts xEventGroupWaitBits returns 0x01, deletes event group.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-016",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_debug_functions.c",
+      "line": 62,
+      "name": "Test FreeRTOS Queue Registry",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if (CONFIG_FREERTOS_QUEUE_REGISTRY_SIZE > 0)"
+      ],
+      "c_api_symbols": [
+        "vQueueAddToRegistry",
+        "pcQueueGetName",
+        "vQueueDelete",
+        "xQueueCreate",
+        "xSemaphoreCreateCounting",
+        "xSemaphoreCreateBinary",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Per-core tasks create queues and register names via vQueueAddToRegistry; asserts pcQueueGetName matches registered string pointer; deletes queues (unregistering) and asserts pcQueueGetName == NULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-017",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/queue/test_queuesets.c",
+      "line": 61,
+      "name": "Test Queue sets",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xQueueCreateSet",
+        "xQueueCreate",
+        "xQueueAddToSet",
+        "xQueueSend",
+        "xQueueSelectFromSet",
+        "xQueueReceive",
+        "xQueueRemoveFromSet",
+        "vQueueDelete"
+      ],
+      "assertions_summary": "Creates 5 queues (len 4) in a queue set (cap 20), fills sequentially with 0..3, asserts xQueueSelectFromSet and xQueueReceive match exact FIFO order, asserts empty set returns NULL, removes and deletes all.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-018",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/queue/test_queuesets.c",
+      "line": 140,
+      "name": "Test queue sets multi-core",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "xQueueCreateSet",
+        "xQueueCreate",
+        "xQueueAddToSet",
+        "xQueueSend",
+        "xQueueSelectFromSet",
+        "xQueueReceive",
+        "xQueueRemoveFromSet",
+        "vQueueDelete",
+        "xTaskCreatePinnedToCore",
+        "xPortGetCoreID"
+      ],
+      "assertions_summary": "Creates 1 queue per core in a shared queue set; tasks on all cores simultaneously send 4 core-ID items each; drains set via xQueueSelectFromSet and asserts QUEUE_LEN (4) valid items received per core.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-019",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_app_task_tag.c",
+      "line": 22,
+      "name": "Test application task tag",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_USE_APPLICATION_TASK_TAG"
+      ],
+      "c_api_symbols": [
+        "vTaskSetApplicationTaskTag",
+        "xTaskGetApplicationTaskTag",
+        "xTaskCallApplicationTaskHook"
+      ],
+      "assertions_summary": "Calls vTaskSetApplicationTaskTag(NULL, tag_cb), asserts xTaskGetApplicationTaskTag(NULL) == tag_cb, calls xTaskCallApplicationTaskHook asserting return pdTRUE and tag_cb_called == pdTRUE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-020",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_eTaskGetState.c",
+      "line": 51,
+      "name": "Test eTaskGetState",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "eTaskGetState",
+        "xTaskCreatePinnedToCore",
+        "xTaskGetCurrentTaskHandle",
+        "vTaskDelay",
+        "vTaskSuspend",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Creates blocked, suspended, ready, and running tasks on each core; delays 10 ticks; asserts eTaskGetState returns eBlocked, eSuspended, eReady, and eRunning respectively; cleans up.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-021",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_hooks.c",
+      "line": 34,
+      "name": "FreeRTOS idle hook",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_USE_IDLE_HOOK"
+      ],
+      "c_api_symbols": [
+        "vApplicationIdleHook",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Zeros idle_count, delays 10 ticks, asserts idle_count != 0 confirming vApplicationIdleHook ran.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-022",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_hooks.c",
+      "line": 55,
+      "name": "FreeRTOS tick hook",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_USE_TICK_HOOK"
+      ],
+      "c_api_symbols": [
+        "vApplicationTickHook",
+        "xTaskGetTickCount",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Sets tick_count=before, sleeps 20 ticks, asserts tick_count is within 3*CORES of before + 20*CORES.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-023",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_hooks.c",
+      "line": 82,
+      "name": "static task cleanup hook is called based on config",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_TASK_PRE_DELETION_HOOK"
+      ],
+      "c_api_symbols": [
+        "vTaskPreDeletionHook",
+        "xTaskCreatePinnedToCore",
+        "vTaskDelete",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "On each core, creates self-deleting task capturing handle new_task, delays 5 ticks, asserts vTaskPreDeletionHook captured deleted_tcb == new_task.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-024",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_psram.c",
+      "line": 65,
+      "name": "Out of memory failure",
+      "tags": "[freertos][psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM"
+      ],
+      "c_api_symbols": [
+        "prvTaskCreateDynamicPinnedToCoreWithCaps",
+        "prvTaskCreateDynamicAffinitySetWithCaps",
+        "xTaskGetCurrentTaskHandle"
+      ],
+      "assertions_summary": "Attempts PSRAM-capable task creation with 0x80000000 stack size; asserts return equals errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-025",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_psram.c",
+      "line": 81,
+      "name": "Task with stack memory in PSRAM",
+      "tags": "[freertos][psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM"
+      ],
+      "c_api_symbols": [
+        "prvTaskCreateDynamicPinnedToCoreWithCaps",
+        "prvTaskCreateDynamicAffinitySetWithCaps",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Creates task with 512 KiB (0x80000) stack in MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT; asserts pdPASS, handshakes via task notifications, task self-deletes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-026",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_psram.c",
+      "line": 118,
+      "name": "Task on specific core works",
+      "tags": "[freertos][psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM",
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "prvTaskCreateDynamicPinnedToCoreWithCaps",
+        "prvTaskCreateDynamicAffinitySetWithCaps",
+        "xTaskGetCoreID",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskSuspend",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "For each core 0..SOC_CPU_CORES_NUM-1, creates PSRAM-stack task pinned to corenum, asserts pdPASS, verifies xTaskGetCoreID(NULL) == corenum, deletes task.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-027",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_scheduling_round_robin.c",
+      "line": 103,
+      "name": "Test FreeRTOS Scheduling Round Robin",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !defined(CONFIG_FREERTOS_UNICORE) && (defined(CONFIG_FREERTOS_CORETIMER_0) || defined(CONFIG_FREERTOS_CORETIMER_1))"
+      ],
+      "c_api_symbols": [
+        "xQueueCreate",
+        "xQueueSend",
+        "xQueueReceive",
+        "vQueueDelete",
+        "xTaskCreatePinnedToCore",
+        "vTaskPrioritySet",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "taskYIELD",
+        "esp_cpu_intr_disable",
+        "esp_cpu_intr_enable"
+      ],
+      "assertions_summary": "Disables tick interrupts on both cores, spawns 3 equal-priority spin tasks per core yielding 3 times sequentially; asserts per-core queues record exact round-robin order [0,1,2]x3 and [0x10,0x11,0x12]x3.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-028",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_delete.c",
+      "line": 55,
+      "name": "FreeRTOS Delete Tasks",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "vTaskDelete",
+        "uxTaskGetNumberOfTasks",
+        "heap_caps_get_free_size",
+        "vTaskDelay",
+        "xPortGetCoreID"
+      ],
+      "assertions_summary": "Verifies Idle task reclaims 3 self-deleting tasks per core (task count & internal 8-bit heap restored); verifies external vTaskDelete of 3 non-running same-core tasks frees heap immediately; stress-spawns 100 unpinned self-deleting tasks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-029",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_delete.c",
+      "line": 117,
+      "name": "FreeRTOS Delete Blocked Tasks",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xSemaphoreCreateMutex",
+        "xSemaphoreTake",
+        "xSemaphoreGive",
+        "vSemaphoreDelete",
+        "xTaskCreatePinnedToCore",
+        "vTaskSuspend",
+        "vTaskDelete",
+        "heap_caps_get_free_size"
+      ],
+      "assertions_summary": "Across 1000 iterations, spawns CORES+1 tasks contending on a mutex, suspends and deletes all, yields to idle, deletes mutex, and asserts MALLOC_CAP_8BIT free heap >= before - 256.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-030",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+      "line": 156,
+      "name": "Test Task_Notify",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "xTaskNotify",
+        "xTaskNotifyGive",
+        "xTaskNotifyFromISR",
+        "vTaskNotifyGiveFromISR",
+        "xTaskNotifyWait",
+        "ulTaskNotifyTake",
+        "gptimer_new_timer",
+        "gptimer_register_event_callbacks",
+        "gptimer_enable",
+        "gptimer_start",
+        "gptimer_stop",
+        "gptimer_disable",
+        "gptimer_del_timer"
+      ],
+      "assertions_summary": "For every (send_core, recv_core) permutation, exercises xTaskNotify, xTaskNotifyGive, GPTimer xTaskNotifyFromISR, and vTaskNotifyGiveFromISR with xTaskNotifyWait and ulTaskNotifyTake; asserts 4 sent, 4 received, wrong_core == false.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-031",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+      "line": 206,
+      "name": "Notify too high index fails",
+      "tags": "[ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "pytest: config=freertos_options target=esp32c2 (expects assert failed: xTaskGenericNotify)"
+      ],
+      "c_api_symbols": [
+        "xTaskNotifyIndexed",
+        "xTaskGetCurrentTaskHandle"
+      ],
+      "assertions_summary": "Calls xTaskNotifyIndexed(current, 2, 47, eNoAction) with index >= array entries (2); pytest asserts 'assert failed: xTaskGenericNotify', 'uxIndexToNotify < [0-9]+', and 'Rebooting...'.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Out-of-bounds task notification slot index (2 >= CONFIG_FREERTOS_TASK_NOTIFICATION_ARRAY_ENTRIES) can be rejected at compile time by a bounded NotifyIndex<Idx> type or static_assert."
+    },
+    {
+      "id": "TC-032",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+      "line": 215,
+      "name": "Notify Wait too high index fails",
+      "tags": "[ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "pytest: config=freertos_options target=esp32s2 (expects assert failed: xTaskGenericNotifyWait)"
+      ],
+      "c_api_symbols": [
+        "xTaskNotifyWaitIndexed"
+      ],
+      "assertions_summary": "Calls xTaskNotifyWaitIndexed(2, 0, 0, &val, 10ms) with index >= array entries (2); pytest asserts 'assert failed: xTaskGenericNotifyWait', 'uxIndexToWait < [0-9]+', and 'Rebooting...'.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Out-of-bounds task notification wait index (2 >= CONFIG_FREERTOS_TASK_NOTIFICATION_ARRAY_ENTRIES) can be rejected at compile time by a bounded NotifyIndex<Idx> type or static_assert."
+    },
+    {
+      "id": "TC-033",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_notify.c",
+      "line": 234,
+      "name": "Notify to different indexes works",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_TASK_NOTIFICATION_ARRAY_ENTRIES > 1"
+      ],
+      "c_api_symbols": [
+        "xTaskNotifyIndexed",
+        "xTaskNotifyWaitIndexed",
+        "xTaskCreate",
+        "xTaskGetCurrentTaskHandle",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Child task notifies main task at index 0 (47) and index 1 (48); main task calls xTaskNotifyWaitIndexed on index 0 and 1 and asserts both values match independently.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-034",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_utilities.c",
+      "line": 26,
+      "name": "FreeRTOS xTaskGetHandle()",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskGetHandle",
+        "xTaskCreatePinnedToCore",
+        "vTaskSuspend",
+        "vTaskDelete",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "For each core, creates suspended task named \"test0\", calls xTaskGetHandle(\"test0\"), asserts returned handle equals created TaskHandle_t, deletes task.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-035",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_task_utilities.c",
+      "line": 79,
+      "name": "FreeRTOS xTaskAbortDelay()",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskAbortDelay",
+        "xQueueCreate",
+        "xQueueReceive",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreCreateMutex",
+        "xSemaphoreTake",
+        "xSemaphoreGive",
+        "xStreamBufferCreate",
+        "xStreamBufferReceive",
+        "xEventGroupCreate",
+        "xEventGroupWaitBits",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "For each core, worker blocks with portMAX_DELAY on queue, binary semaphore, held mutex, stream buffer, and event group; main calls xTaskAbortDelay 5 times asserting pdPASS while worker asserts each wait fails (pdFALSE/0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-036",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_trace_utilities.c",
+      "line": 64,
+      "name": "Test freertos trace facility functions",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_FREERTOS_USE_TRACE_FACILITY"
+      ],
+      "c_api_symbols": [
+        "vTaskSetTaskNumber",
+        "uxTaskGetTaskNumber",
+        "vQueueSetQueueNumber",
+        "uxQueueGetQueueNumber",
+        "ucQueueGetQueueType",
+        "xSemaphoreCreateBinary",
+        "vSemaphoreDelete",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Per-core tasks set task/queue numbers to (0x0F << core) on task and binary semaphore; asserts uxTaskGetTaskNumber, uxQueueGetQueueNumber, and ucQueueGetQueueType == queueQUEUE_TYPE_BINARY_SEMAPHORE from same and other core.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-037",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_freertos_trace_utilities.c",
+      "line": 102,
+      "name": "Test freertos uxTaskGetSystemState",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_FREERTOS_USE_TRACE_FACILITY"
+      ],
+      "c_api_symbols": [
+        "uxTaskGetSystemState",
+        "xTaskCreatePinnedToCore",
+        "vTaskDelete",
+        "TaskStatus_t"
+      ],
+      "assertions_summary": "Creates 5 tasks on core 0, calls uxTaskGetSystemState(array, 15, NULL), asserts 0 < count <= 15 and all 5 created TaskHandle_t entries appear in array; deletes tasks and frees array.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-038",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_preemption.c",
+      "line": 58,
+      "name": "Yield from lower priority task, same CPU",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xQueueCreate",
+        "xQueueSendToBack",
+        "xQueueReceive",
+        "vQueueDelete",
+        "vTaskDelete",
+        "esp_cpu_get_cycle_count"
+      ],
+      "assertions_summary": "Runs 3 iterations creating lower-priority task on UNITY_FREERTOS_CPU sending ccount to queue; Unity asserts xQueueReceive succeeds, flag == true, and preemption latency < MAX_YIELD_COUNT (10000 or 17000 SMP cycles).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-039",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_preemption.c",
+      "line": 89,
+      "name": "Yield from lower priority task, other CPU",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if (CONFIG_FREERTOS_NUMBER_OF_CORES == 2) && CONFIG_FREERTOS_IN_IRAM"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xQueueCreate",
+        "xQueueSendToBack",
+        "xQueueReceive",
+        "vQueueDelete",
+        "vTaskDelete",
+        "esp_cpu_get_cycle_count"
+      ],
+      "assertions_summary": "Runs 3 iterations creating lower-priority task on !UNITY_FREERTOS_CPU sending to queue; asserts xQueueReceive succeeds, flag == true, and cross-core cycle delta < MAX_YIELD_COUNT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-040",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_priority_scheduling.c",
+      "line": 57,
+      "name": "Tasks: Test priority scheduling",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if ( CONFIG_FREERTOS_NUMBER_OF_CORES == 1 )"
+      ],
+      "c_api_symbols": [
+        "vTaskPrioritySet",
+        "xTaskCreate",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Unity at max-1 creates spinning task_A (max-2) and task_B (max-3), delays 10 ticks, asserts task_A_ran == pdTRUE and task_B_ran == pdFALSE, deletes tasks and restores priority.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-041",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_priority_scheduling_smp.c",
+      "line": 62,
+      "name": "Tasks: Test priority scheduling (SMP)",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if ( defined( CONFIG_FREERTOS_SMP ) && ( CONFIG_FREERTOS_NUMBER_OF_CORES > 1 ) && ( configRUN_MULTIPLE_PRIORITIES == 1 ) ) || ( !defined( CONFIG_FREERTOS_SMP ) && ( CONFIG_FREERTOS_NUMBER_OF_CORES > 1 ) )"
+      ],
+      "c_api_symbols": [
+        "vTaskPrioritySet",
+        "xTaskCreate",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Unity at max-1 creates CORES instances of task_A (max-2) and task_B (max-3), delays 10 ticks, asserts every task_A ran and no task_B ran; deletes tasks and restores priority.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-042",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_delay.c",
+      "line": 80,
+      "name": "Tasks: Test vTaskDelay",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPTIMER_SUPPORTED",
+        "#if ( INCLUDE_vTaskDelay == 1 )"
+      ],
+      "c_api_symbols": [
+        "vTaskDelay",
+        "xTaskGetTickCount",
+        "vTestOnAllCores",
+        "ref_clock_init",
+        "ref_clock_get",
+        "ref_clock_deinit"
+      ],
+      "assertions_summary": "Runs 5 iterations (on all cores when multicore) aligning to tick boundary and calling vTaskDelay(5); asserts tick delta and GPTimer ref_clock us delta within 2 ticks (1 SMP) of 5 ticks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-043",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_delay.c",
+      "line": 167,
+      "name": "Tasks: Test vTaskDelayUntil",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPTIMER_SUPPORTED",
+        "#if ( INCLUDE_xTaskDelayUntil == 1 )"
+      ],
+      "c_api_symbols": [
+        "vTaskDelayUntil",
+        "vTaskDelay",
+        "xTaskGetTickCount",
+        "vTestOnAllCores",
+        "ref_clock_init",
+        "ref_clock_get",
+        "ref_clock_deinit"
+      ],
+      "assertions_summary": "Runs 5 iterations (on all cores when multicore) calling vTaskDelayUntil(&last_wake_tick, 5); asserts tick delta, updated last_wake_tick, and ref_clock us delta within 2 ticks (1 SMP) of 5 ticks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-044",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_priorities.c",
+      "line": 28,
+      "name": "Get/Set Priorities",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "uxTaskPriorityGet",
+        "vTaskPrioritySet",
+        "xTaskCreatePinnedToCore",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Asserts main prio == UNITY_FREERTOS_PRIORITY; spawns 2 counter tasks per core at prio and prio-1, verifies priorities and only higher task counts; swaps priorities via vTaskPrioritySet and verifies counting switches to other task.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-045",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 72,
+      "name": "Suspend/resume task on same core",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "vTaskSuspend",
+        "vTaskResume",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Spawns counter task on UNITY_FREERTOS_CPU, verifies initial counting, runs 5 cycles of vTaskSuspend (counter unchanged over 2 ticks) and vTaskResume (counter advances over 2 ticks), deletes task.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-046",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 88,
+      "name": "Suspend/resume task on other core",
+      "tags": "[freertos][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "vTaskSuspend",
+        "vTaskResume",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Same 5-cycle vTaskSuspend/vTaskResume verification on !UNITY_FREERTOS_CPU; marked [ignore] for known xKernelLock contention race (IDF-5844).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-047",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 104,
+      "name": "Suspend the current running task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "vTaskSuspend",
+        "vTaskResume",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Higher-prio task on same core calls vTaskSuspend(NULL) before setting resumed=true; Unity asserts !resumed, calls vTaskResume, and immediately asserts resumed == true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-048",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 197,
+      "name": "Resume task from ISR (same core)",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "xTaskResumeFromISR",
+        "vTaskSuspend",
+        "xTaskCreatePinnedToCore",
+        "gptimer_new_timer",
+        "gptimer_register_event_callbacks",
+        "gptimer_set_alarm_action",
+        "gptimer_enable",
+        "gptimer_start",
+        "gptimer_get_raw_count",
+        "gptimer_stop",
+        "gptimer_disable",
+        "gptimer_del_timer"
+      ],
+      "assertions_summary": "Self-suspended task on UNITY_FREERTOS_CPU is resumed by GPTimer ISR calling xTaskResumeFromISR; asserts timer_isr_fired, resumed_counter != 0, and resumed_counter within 100us of alarm_count.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-049",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_task_suspend_resume.c",
+      "line": 203,
+      "name": "Resume task from ISR (other core)",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPTIMER_SUPPORTED",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "xTaskResumeFromISR",
+        "vTaskSuspend",
+        "xTaskCreatePinnedToCore",
+        "gptimer_new_timer",
+        "gptimer_register_event_callbacks",
+        "gptimer_set_alarm_action",
+        "gptimer_enable",
+        "gptimer_start",
+        "gptimer_get_raw_count",
+        "gptimer_stop",
+        "gptimer_disable",
+        "gptimer_del_timer"
+      ],
+      "assertions_summary": "Same GPTimer xTaskResumeFromISR test with self-suspended task pinned to !UNITY_FREERTOS_CPU; asserts timer_isr_fired, resumed_counter != 0, and resumed_counter within 100us of alarm_count.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-050",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 106,
+      "name": "Test vTaskSuspendAll and xTaskResumeAll basic",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ],
+      "c_api_symbols": [
+        "xTaskGetSchedulerState",
+        "vTaskSuspendAll",
+        "xTaskResumeAll"
+      ],
+      "assertions_summary": "Asserts xTaskGetSchedulerState() transitions RUNNING -> vTaskSuspendAll() -> SUSPENDED -> xTaskResumeAll() -> RUNNING.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-051",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 211,
+      "name": "Test vTaskSuspendAll() and xTaskResumeAll() multicore",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "xTaskGetSchedulerState",
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateCounting",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake"
+      ],
+      "assertions_summary": "Tests each core suspending its scheduler for 10ms while partner task on opposite core continuously asserts its own core scheduler stays taskSCHEDULER_RUNNING.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-052",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 385,
+      "name": "Test vTaskSuspendAll allows scheduling on other cores",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#if SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "xTaskGetSchedulerState",
+        "xTaskNotifyGive",
+        "vTaskNotifyGiveFromISR",
+        "ulTaskNotifyTake",
+        "gptimer_new_timer",
+        "gptimer_start",
+        "gptimer_stop",
+        "gptimer_del_timer"
+      ],
+      "assertions_summary": "While core B suspends its scheduler, verifies core A stays RUNNING and high-prio task A2 on core A is unblocked and preempts immediately both from task A1 and from core A GPTimer ISR.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-053",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 505,
+      "name": "Test vTaskSuspendAll doesn't block unpinned tasks from being scheduled on other cores",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "xTaskGetSchedulerState",
+        "vTaskNotifyGiveFromISR",
+        "xTaskCreatePinnedToCore",
+        "xPortGetCoreID"
+      ],
+      "assertions_summary": "Unpinned task initially starts on core B; while core B suspends its scheduler and calls vTaskNotifyGiveFromISR, asserts unpinned task migrates to and runs on core A.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-054",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 655,
+      "name": "Test xTaskResumeAll resumes pended tasks",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vTaskNotifyGiveFromISR",
+        "eTaskGetState",
+        "xTaskGetCoreID",
+        "xPortGetCoreID",
+        "gptimer_new_timer",
+        "gptimer_start",
+        "gptimer_stop",
+        "gptimer_del_timer"
+      ],
+      "assertions_summary": "On each core, suspends scheduler and triggers ISR notifying 4 blocked tasks across cores; asserts same-core tasks stay eBlocked until xTaskResumeAll() while other-core tasks unblock immediately, then all 4 run after resume.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-055",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 734,
+      "name": "Test xTaskSuspendAll on all cores pends all tasks and xTaskResumeAll on all cores resumes all tasks",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#if SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vTaskNotifyGiveFromISR",
+        "eTaskGetState",
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreGive",
+        "xSemaphoreTake"
+      ],
+      "assertions_summary": "Suspends scheduler on both cores simultaneously, notifies pinned blocked tasks via vTaskNotifyGiveFromISR; asserts all remain eBlocked and !has_run while suspended, then all unblock and run after xTaskResumeAll on both cores.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-056",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_vTaskSuspendAll_xTaskResumeAll.c",
+      "line": 882,
+      "name": "Test vTaskSuspendAll pinned task scheduling",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ],
+      "c_api_symbols": [
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vTaskDelay",
+        "eTaskGetState",
+        "xTaskCreatePinnedToCore",
+        "esp_rom_delay_us"
+      ],
+      "assertions_summary": "On each core, higher-prio pinned task sleeps 100ms while lower-prio task suspends scheduler for 200ms; asserts !has_run during suspension despite timer expiry, then unblocked and has_run == true after xTaskResumeAll.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-057",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 97,
+      "name": "Task yield must run the next ready task of the same priority",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "taskYIELD",
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "portMUX_INITIALIZE",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL"
+      ],
+      "assertions_summary": "Task1 unblocks same-priority Task2 on same core via semaphore and calls taskYIELD(); asserts execution trace array records [1, 2].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-058",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 189,
+      "name": "Task yield must not run a blocked task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "taskYIELD",
+        "xSemaphoreCreateMutex",
+        "xSemaphoreTake",
+        "xSemaphoreGive",
+        "xTaskCreatePinnedToCore",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL"
+      ],
+      "assertions_summary": "Task1 blocks on held mutex while same-priority Task2 calls taskYIELD(); Unity then releases mutex; asserts execution trace records [2, 2, 1].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-059",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 301,
+      "name": "Task yield must not happen when scheduler is suspended",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "vTaskSuspendAll",
+        "taskYIELD",
+        "xTaskResumeAll",
+        "xTaskCreatePinnedToCore",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL"
+      ],
+      "assertions_summary": "Task1 calls vTaskSuspendAll(), calls taskYIELD(), logs again, then calls xTaskResumeAll() allowing same-priority Task2 to run; asserts trace records [1, 1, 2].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-060",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 360,
+      "name": "Task yield must happen when a task creates a higher priority task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "vTaskDelay",
+        "vTaskDelete",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL"
+      ],
+      "assertions_summary": "Unity creates higher-priority task on same core then logs its own ID; asserts higher-priority task preempted immediately so trace records [1, 2].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-061",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 417,
+      "name": "Task yield must happed when a task raises the priority of another priority task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "vTaskPrioritySet",
+        "vTaskDelete",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL"
+      ],
+      "assertions_summary": "Unity creates lower-priority task (no immediate yield), logs 2, raises task priority above self via vTaskPrioritySet, logs 2 again; asserts trace records [2, 1, 2].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-062",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 504,
+      "name": "Task yield must happen when issued from another core",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if (CONFIG_FREERTOS_NUMBER_OF_CORES > 1) && !(CONFIG_FREERTOS_UNICORE)"
+      ],
+      "c_api_symbols": [
+        "vPortYieldOtherCore",
+        "portYIELD_CORE",
+        "xTaskCreatePinnedToCore",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Two equal-priority tasks pinned to !UNITY_FREERTOS_CPU; Unity forces cross-core yield via vPortYieldOtherCore/portYIELD_CORE and asserts trace records [1, 2].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-063",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/tasks/test_yielding.c",
+      "line": 623,
+      "name": "Task yield on other core must not happen when scheduler is suspended",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if (CONFIG_FREERTOS_NUMBER_OF_CORES > 1) && !(CONFIG_FREERTOS_UNICORE)",
+        "#if !CONFIG_FREERTOS_SMP"
+      ],
+      "c_api_symbols": [
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vPortYieldOtherCore",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Task1 on !UNITY_FREERTOS_CPU suspends scheduler and spins; Unity calls vPortYieldOtherCore(!UNITY_FREERTOS_CPU) then unlocks spin; asserts Task2 waits until xTaskResumeAll so trace is [1, 1, 2].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-064",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 56,
+      "name": "IDF additions: Task creation with memory caps and deletion from another task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCoreWithCaps",
+        "xTaskGetStaticBuffers",
+        "vTaskDeleteWithCaps",
+        "esp_ptr_in_dram",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake"
+      ],
+      "assertions_summary": "Creates task with MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT, asserts DRAM stack & TCB pointers via xTaskGetStaticBuffers/esp_ptr_in_dram, deletes from caller via vTaskDeleteWithCaps.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-065",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 75,
+      "name": "IDF additions: Task creation with memory caps and self deletion",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCoreWithCaps",
+        "xTaskGetStaticBuffers",
+        "vTaskDeleteWithCaps",
+        "esp_ptr_in_dram",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake"
+      ],
+      "assertions_summary": "Creates task with MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT, asserts DRAM buffers, notifies task to self-delete via vTaskDeleteWithCaps(NULL) cleanly without leak.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-066",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 94,
+      "name": "IDF additions: Task creation with SPIRAM memory caps and self deletion stress test",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM"
+      ],
+      "c_api_symbols": [
+        "xTaskCreateWithCaps",
+        "xTaskGetStaticBuffers",
+        "vTaskDeleteWithCaps",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Stress-creates 1000x5 tasks with MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT, asserts pdPASS and xTaskGetStaticBuffers == pdTRUE, notifies all to self-delete via vTaskDeleteWithCaps(NULL).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-067",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 136,
+      "name": "IDF additions: Task creation with memory caps and deletion from another core",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if ( CONFIG_FREERTOS_NUMBER_OF_CORES > 1 )"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCoreWithCaps",
+        "xTaskGetStaticBuffers",
+        "vTaskDeleteWithCaps",
+        "esp_ptr_in_dram",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake"
+      ],
+      "assertions_summary": "Creates spinning task with internal DRAM caps on !UNITY_FREERTOS_CPU, verifies DRAM buffers, confirms running, and deletes cross-core via vTaskDeleteWithCaps.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-068",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 157,
+      "name": "IDF additions: Queue creation with memory caps",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xQueueCreateWithCaps",
+        "xQueueGetStaticBuffers",
+        "vQueueDeleteWithCaps",
+        "esp_ptr_in_dram"
+      ],
+      "assertions_summary": "Creates queue (5x4B) with MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT, asserts storage & StaticQueue_t are in DRAM, deletes via vQueueDeleteWithCaps.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-069",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 174,
+      "name": "IDF additions: Semaphore creation with memory caps",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xSemaphoreCreateBinaryWithCaps",
+        "xSemaphoreCreateCountingWithCaps",
+        "xSemaphoreCreateMutexWithCaps",
+        "xSemaphoreCreateRecursiveMutexWithCaps",
+        "xSemaphoreGetStaticBuffer",
+        "vSemaphoreDeleteWithCaps",
+        "esp_ptr_in_dram"
+      ],
+      "assertions_summary": "Creates binary, counting, mutex, and recursive mutex with internal DRAM caps; asserts each StaticSemaphore_t is in DRAM via xSemaphoreGetStaticBuffer and deletes via vSemaphoreDeleteWithCaps.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-070",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 216,
+      "name": "IDF additions: Stream & message buffer creation with memory caps",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xStreamBufferCreateWithCaps",
+        "xStreamBufferGetStaticBuffers",
+        "vStreamBufferDelete",
+        "xMessageBufferCreateWithCaps",
+        "xMessageBufferGetStaticBuffers",
+        "vMessageBufferDelete",
+        "esp_ptr_in_dram"
+      ],
+      "assertions_summary": "Creates 16B stream buffer and message buffer with internal DRAM caps, asserts DRAM placement of storage/object structs, deletes both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-071",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 247,
+      "name": "IDF additions: Event group creation with memory caps",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xEventGroupCreateWithCaps",
+        "xEventGroupGetStaticBuffer",
+        "vEventGroupDelete",
+        "esp_ptr_in_dram"
+      ],
+      "assertions_summary": "Creates event group with internal DRAM caps, asserts StaticEventGroup_t is in DRAM via xEventGroupGetStaticBuffer, deletes via vEventGroupDelete.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-072",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_idf_additions.c",
+      "line": 348,
+      "name": "IDF additions: IDF tick hooks during scheduler suspension",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ],
+      "c_api_symbols": [
+        "esp_register_freertos_tick_hook_for_cpu",
+        "esp_deregister_freertos_tick_hook_for_cpu",
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vTaskDelay",
+        "esp_rom_delay_us"
+      ],
+      "assertions_summary": "On each core, registers IRAM tick hook, suspends scheduler for 200ms busy wait, resumes and delays 200ms, deregisters hook, asserts tick hook elapsed count within 2*portTICK_PERIOD_MS of 400ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-073",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_newlib_reent.c",
+      "line": 46,
+      "name": "Test for per-task non-reentrant tasks",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "vTaskDelay",
+        "vTaskDelete",
+        "srand",
+        "rand"
+      ],
+      "assertions_summary": "Spawns 4 tasks across cores each calling srand(0x1234) and staggered vTaskDelay before two rand() calls; asserts all tasks observe identical per-task PRNG outputs (869320854, 1148737841) with error == 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-074",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/misc/test_tickless_idle.c",
+      "line": 67,
+      "name": "Test semaphore timeout during tickless idle",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_USE_TICKLESS_IDLE && CONFIG_PM_ENABLE"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_clk_tree_src_get_freq_hz",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Enables light sleep PM, runs 5ms producer + 1000ms-timeout consumer for 10s across tickless idle and vTaskSuspendAll/xTaskResumeAll; asserts test_timeout_occurred == false and restores PM config.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-075",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/performance/test_freertos_api_performance.c",
+      "line": 67,
+      "name": "freertos api performance test",
+      "tags": "[freertos][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xQueueCreate",
+        "xQueueSend",
+        "xQueueReceive",
+        "vQueueDelete",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "xEventGroupCreate",
+        "xEventGroupSetBits",
+        "xEventGroupGetBits",
+        "vEventGroupDelete",
+        "xStreamBufferCreate",
+        "xStreamBufferSend",
+        "xStreamBufferReceive",
+        "vStreamBufferDelete",
+        "xTaskGetTickCount",
+        "esp_cpu_get_cycle_count"
+      ],
+      "assertions_summary": "Benchmark ([ignore]): asserts object creations non-NULL and prints 1000-sample median/avg cycle counts for queue, semaphore, event group, stream buffer, and tick count APIs.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-076",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/performance/test_freertos_scheduling_time.c",
+      "line": 73,
+      "name": "scheduling time test",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "taskYIELD",
+        "vTaskPrioritySet",
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "vTaskDelete",
+        "esp_cpu_get_cycle_count",
+        "TEST_PERFORMANCE_LESS_THAN"
+      ],
+      "assertions_summary": "Measures 1023 same-core taskYIELD() context switches between two tasks; asserts completion semaphore and median cycles satisfy TEST_PERFORMANCE_LESS_THAN(SCHEDULING_TIME).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-077",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/performance/test_isr_latency.c",
+      "line": 89,
+      "name": "isr latency test vport-yield-from-isr with no parameter",
+      "tags": "[freertos] [ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifndef __riscv"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "xSemaphoreGiveFromISR",
+        "portYIELD_FROM_ISR",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreTake",
+        "xTaskCreatePinnedToCore",
+        "esp_cpu_get_cycle_count",
+        "xt_set_intset",
+        "xt_set_intclear",
+        "TEST_PERFORMANCE_LESS_THAN"
+      ],
+      "assertions_summary": "Runs 10000 SW0 level-1 ISR wakeups using conditional portYIELD_FROM_ISR(); asserts ESP_OK/pdTRUE and ISR_ENTER_CYCLES / ISR_EXIT_CYCLES performance bounds.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-078",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/performance/test_isr_latency.c",
+      "line": 109,
+      "name": "isr latency test vport-yield-from-isr with parameter",
+      "tags": "[freertos][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifndef __riscv"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "xSemaphoreGiveFromISR",
+        "portYIELD_FROM_ISR",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreTake",
+        "xTaskCreatePinnedToCore",
+        "esp_cpu_get_cycle_count",
+        "xt_set_intset",
+        "xt_set_intclear",
+        "TEST_PERFORMANCE_LESS_THAN"
+      ],
+      "assertions_summary": "Runs 10000 SW0 level-1 ISR wakeups using portYIELD_FROM_ISR(yield); asserts ESP_OK/pdTRUE and ISR_ENTER_CYCLES / ISR_EXIT_CYCLES performance bounds.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-079",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_context_save_clobber.c",
+      "line": 33,
+      "name": "context save doesn't corrupt return address register",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if defined(__XTENSA__) && CONFIG_FREERTOS_CORETIMER_0",
+        "#if defined(XCHAL_HAVE_WINDOWED)"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "xthal_set_ccompare",
+        "xthal_get_ccount",
+        "test_context_save_clober_func"
+      ],
+      "assertions_summary": "Allocates TIMER1 interrupt and triggers deep recursive Xtensa windowed calls (test_context_save_clober_func); frees ISR and asserts int_triggered > 0 without a0 clobbering.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-080",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_dsp_in_task.c",
+      "line": 52,
+      "name": "DSP: Usage in task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_DSP"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateCounting",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelete",
+        "dsp_id_mul"
+      ],
+      "assertions_summary": "Spawns 4 tasks per core invoking DSP routine dsp_id_mul(id) concurrently; asserts every task computes param->id * g_dsp_constant accurately.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-081",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_fpu_in_isr.c",
+      "line": 60,
+      "name": "FPU: Usage in level 1 ISR",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_FPU && CONFIG_FREERTOS_FPU_IN_ISR"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "xt_set_intset",
+        "xt_set_intclear",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Task executes FPU cosf() division loop (2.56->0.16), triggers SW0 level-1 ISR executing FPU cosf() doubling loop (0.01->2.56), resumes task loop (0.16->0.01); asserts all float values within 0.1%.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-082",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_fpu_in_isr.c",
+      "line": 156,
+      "name": "FPU: Level 1 ISR does not affect unpinned task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_FPU && CONFIG_FREERTOS_FPU_IN_ISR"
+      ],
+      "c_api_symbols": [
+        "xTaskCreate",
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vTaskPreemptionDisable",
+        "vTaskPreemptionEnable",
+        "xTaskGetCoreID",
+        "vTaskCoreAffinityGet",
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "xt_set_intset",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Creates unpinned task with scheduler/preemption suspended, triggers level-1 FPU ISR, asserts task core affinity remains tskNO_AFFINITY after ISR executes FPU ops.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-083",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_fpu_in_task.c",
+      "line": 65,
+      "name": "FPU: Usage in task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_FPU"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateCounting",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Runs 5 iterations of 3 FPU tasks per core interleaving vTaskDelay(1) inside cosf() loop; asserts each computes 2.56f +/- 0.00256f and FPU contexts clean up on deletion.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-084",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_fpu_in_task.c",
+      "line": 180,
+      "name": "FPU: Usage in unpinned task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_FPU",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ],
+      "c_api_symbols": [
+        "xTaskCreate",
+        "vTaskSuspendAll",
+        "xTaskResumeAll",
+        "vTaskPreemptionDisable",
+        "vTaskPreemptionEnable",
+        "xTaskGetCoreID",
+        "vTaskCoreAffinityGet",
+        "xPortGetCoreID",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Runs 5 iterations creating unpinned task; asserts tskNO_AFFINITY before FPU usage, runs cosf() loop (2.56f), and asserts task becomes pinned to current core afterwards.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-085",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_fpu_in_task.c",
+      "line": 234,
+      "name": "FPU: Unsolicited context switch between tasks using FPU",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_FPU",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete",
+        "esp_rom_delay_us"
+      ],
+      "assertions_summary": "Creates two same-core tasks doing opposite-sign FPU accumulation across preemptive delays; asserts neither task's float sign is clobbered.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-086",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_fpu_watermark.c",
+      "line": 44,
+      "name": "FPU: Context save does not affect stack watermark",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_RISCV && SOC_CPU_COPROC_NUM > 0"
+      ],
+      "c_api_symbols": [
+        "uxTaskGetStackHighWaterMark",
+        "xTaskGetCurrentTaskHandle",
+        "xPortGetCoreID",
+        "xTaskCreatePinnedToCore",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "(RISC-V coprocessor guard; compiled out on S0/S1 Xtensa) Flushes FPU context to stack via second FPU task on same core and asserts after_watermark > before_watermark / 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-087",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_freertos_isinisrcontext.c",
+      "line": 50,
+      "name": "xPortInIsrContext test",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_CORETIMER_0"
+      ],
+      "c_api_symbols": [
+        "xPortInIsrContext",
+        "esp_register_freertos_tick_hook_for_cpu",
+        "esp_deregister_freertos_tick_hook_for_cpu",
+        "xTaskCreatePinnedToCore",
+        "xPortGetCoreID",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "On core 0 (and core 1 if dual-core), asserts !xPortInIsrContext() in task context, registers tick hook for 100ms, deregisters, asserts int_handled > 0 and in_int_context > 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-088",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_freertos_isinisrcontext.c",
+      "line": 70,
+      "name": "port must assert if in ISR context",
+      "tags": "[ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "pytest: config=default targets=esp32s3,esp32p4 (expects assert failed: vPortAssertIfInISR)"
+      ],
+      "c_api_symbols": [
+        "portASSERT_IF_IN_ISR",
+        "esp_register_freertos_tick_hook_for_cpu",
+        "esp_deregister_freertos_tick_hook_for_cpu",
+        "xPortGetCoreID"
+      ],
+      "assertions_summary": "Registers tick hook invoking portASSERT_IF_IN_ISR(); pytest asserts 'assert failed: vPortAssertIfInISR' and 'Rebooting...' when called from ISR context.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Calling task-context-only APIs from ISR context can be prevented at compile time via separate IsrCallback vs TaskCallback types or TaskContext token enforcement."
+    },
+    {
+      "id": "TC-089",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_hwlp.c",
+      "line": 24,
+      "name": "HWLP: Context save does not affect stack watermark",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_HWLOOP"
+      ],
+      "c_api_symbols": [
+        "uxTaskGetStackHighWaterMark",
+        "xTaskGetCurrentTaskHandle",
+        "vTaskDelay",
+        "use_hwlp"
+      ],
+      "assertions_summary": "Uses HWLP coprocessor (use_hwlp(20)), delays 10 ticks to flush HWLP context, asserts after_watermark > before_watermark / 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-090",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_hwlp.c",
+      "line": 75,
+      "name": "HWLP: Unsolicited context switch between tasks using HWLP",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_HWLOOP",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelete",
+        "use_hwlp"
+      ],
+      "assertions_summary": "Runs two competing tasks on core 1 executing use_hwlp(1024) and use_hwlp(2048) 50000 times each; asserts exact per-call and total sums.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-091",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 88,
+      "name": "PIE: Usage in task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_PIE"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateCounting",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "vSemaphoreDelete",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete",
+        "pie_vector_signed_add"
+      ],
+      "assertions_summary": "Runs 5 iterations of 3 PIE tasks per core executing pie_vector_signed_add; asserts exact 4-word vector sum and context cleanup.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-092",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 196,
+      "name": "PIE: Usage in unpinned task",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_PIE",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ],
+      "c_api_symbols": [
+        "xTaskCreate",
+        "xTaskGetCoreID",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete",
+        "pie_vector_signed_add"
+      ],
+      "assertions_summary": "Runs 5 iterations of unpinned task verifying tskNO_AFFINITY before pie_vector_signed_add, exact vector sum, and automatic core pinning afterwards.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-093",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 239,
+      "name": "PIE: Unsolicited context switch between tasks using the PIE",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_PIE",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete",
+        "esp_rom_delay_us",
+        "pie_vector_signed_add"
+      ],
+      "assertions_summary": "Two same-core tasks accumulate opposite-sign PIE vectors across preemptive delays; asserts sign preservation and final dst[0]*cst == 10.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-094",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 292,
+      "name": "PIE: Usage in a task that owns the FPU on core 0",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_PIE",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1",
+        "#if CONFIG_IDF_TARGET_ESP32S31"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xTaskGetCoreID",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete",
+        "pie_vector_signed_add"
+      ],
+      "assertions_summary": "(ESP32-S31 guard; compiled out on S0/S1) Task using FPU on core 0 migrates to core 1 upon executing PIE instruction and retains valid FPU state.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-095",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_pie_in_task.c",
+      "line": 339,
+      "name": "PIE: Core 0 parses PIE instructions properly",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_PIE",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES > 1",
+        "#if CONFIG_IDF_TARGET_ESP32S31"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete",
+        "pie_vector_xor"
+      ],
+      "assertions_summary": "(ESP32-S31 guard; compiled out on S0/S1) Executes esp.addx2 and pie_vector_xor on core 0 verifying software instruction parser does not crash.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-096",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_pie_watermark.c",
+      "line": 47,
+      "name": "PIE: Context save does not affect stack watermark",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_PIE"
+      ],
+      "c_api_symbols": [
+        "uxTaskGetStackHighWaterMark",
+        "xTaskGetCurrentTaskHandle",
+        "xPortGetCoreID",
+        "xTaskCreatePinnedToCore",
+        "xTaskNotifyGive",
+        "ulTaskNotifyTake",
+        "vTaskDelay",
+        "vTaskDelete",
+        "pie_vector_unsigned_add"
+      ],
+      "assertions_summary": "Uses PIE on main task, flushes PIE context via same-core other_task using pie_vector_unsigned_add, asserts after_watermark > before_watermark / 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-097",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 42,
+      "name": "portMUX spinlocks (no contention)",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ],
+      "c_api_symbols": [
+        "portMUX_TYPE",
+        "portMUX_INITIALIZER_UNLOCKED",
+        "portENTER_CRITICAL_ISR",
+        "portEXIT_CRITICAL_ISR",
+        "esp_cpu_get_cycle_count",
+        "TEST_PERFORMANCE_LESS_THAN"
+      ],
+      "assertions_summary": "Benchmarks 10000 uncontended portENTER_CRITICAL_ISR/portEXIT_CRITICAL_ISR pairs and asserts cycles/op below FREERTOS_SPINLOCK_CYCLES_PER_OP* threshold.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-098",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 64,
+      "name": "portMUX recursive locks (no contention)",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP"
+      ],
+      "c_api_symbols": [
+        "portMUX_TYPE",
+        "portMUX_INITIALIZER_UNLOCKED",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL",
+        "esp_cpu_get_cycle_count",
+        "TEST_PERFORMANCE_LESS_THAN"
+      ],
+      "assertions_summary": "Benchmarks 10000 recursive portENTER_CRITICAL/portEXIT_CRITICAL ops (depth 25) and asserts cycles/op below FREERTOS_SPINLOCK_CYCLES_PER_OP* threshold.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-099",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 109,
+      "name": "portMUX cross-core locking",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES == 2"
+      ],
+      "c_api_symbols": [
+        "portMUX_TYPE",
+        "portMUX_INITIALIZE",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL",
+        "heap_caps_malloc",
+        "xSemaphoreCreateCounting",
+        "xSemaphoreGive",
+        "xSemaphoreTake",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Allocates internal-RAM portMUX_TYPE, runs 2 tasks (one per core) each incrementing shared_value 10000 times inside critical section, asserts shared_value == 20000.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-100",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 166,
+      "name": "portMUX high contention",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES == 2"
+      ],
+      "c_api_symbols": [
+        "portMUX_TYPE",
+        "portMUX_INITIALIZE",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL",
+        "heap_caps_malloc",
+        "xSemaphoreCreateCounting",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Runs 8 tasks (4 per core, varying priorities) each incrementing shared_value 10000 times under internal-RAM portMUX_TYPE; asserts shared_value == 80000.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-101",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_spinlocks.c",
+      "line": 172,
+      "name": "portMUX high contention, PSRAM",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_SMP",
+        "#if CONFIG_FREERTOS_NUMBER_OF_CORES == 2",
+        "#if CONFIG_SPIRAM_USE_MALLOC || CONFIG_SPIRAM_USE_CAPS_ALLOC"
+      ],
+      "c_api_symbols": [
+        "portMUX_TYPE",
+        "portMUX_INITIALIZE",
+        "portENTER_CRITICAL",
+        "portEXIT_CRITICAL",
+        "heap_caps_malloc",
+        "xSemaphoreCreateCounting",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Runs 8 contending tasks across both cores with portMUX_TYPE allocated in MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT; asserts shared_value == 80000.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-102",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_thread_local.c",
+      "line": 106,
+      "name": "TLS test",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xTaskCreateStaticPinnedToCore",
+        "xTaskGetCurrentTaskHandle",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Runs dynamic task on core 0 and static task on other core across 5 iterations verifying per-task __thread zero-init, nonzero-init (55, 44), array, and struct isolation.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-103",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_tlsp_del_cb.c",
+      "line": 61,
+      "name": "Test TLSP deletion callbacks",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "vTaskSetThreadLocalStoragePointerAndDelCallback",
+        "xTaskCreatePinnedToCore",
+        "vTaskDelay",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Per-core tasks register NUM_TLSP pointers initialized to slot index with tlsp_del_cb then self-delete; callback asserts *val == index and negates it; main asserts all values equal -index.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-104",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_xtensa_lcount_isr.c",
+      "line": 99,
+      "name": "Xtensa: ISR does not inherit active ZOL state",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA",
+        "#if XCHAL_HAVE_LOOPS"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "xt_set_intclear",
+        "vTaskNotifyGiveFromISR",
+        "portYIELD_FROM_ISR",
+        "ulTaskNotifyTake",
+        "xTaskGetCurrentTaskHandle",
+        "xPortInIsrContext"
+      ],
+      "assertions_summary": "Task executes 256-iteration Xtensa zero-overhead loop (loopnez) triggering SW0 level-1 ISR mid-loop; ISR runs loop-skipping probe; asserts s_isr_body_hits == 0 and task_body_hits == 256.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-105",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_xtensa_loadstore_handler.c",
+      "line": 42,
+      "name": "LoadStore Exception handler",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA && CONFIG_ESP32_IRAM_AS_8BIT_ACCESSIBLE_MEMORY"
+      ],
+      "c_api_symbols": [
+        "heap_caps_get_largest_free_block",
+        "heap_caps_malloc",
+        "heap_caps_check_integrity_all",
+        "heap_caps_free",
+        "esp_random"
+      ],
+      "assertions_summary": "Allocates MALLOC_CAP_IRAM_8BIT buffer and executes 1024 randomized 8/16-bit and unaligned 16/32-bit IRAM accesses verifying canary bytes (0x73) untouched and heap integrity intact.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-106",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_xtensa_loadstore_handler.c",
+      "line": 205,
+      "name": "LoadStore: 8/16-bit field access in IRAM from ISRs when pending interrupts are present",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA && CONFIG_ESP32_IRAM_AS_8BIT_ACCESSIBLE_MEMORY"
+      ],
+      "c_api_symbols": [
+        "heap_caps_calloc",
+        "heap_caps_free",
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "xt_set_intset",
+        "xt_set_intclear",
+        "xTaskGetTickCount",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Runs level-1 and level-3 SW ISRs performing 8/16-bit writes into MALLOC_CAP_IRAM_8BIT struct while a second interrupt is pending; asserts isr_hits == 2, b8 == 0x5A, b8_2 == 0xA5, b16 == 2, b32 == 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-107",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_xtensa_loadstore_handler.c",
+      "line": 222,
+      "name": "LoadStore: zero-overhead loop continues after IRAM 8-bit store",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA && CONFIG_ESP32_IRAM_AS_8BIT_ACCESSIBLE_MEMORY"
+      ],
+      "c_api_symbols": [
+        "heap_caps_calloc",
+        "heap_caps_free",
+        "ESP_LOG_BUFFER_HEX",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Executes 32-byte Xtensa loopnez copy whose final LEND instruction is an 8-bit IRAM store (s8i); asserts all 32 destination bytes equal source bytes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [],
+  "other_unity_tests": [
+    {
+      "id": "OT-01",
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "component": "esp_system",
+      "source_file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 54,
+      "name": "Test ipc_isr exception in asm func leads to StoreProhibited not to Unhandled debug exception",
+      "tags": "[ipc][reset=\"STORE_ERROR\",SW_CPU_RESET]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_IPC_ISR_ENABLE"
+      ],
+      "stages": [
+        "do_esp_ipc_isr_call_blocking",
+        "check_reset_reason_panic"
+      ],
+      "c_api_symbols": [
+        "esp_ipc_isr_call_blocking",
+        "esp_reset_reason"
+      ],
+      "assertions_summary": "Stage 1 calls esp_ipc_isr_call_blocking(esp_test_ipc_isr_callback, NULL) causing StoreProhibited/Store access fault panic; Stage 2 asserts esp_reset_reason() == ESP_RST_PANIC. [Manifest discrepancy: omitted from C02A_leg1_tests.json due to STORE_ERROR string concatenation in tags].",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing NULL as write-target void* arg to an IPC ISR callback that dereferences it is eliminated by non-null typed references/parameters in C++26.",
+      "manifest_discrepancy": true
+    },
+    {
+      "id": "OT-02",
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/queue/test_freertos_mutex.c",
+      "line": 71,
+      "name": "mutex released not by owner causes an assert",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_DISABLE"
+      ],
+      "stages": [
+        "do_mutex_release_assert",
+        "check_system_restarted"
+      ],
+      "c_api_symbols": [
+        "xSemaphoreCreateMutex",
+        "xSemaphoreTake",
+        "xSemaphoreGive",
+        "xTaskCreate",
+        "vTaskSuspend",
+        "__NOINIT_ATTR",
+        "cache_ll_writeback_all"
+      ],
+      "assertions_summary": "Stage 1 sets NOINIT/BSS restart markers, locks mutex on main task, spawns task calling xSemaphoreGive(mutex) from non-owner (asserts configASSERT(pxTCB == pxCurrentTCB) panic/reset; TEST_FAIL_MESSAGE unreachable); Stage 2 asserts NOINIT marker true and BSS marker false.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Unlocking a mutex from a non-owner task is prevented at compile time via move-only RAII MutexGuard / scoped ownership tokens.",
+      "manifest_discrepancy": false
+    }
+  ]
+}

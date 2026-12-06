@@ -536,10 +536,14 @@ def scan_sdkconfig_and_cmake(*, profile: str) -> list[Violation]:
     return violations
 
 
-def discover_sys_includes(gxx_exe: Path) -> list[str]:
-    specs_file = WORKSPACE_ROOT / "build" / "specs" / "picolibc.specs"
+def discover_sys_includes(gxx_exe: Path, cc_path: Path | None = None) -> list[str]:
+    specs_candidates: list[Path] = []
+    if cc_path is not None:
+        specs_candidates.append(cc_path.parent / "specs" / "picolibc.specs")
+    specs_candidates.append(WORKSPACE_ROOT / "build" / "specs" / "picolibc.specs")
+    specs_file = next((p for p in specs_candidates if p.is_file()), None)
     cmd = [str(gxx_exe)]
-    if specs_file.is_file():
+    if specs_file is not None:
         cmd.append(f"-specs={specs_file.as_posix()}")
     cmd.extend(["-E", "-x", "c++", "-std=gnu++26", "-v", "-"])
     res = subprocess.run(cmd, input="", capture_output=True, text=True, check=False)
@@ -556,10 +560,78 @@ def discover_sys_includes(gxx_exe: Path) -> list[str]:
     return sys_incs
 
 
-def prepare_clang_compile_db(cc_path: Path, sys_incs: list[str], out_dir: Path) -> Path:
+def _is_private_idf_inc_dir(inc_norm: str) -> bool:
+    if "packages/esp-idf" not in inc_norm:
+        return False
+    priv_markers = (
+        "/private_include",
+        "/priv_include",
+        "/esp_private",
+        "/include/priv",
+        "/freertos-kernel/include/freertos",
+        "/tlsf/",
+        "/tf-psa-crypto/drivers/",
+        "/mbedtls/library",
+        "/esp_security/src",
+    )
+    return any(m in inc_norm for m in priv_markers)
+
+
+def _extract_inc_pairs(args: list[str]) -> list[tuple[str, str]]:
+    """Return ordered list of ('-I'|'-isystem', path) from clang argument list."""
+    pairs: list[tuple[str, str]] = []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "-isystem" and i + 1 < len(args):
+            pairs.append(("-isystem", args[i + 1]))
+            i += 2
+            continue
+        if a.startswith("-I") and len(a) > 2:
+            pairs.append(("-I", a[2:]))
+        i += 1
+    return pairs
+
+
+def prepare_clang_compile_db(
+    cc_path: Path,
+    sys_incs: list[str],
+    out_dir: Path,
+    *,
+    header_paths: list[Path] | None = None,
+) -> tuple[Path, set[str]]:
     entries = json.loads(cc_path.read_text(encoding="utf-8"))
-    filtered = []
+    cc_dir_norm = cc_path.parent.resolve().as_posix().lower()
+    filtered: list[dict[str, Any]] = []
+    known_files: set[str] = set()
+
+    def normalize_tok(u: str, out_args: list[str]) -> None:
+        if u in GCC_ONLY_FLAGS or u.startswith(("-specs=", "-mdynconfig=", "-mfix-esp32")):
+            return
+        if u.startswith("-D") and ('=\\"' in u or u.startswith("-DIDF_VER=")):
+            name, raw_val = u.split("=", 1)
+            val = raw_val.strip('\\"')
+            out_args.append(f'{name}="{val}"')
+            return
+        if u.startswith("-I") and len(u) > 2:
+            inc = u[2:]
+            inc_norm = inc.replace("\\", "/").lower()
+            is_idf_or_cfg = (
+                "packages/esp-idf" in inc_norm
+                or "/build/config" in inc_norm
+                or inc_norm == f"{cc_dir_norm}/config"
+                or inc_norm.startswith(f"{cc_dir_norm}/")
+                or "/managed_components/" in inc_norm
+            )
+            if is_idf_or_cfg:
+                out_args.extend(["-isystem", inc])
+            else:
+                out_args.append(u)
+            return
+        out_args.append(u)
+
     for e in entries:
+        known_files.add(Path(e["file"]).resolve().as_posix().lower())
         toks = shlex.split(e["command"], posix=False)
         args = [
             "clang++",
@@ -571,86 +643,153 @@ def prepare_clang_compile_db(cc_path: Path, sys_incs: list[str], out_dir: Path) 
         for t in toks[1:]:
             u = t[1:-1] if len(t) >= 2 and t[0] == '"' and t[-1] == '"' else t
             if u.startswith("@"):
-                rf = Path(u[1:].strip('"'))
+                rf_raw = u[1:].strip('"')
+                rf = Path(rf_raw)
+                if not rf.is_absolute():
+                    rf = Path(e["directory"]) / rf
                 if rf.is_file():
                     for rt in shlex.split(rf.read_text(encoding="utf-8"), posix=False):
-                        ru = rt.strip('"')
-                        if ru in GCC_ONLY_FLAGS or ru.startswith(("-specs=", "-mdynconfig=", "-mfix-esp32")):
-                            continue
-                        args.append(ru)
+                        normalize_tok(rt.strip('"'), args)
                 continue
-            if u in GCC_ONLY_FLAGS or u.startswith(("-specs=", "-mdynconfig=", "-mfix-esp32")):
-                continue
-            if u.startswith("-DIDF_VER="):
-                val = u.split("=", 1)[1].strip('\\"')
-                args.append(f'-DIDF_VER="{val}"')
-                continue
-            if u.startswith("-I") and (
-                ("/esp-idf/" in u.replace("\\", "/") or "/esp/idf/" in u.replace("\\", "/") or "Packages/ESP-IDF" in u.replace("\\", "/")) or "/build/config" in u.replace("\\", "/")
-            ):
-                args.extend(["-isystem", u[2:]])
-                continue
-            args.append(u)
+            normalize_tok(u, args)
         for inc in sys_incs:
             args.extend(["-isystem", inc])
         filtered.append({"directory": e["directory"], "arguments": args, "file": e["file"]})
 
-    # Synthetic umbrella TU so header-only templates get checked under Layer 2 .clang-tidy
-    core_entry = next(
-        (x for x in filtered if x["file"].replace("\\", "/").endswith("/components/idf_cpp_core/src/core.cpp")),
-        None,
+    # Synthetic umbrella TU so header-only templates get checked under Layer 1 & Layer 2 clang-tidy
+    def pick_base_entry() -> dict[str, Any] | None:
+        for suffix in ("/verify_main.cpp", "/components/idf_cpp_core/src/core.cpp", "/main/main.cpp"):
+            hit = next((x for x in filtered if x["file"].replace("\\", "/").lower().endswith(suffix)), None)
+            if hit is not None:
+                return hit
+        cpp_entries = [x for x in filtered if x["file"].lower().endswith((".cpp", ".cc", ".cxx"))]
+        pool = cpp_entries if cpp_entries else filtered
+        return max(pool, key=lambda x: len(_extract_inc_pairs(x["arguments"])), default=None)
+
+    base_entry = pick_base_entry()
+    pub_hdrs = (
+        sorted({p.resolve() for p in header_paths})
+        if header_paths is not None
+        else sorted(p.resolve() for p in (WORKSPACE_ROOT / "components").glob("idf_cpp*/include/idf_cpp/**/*.hpp"))
     )
-    if core_entry is not None:
+
+    if base_entry is not None and pub_hdrs:
         hdr_tu = out_dir / "__all_repo_headers__.cpp"
-        pub_hdrs = sorted((WORKSPACE_ROOT / "components").glob("idf_cpp*/include/idf_cpp/**/*.hpp"))
-        inc_lines = [f'#include "{h.resolve().as_posix()}" // IWYU pragma: keep' for h in pub_hdrs]
+        inc_lines: list[str] = []
+        for h in pub_hdrs:
+            h_posix = h.as_posix()
+            h_low = h_posix.lower()
+            if "/esp32/" in h_low:
+                inc_lines.append("#if defined(CONFIG_IDF_TARGET_ESP32)")
+                inc_lines.append(f'#include "{h_posix}" // IWYU pragma: keep')
+                inc_lines.append("#endif")
+            elif "/esp32s2/" in h_low:
+                inc_lines.append("#if defined(CONFIG_IDF_TARGET_ESP32S2)")
+                inc_lines.append(f'#include "{h_posix}" // IWYU pragma: keep')
+                inc_lines.append("#endif")
+            elif "/esp32s3/" in h_low:
+                inc_lines.append("#if defined(CONFIG_IDF_TARGET_ESP32S3)")
+                inc_lines.append(f'#include "{h_posix}" // IWYU pragma: keep')
+                inc_lines.append("#endif")
+            else:
+                inc_lines.append(f'#include "{h_posix}" // IWYU pragma: keep')
         hdr_tu.write_text("\n".join(inc_lines) + "\n", encoding="utf-8")
 
         hdr_args: list[str] = []
         skip_o = False
-        for a in core_entry["arguments"]:
+        base_file_norm = base_entry["file"].replace("\\", "/").lower()
+        for a in base_entry["arguments"]:
             if skip_o:
                 skip_o = False
                 continue
             if a == "-o":
                 skip_o = True
                 continue
-            if a == "-c" or a.replace("\\", "/") == core_entry["file"].replace("\\", "/"):
+            if a == "-c" or a.replace("\\", "/").lower() == base_file_norm:
                 continue
             hdr_args.append(a)
+
+        # Strip trailing sys_incs temporarily so extra public -I/-isystem precede toolchain sysroot
+        if sys_incs and len(hdr_args) >= 2 * len(sys_incs):
+            tail = hdr_args[-2 * len(sys_incs) :]
+            expected_tail: list[str] = []
+            for inc in sys_incs:
+                expected_tail.extend(["-isystem", inc])
+            if tail == expected_tail:
+                hdr_args = hdr_args[: -2 * len(sys_incs)]
+
+        seen_inc_norms = {p.replace("\\", "/").lower() for _, p in _extract_inc_pairs(hdr_args)}
+        for e in filtered:
+            for flag, inc_p in _extract_inc_pairs(e["arguments"]):
+                inc_norm = inc_p.replace("\\", "/").lower()
+                if inc_norm in seen_inc_norms or _is_private_idf_inc_dir(inc_norm):
+                    continue
+                if inc_norm.startswith(f"{cc_dir_norm}/") and not inc_norm.endswith("/config"):
+                    continue
+                if "/main" in inc_norm and "idf_cpp" not in inc_norm:
+                    continue
+                seen_inc_norms.add(inc_norm)
+                if flag == "-isystem":
+                    hdr_args.extend(["-isystem", inc_p])
+                else:
+                    hdr_args.append(f"-I{inc_p}")
+
         for inc_dir in sorted((WORKSPACE_ROOT / "components").glob("idf_cpp*/include")):
-            inc_flag = f"-I{inc_dir.resolve().as_posix()}"
-            if inc_flag not in hdr_args:
-                hdr_args.append(inc_flag)
+            inc_posix = inc_dir.resolve().as_posix()
+            if inc_posix.lower() not in seen_inc_norms:
+                seen_inc_norms.add(inc_posix.lower())
+                hdr_args.append(f"-I{inc_posix}")
+
+        for inc in sys_incs:
+            hdr_args.extend(["-isystem", inc])
         hdr_args.extend(["-c", hdr_tu.resolve().as_posix()])
-        filtered.append({"directory": core_entry["directory"], "arguments": hdr_args, "file": str(hdr_tu)})
+        filtered.append({"directory": base_entry["directory"], "arguments": hdr_args, "file": str(hdr_tu)})
 
     db_out = out_dir / "compile_commands.json"
     db_out.write_text(json.dumps(filtered, indent=2), encoding="utf-8")
-    return db_out
+    return db_out, known_files
+
+
+def _detect_gxx_for_cc(cc_path: Path, default_gxx: Path) -> Path:
+    try:
+        entries = json.loads(cc_path.read_text(encoding="utf-8"))
+        if entries:
+            toks = shlex.split(entries[0]["command"], posix=False)
+            cand = Path(toks[0].strip('"'))
+            if cand.is_file() and "g++" in cand.name.lower():
+                return cand
+    except Exception:
+        pass
+    return default_gxx
 
 
 def run_clang_tidy_gate(
     *,
     profile: str,
+    cc_path: Path,
     target_sources: list[Path],
+    scoped_headers: list[Path] | None,
     clang_tidy_exe: Path,
     gxx_exe: Path,
 ) -> tuple[bool, str]:
-    cc_path = WORKSPACE_ROOT / "compile_commands.json"
     if not cc_path.is_file():
-        return False, "Missing root compile_commands.json (run `idf.py build` first)"
+        return False, f"Missing compile_commands.json at {cc_path}"
 
-    sys_incs = discover_sys_includes(gxx_exe)
+    effective_gxx = _detect_gxx_for_cc(cc_path, gxx_exe)
+    sys_incs = discover_sys_includes(effective_gxx, cc_path=cc_path)
     if not sys_incs:
-        return False, f"Failed to discover Xtensa/picolibc sysroot includes from {gxx_exe}"
-
-    if not target_sources:
-        return True, "No compiled .cpp translation units in scope"
+        return False, f"Failed to discover Xtensa/picolibc sysroot includes from {effective_gxx}"
 
     with tempfile.TemporaryDirectory() as td:
         tmp_dir = Path(td)
-        prepare_clang_compile_db(cc_path, sys_incs, tmp_dir)
+        _, known_files = prepare_clang_compile_db(
+            cc_path, sys_incs, tmp_dir, header_paths=scoped_headers
+        )
+        hdr_tu = tmp_dir / "__all_repo_headers__.cpp"
+        in_db_sources = [p for p in target_sources if p.resolve().as_posix().lower() in known_files]
+
+        if not in_db_sources and not hdr_tu.is_file():
+            return True, "No C++ translation units or headers in scope"
 
         base_cmd = [str(clang_tidy_exe), "-p", str(tmp_dir), "--warnings-as-errors=*"]
         outputs: list[str] = []
@@ -658,11 +797,14 @@ def run_clang_tidy_gate(
 
         if profile == "consumer":
             cfg_file = WORKSPACE_ROOT / "lint" / "consumer.clang-tidy"
+            targets = [str(p) for p in in_db_sources]
+            if hdr_tu.is_file():
+                targets.append(str(hdr_tu))
             cmd = [
                 *base_cmd,
                 f"--config-file={cfg_file}",
                 "--header-filter=.*",
-                *[str(p) for p in target_sources],
+                *targets,
             ]
             r = subprocess.run(cmd, cwd=str(WORKSPACE_ROOT), capture_output=True, text=True, check=False)
             if r.stdout.strip():
@@ -673,9 +815,8 @@ def run_clang_tidy_gate(
                     outputs.append(r.stderr.strip())
         else:
             # Repo mode uses folder-scoped .clang-tidy inheritance (.clang-tidy vs main/.clang-tidy)
-            lib_srcs = [p for p in target_sources if not rel_posix(p).startswith("main/")]
-            main_srcs = [p for p in target_sources if rel_posix(p).startswith("main/")]
-            hdr_tu = tmp_dir / "__all_repo_headers__.cpp"
+            lib_srcs = [p for p in in_db_sources if not rel_posix(p).startswith("main/")]
+            main_srcs = [p for p in in_db_sources if rel_posix(p).startswith("main/")]
 
             lib_targets = [str(p) for p in lib_srcs]
             if hdr_tu.is_file():
@@ -761,6 +902,12 @@ def main() -> int:
     parser.add_argument("--profile", choices=("repo", "consumer"), default="repo")
     parser.add_argument("--skip-clang-tidy", action="store_true")
     parser.add_argument("--check-elf", action="store_true")
+    parser.add_argument(
+        "--compile-commands",
+        type=Path,
+        default=WORKSPACE_ROOT / "compile_commands.json",
+        help="Path to compile_commands.json (default: workspace root compile_commands.json).",
+    )
     parser.add_argument("--paths", nargs="*", help="Optional subset of files/directories to scan.")
     args = parser.parse_args()
 
@@ -797,13 +944,18 @@ def main() -> int:
         else:
             if args.paths:
                 cpp_targets = [p for p in files if p.suffix == ".cpp"]
+                scoped_hdrs = [p for p in files if p.suffix == ".hpp"]
             else:
                 cpp_targets = [p for p in files if p.suffix == ".cpp" and rel_posix(p).startswith("components/idf_cpp_")]
                 if args.profile == "repo":
                     cpp_targets.extend(p for p in files if p.suffix == ".cpp" and rel_posix(p).startswith("main/"))
+                scoped_hdrs = None
+            cc_path = args.compile_commands if args.compile_commands.is_absolute() else (WORKSPACE_ROOT / args.compile_commands)
             clang_ok, clang_msg = run_clang_tidy_gate(
                 profile=args.profile,
+                cc_path=cc_path,
                 target_sources=cpp_targets,
+                scoped_headers=scoped_hdrs,
                 clang_tidy_exe=ct_path,
                 gxx_exe=gxx_path,
             )

@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "nimble",
+  "stage": "1A",
+  "wave": "1A.2",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "bt"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/bt/test_apps"
+  ],
+  "subapps": [
+    "components/bt/test_apps/basic_unit_test",
+    "components/bt/test_apps/memory_release"
+  ],
+  "source_files": [
+    "components/bt/test_apps/basic_unit_test/main/test_bt_common.c",
+    "components/bt/test_apps/basic_unit_test/main/test_bt_main.c",
+    "components/bt/test_apps/basic_unit_test/main/test_smp.c",
+    "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+    "components/bt/test_apps/memory_release/main/test_app_main.c"
+  ],
+  "pytest_files": [
+    "components/bt/test_apps/basic_unit_test/pytest_basic_unit_test.py",
+    "components/bt/test_apps/memory_release/pytest_memory_release.py"
+  ],
+  "build_test_rules_files": [
+    "components/bt/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 7,
+    "s0_compatible": 7,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 7,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {}
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [
+    {
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_bt_common.c",
+      "line": 20,
+      "name": "bt_controller_git_commit_check",
+      "tags": "[bt_common]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C14",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_IDF_TARGET_ESP32"
+      ]
+    },
+    {
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_smp.c",
+      "line": 55,
+      "name": "ble_smp_public_key_check",
+      "tags": "[ble_smp][native_crypto]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C14",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_NATIVE) && CONFIG_BT_SMP_CRYPTO_STACK_NATIVE"
+      ]
+    },
+    {
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_smp.c",
+      "line": 89,
+      "name": "ble_smp_set_clear_static_passkey",
+      "tags": "[ble_smp]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C14",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "line": 65,
+      "name": "tinycrypt_ecc_p256_public_key_check",
+      "tags": "[ble_smp][tinycrypt_ecc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C14",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT) && CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT"
+      ]
+    },
+    {
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "line": 96,
+      "name": "tinycrypt_ecc_p256_vli_mmod_fast",
+      "tags": "[ble_smp][tinycrypt_ecc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C14",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT) && CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT"
+      ]
+    },
+    {
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "line": 114,
+      "name": "tinycrypt_ecc_p192_public_key_check",
+      "tags": "[ble_smp][tinycrypt_ecc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C14",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT) && CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT",
+        "#if uECC_SUPPORTS_secp192r1"
+      ]
+    },
+    {
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "line": 146,
+      "name": "tinycrypt_ecc_p192_vli_mmod_fast",
+      "tags": "[ble_smp][tinycrypt_ecc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C14",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT) && CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT",
+        "#if uECC_SUPPORTS_secp192r1"
+      ]
+    }
+  ],
+  "other_unity_macros": []
+}

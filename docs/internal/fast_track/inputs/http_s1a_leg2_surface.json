@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "http_s1a",
+  "stage": "1A",
+  "wave": "1A.2",
+  "tier": "Tier 2",
+  "chunk_origin": "C13 (Partial Stage 1A Server Slice)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "http",
+    "component": "idf_cpp_http",
+    "namespace": "idf_cpp::http",
+    "idf_requires": [
+      "idf_cpp_core",
+      "esp_http_server"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "HttpServer, HttpServerConfig (lru_purge_enable, Sec2 stack headroom), URI & WebSocket handlers, HttpServerView (non-owning external httpd_handle_t borrowing for protocomm_httpd)",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 1,
+    "active_headers_loc": 1929,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 0,
+    "layer_c_included_loc": 0,
+    "total_in_scope_headers": 1,
+    "total_in_scope_loc": 1929
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/protocols/esp_http_server.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_http_server/include/esp_http_server.h",
+      "idf_component": "esp_http_server",
+      "loc": 1929,
+      "size_bytes": 78086,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "http",
+      "target_component": "idf_cpp_http",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": []
+}

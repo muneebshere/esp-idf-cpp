@@ -1,7 +1,7 @@
 # Master Architecture & Workflow Decisions (`idf-cpp`)
 
 > [!IMPORTANT]
-> **Authoritative Decisions Ledger.** All architecture, scope, orchestration, verification, and tooling decisions established during project inception (2026-11-22) are recorded below. No phase may override an `APPROVED` decision without explicit user approval and an ADR update.
+> **Authoritative Decisions Ledger.** All architecture, scope, orchestration, verification, and tooling decisions established during project inception (2026-11-22) and approved amendments through **`ADR-015`** (2026-11-28) are recorded below. No phase may override an `APPROVED` decision without explicit user approval and an ADR update.
 >
 > Detailed empirical measurements, comparative matrices, and discussion history supporting these decisions live in [`docs/planning/`](internal/planning/01_ORIGIN_MOTIVATIONS_AND_GOALS.md).
 
@@ -16,7 +16,7 @@
 | **ADR-003** | **C++26 Runtime & Async Baseline** | `-std=gnu++26 -fno-exceptions -fno-rtti`, `std::expected<T, idf_cpp::Error>`, non-virtual IRAM ISR split, coroutine-free Layer 1 + optional Layer-2 `idf_cpp::async` | **APPROVED (Core Charter Signed Off 2026-11-26)** |
 | **ADR-004** | **Review & Audit Strategy** | **Strategy D (Risk-Weighted Adaptive Hybrid)**: Phase 0 deterministic ledger + `20` balanced `<11K` LOC chunks (`C02` → `C02A`/`C02B`, `C17` → `C17A`/`C17B`: `12` Tier-1 Dual-Blind/Arbiter + `8` Tier-2 Author/Red-Team + escalation) | **APPROVED** |
 | **ADR-005** | **Cross-Domain Synthesis** | **Option 4A**: Bounded Seam-Only `/swarm` Council (4 domain leads + 1 editor) locking the 6 cross-domain seam headers, followed by strictly out-of-swarm Global Auditors | **APPROVED** |
-| **ADR-006** | **Execution Mode** | **Mode B+ Hybrid**: Code/test `idf_cpp_core` in Phase 1 → emit syntax-verified `.hpp` contracts & Leg-1 test ledgers for all chunks → lock seams → prioritized impl/test waves | **APPROVED** |
+| **ADR-006** | **Execution Mode** | **Mode B+ Hybrid** *(Amended by **ADR-015**)*: Phase 1 `idf_cpp_core` → **Stage 1A → Stage 1B Consumer Vertical Fast-Track** (pre-locked seams) → Mode B+ `.hpp` contracts & Leg-1 ledgers for remaining S1 chunks → `/swarm` seams → Global Audit → remaining impl/test waves | **APPROVED (Amended 2026-11-28 via ADR-015)** |
 | **ADR-007** | **Test-Suite Mirroring** | **Contract-Anchored Three-Leg Method** (chunk-synchronized, stripped `.hpp` interface boundary) + Runtime-Error-to-Compile-Time `static_assert(!requires{...})` parity | **APPROVED** |
 | **ADR-008** | **Target SoC Breadth** | **Cumulative Level S1** (`esp32`, `esp32s2`, `esp32s3`) with explicit 3-Tier Verification Labels (`HIL [S0]`, `Compile [S1]`, `QEMU`); S2–S4 deferred | **APPROVED** |
 | **ADR-009** | **Cross-Chip Unified Polyfills** | Include all **7 Cross-Chip Polyfill Abstractions** (`PinBundle`, `SignalRoute`, `ParallelTxStream`, `AnalogOutput`, `AsyncMemcpy`, PSA `Signer`/`MacEngine`, `RmtProtocolEncoder`) | **APPROVED** |
@@ -25,6 +25,7 @@
 | **ADR-012** | **LSP Coordinate Discipline** | `"Never guess coordinates, only derive them"` (derive line/column from graph/outline/grep instead of blind guessing or banning `hover`) | **APPROVED** |
 | **ADR-013** | **LSP Multiplexing & RAM Budget** | Upfront LSP trial settled on **Path A** (direct `beruang-lsp-mcp → esp-clangd`, `lspmux` deferred); Phase-0 spawn-count check verified `1` shared `clangd.exe` across concurrent subagents; GCC `-fsyntax-only` authoritative gate | **APPROVED (Path A Unconditionally Locked — clangd=1 Shared)** |
 | **ADR-014** | **Build Baseline, License & Toolchain** | `cmake_minimum_required(VERSION 3.22.1)`, **MIT License**, vanilla host tools (`cmake`/`ninja`/`ccache`) upgradable vs. Espressif-forked target compilers/LSP | **APPROVED** |
+| **ADR-015** | **Consumer Fast-Track (`Stage 1A → Stage 1B`)** | Prioritize full vertical Mode A delivery (`.hpp` + `.cpp` + Tier-B docs + 3-Leg mirrored tests + ELF/Flash/IRAM gates) for `motivating-firmware-project` in strict sequence **Stage 1A** (`event`, `timer`, `nimble` lifecycle, `http` server, `prov` Middle Way 1) → **Stage 1B** (`sec`, `tls`, `partition`, `http` HTTPS/client, `ota`, `ip`, `mdns`) before resuming Mode B+ across remaining S1/Option 1 scope | **APPROVED (2026-11-28)** |
 
 ---
 
@@ -60,14 +61,15 @@
 - **Context:** Evaluated Option 4A (`/swarm` council of 4 domain leads + 1 editor) vs. Option 4B (sequential single-synthesizer pass).
 - **Decision:** **Option 4A**, strictly bounded to negotiating and locking the **6 Cross-Domain Seam Interfaces** (DMA/Cache, EventLoop, Netif/Transport, Storage/VFS/BlockDev, Security/Crypto/TLS, PM/Interrupts). To eliminate groupthink, Phases 2–3 and the **Phase 5 Dual Global Auditors** remain strictly outside the `/swarm`.
 
-### ADR-006: Execution Mode B+ Hybrid
+### ADR-006: Execution Mode B+ Hybrid *(Amended 2026-11-28 by ADR-015)*
 - **Context:** Evaluated Mode A (full vertical implementation + tests wave-by-wave), Mode B (pure markdown blueprint first), and Mode B+ Hybrid.
-- **Decision:** **Mode B+ Hybrid**:
+- **Decision:** **Mode B+ Hybrid** *(subject to the Stage 1A → Stage 1B Consumer Vertical Fast-Track carve-out in **ADR-015**)*:
   1. Phase 1 implements and tests `idf_cpp_core` completely.
-  2. Phases 2–3 produce audited chunk designs + **compiler/clangd-checked `.hpp` public contracts** + Leg-1 test ledgers across all active chunks.
-  3. Phase 4 `/swarm` locks all 6 cross-domain seams before `.cpp` bodies or ~1,700+ mirrored tests are written (eliminating late-wave cascading rework and "paper-only" uncompilable designs).
-  4. Phase 5 out-of-swarm Dual Global Auditors sign off on the blueprint.
-  5. Prioritized bottom-up waves implement `.cpp` bodies + mirrored 3-Leg Unity suites chunk-by-chunk.
+  2. **2026-11-28 `ADR-015` Amendment:** Execute **Stage 1A (`v0.2.0-stage1a`) → Stage 1B (`v0.3.0-stage1b`)** as full vertical Mode A slices with pre-locked seams per [`docs/planning/10_STAGE_1A_1B_FAST_TRACK_PLAN.md`](internal/planning/10_STAGE_1A_1B_FAST_TRACK_PLAN.md) before resuming the remaining Mode B+ sweep (`wip/phase2-wave2a-contracts` + Phases 2–3).
+  3. Phases 2–3 produce audited chunk designs + **compiler/clangd-checked `.hpp` public contracts** + Leg-1 test ledgers across all remaining active chunks.
+  4. Phase 4 `/swarm` locks remaining cross-domain seams before remaining `.cpp` bodies or mirrored tests are written (eliminating late-wave cascading rework and "paper-only" uncompilable designs).
+  5. Phase 5 out-of-swarm Dual Global Auditors sign off on the blueprint.
+  6. Prioritized bottom-up waves implement remaining `.cpp` bodies + mirrored 3-Leg Unity suites chunk-by-chunk.
 
 ### ADR-007: Contract-Anchored Three-Leg Test-Mirroring Method
 - **Context:** ESP-IDF v6.1 contains 98 `test_apps/` directories (709 `.c`/`.cpp` files, 2,157 Unity `TEST_CASE`s, 161 `pytest_*.py`). Naive independent test writing causes compile incompatibility or ignores ESP-IDF's hardware race/stress cases.
@@ -120,3 +122,14 @@
   - Use **`cmake_minimum_required(VERSION 3.22.1)`** for ESP-IDF v6.1+ compatibility.
   - License the library under the **MIT License**.
   - Host tools (`cmake` 4.0.3, `ninja` 1.12.1, `ccache` 4.12.1) are vanilla upstream binaries and can be upgraded in-place if needed; Espressif-patched target compilers (`xtensa-esp-elf` 15.2.0) and `esp-clangd` (21.1.3) must stay on Espressif's custom Xtensa/ESP-IDF forks.
+
+### ADR-015: Consumer-Driven Vertical Fast-Track Slices (Stage 1A → Stage 1B) Before Resuming Mode B+
+- **Context:** Primary consumer `motivating-firmware-project` (`ESP32-D0WD-V3`, 4 MB Flash, dual `1700K` OTA partitions, `~122 KB` free Flash before reclaiming `<format>`, `~17 KB` free IRAM, ESP-IDF v6.1, GCC 15.2.0 `-std=gnu++26 -fno-exceptions -fno-rtti`) already maintains narrow C++26 facades for Wi-Fi station management, NVS persistence, and FreeRTOS/TUI infrastructure, while its next two milestones are greenfield: **Milestone 1** (retiring BluFi for Middle Way 1 provisioning over `protocomm` + unmodified `espressif/network_provisioning ^1.4.0` with selectable BLE and SoftAP transports) and **Milestone 2** (dual-partition OTA with anti-rollback + `espressif/mdns ^1.15.1` LAN discovery + Bounded PSA/TLS). Implementing Milestones 1–2 against raw ESP-IDF C APIs would force throwaway glue code later rewritten against `idf-cpp`.
+- **Decision:**
+  1. **Strict Vertical Fast-Track Sequence (`Stage 1A → Stage 1B`):** Temporarily pause lower-stack Mode B+ contract sweeps (`09_PHASE_2_EXECUTION_PLAN.md`) and deliver full Mode A vertical components (`.hpp` + `.cpp` + Tier-B `docs/api/*.md` + Contract-Anchored 3-Leg mirrored Unity tests + S0 QEMU/HIL + S1 `esp32s2`/`esp32s3` compile gates + Flash/IRAM/ELF gates) on `main`, tagged **`v0.2.0-stage1a`** and **`v0.3.0-stage1b`**, per [`docs/planning/10_STAGE_1A_1B_FAST_TRACK_PLAN.md`](internal/planning/10_STAGE_1A_1B_FAST_TRACK_PLAN.md).
+  2. **Stage 1A Scope (`v0.2.0-stage1a`):** `idf_cpp_event` (`esp_event`), `idf_cpp_timer` (`esp_timer`), `idf_cpp_nimble` (lifecycle, async `ble_hs_stop`, Classic BT memory release, `UniqueMbuf`, `BleUuid`, `BleAddress`, `GapService`, `BondStore` — raw custom GATT builders remain deferred to Stage 2 per `ADR-010`), `idf_cpp_http` (Stage 1A `esp_http_server` slice with external `httpd_handle_t` borrowing), and `idf_cpp_prov` (`protocomm` + `protobuf-c` `UniqueProtobufMessage` + unmodified `espressif/network_provisioning ^1.4.0` Middle Way 1 handlers).
+  3. **Stage 1B Scope (`v0.3.0-stage1b`):** `idf_cpp_sec` (Bounded PSA + Polyfill #6 `Signer`/`MacEngine`, non-destructive `ensure_psa_initialized()` with zero `mbedtls_psa_crypto_free()`), `idf_cpp_tls` (`esp-tls` + `CrtBundle`), `idf_cpp_partition` (`esp_partition.h` minimal handle), `idf_cpp_http` completion (`esp_https_server`, `esp_http_client`, `tcp_transport`), `idf_cpp_ota` (`esp_ota_ops.h` dual-partition streaming/rollback + pull `esp_https_ota` + push `esp_https_server`), `idf_cpp_ip` (`IpAddress`/`Ipv4Address`/`Ipv6Address`), and `idf_cpp_mdns` (`espressif/mdns ^1.15.1`).
+  4. **Upfront Cross-Domain Seam Locks (Zero Future Rework):** Lock the 4 touched cross-domain seams up front: **Seam #2** (`idf_cpp::event`, already Neon-arbitrated in [`C02B_audit_or_arbiter.md`](internal/phase2/audits/C02B_audit_or_arbiter.md) with zero `rtos` dependency), **Seam #3 Micro-Slice** (`idf_cpp::net::IpAddress` in `idf_cpp_ip`, later re-exported by `idf_cpp_net`), **Seam #4 Micro-Slice** (`idf_cpp::storage::Partition` in `idf_cpp_partition`, later re-exported by `idf_cpp_storage`), and **Seam #5** (`idf_cpp::sec` + `idf_cpp::tls` in Stage 1B).
+  5. **Component-Local `idf_component.yml` & Dead-Strip Proof:** Declare registry dependencies strictly inside `components/idf_cpp_prov/idf_component.yml` (`espressif/network_provisioning: "^1.4.0"`) and `components/idf_cpp_mdns/idf_component.yml` (`espressif/mdns: "^1.15.1"`), guard umbrella `idf_cpp/idf_cpp.hpp` exports so consumers not enabling those components incur zero registry pull, and enforce an `xtensa-esp32-elf-nm` ELF gate proving **`0` `network_prov_mgr_*` symbols** link into Middle Way 1 binaries.
+  6. **First-Party `"prov-ctrl"` (`0xFF4F`) Handler:** Implement `"prov-ctrl"` (`CmdCtrlWifiReset` + `CmdCtrlWifiReprov`) directly in `idf_cpp_prov` over public `ctrl.pb-c.h` descriptors + `UniqueProtobufMessage` with zero reliance on private `src/network_ctrl.h` or `network_prov_mgr` state (per [`03_C13_REGISTRY_SEAM_ANNEX.md`](internal/phase0/03_C13_REGISTRY_SEAM_ANNEX.md) §4).
+  7. **Preservation & Stage 2 Continuation:** Preserve WS 2.0 tooling (`tools/phase2/`, `tools/lint_charter.py --compile-commands`), Gate-2 ledgers (`C01_rem`–`C04`), and Wave 2A Neon arbitrations on `main`; park incomplete header-only Wave 2A contracts on branch `wip/phase2-wave2a-contracts` so `main` stays 100% link-complete at all times; and resume the remaining Cumulative S1 + Option 1 Mode B+ roadmap (`Stage 2`) immediately after `v0.3.0-stage1b`.

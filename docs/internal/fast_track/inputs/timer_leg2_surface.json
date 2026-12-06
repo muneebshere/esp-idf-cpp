@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "timer",
+  "stage": "1A",
+  "wave": "1A.1",
+  "tier": "Pre-Arbitrated (C02B)",
+  "chunk_origin": "C02B",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "timer",
+    "component": "idf_cpp_timer",
+    "namespace": "idf_cpp::timer",
+    "idf_requires": [
+      "idf_cpp_core",
+      "esp_timer"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "SteadyClock (std::chrono), HighResTimer (create() ESP_TIMER_TASK vs create_isr() ESP_TIMER_ISR), zero ISR heap free, zero COMDAT IRAM template hazard, 1 S2-S4-deferred ETM test excluded",
+    "pre_arbitrated_doc": "docs/phase2/audits/C02B_audit_or_arbiter.md"
+  },
+  "header_accounting": {
+    "active_headers_count": 1,
+    "active_headers_loc": 463,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 0,
+    "layer_c_included_loc": 0,
+    "total_in_scope_headers": 1,
+    "total_in_scope_loc": 463
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/system/esp_timer.rst",
+      "docs/en/api-reference/system/system_time.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_timer/include/esp_timer.h",
+      "idf_component": "esp_timer",
+      "loc": 463,
+      "size_bytes": 19370,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "timer",
+      "target_component": "idf_cpp_timer",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": []
+}

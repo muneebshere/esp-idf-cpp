@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "fast_track_key": "nimble",
+  "stage": "1A",
+  "wave": "1A.2",
+  "chunk": "C14",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "bt"
+  ],
+  "source_files": [
+    "components/bt/test_apps/basic_unit_test/main/test_bt_common.c",
+    "components/bt/test_apps/basic_unit_test/main/test_bt_main.c",
+    "components/bt/test_apps/basic_unit_test/main/test_smp.c",
+    "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+    "components/bt/test_apps/memory_release/main/test_app_main.c"
+  ],
+  "pytest_files": [
+    "components/bt/test_apps/basic_unit_test/pytest_basic_unit_test.py",
+    "components/bt/test_apps/memory_release/pytest_memory_release.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 7,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 7,
+    "s2_s4_deferred": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {},
+    "assigned_active_s1_s0_compatible": 7,
+    "layer_c_s0_compatible": 0,
+    "total_test_cases_in_scope": 7,
+    "static_assert_candidates": 0
+  },
+  "notes": [
+    "components/bt/test_apps/memory_release/main/test_app_main.c is a standalone NimBLE app_main() memory-release and heap-integrity harness (nimble_port_init/stop/deinit + esp_bt_mem_release(ESP_BT_MODE_BTDM) + heap_caps_check_integrity_all(true)) driven by pytest_memory_release.py; it defines no Unity TEST_CASE macros.",
+    "SOC_BT_SUPPORTED=1 on esp32 (S0) and esp32s3 (S1), and absent on esp32s2 (S1). TC-001 is additionally restricted to CONFIG_IDF_TARGET_ESP32 (S0).",
+    "TC-002 is guarded by legacy CONFIG_BT_SMP_CRYPTO_STACK_NATIVE which is not offered in ESP-IDF v6.1 BT_SMP_CRYPTO_STACK Kconfig choice (only TinyCrypt and mbedTLS exist in v6.1)."
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_bt_common.c",
+      "source_file": "components/bt/test_apps/basic_unit_test/main/test_bt_common.c",
+      "line": 20,
+      "name": "bt_controller_git_commit_check",
+      "tags": "[bt_common]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_IDF_TARGET_ESP32"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_IDF_TARGET_ESP32",
+        "CONFIG_BT_ENABLED",
+        "SOC_BT_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "btdm_controller_compile_version_check"
+      ],
+      "summary": "Verifies that the ESP32 BTDM controller library compile-version/git-commit check returns true.",
+      "assertions_summary": "Calls btdm_controller_compile_version_check() on ESP32 and asserts true.",
+      "preconditions": [
+        "CONFIG_IDF_TARGET_ESP32 defined (S0 target only)",
+        "CONFIG_BT_ENABLED=y"
+      ],
+      "assertions": [
+        "TEST_ASSERT(btdm_controller_compile_version_check() == true)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "ESP32-only (S0) BTDM controller binary version check; qemu_compatible on esp32 target, N/A on S1 targets.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_smp.c",
+      "source_file": "components/bt/test_apps/basic_unit_test/main/test_smp.c",
+      "line": 55,
+      "name": "ble_smp_public_key_check",
+      "tags": "[ble_smp][native_crypto]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_NATIVE) && CONFIG_BT_SMP_CRYPTO_STACK_NATIVE"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_NATIVE (legacy; not present in v6.1 Kconfig)",
+        "CONFIG_BT_ENABLED",
+        "CONFIG_BT_BLUEDROID_ENABLED",
+        "CONFIG_BT_BLE_SMP_ENABLE",
+        "SOC_BT_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "p_256_init_curve",
+        "ECC_PointMult_Bin_NAF",
+        "ECC_CheckPointIsInElliCur_P256",
+        "curve_p256",
+        "esp_random"
+      ],
+      "summary": "Tests native Bluedroid P-256 ECC public key generation from a fixed private key, curve membership validation, tampered zero-Y public key rejection, generator point G validation, and 100 random private key validations.",
+      "assertions_summary": "Initializes curve_p256, validates generated public key for fixed 0x12345678 private key, asserts zeroed Y fails validation, asserts curve_p256.G is on curve, and validates 100 random private keys.",
+      "preconditions": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_NATIVE defined and truthy",
+        "vTaskDelay(200 / portTICK_PERIOD_MS)",
+        "Internal Bluedroid header p_256_ecc_pp.h available",
+        "p_256_init_curve(KEY_LENGTH_DWORDS_P256) called"
+      ],
+      "assertions": [
+        "TEST_ASSERT(ECC_CheckPointIsInElliCur_P256(&public_key)) after fixed private_key ECC_PointMult_Bin_NAF",
+        "TEST_ASSERT(!ECC_CheckPointIsInElliCur_P256(&public_key)) after setting public_key.y[0..7] = 0",
+        "TEST_ASSERT(ECC_CheckPointIsInElliCur_P256(&(curve_p256.G)))",
+        "TEST_ASSERT(ECC_CheckPointIsInElliCur_P256(&public_key)) across 100 random private keys via esp_random()"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Guarded by legacy CONFIG_BT_SMP_CRYPTO_STACK_NATIVE (inactive in v6.1) and uses internal Bluedroid p_256_ecc_pp.h APIs.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_smp.c",
+      "source_file": "components/bt/test_apps/basic_unit_test/main/test_smp.c",
+      "line": 89,
+      "name": "ble_smp_set_clear_static_passkey",
+      "tags": "[ble_smp]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BT_ENABLED",
+        "CONFIG_BT_BLUEDROID_ENABLED",
+        "CONFIG_BT_BLE_ENABLED",
+        "CONFIG_BT_BLE_SMP_ENABLE",
+        "SOC_BT_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ble_gap_set_security_param",
+        "esp_ble_sm_param_t",
+        "esp_ble_auth_req_t"
+      ],
+      "summary": "Tests esp_ble_gap_set_security_param argument validation and runtime behavior for auth request mode, out-of-range ESP_BLE_SM_MAX_PARAM, static passkey set (valid, short length, NULL/zero-len), and static passkey clear (with/without value pointer or length).",
+      "assertions_summary": "Asserts ESP_ERR_INVALID_ARG for len=0 auth_req, ESP_BLE_SM_MAX_PARAM, and NULL value on SET_STATIC_PASSKEY; asserts != ESP_ERR_INVALID_ARG for valid auth_req, SET_STATIC_PASSKEY (uint8_t and uint32_t lengths), and CLEAR_STATIC_PASSKEY (with non-NULL/NULL value and len 0 or 4).",
+      "preconditions": [
+        "Bluedroid host and BLE SMP enabled (SMP_INCLUDED == TRUE)",
+        "vTaskDelay(200 / portTICK_PERIOD_MS)"
+      ],
+      "assertions": [
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_AUTHEN_REQ_MODE, &auth_req, 0) == ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_AUTHEN_REQ_MODE, &auth_req, sizeof(esp_ble_auth_req_t)) != ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_MAX_PARAM, &passkey, sizeof(uint32_t)) == ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_SET_STATIC_PASSKEY, &passkey, sizeof(uint8_t)) != ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_SET_STATIC_PASSKEY, NULL, sizeof(uint8_t)) == ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_SET_STATIC_PASSKEY, NULL, 0) == ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_SET_STATIC_PASSKEY, &passkey, sizeof(uint32_t)) != ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_CLEAR_STATIC_PASSKEY, &passkey, sizeof(uint32_t)) != ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_CLEAR_STATIC_PASSKEY, NULL, sizeof(uint32_t)) != ESP_ERR_INVALID_ARG)",
+        "TEST_ASSERT(esp_ble_gap_set_security_param(ESP_BLE_SM_CLEAR_STATIC_PASSKEY, NULL, 0) != ESP_ERR_INVALID_ARG)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Mixed runtime and invalid-arg test: typed C++26 setters for auth_req/static_passkey/clear_static_passkey can eliminate ESP_BLE_SM_MAX_PARAM, null-value, and zero-len errors at compile time (candidates for supplemental static_assert(!requires{...})), while valid set/clear behavior remains runtime_unity. Note: targets Bluedroid esp_gap_ble_api.h.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "source_file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "line": 65,
+      "name": "tinycrypt_ecc_p256_public_key_check",
+      "tags": "[ble_smp][tinycrypt_ecc]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT) && CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT",
+        "CONFIG_BT_ENABLED",
+        "CONFIG_BT_BLE_SMP_ENABLE || CONFIG_BT_NIMBLE_SECURITY_ENABLE || CONFIG_BT_CTRL_BREDR_ENABLE",
+        "SOC_BT_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "uECC_secp256r1",
+        "uECC_compute_public_key",
+        "uECC_valid_public_key",
+        "uECC_vli_nativeToBytes",
+        "esp_random"
+      ],
+      "summary": "Tests TinyCrypt P-256 (secp256r1) public key computation from a deterministic private key, key validation, tampered zero-Y rejection, generator point rejection (-4), and 100 random private key validations.",
+      "assertions_summary": "Asserts uECC_compute_public_key returns 1 and uECC_valid_public_key returns 0 for deterministic key, !=0 when Y is zeroed, -4 for generator point G, and 0 across 100 random keys (skipping iterations where compute_public_key != 1).",
+      "preconditions": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT enabled",
+        "vTaskDelay(200 / portTICK_PERIOD_MS)",
+        "curve = uECC_secp256r1()"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL_INT(1, uECC_compute_public_key(private_key, public_key, curve))",
+        "TEST_ASSERT_EQUAL_INT(0, uECC_valid_public_key(public_key, curve))",
+        "TEST_ASSERT_NOT_EQUAL(0, uECC_valid_public_key(public_key, curve)) after zeroing public_key[NUM_ECC_BYTES .. 2*NUM_ECC_BYTES-1]",
+        "TEST_ASSERT_EQUAL_INT(-4, uECC_valid_public_key(g_pub, curve)) for serialized curve->G",
+        "TEST_ASSERT_EQUAL_INT(0, uECC_valid_public_key(public_key, curve)) for each of 100 random keys where uECC_compute_public_key == 1"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure CPU + esp_random() TinyCrypt math test; qemu_compatible when CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT=y.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "source_file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "line": 96,
+      "name": "tinycrypt_ecc_p256_vli_mmod_fast",
+      "tags": "[ble_smp][tinycrypt_ecc]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT) && CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT",
+        "CONFIG_BT_ENABLED",
+        "SOC_BT_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "uECC_secp256r1",
+        "uECC_vli_set",
+        "vli_mmod_fast_secp256r1",
+        "uECC_vli_isZero"
+      ],
+      "summary": "Tests TinyCrypt fast modular reduction vli_mmod_fast_secp256r1 on curve->p, verifying p mod p == 0.",
+      "assertions_summary": "Copies curve->p into 2*NUM_ECC_WORDS zeroed buffer, invokes vli_mmod_fast_secp256r1, and asserts uECC_vli_isZero(res, NUM_ECC_WORDS).",
+      "preconditions": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT enabled",
+        "vTaskDelay(200 / portTICK_PERIOD_MS)",
+        "prod zero-initialized with curve->p in lower NUM_ECC_WORDS"
+      ],
+      "assertions": [
+        "TEST_ASSERT(uECC_vli_isZero(res, NUM_ECC_WORDS))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure CPU TinyCrypt math test; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "source_file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "line": 114,
+      "name": "tinycrypt_ecc_p192_public_key_check",
+      "tags": "[ble_smp][tinycrypt_ecc]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT) && CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT",
+        "#if uECC_SUPPORTS_secp192r1"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT",
+        "CONFIG_BT_CTRL_BREDR_ENABLE (sets uECC_SUPPORTS_secp192r1=1 in ecc.h)",
+        "CONFIG_BT_ENABLED",
+        "SOC_BT_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "uECC_secp192r1",
+        "uECC_compute_public_key",
+        "uECC_valid_public_key",
+        "uECC_vli_nativeToBytes",
+        "esp_random"
+      ],
+      "summary": "Tests TinyCrypt P-192 (secp192r1) public key computation from a deterministic private key, key validation, tampered zero-Y rejection, generator point rejection (-4), and 100 random private key validations.",
+      "assertions_summary": "Asserts uECC_compute_public_key returns 1 and uECC_valid_public_key returns 0 for deterministic key, !=0 when Y is zeroed, -4 for generator point G, and 0 across 100 random keys (skipping iterations where compute_public_key != 1).",
+      "preconditions": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT enabled",
+        "uECC_SUPPORTS_secp192r1 == 1",
+        "vTaskDelay(200 / portTICK_PERIOD_MS)",
+        "curve = uECC_secp192r1()"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL_INT(1, uECC_compute_public_key(private_key, public_key, curve))",
+        "TEST_ASSERT_EQUAL_INT(0, uECC_valid_public_key(public_key, curve))",
+        "TEST_ASSERT_NOT_EQUAL(0, uECC_valid_public_key(public_key, curve)) after zeroing Y coordinate",
+        "TEST_ASSERT_EQUAL_INT(-4, uECC_valid_public_key(g_pub, curve)) for serialized curve->G",
+        "TEST_ASSERT_EQUAL_INT(0, uECC_valid_public_key(public_key, curve)) for each of 100 random keys where uECC_compute_public_key == 1"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure CPU + esp_random() TinyCrypt math test; qemu_compatible when uECC_SUPPORTS_secp192r1=1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-007",
+      "component": "bt",
+      "subapp": "components/bt/test_apps/basic_unit_test",
+      "file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "source_file": "components/bt/test_apps/basic_unit_test/main/test_tinycrypt_ecc.c",
+      "line": 146,
+      "name": "tinycrypt_ecc_p192_vli_mmod_fast",
+      "tags": "[ble_smp][tinycrypt_ecc]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT) && CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT",
+        "#if uECC_SUPPORTS_secp192r1"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT",
+        "CONFIG_BT_CTRL_BREDR_ENABLE (sets uECC_SUPPORTS_secp192r1=1 in ecc.h)",
+        "CONFIG_BT_ENABLED",
+        "SOC_BT_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "uECC_secp192r1",
+        "uECC_vli_set",
+        "vli_mmod_fast_secp192r1",
+        "uECC_vli_isZero"
+      ],
+      "summary": "Tests TinyCrypt fast modular reduction vli_mmod_fast_secp192r1 on curve->p, verifying p mod p == 0.",
+      "assertions_summary": "Copies curve->p into 2*NUM_ECC_WORDS_SECP192R1 zeroed buffer, invokes vli_mmod_fast_secp192r1, and asserts uECC_vli_isZero(res, NUM_ECC_WORDS_SECP192R1).",
+      "preconditions": [
+        "CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT enabled",
+        "uECC_SUPPORTS_secp192r1 == 1",
+        "vTaskDelay(200 / portTICK_PERIOD_MS)",
+        "prod zero-initialized with curve->p in lower NUM_ECC_WORDS_SECP192R1"
+      ],
+      "assertions": [
+        "TEST_ASSERT(uECC_vli_isZero(res, NUM_ECC_WORDS_SECP192R1))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure CPU TinyCrypt math test; qemu_compatible when uECC_SUPPORTS_secp192r1=1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [],
+  "other_unity_tests": []
+}

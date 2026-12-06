@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C06",
+  "manifest_chunk_id": "C06",
+  "wave": "2C",
+  "tier": 2,
+  "title": "Serial & Buses (UART, I2C, SPI, TWAI, USB Serial/JTAG)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 27,
+    "manifest_chunk_loc": 4574,
+    "already_in_core_headers": 0,
+    "already_in_core_loc": 0,
+    "remaining_active_s1_headers": 27,
+    "remaining_active_s1_loc": 4574,
+    "layer_c_included_headers": 0,
+    "layer_c_included_loc": 0
+  },
+  "already_in_core": null,
+  "assigned_components": [
+    {
+      "domain": "uart",
+      "component": "idf_cpp_uart",
+      "namespace": "idf_cpp::uart",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_uart"
+      ],
+      "target_conditional_requires": [
+        "SOC_UHCI_SUPPORTED (S1 DMA UART)"
+      ],
+      "key_abstractions": "UartPort (UniqueHandle), UartEventQueue, RS485/wakeup/VFS/select adapters, UhciController (S1 DMA UART)",
+      "assigned_polyfills": [],
+      "plan_header_note": "11 headers (1,812 LOC)",
+      "active_header_count": 11,
+      "active_loc": 1812,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "i2c",
+      "component": "idf_cpp_i2c",
+      "namespace": "idf_cpp::i2c",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_i2c"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "I2cMasterBus (ParentAnchor<I2cBusTag>) + I2cDevice (ChildHandle), I2cSlaveDevice, typed probing & std::chrono timeouts",
+      "assigned_polyfills": [],
+      "plan_header_note": "4 headers (798 LOC)",
+      "active_header_count": 4,
+      "active_loc": 798,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "spi",
+      "component": "idf_cpp_spi",
+      "namespace": "idf_cpp::spi",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_spi"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "SpiBus (ParentAnchor<SpiBusTag>) + SpiDevice (ChildHandle), DMA transaction lifetime pinning, SpiSlave / SpiSlaveHd",
+      "assigned_polyfills": [],
+      "plan_header_note": "5 headers (1,153 LOC)",
+      "active_header_count": 5,
+      "active_loc": 1153,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "twai",
+      "component": "idf_cpp_twai",
+      "namespace": "idf_cpp::twai",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_twai"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "TwaiNode (TypestateHandle), TwaiFrame, bit-timing calculator, error/bus-off recovery handlers",
+      "assigned_polyfills": [],
+      "plan_header_note": "4 headers (560 LOC)",
+      "active_header_count": 4,
+      "active_loc": 560,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "usb_serial",
+      "component": "idf_cpp_usb_serial",
+      "namespace": "idf_cpp::usb_serial",
+      "idf_requires": [
+        "idf_cpp_core"
+      ],
+      "target_conditional_requires": [
+        "esp_driver_usb_serial_jtag (S1 esp32s3 via CONFIG_SOC_USB_SERIAL_JTAG_SUPPORTED)"
+      ],
+      "key_abstractions": "UsbSerialJtag driver/VFS/select guards strictly concept-gated on HasUsbSerialJtag (false on S0/s2, active on s3)",
+      "assigned_polyfills": [],
+      "plan_header_note": "3 headers (251 LOC)",
+      "active_header_count": 3,
+      "active_loc": 251,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/peripherals/i2c.rst",
+      "docs/en/api-reference/peripherals/spi_features.rst",
+      "docs/en/api-reference/peripherals/spi_master.rst",
+      "docs/en/api-reference/peripherals/spi_slave.rst",
+      "docs/en/api-reference/peripherals/spi_slave_hd.rst",
+      "docs/en/api-reference/peripherals/twai.rst",
+      "docs/en/api-reference/peripherals/uart.rst",
+      "docs/en/api-reference/peripherals/uhci.rst"
+    ],
+    "api_guides": [
+      "docs/en/api-guides/usb-serial-jtag-console.rst"
+    ]
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_driver_i2c/include/driver/i2c_master.h",
+      "idf_component": "esp_driver_i2c",
+      "loc": 369,
+      "size_bytes": 19633,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2c",
+      "target_component": "idf_cpp_i2c",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_i2c/include/driver/i2c_slave.h",
+      "idf_component": "esp_driver_i2c",
+      "loc": 126,
+      "size_bytes": 6164,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2c",
+      "target_component": "idf_cpp_i2c",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_i2c/include/driver/i2c_types.h",
+      "idf_component": "esp_driver_i2c",
+      "loc": 167,
+      "size_bytes": 5433,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2c",
+      "target_component": "idf_cpp_i2c",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_spi/include/driver/spi_common.h",
+      "idf_component": "esp_driver_spi",
+      "loc": 195,
+      "size_bytes": 10293,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "spi",
+      "target_component": "idf_cpp_spi",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_spi/include/driver/spi_master.h",
+      "idf_component": "esp_driver_spi",
+      "loc": 417,
+      "size_bytes": 24893,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "spi",
+      "target_component": "idf_cpp_spi",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_spi/include/driver/spi_slave.h",
+      "idf_component": "esp_driver_spi",
+      "loc": 222,
+      "size_bytes": 11974,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "spi",
+      "target_component": "idf_cpp_spi",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_spi/include/driver/spi_slave_hd.h",
+      "idf_component": "esp_driver_spi",
+      "loc": 233,
+      "size_bytes": 12015,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "spi",
+      "target_component": "idf_cpp_spi",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_twai/include/esp_twai.h",
+      "idf_component": "esp_driver_twai",
+      "loc": 153,
+      "size_bytes": 5786,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "twai",
+      "target_component": "idf_cpp_twai",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_twai/include/esp_twai_onchip.h",
+      "idf_component": "esp_driver_twai",
+      "loc": 106,
+      "size_bytes": 5623,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "twai",
+      "target_component": "idf_cpp_twai",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_twai/include/esp_twai_types.h",
+      "idf_component": "esp_driver_twai",
+      "loc": 140,
+      "size_bytes": 5108,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "twai",
+      "target_component": "idf_cpp_twai",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_uart/include/driver/uart.h",
+      "idf_component": "esp_driver_uart",
+      "loc": 961,
+      "size_bytes": 39022,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_uart/include/driver/uart_select.h",
+      "idf_component": "esp_driver_uart",
+      "loc": 41,
+      "size_bytes": 933,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_uart/include/driver/uart_vfs.h",
+      "idf_component": "esp_driver_uart",
+      "loc": 99,
+      "size_bytes": 2936,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_uart/include/driver/uart_wakeup.h",
+      "idf_component": "esp_driver_uart",
+      "loc": 86,
+      "size_bytes": 3009,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_uart/include/driver/uhci.h",
+      "idf_component": "esp_driver_uart",
+      "loc": 197,
+      "size_bytes": 10994,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_uart/include/driver/uhci_types.h",
+      "idf_component": "esp_driver_uart",
+      "loc": 80,
+      "size_bytes": 3734,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_usb_serial_jtag/include/driver/usb_serial_jtag.h",
+      "idf_component": "esp_driver_usb_serial_jtag",
+      "loc": 115,
+      "size_bytes": 3920,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "usb_serial",
+      "target_component": "idf_cpp_usb_serial",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_usb_serial_jtag/include/driver/usb_serial_jtag_select.h",
+      "idf_component": "esp_driver_usb_serial_jtag",
+      "loc": 53,
+      "size_bytes": 1276,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "usb_serial",
+      "target_component": "idf_cpp_usb_serial",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_usb_serial_jtag/include/driver/usb_serial_jtag_vfs.h",
+      "idf_component": "esp_driver_usb_serial_jtag",
+      "loc": 83,
+      "size_bytes": 2239,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "usb_serial",
+      "target_component": "idf_cpp_usb_serial",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hal_gpspi/include/hal/spi_types.h",
+      "idf_component": "esp_hal_gpspi",
+      "loc": 86,
+      "size_bytes": 2706,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "spi",
+      "target_component": "idf_cpp_spi",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_i2c/include/hal/i2c_types.h",
+      "idf_component": "esp_hal_i2c",
+      "loc": 136,
+      "size_bytes": 4016,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2c",
+      "target_component": "idf_cpp_i2c",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_twai/include/hal/twai_types.h",
+      "idf_component": "esp_hal_twai",
+      "loc": 161,
+      "size_bytes": 6395,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "twai",
+      "target_component": "idf_cpp_twai",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_uart/include/hal/uart_types.h",
+      "idf_component": "esp_hal_uart",
+      "loc": 163,
+      "size_bytes": 5882,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_uart/include/hal/uhci_types.h",
+      "idf_component": "esp_hal_uart",
+      "loc": 41,
+      "size_bytes": 1145,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/soc/esp32/include/soc/uart_pins.h",
+      "idf_component": "soc",
+      "loc": 52,
+      "size_bytes": 1341,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "soc_s1_uart_pins"
+    },
+    {
+      "path": "components/soc/esp32s2/include/soc/uart_pins.h",
+      "idf_component": "soc",
+      "loc": 38,
+      "size_bytes": 1001,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "soc_s1_uart_pins"
+    },
+    {
+      "path": "components/soc/esp32s3/include/soc/uart_pins.h",
+      "idf_component": "soc",
+      "loc": 54,
+      "size_bytes": 1406,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s3"
+      ],
+      "target_domain": "uart",
+      "target_component": "idf_cpp_uart",
+      "rationale": "soc_s1_uart_pins"
+    }
+  ],
+  "layer_c_headers": []
+}

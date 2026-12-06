@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "http_s1a",
+  "stage": "1A",
+  "wave": "1A.2",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "esp_http_server"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/esp_http_server/test_apps"
+  ],
+  "subapps": [
+    "components/esp_http_server/test_apps"
+  ],
+  "source_files": [
+    "components/esp_http_server/test_apps/main/test_http_server.c"
+  ],
+  "pytest_files": [
+    "components/esp_http_server/test_apps/pytest_esp_http_server_ut.py"
+  ],
+  "build_test_rules_files": [],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 10,
+    "s0_compatible": 10,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 10,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {}
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 183,
+      "name": "Leak Test",
+      "tags": "[HTTP SERVER]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 226,
+      "name": "Basic Functionality Tests",
+      "tags": "[HTTP SERVER]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 238,
+      "name": "URI Wildcard Matcher Tests",
+      "tags": "[HTTP SERVER]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 303,
+      "name": "Max Allowed Sockets Test",
+      "tags": "[HTTP SERVER]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 322,
+      "name": "Interface Binding Test",
+      "tags": "[HTTP SERVER]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 395,
+      "name": "httpd_resp_set_hdr rejects CRLF in header field and value",
+      "tags": "[HTTP SERVER][security]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 410,
+      "name": "httpd_resp_set_status rejects CRLF in status string",
+      "tags": "[HTTP SERVER][security]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 420,
+      "name": "httpd_resp_set_type rejects CRLF in content type",
+      "tags": "[HTTP SERVER][security]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 449,
+      "name": "httpd_queue_work fast-fails on ctrl mbox saturation",
+      "tags": "[HTTP SERVER]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_server",
+      "subapp": "components/esp_http_server/test_apps",
+      "file": "components/esp_http_server/test_apps/main/test_http_server.c",
+      "line": 493,
+      "name": "WS recv failure marks close without dispatching handler",
+      "tags": "[HTTP SERVER][websocket]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_HTTPD_WS_SUPPORT"
+      ]
+    }
+  ],
+  "other_unity_macros": []
+}

@@ -1,0 +1,572 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C01_rem",
+  "manifest_chunk_id": "C01",
+  "wave": "2A",
+  "tier": 1,
+  "title": "System, eFuse & Console (Remainder of C01 excluding idf_cpp_core)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 51,
+    "manifest_chunk_loc": 9510,
+    "already_in_core_headers": 26,
+    "already_in_core_loc": 4449,
+    "remaining_active_s1_headers": 25,
+    "remaining_active_s1_loc": 5061,
+    "layer_c_included_headers": 0,
+    "layer_c_included_loc": 0
+  },
+  "already_in_core": {
+    "component": "idf_cpp_core",
+    "count": 26,
+    "loc": 4449,
+    "headers": [
+      {
+        "path": "components/esp_common/include/esp_assert.h",
+        "idf_component": "esp_common",
+        "loc": 33
+      },
+      {
+        "path": "components/esp_common/include/esp_attr.h",
+        "idf_component": "esp_common",
+        "loc": 317
+      },
+      {
+        "path": "components/esp_common/include/esp_bit_defs.h",
+        "idf_component": "esp_common",
+        "loc": 88
+      },
+      {
+        "path": "components/esp_common/include/esp_check.h",
+        "idf_component": "esp_common",
+        "loc": 489
+      },
+      {
+        "path": "components/esp_common/include/esp_compiler.h",
+        "idf_component": "esp_common",
+        "loc": 82
+      },
+      {
+        "path": "components/esp_common/include/esp_err.h",
+        "idf_component": "esp_common",
+        "loc": 147
+      },
+      {
+        "path": "components/esp_common/include/esp_fault.h",
+        "idf_component": "esp_common",
+        "loc": 106
+      },
+      {
+        "path": "components/esp_common/include/esp_idf_version.h",
+        "idf_component": "esp_common",
+        "loc": 54
+      },
+      {
+        "path": "components/esp_common/include/esp_macros.h",
+        "idf_component": "esp_common",
+        "loc": 92
+      },
+      {
+        "path": "components/esp_common/include/esp_types.h",
+        "idf_component": "esp_common",
+        "loc": 17
+      },
+      {
+        "path": "components/esp_rom/include/esp_rom_sys.h",
+        "idf_component": "esp_rom",
+        "loc": 169
+      },
+      {
+        "path": "components/log/include/esp_log.h",
+        "idf_component": "log",
+        "loc": 283
+      },
+      {
+        "path": "components/log/include/esp_log_args.h",
+        "idf_component": "log",
+        "loc": 245
+      },
+      {
+        "path": "components/log/include/esp_log_attr.h",
+        "idf_component": "log",
+        "loc": 68
+      },
+      {
+        "path": "components/log/include/esp_log_buffer.h",
+        "idf_component": "log",
+        "loc": 152
+      },
+      {
+        "path": "components/log/include/esp_log_color.h",
+        "idf_component": "log",
+        "loc": 121
+      },
+      {
+        "path": "components/log/include/esp_log_config.h",
+        "idf_component": "log",
+        "loc": 206
+      },
+      {
+        "path": "components/log/include/esp_log_format.h",
+        "idf_component": "log",
+        "loc": 22
+      },
+      {
+        "path": "components/log/include/esp_log_level.h",
+        "idf_component": "log",
+        "loc": 184
+      },
+      {
+        "path": "components/log/include/esp_log_timestamp.h",
+        "idf_component": "log",
+        "loc": 67
+      },
+      {
+        "path": "components/log/include/esp_log_write.h",
+        "idf_component": "log",
+        "loc": 72
+      },
+      {
+        "path": "components/log/include/inttypes_ext.h",
+        "idf_component": "log",
+        "loc": 20
+      },
+      {
+        "path": "components/soc/esp32/include/soc/soc_caps.h",
+        "idf_component": "soc",
+        "loc": 405
+      },
+      {
+        "path": "components/soc/esp32s2/include/soc/soc_caps.h",
+        "idf_component": "soc",
+        "loc": 462
+      },
+      {
+        "path": "components/soc/esp32s3/include/soc/soc_caps.h",
+        "idf_component": "soc",
+        "loc": 517
+      },
+      {
+        "path": "components/soc/include/soc/soc_caps_eval.h",
+        "idf_component": "soc",
+        "loc": 31
+      }
+    ]
+  },
+  "assigned_components": [
+    {
+      "domain": "sys",
+      "component": "idf_cpp_sys",
+      "namespace": "idf_cpp::sys",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_system",
+        "esp_app_format",
+        "esp_bootloader_format",
+        "esp_stdio"
+      ],
+      "target_conditional_requires": [
+        "esp_usb_cdc_rom_console (S1 USB-CDC ROM console)"
+      ],
+      "key_abstractions": "Reset/restart/MAC/chip-id/shutdown hooks, TaskWdt user/subscription RAII, AppDesc / BootloaderDesc, stdio/CDC-ACM console config, Libunwind guard",
+      "assigned_polyfills": [],
+      "plan_header_note": "10 (935 LOC) + 3 clk_tree_defs (1,476 LOC) + 1 esp_usb_cdc_rom_console (68 LOC) = 14 headers (2,479 LOC)",
+      "active_header_count": 14,
+      "active_loc": 2479,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "efuse",
+      "component": "idf_cpp_efuse",
+      "namespace": "idf_cpp::efuse",
+      "idf_requires": [
+        "idf_cpp_core",
+        "efuse"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "EfuseField descriptors, BatchBurnGuard (fail-safe rollback/commit), read/write/coding-scheme Result APIs, S0 vs S1 block/purpose enums",
+      "assigned_polyfills": [],
+      "plan_header_note": "9 efuse + 1 hal/efuse_hal.h = 10 headers (2,116 LOC)",
+      "active_header_count": 10,
+      "active_loc": 2116,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "console",
+      "component": "idf_cpp_console",
+      "namespace": "idf_cpp::console",
+      "idf_requires": [
+        "idf_cpp_core",
+        "console"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "Repl RAII session, ConsoleCommand argtable-safe wrapper, history/prompt config",
+      "assigned_polyfills": [],
+      "plan_header_note": "1 header (466 LOC)",
+      "active_header_count": 1,
+      "active_loc": 466,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/api-conventions.rst",
+      "docs/en/api-reference/error-codes.rst",
+      "docs/en/api-reference/peripherals/clk_tree.rst",
+      "docs/en/api-reference/system/app_image_format.rst",
+      "docs/en/api-reference/system/bootloader_image_format.rst",
+      "docs/en/api-reference/system/chip_revision.rst",
+      "docs/en/api-reference/system/console.rst",
+      "docs/en/api-reference/system/efuse.rst",
+      "docs/en/api-reference/system/inc/espefuse_summary_ESP32.rst",
+      "docs/en/api-reference/system/inc/espefuse_summary_ESP32-S2.rst",
+      "docs/en/api-reference/system/inc/espefuse_summary_ESP32-S3.rst",
+      "docs/en/api-reference/system/misc_system_api.rst",
+      "docs/en/api-reference/system/system_time.rst",
+      "docs/en/api-reference/system/wdts.rst"
+    ],
+    "api_guides": [
+      "docs/en/api-guides/fatal-errors.rst",
+      "docs/en/api-guides/stdio.rst",
+      "docs/en/api-guides/usb-serial-jtag-console.rst"
+    ]
+  },
+  "active_headers": [
+    {
+      "path": "components/console/esp_console.h",
+      "idf_component": "console",
+      "loc": 466,
+      "size_bytes": 17676,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "console",
+      "target_component": "idf_cpp_console",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/esp32/include/esp_efuse_chip.h",
+      "idf_component": "efuse",
+      "loc": 59,
+      "size_bytes": 2403,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/esp32/include/esp_efuse_table.h",
+      "idf_component": "efuse",
+      "loc": 173,
+      "size_bytes": 9790,
+      "soc_tier": "S0",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/esp32s2/include/esp_efuse_chip.h",
+      "idf_component": "efuse",
+      "loc": 81,
+      "size_bytes": 3556,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2"
+      ],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/esp32s2/include/esp_efuse_rtc_table.h",
+      "idf_component": "efuse",
+      "loc": 105,
+      "size_bytes": 3256,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/esp32s2/include/esp_efuse_table.h",
+      "idf_component": "efuse",
+      "loc": 262,
+      "size_bytes": 15655,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/esp32s3/include/esp_efuse_chip.h",
+      "idf_component": "efuse",
+      "loc": 81,
+      "size_bytes": 3608,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s3"
+      ],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/esp32s3/include/esp_efuse_rtc_calib.h",
+      "idf_component": "efuse",
+      "loc": 52,
+      "size_bytes": 1530,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/esp32s3/include/esp_efuse_table.h",
+      "idf_component": "efuse",
+      "loc": 306,
+      "size_bytes": 18558,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/efuse/include/esp_efuse.h",
+      "idf_component": "efuse",
+      "loc": 886,
+      "size_bytes": 35524,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_app_format/include/esp_app_desc.h",
+      "idf_component": "esp_app_format",
+      "loc": 84,
+      "size_bytes": 2996,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_bootloader_format/include/esp_bootloader_desc.h",
+      "idf_component": "esp_bootloader_format",
+      "loc": 49,
+      "size_bytes": 1342,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_stdio/include/esp_stdio.h",
+      "idf_component": "esp_stdio",
+      "loc": 50,
+      "size_bytes": 1428,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_stdio/include/esp_stdio_cli_config.h",
+      "idf_component": "esp_stdio",
+      "loc": 49,
+      "size_bytes": 1832,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_stdio/include/esp_system_console.h",
+      "idf_component": "esp_stdio",
+      "loc": 21,
+      "size_bytes": 353,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_system/include/esp_debug_helpers.h",
+      "idf_component": "esp_system",
+      "loc": 152,
+      "size_bytes": 5553,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "esp_system_core"
+    },
+    {
+      "path": "components/esp_system/include/esp_system.h",
+      "idf_component": "esp_system",
+      "loc": 125,
+      "size_bytes": 3831,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "esp_system_core"
+    },
+    {
+      "path": "components/esp_system/include/esp_task.h",
+      "idf_component": "esp_system",
+      "loc": 60,
+      "size_bytes": 2326,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "esp_system_core"
+    },
+    {
+      "path": "components/esp_system/include/esp_task_wdt.h",
+      "idf_component": "esp_system",
+      "loc": 209,
+      "size_bytes": 8581,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "esp_system_core"
+    },
+    {
+      "path": "components/esp_system/include/libunwind.h",
+      "idf_component": "esp_system",
+      "loc": 136,
+      "size_bytes": 4922,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "esp_system_core"
+    },
+    {
+      "path": "components/esp_usb_cdc_rom_console/include/esp_vfs_cdcacm.h",
+      "idf_component": "esp_usb_cdc_rom_console",
+      "loc": 68,
+      "size_bytes": 1652,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/hal/include/hal/efuse_hal.h",
+      "idf_component": "hal",
+      "loc": 111,
+      "size_bytes": 2724,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "efuse",
+      "target_component": "idf_cpp_efuse",
+      "rationale": "hal_efuse"
+    },
+    {
+      "path": "components/soc/esp32/include/soc/clk_tree_defs.h",
+      "idf_component": "soc",
+      "loc": 496,
+      "size_bytes": 21918,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "soc_s1_core_caps"
+    },
+    {
+      "path": "components/soc/esp32s2/include/soc/clk_tree_defs.h",
+      "idf_component": "soc",
+      "loc": 466,
+      "size_bytes": 20742,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "soc_s1_core_caps"
+    },
+    {
+      "path": "components/soc/esp32s3/include/soc/clk_tree_defs.h",
+      "idf_component": "soc",
+      "loc": 514,
+      "size_bytes": 23013,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s3"
+      ],
+      "target_domain": "sys",
+      "target_component": "idf_cpp_sys",
+      "rationale": "soc_s1_core_caps"
+    }
+  ],
+  "layer_c_headers": []
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C02A",
+  "manifest_chunk_id": "C02A",
+  "wave": "2A",
+  "tier": 1,
+  "title": "FreeRTOS Core, Tasks, Queues, Semaphores, IPC & Hooks",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 9,
+    "manifest_chunk_loc": 8304,
+    "already_in_core_headers": 0,
+    "already_in_core_loc": 0,
+    "remaining_active_s1_headers": 9,
+    "remaining_active_s1_loc": 8304,
+    "layer_c_included_headers": 0,
+    "layer_c_included_loc": 0
+  },
+  "already_in_core": null,
+  "assigned_components": [
+    {
+      "domain": "rtos",
+      "component": "idf_cpp_rtos",
+      "namespace": "idf_cpp::rtos",
+      "idf_requires": [
+        "idf_cpp_core",
+        "freertos",
+        "esp_system",
+        "pthread"
+      ],
+      "target_conditional_requires": [
+        "S1 IPC/IPC-ISR capabilities where SOC_* applies"
+      ],
+      "key_abstractions": "Task/PinnedTask, Mutex/RecursiveMutex/Semaphore/Queue<T>, IsrContext ISR-safe vs Task-only overloads, IpcCall/Spinlock, FreeRTOS hooks & shared-stack execution (note: freertos/FreeRTOS.h // IWYU pragma: keep first)",
+      "assigned_polyfills": [],
+      "plan_header_note": "9 headers in C02A (8,304 LOC) + 16 active & 1 Layer C in C02B (shared idf_cpp_rtos component)",
+      "active_header_count": 9,
+      "active_loc": 8304,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/system/esp_function_with_shared_stack.rst",
+      "docs/en/api-reference/system/freertos.rst",
+      "docs/en/api-reference/system/freertos_additions.rst",
+      "docs/en/api-reference/system/freertos_idf.rst",
+      "docs/en/api-reference/system/ipc.rst"
+    ],
+    "api_guides": [
+      "docs/en/api-guides/thread-local-storage.rst"
+    ]
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_system/include/esp_expression_with_stack.h",
+      "idf_component": "esp_system",
+      "loc": 54,
+      "size_bytes": 2033,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "esp_system_ipc_rtos"
+    },
+    {
+      "path": "components/esp_system/include/esp_freertos_hooks.h",
+      "idf_component": "esp_system",
+      "loc": 125,
+      "size_bytes": 4442,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "esp_system_ipc_rtos"
+    },
+    {
+      "path": "components/esp_system/include/esp_ipc.h",
+      "idf_component": "esp_system",
+      "loc": 78,
+      "size_bytes": 2718,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "esp_system_ipc_rtos"
+    },
+    {
+      "path": "components/esp_system/include/esp_ipc_isr.h",
+      "idf_component": "esp_system",
+      "loc": 140,
+      "size_bytes": 4883,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "esp_system_ipc_rtos"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h",
+      "idf_component": "freertos",
+      "loc": 1535,
+      "size_bytes": 53049,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_core_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/queue.h",
+      "idf_component": "freertos",
+      "loc": 1632,
+      "size_bytes": 62445,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_core_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/semphr.h",
+      "idf_component": "freertos",
+      "loc": 1111,
+      "size_bytes": 46916,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_core_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/task.h",
+      "idf_component": "freertos",
+      "loc": 2986,
+      "size_bytes": 133051,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_core_public"
+    },
+    {
+      "path": "components/freertos/esp_additions/include/freertos/idf_additions.h",
+      "idf_component": "freertos",
+      "loc": 643,
+      "size_bytes": 26643,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_core_public"
+    }
+  ],
+  "layer_c_headers": []
+}

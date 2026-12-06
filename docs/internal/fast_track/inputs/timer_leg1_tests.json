@@ -1,0 +1,539 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "timer",
+  "stage": "1A",
+  "wave": "1A.1",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "esp_timer"
+  ],
+  "pre_extracted_ledger": {
+    "ledger_path": "docs/phase2/ledgers/C02B_test_ledger.json",
+    "reusable_status": "Gate-2 verified C02B ledger covers all test specs for this component",
+    "pre_extracted_total": 36,
+    "pre_extracted_active_s0_s1": 35,
+    "pre_extracted_s2_s4_deferred": 1
+  },
+  "test_apps_roots": [
+    "components/esp_timer/test_apps"
+  ],
+  "subapps": [
+    "components/esp_timer/test_apps"
+  ],
+  "source_files": [
+    "components/esp_timer/test_apps/main/test_app_main.c",
+    "components/esp_timer/test_apps/main/test_esp_timer.c",
+    "components/esp_timer/test_apps/main/test_esp_timer_dfs.c",
+    "components/esp_timer/test_apps/main/test_esp_timer_etm.c",
+    "components/esp_timer/test_apps/main/test_esp_timer_light_sleep.c",
+    "components/esp_timer/test_apps/main/test_ets_timer.c"
+  ],
+  "pytest_files": [
+    "components/esp_timer/test_apps/pytest_esp_timer_ut.py"
+  ],
+  "build_test_rules_files": [
+    "components/esp_timer/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 35,
+    "s0_compatible": 35,
+    "s1_only": 0,
+    "s2_s4_deferred": 1,
+    "total_test_cases_in_scope": 36,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {}
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 37,
+      "name": "esp_timer orders timers correctly",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 111,
+      "name": "esp_timer_impl_set_alarm stress test",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 132,
+      "name": "esp_timer produces correct delay",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 196,
+      "name": "periodic esp_timer produces correct delays",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 273,
+      "name": "multiple timers are ordered correctly",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 362,
+      "name": "esp_timer for very short intervals",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 405,
+      "name": "esp_timer_get_time call takes less than 1us",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 471,
+      "name": "esp_timer_get_time returns monotonic values",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 502,
+      "name": "Can dump esp_timer stats",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 543,
+      "name": "Can delete timer from callback",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 592,
+      "name": "Can delete timer from a separate task, triggered from callback",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 618,
+      "name": "esp_timer_impl_advance moves time base correctly",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 639,
+      "name": "after esp_timer_impl_advance, timers run when expected",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 700,
+      "name": "Can start/stop timer from ISR context",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 754,
+      "name": "esp_timer_impl_set_alarm does not set an alarm below the current time",
+      "tags": "[esp_timer][timeout=62]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !defined(CONFIG_FREERTOS_UNICORE) && SOC_DPORT_WORKAROUND"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 804,
+      "name": "esp_timer_impl_set_alarm and using start_once do not lead that the System time jumps back",
+      "tags": "[esp_timer][timeout=62]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !defined(CONFIG_FREERTOS_UNICORE) && SOC_DPORT_WORKAROUND"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 844,
+      "name": "Test case when esp_timer_impl_set_alarm needs set timer < now_time",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 867,
+      "name": "Test a latency between a call of callback and real event",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 917,
+      "name": "periodic esp_timer can be restarted",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 960,
+      "name": "one-shot esp_timer can be restarted",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1013,
+      "name": "Test ESP_TIMER_ISR dispatch method",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1073,
+      "name": "Test ESP_TIMER_ISR dispatch method is not blocked",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1132,
+      "name": "Test ESP_TIMER_ISR, stop API cleans alarm reg if TASK timer list is empty",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1188,
+      "name": "Test ESP_TIMER_ISR, stop API cleans alarm reg if ISR timer list is empty",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1242,
+      "name": "Test that CPU1 can handle esp_timer ISR even when CPU0 is blocked",
+      "tags": "[esp_timer][isr_dispatch]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1305,
+      "name": "Test ISR dispatch callbacks are not blocked even if TASK callbacks take more time",
+      "tags": "[esp_timer][isr_dispatch]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1368,
+      "name": "esp_timer_stop_blocking waits for callback completion",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1440,
+      "name": "esp_timer_stop_blocking from timer callback and does not block",
+      "tags": "[esp_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer_dfs.c",
+      "line": 129,
+      "name": "Test the periodic timer timing accuracy when doing DFS",
+      "tags": "[esp_timer][manual][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer_dfs.c",
+      "line": 171,
+      "name": "Test DFS lact conpensate magic table ",
+      "tags": "[esp_timer][manual][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ]
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer_etm.c",
+      "line": 22,
+      "name": "esp_timer_etm_event",
+      "tags": "[etm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_test_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_esp_timer_light_sleep.c",
+      "line": 24,
+      "name": "Test the periodic timer does not handle lost events during light sleep",
+      "tags": "[esp_timer][timeout=20]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_ets_timer.c",
+      "line": 27,
+      "name": "ets_timer produces correct delay",
+      "tags": "[ets_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_ets_timer.c",
+      "line": 83,
+      "name": "periodic ets_timer produces correct delays",
+      "tags": "[ets_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_ets_timer.c",
+      "line": 146,
+      "name": "multiple ETSTimers are ordered correctly",
+      "tags": "[ets_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_timer",
+      "subapp": "components/esp_timer/test_apps",
+      "file": "components/esp_timer/test_apps/main/test_ets_timer.c",
+      "line": 242,
+      "name": "ETSTimers arm & disarm run from IRAM",
+      "tags": "[ets_timer]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C02B",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    }
+  ],
+  "other_unity_macros": []
+}

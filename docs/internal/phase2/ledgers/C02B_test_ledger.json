@@ -1,0 +1,4817 @@
+{
+  "schema_version": "1.0",
+  "chunk": "C02B",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "esp_event",
+    "esp_ringbuf",
+    "esp_timer",
+    "freertos",
+    "pthread",
+    "rt"
+  ],
+  "source_files": [
+    "components/esp_event/test_apps/main/test_event_common.cpp",
+    "components/esp_event/test_apps/main/test_event_main.c",
+    "components/esp_event/test_apps/main/test_event_target.c",
+    "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+    "components/esp_ringbuf/test_apps/main/test_ringbuf_main.c",
+    "components/esp_ringbuf/test_apps/main/test_ringbuf_target.c",
+    "components/esp_timer/test_apps/main/test_app_main.c",
+    "components/esp_timer/test_apps/main/test_esp_timer.c",
+    "components/esp_timer/test_apps/main/test_esp_timer_dfs.c",
+    "components/esp_timer/test_apps/main/test_esp_timer_etm.c",
+    "components/esp_timer/test_apps/main/test_esp_timer_light_sleep.c",
+    "components/esp_timer/test_apps/main/test_ets_timer.c",
+    "components/freertos/test_apps/freertos/kernel/event_groups/test_freertos_eventgroups.c",
+    "components/freertos/test_apps/freertos/kernel/stream_buffer/test_stream_buffers.c",
+    "components/freertos/test_apps/freertos/kernel/timers/test_timers.c",
+    "components/freertos/test_apps/freertos/port/test_tasks_snapshot.c",
+    "components/pthread/test_apps/pthread_psram_tests/main/pthread_psram_tests.c",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_app_main.c",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_cxx_cond_var.cpp",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_cxx_std_future.cpp",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_esp_pthread.c",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_pthread.c",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_cond_var.c",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_cxx.cpp",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_local_storage.c",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+    "components/rt/test_apps/posix_rt_test/main/main.c",
+    "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp"
+  ],
+  "pytest_files": [
+    "components/esp_event/test_apps/pytest_esp_event.py",
+    "components/esp_ringbuf/test_apps/pytest_esp_ringbuf.py",
+    "components/esp_timer/test_apps/pytest_esp_timer_ut.py",
+    "components/freertos/test_apps/freertos/pytest_freertos.py",
+    "components/pthread/test_apps/pthread_psram_tests/pytest_pthread_psram_tests.py",
+    "components/pthread/test_apps/pthread_unity_tests/pytest_pthread_unity_tests.py",
+    "components/rt/test_apps/posix_rt_test/pytest_rt_mqueue_tests.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 240,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 240,
+    "s2_s4_deferred": 1,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {},
+    "assigned_active_s1_s0_compatible": 147,
+    "layer_c_s0_compatible": 93,
+    "total_test_cases_in_scope": 241,
+    "static_assert_candidates": 35
+  },
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 67,
+      "name": "can create and delete event loop without task",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_loop_delete",
+        "esp_event_loop_args_t"
+      ],
+      "assertions_summary": "Creates an event loop with task_name=NULL and deletes it, asserting ESP_OK for both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 77,
+      "name": "can create and delete event loop with task",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_loop_delete",
+        "esp_event_loop_args_t"
+      ],
+      "assertions_summary": "Creates an event loop with a dedicated task and deletes it, asserting ESP_OK for both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 86,
+      "name": "can post events up to loop's max queue size",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_post_to",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Creates a loop with queue_size=2 and posts 2 events with 10ms timeout, asserting ESP_OK for each.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 104,
+      "name": "posting to full event loop times out",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_post_to",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Fills a queue_size=1 loop (ESP_OK) and asserts subsequent posts with 0ms and 10ms timeouts return ESP_ERR_TIMEOUT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 116,
+      "name": "can post to loop and run loop without registration",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Posts an event to a loop with no registered handlers and runs esp_event_loop_run with zero delay, asserting ESP_OK.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 131,
+      "name": "registering event handler instance without instance context works",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers a handler via instance_register_with using instance=NULL, posts and runs the loop, asserting count==1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-007",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 154,
+      "name": "registering event twice with same handler yields updated handler arg",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers the same callback twice on (ANY_BASE, ANY_ID) with distinct arg pointers, asserting the second registration replaces the arg so count_first==1 and count_second==1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-008",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 186,
+      "name": "registering event handler instance twice works",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run",
+        "esp_event_handler_instance_t"
+      ],
+      "assertions_summary": "Registers the same callback twice as separate handler instances, posts once and runs loop twice, asserting both count_1==1 and count_2==1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-009",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 215,
+      "name": "registering with ANY_BASE but specific ID fails",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Asserts both register APIs return ESP_ERR_INVALID_ARG for (ESP_EVENT_ANY_BASE, specific_id) and counters remain 0 after posting.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed EventBase/EventId registration overloads prevent combining ANY_BASE with a specific ID at compile time"
+    },
+    {
+      "id": "TC-010",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 241,
+      "name": "registration of ANY_BASE and ANY_ID always called",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers legacy and instance handlers on (ANY_BASE, ANY_ID), posts 4 events across 2 bases and 2 IDs, asserting both reach count==4.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-011",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 273,
+      "name": "registration of ANY_ID not called from wrong base",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers handlers on (s_test_base1, ANY_ID), posts 2 events on s_test_base2, and asserts both counters stay 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-012",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 302,
+      "name": "registration of ANY_ID called from correct base",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers handlers on (s_test_base1, ANY_ID), posts EV1 and EV2 on s_test_base1, and asserts both counters reach 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-013",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 331,
+      "name": "registering specific event posting different base and different event ID",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers handlers on (s_test_base1, EV1), posts (s_test_base2, EV2), and asserts both counters stay 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-014",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 358,
+      "name": "registering specific event posting different base",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers handlers on (s_test_base1, EV1), posts 2 events on s_test_base2, and asserts both counters stay 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-015",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 387,
+      "name": "registering specific event posting incorrect event ID",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers handlers on (s_test_base1, EV1), posts (s_test_base1, EV2), and asserts both counters stay 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-016",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 414,
+      "name": "registering specific event posting correct event and base",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers handlers on (s_test_base1, EV1), posts (s_test_base1, EV1), and asserts both counters reach 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-017",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 441,
+      "name": "posting ANY_EVENT or ANY_ID fails",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_post_to",
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Asserts esp_event_post_to returns ESP_ERR_INVALID_ARG for (ANY_BASE, ANY_ID), (base1, ANY_ID), and (ANY_BASE, EV1), leaving registered counters at 0.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed post() taking concrete EventBase/EventId tags prevents passing ANY_BASE or ANY_ID wildcards at compile time"
+    },
+    {
+      "id": "TC-018",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 484,
+      "name": "posting to loop with multiple registrations at every level",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers 7 handlers across loop, base, and ID levels, posts (s_test_base1, EV1), and asserts all 7 counters equal 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-019",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 552,
+      "name": "unregistering ANY_BASE and specific ID fails",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_unregister_with",
+        "esp_event_handler_instance_unregister_with"
+      ],
+      "assertions_summary": "Asserts both unregister APIs return ESP_ERR_INVALID_ARG when given (ESP_EVENT_ANY_BASE, TEST_EVENT_BASE1_EV1).",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed unregistration or RAII instance handles eliminate invalid ANY_BASE + specific ID combinations at compile time"
+    },
+    {
+      "id": "TC-020",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 567,
+      "name": "unregistering NULL instance fails",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_unregister_with"
+      ],
+      "assertions_summary": "Calls esp_event_handler_instance_unregister_with with NULL instance handle and asserts ESP_ERR_INVALID_ARG.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII handler registration handles or non-null references eliminate passing nullptr to unregister at compile time"
+    },
+    {
+      "id": "TC-021",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 578,
+      "name": "unregistered handler is not executed",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_unregister_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers loop/base/ID handlers, invokes once (count==1), unregisters all 3, posts again, and asserts counts remain 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-022",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 628,
+      "name": "unregistered handler instance is not executed",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_register_with",
+        "esp_event_handler_instance_unregister_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers 3 handler instances across loop/base/ID levels, invokes once (count==1), unregisters all 3 instances, posts again, and asserts counts remain 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-023",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 684,
+      "name": "unregistering handler does not influence other handlers",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_unregister_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers 3 distinct base/ID handlers, unregisters 1, posts all 3 events again, asserting the unregistered count stays 1 while the other 2 reach 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-024",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 734,
+      "name": "unregistering ESP_EVENT_ANY_ID does not affect other handlers with same base",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_unregister_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers (base1, ANY_ID) and (base1, EV1), unregisters ANY_ID, posts (base1, EV1) again, asserting any_id_count==1 and specific_id_count==2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-025",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 766,
+      "name": "unregistering ESP_EVENT_ANY_BASE does not affect handlers with specific base",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_unregister_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers (ANY_BASE, ANY_ID) and (base1, ANY_ID), unregisters ANY_BASE, posts (base1, EV1) again, asserting any_base_count==1 and any_id_count==2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-026",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 823,
+      "name": "handler can unregister itself",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_handler_unregister_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Handler calls esp_event_handler_unregister_with on itself during dispatch; second post asserts test_data.count remains 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-027",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 867,
+      "name": "handler instance can unregister itself",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_register_with",
+        "esp_event_handler_instance_unregister_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Handler calls esp_event_handler_instance_unregister_with using its instance context; second post asserts test_data.count remains 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-028",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 948,
+      "name": "events handlers for specific ID are dispatched in the order they are registered",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_dump",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers 4 handlers for (base1, EV1), dumps table, posts event, and asserts recorded execution indices equal {0,1,2,3}.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-029",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 992,
+      "name": "events handlers for specific base are dispatched in the order they are registered",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_dump",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers 4 handlers for (base1, ANY_ID), dumps table, posts (base1, EV1), and asserts execution order {0,1,2,3}.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-030",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1036,
+      "name": "events handlers for any base are dispatched in the order they are registered",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_dump",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Registers 4 handlers for (ANY_BASE, ANY_ID), dumps table, posts (base1, EV1), and asserts execution order {0,1,2,3}.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-031",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1091,
+      "name": "can create and delete loop from handler",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_loop_delete",
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Dispatches EV1 to create a secondary event loop inside a handler and EV2 to delete it, asserting ESP_OK for all steps.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-032",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1126,
+      "name": "can post to loop from handler",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "EV1 handler posts EV2 to the same loop; two loop runs execute both handlers and assert both counters equal 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-033",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1156,
+      "name": "can post to loop from handler instance",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "EV1 handler instance posts EV2 to the same loop; two loop runs assert both counters equal 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-034",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1201,
+      "name": "posting to loop from handler times out",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Inside a queue_size=1 loop handler, first post succeeds (ESP_OK), second post returns ESP_ERR_TIMEOUT, and both handlers run once.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-035",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1253,
+      "name": "can post while handler is executing - dedicated task",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "xSemaphoreCreateBinary",
+        "xSemaphoreTake",
+        "xSemaphoreGive"
+      ],
+      "assertions_summary": "Dedicated-task loop (queue_size=1) blocks EV1 handler on semaphore, allows posting EV2 (ESP_OK) then times out on full queue (ESP_ERR_TIMEOUT), and completes EV2 after unblocking.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-036",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1312,
+      "name": "can not post while handler is executing - no dedicated task",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_loop_run",
+        "esp_event_post_to",
+        "xTaskCreate"
+      ],
+      "assertions_summary": "Manual loop run by a worker task blocks EV1 handler on semaphore, asserting esp_event_post_to(..., 1) returns ESP_ERR_TIMEOUT until handler unblocks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-037",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1388,
+      "name": "event data null",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Posts NULL event data with size 0 and asserts handler observes event_arg==NULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-038",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1405,
+      "name": "event data one nonzero byte",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Posts 1 nonzero byte (47) and asserts handler receives non-NULL event_arg containing 47.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-039",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1429,
+      "name": "event data one zero byte",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Posts 1 zero byte (0) to an instance handler, asserting event_arg!=NULL and pre-seeded 47 is overwritten with 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-040",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1457,
+      "name": "event data many bytes",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Posts 16-byte payload {1..16} and asserts handler receives identical 16 bytes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-041",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1481,
+      "name": "event data one byte is copied on post",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Posts 1 byte (47), mutates caller variable to 42 before running loop, and asserts handler observes original 47.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-042",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1509,
+      "name": "event data many bytes are copied on post",
+      "tags": "[event][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run"
+      ],
+      "assertions_summary": "Posts 16 bytes {1..16}, zeroes caller buffer before running loop, and asserts handler receives original {1..16}.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-043",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1535,
+      "name": "default loop: registering fails on uninitialized default loop",
+      "tags": "[event][default][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_handler_instance_register"
+      ],
+      "assertions_summary": "Calls esp_event_handler_instance_register before creating the default event loop and asserts ESP_ERR_INVALID_STATE.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Requiring an initialized DefaultEventLoop handle or creation token for registration eliminates uninitialized-loop calls at compile time"
+    },
+    {
+      "id": "TC-044",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1545,
+      "name": "default loop: can create and delete loop",
+      "tags": "[event][default][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create_default",
+        "esp_event_loop_delete_default"
+      ],
+      "assertions_summary": "Creates and deletes the default event loop, asserting ESP_OK for both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-045",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1552,
+      "name": "default loop: registering/unregistering event works",
+      "tags": "[event][default][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create_default",
+        "esp_event_handler_instance_register",
+        "esp_event_post",
+        "esp_event_handler_instance_unregister",
+        "esp_event_loop_delete_default"
+      ],
+      "assertions_summary": "Registers instance on default loop, posts asserting semaphore taken (pdTRUE), unregisters, posts asserting timeout (pdFALSE), and deletes default loop.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-046",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1583,
+      "name": "default event loop: registering event handler instance without instance context works",
+      "tags": "[event][default][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create_default",
+        "esp_event_handler_instance_register",
+        "esp_event_post",
+        "esp_event_loop_delete_default"
+      ],
+      "assertions_summary": "Registers default-loop wildcard handler with instance=NULL, posts event, asserts semaphore signaled (pdTRUE), and deletes loop.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-047",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1625,
+      "name": "profiling reports valid values",
+      "tags": "[event][default]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_EVENT_LOOP_PROFILING"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create_default",
+        "esp_event_handler_register",
+        "esp_event_post",
+        "esp_event_dump",
+        "esp_event_handler_unregister",
+        "esp_event_loop_delete_default"
+      ],
+      "assertions_summary": "Registers 3 handlers on default loop, posts 1 event, calls esp_event_dump(stdout) (pytest checks 3 handlers inv>=1, time>0), and unregisters all.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-048",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1673,
+      "name": "esp_event_dump does not show self unregistered handler",
+      "tags": "[event][default]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_EVENT_LOOP_PROFILING"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create_default",
+        "esp_event_handler_register",
+        "esp_event_post",
+        "esp_event_dump",
+        "esp_event_handler_unregister",
+        "esp_event_loop_delete_default"
+      ],
+      "assertions_summary": "Handler unregisters itself and registers replacement handler_id, then calls esp_event_dump(stdout) (pytest checks 1 inv:0 time:0 handler) before cleanup.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-049",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_common.cpp",
+      "line": 1721,
+      "name": "self unregistered handlers are never called again after they return",
+      "tags": "[event][default]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_EVENT_LOOP_PROFILING"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create_default",
+        "esp_event_handler_register",
+        "esp_event_post",
+        "esp_event_handler_unregister",
+        "esp_event_loop_delete_default"
+      ],
+      "assertions_summary": "Queues 2 identical events while handler is blocked on a static mutex, unregisters inside first call, and asserts s_handler_triggered==1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-050",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 173,
+      "name": "can exit running loop at approximately the set amount of time",
+      "tags": "[event][qemu-ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run",
+        "esp_timer_get_time",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Runs esp_event_loop_run for 10ms while another task posts continuously, asserting elapsed time < 12.5ms and post task continues.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-051",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 238,
+      "name": "can register/unregister handlers simultaneously",
+      "tags": "[event]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_handler_register_with",
+        "esp_event_handler_unregister_with",
+        "esp_event_is_handler_registered",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Spawns 2 tasks concurrently registering then unregistering 5 handlers each and asserts esp_event_is_handler_registered matches true then false.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-052",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 359,
+      "name": "can post and run events simultaneously",
+      "tags": "[event]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Spawns 2 tasks concurrently posting 5 events each while main task drains via esp_event_loop_run, asserting count==10.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-053",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 434,
+      "name": "can post and run events simultaneously with instances",
+      "tags": "[event]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Concurrent 2-task posting test with instance registration while main task drains via esp_event_loop_run, asserting count==10.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-054",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 642,
+      "name": "performance test - dedicated task",
+      "tags": "[event][qemu-ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "!CONFIG_ESP_EVENT_LOOP_PROFILING (threshold assert)"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_timer_get_time",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Benchmarks randomized event dispatch on a dedicated loop task across base/ID grids, asserting EVENT_DISPATCH[_PSRAM] throughput when profiling is disabled.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-055",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 647,
+      "name": "performance test - no dedicated task",
+      "tags": "[event][qemu-ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "!CONFIG_ESP_EVENT_LOOP_PROFILING (threshold assert)"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_handler_register_with",
+        "esp_event_post_to",
+        "esp_event_loop_run",
+        "esp_timer_get_time",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Benchmarks randomized event dispatch with an external runner task calling esp_event_loop_run, asserting EVENT_DISPATCH[_PSRAM] throughput when profiling is disabled.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-056",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 653,
+      "name": "data posted normally is correctly set internally",
+      "tags": "[event][intr]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_EVENT_POST_FROM_ISR"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_post_to",
+        "esp_event_post_instance_t",
+        "esp_event_loop_instance_t",
+        "xQueueReceive"
+      ],
+      "assertions_summary": "Posts NULL data normally, reads internal queue entry, and asserts data_set==false, data_allocated==false, and data.ptr==NULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-057",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 675,
+      "name": "data posted from ISR is correctly set internally",
+      "tags": "[event][intr]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_EVENT_POST_FROM_ISR"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_event_isr_post_to",
+        "esp_event_post_instance_t",
+        "esp_event_loop_instance_t",
+        "xQueueReceive"
+      ],
+      "assertions_summary": "Posts int sample=0 via esp_event_isr_post_to, inspects internal queue item, and asserts data_set==true, data_allocated==false, and *data.val==0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-058",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 719,
+      "name": "can post events from interrupt handler",
+      "tags": "[event][intr]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_EVENT_POST_FROM_ISR",
+        "SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create_default",
+        "esp_event_isr_post",
+        "esp_event_handler_register",
+        "gptimer_new_timer",
+        "gptimer_register_event_callbacks",
+        "gptimer_start"
+      ],
+      "assertions_summary": "Triggers GPTimer ISR that asserts 5-byte esp_event_isr_post fails (ESP_ERR_INVALID_ARG) then posts 4-byte int (ESP_OK) verified in default loop handler.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-059",
+      "component": "esp_event",
+      "source_file": "components/esp_event/test_apps/main/test_event_target.c",
+      "line": 767,
+      "name": "event loop structures are allocated in external RAM",
+      "tags": "[event][ext_ram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_EVENT_LOOP_IN_EXT_RAM && CONFIG_SPIRAM",
+        "IDF_TARGET == esp32 (pytest/rules)"
+      ],
+      "c_api_symbols": [
+        "esp_event_loop_create",
+        "esp_ptr_external_ram",
+        "esp_event_handler_instance_register_with",
+        "esp_event_post_to",
+        "esp_event_handler_instance_unregister_with",
+        "esp_event_loop_delete"
+      ],
+      "assertions_summary": "Creates task-backed loop, asserts loop struct and handler context satisfy esp_ptr_external_ram, and posts twice asserting handler_called==2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-060",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 202,
+      "name": "TC#1: No-Split",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferGetMaxItemSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceive",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Verifies initial no-split free/max sizes, sends and receives multiple small items, and wraps around with a large item asserting write_pos_after < write_pos_before.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-061",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 248,
+      "name": "TC#2: No-Split",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceive",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills no-split buffer (free==0), asserts sending into full buffer returns pdFALSE, receives one item freeing space (free>0), and drains remaining items.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-062",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 296,
+      "name": "TC#3: No-Split",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceive",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills no-split buffer to capacity without wrapping using medium items plus one trailing small item (free==0), asserts full send fails, then receives all items.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-063",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 344,
+      "name": "TC#1: Allow-Split",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferGetMaxItemSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceiveSplit",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Verifies allow-split free/max sizes, sends and receives small items via xRingbufferReceiveSplit, and sends/receives wrapped large item verifying wraparound.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-064",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 390,
+      "name": "TC#2: Allow-Split",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceiveSplit",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills allow-split buffer (free==0), asserts extra send fails (pdFALSE), receives one split item freeing space, and drains remaining items.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-065",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 438,
+      "name": "TC#3: Allow-Split",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceiveSplit",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills allow-split buffer with medium items and one small item (free==0), asserts full send fails, and receives all items via xRingbufferReceiveSplit.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-066",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 486,
+      "name": "TC#1: Byte buffer",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferGetMaxItemSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceiveUpTo",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Verifies byte-buffer initial sizes, sends and receives small items via xRingbufferReceiveUpTo, and wraps around with a large item asserting write_pos_after < write_pos_before.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-067",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 532,
+      "name": "TC#2: Byte buffer",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceiveUpTo",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills byte buffer (free==0), asserts extra send fails (pdFALSE), receives one item freeing space, and drains remaining items.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-068",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 580,
+      "name": "TC#3: Byte buffer",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetCurFreeSize",
+        "xRingbufferSend",
+        "vRingbufferGetInfo",
+        "xRingbufferReceiveUpTo",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills byte buffer with medium items until free < MEDIUM_ITEM_SIZE, asserts full send fails, and receives/verifies all medium items.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-069",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 668,
+      "name": "Test ring buffer with queue sets",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xQueueCreateSet",
+        "xRingbufferAddToQueueSetRead",
+        "xRingbufferCanRead",
+        "xQueueSelectFromSet",
+        "xRingbufferRemoveFromQueueSetRead",
+        "xRingbufferSend",
+        "xRingbufferReceive",
+        "xRingbufferReceiveSplit",
+        "xRingbufferReceiveUpTo"
+      ],
+      "assertions_summary": "Adds all 3 ring buffer types to a FreeRTOS queue set, sends items across all 3 while receiver selects via xQueueSelectFromSet, then removes and deletes all objects.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-070",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 843,
+      "name": "Test ring buffer SMP",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferGetMaxItemSize",
+        "xRingbufferSend",
+        "xRingbufferReceive",
+        "xRingbufferReceiveSplit",
+        "xRingbufferReceiveUpTo",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Streams random-sized chunks across all 3 buffer types, 3 priorities, and all SMP core-affinity pairs, asserting zero data corruption or length mismatch.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-071",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 875,
+      "name": "Test static ring buffer SMP",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "#if ( configSUPPORT_STATIC_ALLOCATION == 1 )"
+      ],
+      "c_api_symbols": [
+        "xRingbufferCreateStatic",
+        "xRingbufferGetMaxItemSize",
+        "xRingbufferSend",
+        "xRingbufferReceive",
+        "xRingbufferReceiveSplit",
+        "xRingbufferReceiveUpTo",
+        "vRingbufferReturnItem",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Creates static ring buffers (in SPIRAM if configured) and verifies SMP chunked data integrity across all 3 types, priorities, and core permutations.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-072",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 930,
+      "name": "Test ringbuffer 0 item size",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSend",
+        "xRingbufferReceive",
+        "xRingbufferSendAcquire",
+        "xRingbufferSendComplete",
+        "xRingbufferReceiveSplit",
+        "xRingbufferReceiveUpTo",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Asserts 0-byte send/acquire+complete/receive yields item_size==0 on no-split and allow-split buffers, while 0-byte send on byte buffer returns pdFALSE on ReceiveUpTo.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-073",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 985,
+      "name": "Test no-split buffers always receive items in order",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSendAcquire",
+        "xRingbufferSendComplete",
+        "xRingbufferReceive",
+        "vRingbufferReturnItem",
+        "vRingbufferGetInfo",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Acquires all slots until full, calls SendComplete in reverse order verifying xRingbufferReceive returns NULL until item 0 completes, then receives all in FIFO order.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-074",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 1062,
+      "name": "Test no-split buffers can receive items if the acquire pointer wraps around",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSendAcquire",
+        "xRingbufferSendComplete",
+        "xRingbufferReceive",
+        "vRingbufferReturnItem",
+        "vRingbufferGetInfo",
+        "xRingbufferPrintInfo",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Advances pointers then acquires until full with acquire wraparound (uAcquire==uWrite==uRead==uFree, free==0), completes in reverse order, and asserts FIFO reception.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-075",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 1177,
+      "name": "Test no-split buffers returning oldest item when full frees one slot",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSendAcquire",
+        "xRingbufferSendComplete",
+        "xRingbufferReceive",
+        "vRingbufferReturnItem",
+        "xRingbufferPrintInfo",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills and receives all 4 slots, returns oldest slot 0, asserts one new SendAcquire succeeds and a second fails (pdFALSE), then validates full reuse cycle.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-076",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 1230,
+      "name": "Test no-split buffers returning non-oldest item when full does not free slot",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSendAcquire",
+        "xRingbufferSendComplete",
+        "xRingbufferReceive",
+        "vRingbufferReturnItem",
+        "xRingbufferPrintInfo",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills and receives all 4 slots, returns non-oldest slot 1, asserts SendAcquire returns pdFALSE, then returns remaining slots and verifies full reuse cycle.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-077",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 1274,
+      "name": "Test no-split full buffer becomes empty when oldest is returned last",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSendAcquire",
+        "xRingbufferSendComplete",
+        "xRingbufferReceive",
+        "vRingbufferReturnItem",
+        "vRingbufferGetInfo",
+        "xRingbufferGetCurFreeSize",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Holds all 4 received items, returns items 1..3 verifying buffer stays full (SendAcquire==pdFALSE), then returns oldest item 0 asserting pointers collapse and free>0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-078",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 1330,
+      "name": "Test ring buffer reset",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSend",
+        "xRingbufferGetCurFreeSize",
+        "vRingbufferReset",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Fills a byte buffer (free==0), calls vRingbufferReset, and asserts xRingbufferGetCurFreeSize is restored to SMALL_ITEM_SIZE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-079",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_common.c",
+      "line": 1357,
+      "name": "Test ring buffer reset unblocks sender ",
+      "tags": "[esp_ringbuf][linux]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSend",
+        "xRingbufferGetCurFreeSize",
+        "vRingbufferReset",
+        "vRingbufferDelete",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Blocks a higher-priority task on xRingbufferSend to a full byte buffer, calls vRingbufferReset, and asserts post_reset_send transitions from false to true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-080",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_target.c",
+      "line": 85,
+      "name": "Test ring buffer ISR",
+      "tags": "[esp_ringbuf][qemu-ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "xRingbufferSendFromISR",
+        "xRingbufferReceiveFromISR",
+        "xRingbufferReceiveSplitFromISR",
+        "xRingbufferReceiveUpToFromISR",
+        "vRingbufferReturnItemFromISR",
+        "gptimer_new_timer",
+        "gptimer_start"
+      ],
+      "assertions_summary": "Uses a 2ms GPTimer ISR to send, receive, validate, and return items across all 3 ring buffer types for ISR_ITERATIONS cycles until done_sem signals.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-081",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_target.c",
+      "line": 158,
+      "name": "Test ringbuffer functions work with flash cache disabled",
+      "tags": "[esp_ringbuf]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_RINGBUF_IN_IRAM && !CONFIG_RINGBUF_PLACE_ISR_FUNCTIONS_INTO_FLASH"
+      ],
+      "c_api_symbols": [
+        "xRingbufferCreate",
+        "spi_flash_guard_get",
+        "xRingbufferGetMaxItemSize",
+        "xRingbufferSendFromISR",
+        "xRingbufferReceiveFromISR",
+        "vRingbufferDelete"
+      ],
+      "assertions_summary": "Disables flash cache via spi_flash_guard_get()->start(), invokes xRingbufferGetMaxItemSize/SendFromISR/ReceiveFromISR in IRAM, re-enables cache, and asserts success.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-082",
+      "component": "esp_ringbuf",
+      "source_file": "components/esp_ringbuf/test_apps/main/test_ringbuf_target.c",
+      "line": 178,
+      "name": "Test ringbuffer with caps",
+      "tags": "[esp_ringbuf]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xRingbufferCreateWithCaps",
+        "xRingbufferGetStaticBuffer",
+        "esp_ptr_in_dram",
+        "vRingbufferDeleteWithCaps"
+      ],
+      "assertions_summary": "Creates a no-split ring buffer with MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT, retrieves buffers via xRingbufferGetStaticBuffer asserting both are in DRAM, and deletes with caps.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-083",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 37,
+      "name": "esp_timer orders timers correctly",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_dump",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Starts 6 one-shot timers with varied timeouts, dumps list via esp_timer_dump to fmemopen stream, and asserts timers appear in ascending expiry order.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-084",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 111,
+      "name": "esp_timer_impl_set_alarm stress test",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_impl_get_time",
+        "esp_timer_impl_set_alarm",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Runs per-core tasks for 10s repeatedly calling esp_timer_impl_set_alarm with {50,5000,10000000}us offsets, asserting completion within 20s.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-085",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 132,
+      "name": "esp_timer produces correct delay",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_dump",
+        "esp_timer_delete",
+        "ref_clock_get"
+      ],
+      "assertions_summary": "Starts a one-shot timer for {20,100,200,250}ms against ref_clock, asserting callback fires and elapsed ms is within portTICK_PERIOD_MS.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-086",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 196,
+      "name": "periodic esp_timer produces correct delays",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_dump",
+        "esp_timer_delete",
+        "ref_clock_get"
+      ],
+      "assertions_summary": "Runs a 100ms periodic timer (with 10ms callback busy wait) for 16 intervals, asserting each timestamp is within portTICK_PERIOD_MS of (i+1)*100ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-087",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 273,
+      "name": "multiple timers are ordered correctly",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_stop",
+        "esp_timer_dump",
+        "esp_timer_delete",
+        "ref_clock_get"
+      ],
+      "assertions_summary": "Chains 3 one-shot timers across 15 scheduled steps, asserting all complete within 1s and match the exact expected timer firing order.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-088",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 362,
+      "name": "esp_timer for very short intervals",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Starts 2 timers across delta=-150..+149us around 10ms, asserting both fire and subsequent esp_timer_stop returns ESP_ERR_INVALID_STATE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-089",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 405,
+      "name": "esp_timer_get_time call takes less than 1us",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Measures 10000 calls to esp_timer_get_time() in IRAM and asserts average latency is below ESP_TIMER_GET_TIME_PER_CALL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-090",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 471,
+      "name": "esp_timer_get_time returns monotonic values",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_get_time",
+        "ref_clock_get",
+        "portDISABLE_INTERRUPTS",
+        "portENABLE_INTERRUPTS"
+      ],
+      "assertions_summary": "Runs per-core tasks for 10s comparing esp_timer_get_time() against ref_clock_get() without interrupt locks, asserting no sustained >100us divergence.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-091",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 502,
+      "name": "Can dump esp_timer stats",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_dump",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Creates 200 named timers to stress esp_timer_dump(stdout) buffer growth and asserts all 200 delete with ESP_OK.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-092",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 543,
+      "name": "Can delete timer from callback",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_delete",
+        "heap_caps_check_integrity_addr"
+      ],
+      "assertions_summary": "One-shot timer callback deletes its own handle via esp_timer_delete, signals completion, and asserts heap_caps_check_integrity_addr passes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-093",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 592,
+      "name": "Can delete timer from a separate task, triggered from callback",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Timer callback triggers another task to call esp_timer_delete(timer) while waiting on delete_done, asserting test_done completes within 1s.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-094",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 618,
+      "name": "esp_timer_impl_advance moves time base correctly",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_get_time",
+        "esp_timer_impl_advance"
+      ],
+      "assertions_summary": "Advances time base by 1000000us via esp_timer_impl_advance and asserts esp_timer_get_time() delta is within 1000us of 1000000.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-095",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 639,
+      "name": "after esp_timer_impl_advance, timers run when expected",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_impl_advance",
+        "esp_timer_delete",
+        "ref_clock_get"
+      ],
+      "assertions_summary": "Verifies a 10ms timer fires at ~8ms after a 2ms advance and fires immediately (cb_time > t_start) after a full 10ms advance.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-096",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 700,
+      "name": "Can start/stop timer from ISR context",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_stop",
+        "esp_timer_delete",
+        "esp_register_freertos_tick_hook",
+        "esp_deregister_freertos_tick_hook"
+      ],
+      "assertions_summary": "Alternately calls esp_timer_start_once and esp_timer_stop from FreeRTOS tick ISR hook for 16 ticks, asserting ESP_OK on every call.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-097",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 754,
+      "name": "esp_timer_impl_set_alarm does not set an alarm below the current time",
+      "tags": "[esp_timer][timeout=62]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !defined(CONFIG_FREERTOS_UNICORE) && SOC_DPORT_WORKAROUND"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_get_time",
+        "esp_timer_stop",
+        "esp_timer_delete",
+        "DPORT_STALL_OTHER_CPU_START"
+      ],
+      "assertions_summary": "Runs two 9ms periodic timers for 15s while CPU1 continuously stalls CPU0 via DPORT workaround, asserting esp_timer_get_time() never jumps back.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-098",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 804,
+      "name": "esp_timer_impl_set_alarm and using start_once do not lead that the System time jumps back",
+      "tags": "[esp_timer][timeout=62]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !defined(CONFIG_FREERTOS_UNICORE) && SOC_DPORT_WORKAROUND"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_start_once",
+        "esp_timer_get_time",
+        "esp_timer_stop",
+        "esp_timer_delete",
+        "DPORT_STALL_OTHER_CPU_START"
+      ],
+      "assertions_summary": "Runs periodic and re-arming one-shot timers for 20s under DPORT CPU stalls, asserting esp_timer_get_time() remains monotonic (time_jumped==false).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-099",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 844,
+      "name": "Test case when esp_timer_impl_set_alarm needs set timer < now_time",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_impl_advance",
+        "esp_timer_impl_set_alarm",
+        "esp_timer_impl_get_alarm_reg",
+        "esp_timer_impl_get_counter_reg"
+      ],
+      "assertions_summary": "Advances timer base past target alarm, calls esp_timer_impl_set_alarm with target < now_time under disabled interrupts, and asserts alarm_reg <= count_reg + 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-100",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 867,
+      "name": "Test a latency between a call of callback and real event",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_get_next_alarm",
+        "esp_timer_get_time",
+        "esp_timer_dump",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Measures callback_time - esp_timer_get_next_alarm() across 5x 50ms periodic ticks, asserting latency <= 50us (60us on H4) when not on FPGA.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-101",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 917,
+      "name": "periodic esp_timer can be restarted",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_restart",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Restarts a 100ms periodic timer mid-period asserting no premature trigger, verifies 100ms periodicity continues, then restarts with 50ms period asserting 2 triggers in 100ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-102",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 960,
+      "name": "one-shot esp_timer can be restarted",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_restart",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Restarts a 100ms one-shot timer at 50ms asserting it defers expiry to the new 100ms timeout, fires once (1), and does not repeat afterward (0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-103",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1013,
+      "name": "Test ESP_TIMER_ISR dispatch method",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_dump",
+        "esp_timer_stop",
+        "esp_timer_delete",
+        "xPortInIsrContext"
+      ],
+      "assertions_summary": "Runs 400ms ESP_TIMER_ISR and 500ms ESP_TIMER_TASK periodic timers for 10s, asserting xPortInIsrContext() matches each timer's dispatch method.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-104",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1073,
+      "name": "Test ESP_TIMER_ISR dispatch method is not blocked",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_dump",
+        "esp_timer_stop",
+        "esp_timer_delete",
+        "xPortInIsrContext"
+      ],
+      "assertions_summary": "Runs 500us ISR and 5ms TASK periodic timers for 10s while a helper task continuously calls esp_timer_dump(NULL), asserting context invariants and clean teardown.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-105",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1132,
+      "name": "Test ESP_TIMER_ISR, stop API cleans alarm reg if TASK timer list is empty",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_start_once",
+        "esp_timer_stop",
+        "esp_timer_isr_dispatch_need_yield",
+        "esp_timer_dump",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Stops a 3s TASK timer early while a 5s ISR timer remains armed, asserting TASK callback never executes and ISR callback fires and yields via semaphore.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-106",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1188,
+      "name": "Test ESP_TIMER_ISR, stop API cleans alarm reg if ISR timer list is empty",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_dump",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Stops a 3s ISR timer early while a 5s TASK timer remains armed, asserting ISR callback never fires while TASK timer fires and gives semaphore.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-107",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1242,
+      "name": "Test that CPU1 can handle esp_timer ISR even when CPU0 is blocked",
+      "tags": "[esp_timer][isr_dispatch]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_dump",
+        "esp_timer_delete",
+        "portDISABLE_INTERRUPTS",
+        "portENABLE_INTERRUPTS",
+        "xPortGetCoreID"
+      ],
+      "assertions_summary": "Starts a 10ms ESP_TIMER_ISR timer, disables CPU0 interrupts for 100ms, and asserts CPU1 handles 10 +/- 3 ISR callbacks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-108",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1305,
+      "name": "Test ISR dispatch callbacks are not blocked even if TASK callbacks take more time",
+      "tags": "[esp_timer][isr_dispatch]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_delete",
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Runs a slow 200ms TASK timer (100ms vTaskDelay in callback) alongside a 20ms ISR timer, asserting ISR period stays within 20 +/- 6ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-109",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1368,
+      "name": "esp_timer_stop_blocking waits for callback completion",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_is_active",
+        "esp_timer_stop_blocking",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Pauses running callback via semaphore, asserts esp_timer_is_active is true and esp_timer_stop_blocking(100ms) returns ESP_ERR_TIMEOUT, then releases callback asserting is_active==false.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-110",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer.c",
+      "line": 1440,
+      "name": "esp_timer_stop_blocking from timer callback and does not block",
+      "tags": "[esp_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_once",
+        "esp_timer_stop_blocking",
+        "esp_timer_is_active",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Calls esp_timer_stop_blocking(timer, portMAX_DELAY) from within its own callback asserting immediate ESP_OK return without deadlock and inactive state after callback finishes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-111",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer_dfs.c",
+      "line": 129,
+      "name": "Test the periodic timer timing accuracy when doing DFS",
+      "tags": "[esp_timer][manual][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "SOC_CLK_XTAL32K_SUPPORTED && SOC_PM_SUPPORTED (.build-test-rules.yml)"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_pm_configure",
+        "esp_rtc_get_time_us"
+      ],
+      "assertions_summary": "Sweeps CPU frequency DFS pairs with a 100ms ESP_TIMER_ISR periodic timer over 200 alarms per pair and prints average/min/max jitter and drift diagnostics.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-112",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer_dfs.c",
+      "line": 171,
+      "name": "Test DFS lact conpensate magic table ",
+      "tags": "[esp_timer][manual][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32",
+        "SOC_CLK_XTAL32K_SUPPORTED && SOC_PM_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_delete",
+        "esp_pm_configure",
+        "esp_rtc_get_time_us"
+      ],
+      "assertions_summary": "On ESP32, binary-searches LACT compensation delay across DFS frequency pairs using 200-alarm runs to log minimal jitter delay values, then deletes timer.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-113",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer_light_sleep.c",
+      "line": 24,
+      "name": "Test the periodic timer does not handle lost events during light sleep",
+      "tags": "[esp_timer][timeout=20]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_timer_create",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_timer_start_periodic",
+        "esp_light_sleep_start",
+        "esp_timer_dump",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Starts 10ms periodic timer with skip_unhandled_events=true across 3x 50ms light-sleep + 50ms active cycles, asserting awake invocation counts stay within 5 +/- 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-114",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_ets_timer.c",
+      "line": 27,
+      "name": "ets_timer produces correct delay",
+      "tags": "[ets_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ets_timer_setfn",
+        "ets_timer_arm",
+        "ets_timer_disarm",
+        "ets_timer_done",
+        "gettimeofday"
+      ],
+      "assertions_summary": "Arms one-shot ETSTimer for {20,100,200,250}ms, asserting gettimeofday delta matches each delay within portTICK_PERIOD_MS, then disarms and deletes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-115",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_ets_timer.c",
+      "line": 83,
+      "name": "periodic ets_timer produces correct delays",
+      "tags": "[ets_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ets_timer_setfn",
+        "ets_timer_arm",
+        "ets_timer_disarm",
+        "ets_timer_done",
+        "gettimeofday"
+      ],
+      "assertions_summary": "Runs a 100ms repeating ETSTimer (with 10ms callback delay) for 16 intervals, asserting each timestamp matches (i+1)*100ms within portTICK_PERIOD_MS.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-116",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_ets_timer.c",
+      "line": 146,
+      "name": "multiple ETSTimers are ordered correctly",
+      "tags": "[ets_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ets_timer_setfn",
+        "ets_timer_arm",
+        "ets_timer_disarm",
+        "ets_timer_done"
+      ],
+      "assertions_summary": "Chains 3 ETSTimers across 15 scheduled intervals, asserting all 3 complete within 180ms with exact firing order preserved.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-117",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_ets_timer.c",
+      "line": 242,
+      "name": "ETSTimers arm & disarm run from IRAM",
+      "tags": "[ets_timer]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "ets_timer_setfn",
+        "ets_timer_arm",
+        "ets_timer_disarm",
+        "ets_timer_done",
+        "unity_utils_run_cache_disable_stub"
+      ],
+      "assertions_summary": "Runs ets_timer_arm (including redundant re-arm) and ets_timer_disarm with flash cache disabled via cache disable stub, verifying cancellation and subsequent expiry.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-118",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/event_groups/test_freertos_eventgroups.c",
+      "line": 50,
+      "name": "FreeRTOS Event Groups",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xEventGroupCreate",
+        "xEventGroupSetBits",
+        "xEventGroupWaitBits",
+        "vEventGroupDelete"
+      ],
+      "assertions_summary": "Spawns 8 cross-core tasks performing 1000 call-response cycles where main sets ALL_CALL_BITS and asserts ALL_RESPONSE_BITS match via xEventGroupWaitBits.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-119",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/event_groups/test_freertos_eventgroups.c",
+      "line": 112,
+      "name": "FreeRTOS Event Group Sync",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xEventGroupCreate",
+        "xEventGroupSync",
+        "xEventGroupClearBits",
+        "xEventGroupSetBits",
+        "xEventGroupWaitBits",
+        "vEventGroupDelete"
+      ],
+      "assertions_summary": "Spawns 8 tasks executing 1000 xEventGroupSync barriers on ALL_CALL_BITS and asserts all 8 completion response bits and semaphores arrive.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-120",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/event_groups/test_freertos_eventgroups.c",
+      "line": 155,
+      "name": "FreeRTOS Event Groups do not cause priority inversion when higher priority task is unblocked",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xEventGroupCreate",
+        "xEventGroupWaitBits",
+        "xEventGroupSetBits",
+        "vEventGroupDelete",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Unblocks a higher-priority task on the same core via xEventGroupSetBits and asserts run_order[0]==higher_prio_hdl before the lower-priority caller.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-121",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/event_groups/test_freertos_eventgroups.c",
+      "line": 218,
+      "name": "FreeRTOS Event Group ISR",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_FREERTOS_USE_TRACE_FACILITY",
+        "#if SOC_GPTIMER_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "xEventGroupCreate",
+        "xEventGroupSetBitsFromISR",
+        "xEventGroupClearBitsFromISR",
+        "xEventGroupWaitBits",
+        "xEventGroupGetBits",
+        "gptimer_new_timer",
+        "gptimer_start"
+      ],
+      "assertions_summary": "Triggers GPTimer ISR to set bits via xEventGroupSetBitsFromISR (WaitBits==0xAA) and clear bits via xEventGroupClearBitsFromISR (GetBits==0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-122",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/stream_buffer/test_stream_buffers.c",
+      "line": 57,
+      "name": "Stream Buffer: Send-receive tasks",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xStreamBufferCreate",
+        "xStreamBufferSend",
+        "xStreamBufferReceive",
+        "vStreamBufferDelete",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Creates a 100-byte stream buffer (trigger=1), streams sequential bytes 0..99 between sender and receiver tasks, and asserts every received byte matches.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-123",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/timers/test_timers.c",
+      "line": 24,
+      "name": "Oneshot FreeRTOS timers",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTimerCreate",
+        "xTimerIsTimerActive",
+        "xTimerStart",
+        "pvTimerGetTimerID",
+        "xTimerDelete"
+      ],
+      "assertions_summary": "Starts a 100ms oneshot timer verifying active transition, waits 250ms asserting count==1 and inactive state, then deletes the timer.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-124",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/timers/test_timers.c",
+      "line": 47,
+      "name": "Recurring FreeRTOS timers",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTimerCreate",
+        "xTimerIsTimerActive",
+        "xTimerStart",
+        "xTimerStop",
+        "pvTimerGetTimerID",
+        "xTimerDelete"
+      ],
+      "assertions_summary": "Starts a 100ms auto-reload timer asserting count==2 after 250ms, calls xTimerStop asserting inactive and count stays 2 after 100ms, then deletes timer.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-125",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/kernel/timers/test_timers.c",
+      "line": 78,
+      "name": "Static timer creation",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTimerCreateStatic"
+      ],
+      "assertions_summary": "Calls xTimerCreateStatic with a StaticTimer_t buffer and asserts the returned TimerHandle_t is non-NULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-126",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_tasks_snapshot.c",
+      "line": 141,
+      "name": "Task snapshot: Get all",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "uxTaskGetSnapshotAll",
+        "xTaskCreate",
+        "taskDISABLE_INTERRUPTS",
+        "taskENABLE_INTERRUPTS",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Creates 6 tasks (ready, blocked, suspended), pauses interrupts/other core, calls uxTaskGetSnapshotAll, and asserts all 6 TCB pointers appear in snapshots.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-127",
+      "component": "freertos",
+      "source_file": "components/freertos/test_apps/freertos/port/test_tasks_snapshot.c",
+      "line": 162,
+      "name": "Task snapshot: Iterate",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "xTaskGetNext",
+        "vTaskGetSnapshot",
+        "TaskIterator_t",
+        "xTaskCreate",
+        "taskDISABLE_INTERRUPTS",
+        "taskENABLE_INTERRUPTS"
+      ],
+      "assertions_summary": "Creates 6 tasks (ready, blocked, suspended), iterates via xTaskGetNext + vTaskGetSnapshot (pdTRUE), and asserts all 6 handles are found.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-128",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_psram_tests/main/pthread_psram_tests.c",
+      "line": 41,
+      "name": "esp_pthread_get_default_config creates correct stack memory capabilities",
+      "tags": "[set_cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "IDF_TARGET == esp32 & CONFIG_SPIRAM (pytest/rules)"
+      ],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config"
+      ],
+      "assertions_summary": "Calls esp_pthread_get_default_config() and asserts stack_alloc_caps equals MALLOC_CAP_8BIT | MALLOC_CAP_INTERNAL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-129",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_psram_tests/main/pthread_psram_tests.c",
+      "line": 49,
+      "name": "correct memory is accepted",
+      "tags": "[set_cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "IDF_TARGET == esp32 & CONFIG_SPIRAM (pytest/rules)"
+      ],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg"
+      ],
+      "assertions_summary": "Sets stack_alloc_caps to MALLOC_CAP_8BIT | MALLOC_CAP_INTERNAL and asserts esp_pthread_set_cfg returns ESP_OK.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-130",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_psram_tests/main/pthread_psram_tests.c",
+      "line": 57,
+      "name": "Setting stack with heap caps 0 sets the default value",
+      "tags": "[set_cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "IDF_TARGET == esp32 & CONFIG_SPIRAM (pytest/rules)"
+      ],
+      "c_api_symbols": [
+        "esp_pthread_set_cfg",
+        "esp_pthread_get_cfg"
+      ],
+      "assertions_summary": "Passes zeroed stack_alloc_caps to esp_pthread_set_cfg (ESP_OK) and asserts esp_pthread_get_cfg reports MALLOC_CAP_8BIT | MALLOC_CAP_INTERNAL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-131",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_psram_tests/main/pthread_psram_tests.c",
+      "line": 67,
+      "name": "Setting stack with non 8-bit caps fails",
+      "tags": "[set_cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "IDF_TARGET == esp32 & CONFIG_SPIRAM (pytest/rules)"
+      ],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg"
+      ],
+      "assertions_summary": "Sets stack_alloc_caps to MALLOC_CAP_32BIT | MALLOC_CAP_INTERNAL and asserts esp_pthread_set_cfg returns ESP_ERR_INVALID_ARG.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Strong-typed stack memory capability flags restricted to 8-bit-accessible RAM eliminate invalid 32-bit cap flags at compile time"
+    },
+    {
+      "id": "TC-132",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_psram_tests/main/pthread_psram_tests.c",
+      "line": 87,
+      "name": "pthread_create fails because out of PSRAM",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "IDF_TARGET == esp32 & CONFIG_SPIRAM (pytest/rules)"
+      ],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg",
+        "pthread_create"
+      ],
+      "assertions_summary": "Configures MALLOC_CAP_SPIRAM stack of 0xFFFFFFFF bytes and asserts pthread_create returns ENOMEM.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-133",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_psram_tests/main/pthread_psram_tests.c",
+      "line": 98,
+      "name": "pthread create large PSRAM stack",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "IDF_TARGET == esp32 & CONFIG_SPIRAM (pytest/rules)"
+      ],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg",
+        "pthread_create",
+        "pthread_join",
+        "pthread_exit",
+        "esp_ptr_internal"
+      ],
+      "assertions_summary": "Configures 0x80000-byte SPIRAM stack, spawns thread verifying !esp_ptr_internal(&ret_value), joins, and asserts return value 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-134",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_psram_tests/main/pthread_psram_tests.c",
+      "line": 120,
+      "name": "pthread with stack in internal RAM",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "IDF_TARGET == esp32 & CONFIG_SPIRAM (pytest/rules)"
+      ],
+      "c_api_symbols": [
+        "pthread_create",
+        "pthread_join",
+        "pthread_exit",
+        "esp_ptr_internal"
+      ],
+      "assertions_summary": "Spawns thread with default internal RAM stack, checks esp_ptr_internal(&ret_value), joins, and asserts return value 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-135",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_cxx_cond_var.cpp",
+      "line": 47,
+      "name": "C++ condition_variable",
+      "tags": "[std::condition_variable]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if __GTHREADS && __GTHREADS_CXX0X"
+      ],
+      "c_api_symbols": [
+        "std::condition_variable",
+        "std::mutex",
+        "std::unique_lock",
+        "std::thread",
+        "std::condition_variable::wait_until",
+        "std::condition_variable::notify_all"
+      ],
+      "assertions_summary": "Spawns 2 waiter threads (100ms timeout, 800ms predicate wait_until) and 1 notifier thread calling notify_all twice, joining all 3 cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-136",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_cxx_cond_var.cpp",
+      "line": 59,
+      "name": "cxx: condition_variable can timeout",
+      "tags": "[cxx]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if __GTHREADS && __GTHREADS_CXX0X"
+      ],
+      "c_api_symbols": [
+        "std::condition_variable",
+        "std::mutex",
+        "std::unique_lock",
+        "std::condition_variable::wait_for",
+        "std::cv_status::timeout"
+      ],
+      "assertions_summary": "Runs 10 iterations of cv.wait_for(lck, 200ms) with random sub-ms usleep jitter and asserts every call returns std::cv_status::timeout.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-137",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_cxx_cond_var.cpp",
+      "line": 72,
+      "name": "cxx: condition_variable timeout never before deadline",
+      "tags": "[cxx]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if __GTHREADS && __GTHREADS_CXX0X"
+      ],
+      "c_api_symbols": [
+        "std::condition_variable",
+        "std::mutex",
+        "pthread_cond_timedwait",
+        "std::chrono::system_clock"
+      ],
+      "assertions_summary": "Calls pthread_cond_timedwait across 25 deadlines (1..25 * portTICK_PERIOD_MS) and asserts end - deadline > 0us on every iteration.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-138",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_cxx_std_future.cpp",
+      "line": 12,
+      "name": "C++ future",
+      "tags": "[std::future]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if __GTHREADS && __GTHREADS_CXX0X"
+      ],
+      "c_api_symbols": [
+        "std::packaged_task",
+        "std::future",
+        "std::async",
+        "std::promise",
+        "std::thread"
+      ],
+      "assertions_summary": "Runs std::packaged_task on std::thread, std::async(launch::async), and detached std::promise::set_value_at_thread_exit, waiting and retrieving 7, 8, and 9.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-139",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_esp_pthread.c",
+      "line": 13,
+      "name": "esp_pthread_get_default_config creates correct stack memory capabilities",
+      "tags": "[cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config"
+      ],
+      "assertions_summary": "Calls esp_pthread_get_default_config() and asserts stack_alloc_caps equals MALLOC_CAP_8BIT | MALLOC_CAP_INTERNAL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-140",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_esp_pthread.c",
+      "line": 21,
+      "name": "null pointers are rejected",
+      "tags": "[cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pthread_set_cfg",
+        "esp_pthread_get_cfg"
+      ],
+      "assertions_summary": "Calls esp_pthread_set_cfg(NULL) and esp_pthread_get_cfg(NULL) and asserts both return ESP_ERR_INVALID_ARG.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing const Config& and returning Result<Config> eliminates nullable pointer arguments at compile time"
+    },
+    {
+      "id": "TC-141",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_esp_pthread.c",
+      "line": 27,
+      "name": "wrong heap caps are rejected",
+      "tags": "[cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg",
+        "esp_pthread_get_cfg"
+      ],
+      "assertions_summary": "Passes MALLOC_CAP_32BIT and MALLOC_CAP_32BIT|MALLOC_CAP_INTERNAL asserting ESP_ERR_INVALID_ARG and verifies stored stack_alloc_caps remains MALLOC_CAP_8BIT|MALLOC_CAP_INTERNAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Strong-typed stack memory capability flags restricted to 8-bit-accessible RAM eliminate invalid 32-bit cap flags at compile time"
+    },
+    {
+      "id": "TC-142",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_esp_pthread.c",
+      "line": 48,
+      "name": "invalid stack size is rejected",
+      "tags": "[cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_TARGET_LINUX"
+      ],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg",
+        "esp_pthread_get_cfg",
+        "PTHREAD_STACK_MIN"
+      ],
+      "assertions_summary": "Passes stack_size=PTHREAD_STACK_MIN-1 asserting ESP_ERR_INVALID_ARG and verifies stored stack_size remains CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-143",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_esp_pthread.c",
+      "line": 64,
+      "name": "correct memory is accepted",
+      "tags": "[cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg"
+      ],
+      "assertions_summary": "Sets stack_alloc_caps to MALLOC_CAP_8BIT | MALLOC_CAP_INTERNAL and asserts esp_pthread_set_cfg returns ESP_OK.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-144",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_esp_pthread.c",
+      "line": 72,
+      "name": "configuration is preserved inside pthread",
+      "tags": "[cfg]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pthread_set_cfg",
+        "esp_pthread_get_cfg",
+        "esp_pthread_get_default_config"
+      ],
+      "assertions_summary": "Sets all 6 esp_pthread_cfg_t fields, reads back via esp_pthread_get_cfg asserting exact field equality, then restores default config.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-145",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread.c",
+      "line": 25,
+      "name": "pthread create join",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_attr_init",
+        "pthread_attr_setdetachstate",
+        "pthread_create",
+        "pthread_join",
+        "pthread_exit",
+        "pthread_attr_destroy"
+      ],
+      "assertions_summary": "Tests detached thread (pthread_join returns EDEADLK, compute_square writes 49) and joinable thread (pthread_join returns 0 and &num, value 2401).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-146",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread.c",
+      "line": 81,
+      "name": "pthread detach",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_create",
+        "pthread_detach",
+        "xTaskNotify",
+        "xTaskNotifyWait",
+        "uxTaskGetNumberOfTasks"
+      ],
+      "assertions_summary": "Calls pthread_detach both after a thread exits and while it is still running, asserting uxTaskGetNumberOfTasks returns to baseline task_count.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-147",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread.c",
+      "line": 138,
+      "name": "pthread attr init destroy",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_attr_init",
+        "pthread_attr_getstacksize",
+        "pthread_attr_setstacksize",
+        "pthread_attr_destroy"
+      ],
+      "assertions_summary": "Verifies stacksize round-trip on pthread_attr_t, asserts PTHREAD_STACK_MIN-1 returns EINVAL, and destroys attr cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-148",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread.c",
+      "line": 235,
+      "name": "pthread mutex lock unlock",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_mutex_init",
+        "pthread_mutex_lock",
+        "pthread_mutex_unlock",
+        "pthread_mutex_destroy",
+        "pthread_mutexattr_init",
+        "pthread_mutexattr_settype",
+        "pthread_mutexattr_gettype"
+      ],
+      "assertions_summary": "Tests PTHREAD_MUTEX_INITIALIZER plus ERRORCHECK (EDEADLK relock, EPERM cross-thread unlock) and RECURSIVE (nested lock/unlock, EPERM cross-thread unlock) mutexes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-149",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread.c",
+      "line": 269,
+      "name": "pthread mutex trylock timedlock",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_mutex_init",
+        "pthread_mutex_trylock",
+        "pthread_mutex_timedlock",
+        "pthread_mutex_unlock",
+        "pthread_mutex_destroy",
+        "clock_gettime"
+      ],
+      "assertions_summary": "Acquires mutex via trylock (0), asserts second trylock returns EBUSY and 100ms timedlock returns ETIMEDOUT, then unlocks and destroys.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-150",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread.c",
+      "line": 313,
+      "name": "pthread set and get sched param",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_create",
+        "pthread_getschedparam",
+        "pthread_setschedparam",
+        "pthread_setschedprio",
+        "pthread_join"
+      ],
+      "assertions_summary": "Reads thread policy/priority, increments priority via setschedparam and setschedprio asserting orig_prio+2, restores orig_prio, and joins thread.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-151",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_cond_var.c",
+      "line": 78,
+      "name": "pthread cond wait",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_cond_wait",
+        "pthread_cond_timedwait",
+        "pthread_cond_signal",
+        "pthread_cond_broadcast",
+        "pthread_cond_destroy",
+        "pthread_mutex_lock",
+        "pthread_mutex_unlock",
+        "pthread_mutex_destroy"
+      ],
+      "assertions_summary": "Spawns 3 signaler and 3 waiter threads exercising cond_signal/wait and cond_broadcast/timedwait, joins all threads, and destroys cond/mutex.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-152",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_cxx.cpp",
+      "line": 75,
+      "name": "pthread C++",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if __GTHREADS && __GTHREADS_CXX0X"
+      ],
+      "c_api_symbols": [
+        "std::thread",
+        "std::mutex",
+        "std::recursive_mutex",
+        "std::shared_ptr",
+        "std::this_thread::sleep_for",
+        "std::this_thread::sleep_until"
+      ],
+      "assertions_summary": "Spawns empty joined, detached, and 2 contending std::thread instances sharing std::mutex and std::recursive_mutex across sleep_for/sleep_until loops.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-153",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_cxx.cpp",
+      "line": 130,
+      "name": "pthread mix C/C++",
+      "tags": "[pthread]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if __GTHREADS && __GTHREADS_CXX0X"
+      ],
+      "c_api_symbols": [
+        "std::thread",
+        "std::stringstream",
+        "xTaskCreatePinnedToCore",
+        "uxTaskGetStackHighWaterMark",
+        "vTaskDelete"
+      ],
+      "assertions_summary": "Executes std::stringstream formatting concurrently in both a std::thread and a pinned FreeRTOS task without leaks or crashes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-154",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_local_storage.c",
+      "line": 15,
+      "name": "pthread local storage basics",
+      "tags": "[thread-specific]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "tls config (pytest)"
+      ],
+      "c_api_symbols": [
+        "pthread_key_create",
+        "pthread_getspecific",
+        "pthread_setspecific",
+        "pthread_key_delete"
+      ],
+      "assertions_summary": "Creates a TLS key asserting initial NULL, sets and reads &val, resets to NULL asserting NULL, and deletes the key.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-155",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_local_storage.c",
+      "line": 38,
+      "name": "pthread local storage unique keys",
+      "tags": "[thread-specific]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "tls config (pytest)"
+      ],
+      "c_api_symbols": [
+        "pthread_key_create",
+        "pthread_key_delete"
+      ],
+      "assertions_summary": "Creates 10 TLS keys, asserts pairwise inequality across all 10 keys, and deletes all 10.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-156",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_local_storage.c",
+      "line": 66,
+      "name": "pthread local storage destructor",
+      "tags": "[thread-specific]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "tls config (pytest)"
+      ],
+      "c_api_symbols": [
+        "pthread_key_create",
+        "pthread_setspecific",
+        "pthread_create",
+        "pthread_join",
+        "pthread_key_delete"
+      ],
+      "assertions_summary": "Sets a TLS key in a pthread and after pthread_join asserts the key destructor was invoked with exact expected_destructor_ptr.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-157",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_local_storage.c",
+      "line": 105,
+      "name": "pthread local storage destructor in FreeRTOS task",
+      "tags": "[thread-specific]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_FREERTOS_TLSP_DELETION_CALLBACKS)",
+        "tls config (pytest)"
+      ],
+      "c_api_symbols": [
+        "pthread_key_create",
+        "pthread_setspecific",
+        "xTaskCreate",
+        "vTaskDelete",
+        "pthread_key_delete"
+      ],
+      "assertions_summary": "Sets a TLS key inside a raw FreeRTOS task calling vTaskDelete(NULL), waits 20 ticks for idle cleanup, and asserts destructor received expected_destructor_ptr.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-158",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_local_storage.c",
+      "line": 157,
+      "name": "pthread local storage stress test",
+      "tags": "[thread-specific]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "tls config (pytest)"
+      ],
+      "c_api_symbols": [
+        "pthread_key_create",
+        "pthread_setspecific",
+        "pthread_getspecific",
+        "pthread_create",
+        "pthread_join",
+        "esp_random"
+      ],
+      "assertions_summary": "Spawns 16 unpinned pthreads each storing a random pointer and asserting pthread_getspecific returns that pointer across 2000000 iterations.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-159",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_local_storage.c",
+      "line": 187,
+      "name": "pthread local storage 'repeat' destructor test",
+      "tags": "[thread-specific]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "tls config (pytest)"
+      ],
+      "c_api_symbols": [
+        "pthread_key_create",
+        "pthread_setspecific",
+        "pthread_getspecific",
+        "pthread_exit",
+        "pthread_join",
+        "pthread_key_delete"
+      ],
+      "assertions_summary": "Uses 4 TLS keys whose destructor re-sets the nulled key up to 17 times without consecutive same-key reuse, asserting total calls equal 17 + 4.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-160",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 23,
+      "name": "pthread_rwlock_init invalid arg",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_init(NULL, NULL) and asserts return value equals EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock constructor/factory takes no nullable rwlock out-pointer at compile time"
+    },
+    {
+      "id": "TC-161",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 28,
+      "name": "pthread_rwlock_destroy invalid arg",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_destroy with NULL and with zero-valued rwlock, asserting EINVAL for both.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock destructor owns an initialized object, making null or uninitialized destruction unrepresentable at compile time"
+    },
+    {
+      "id": "TC-162",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 36,
+      "name": "create and destroy rwlock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_init(&rwlock, NULL) and pthread_rwlock_destroy(&rwlock), asserting 0 for both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-163",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 43,
+      "name": "pthread_rwlock_destroy encounters static initializer",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_destroy",
+        "PTHREAD_RWLOCK_INITIALIZER"
+      ],
+      "assertions_summary": "Initializes rwlock with PTHREAD_RWLOCK_INITIALIZER and asserts pthread_rwlock_destroy(&rwlock) returns 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-164",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 49,
+      "name": "rdlock invalid param",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_rdlock"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_rdlock with NULL and uninitialized zero rwlock, asserting EINVAL for both.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock member methods cannot be invoked on nullptr or an uninitialized rwlock at compile time"
+    },
+    {
+      "id": "TC-165",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 57,
+      "name": "unlock invalid param",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_unlock"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_unlock with NULL and uninitialized zero rwlock, asserting EINVAL for both.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock or scoped lock guard prevents unlocking nullptr or uninitialized rwlocks at compile time"
+    },
+    {
+      "id": "TC-166",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 65,
+      "name": "wrlock lock invalid param",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_wrlock"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_wrlock with NULL and uninitialized zero rwlock, asserting EINVAL for both.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock member methods cannot be invoked on nullptr or an uninitialized rwlock at compile time"
+    },
+    {
+      "id": "TC-167",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 73,
+      "name": "rdlock lock statically initialized lock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "PTHREAD_RWLOCK_INITIALIZER",
+        "pthread_rwlock_rdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Calls rdlock, unlock, and destroy on a PTHREAD_RWLOCK_INITIALIZER lock, asserting 0 for all three.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-168",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 81,
+      "name": "rdlock unlock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_rdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Initializes rwlock, acquires and releases a read lock, and destroys rwlock asserting 0 for all calls.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-169",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 90,
+      "name": "multiple read locks",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_rdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Acquires two concurrent read locks on the same thread, unlocks twice, and destroys rwlock asserting 0 throughout.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-170",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 101,
+      "name": "wrlock lock-unlock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Initializes rwlock, acquires and releases a write lock, and destroys rwlock asserting 0 for all calls.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-171",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 157,
+      "name": "wrlock reader waits",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_rdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Writer acquires write lock for 20ms and signals reader via queue; reader blocks on rdlock asserting writing==false once acquired.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-172",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 188,
+      "name": "wrlock multiple readers wait",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_rdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Writer holds write lock for 20ms while 4 reader threads block in rdlock, asserting writing==false when each reader enters.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-173",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 240,
+      "name": "wrlock writer waits",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Writer1 holds write lock while writer2 waits on queue then blocks in wrlock, asserting writing==false when writer2 acquires.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-174",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 268,
+      "name": "wrlock multiple writers wait",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Writer1 holds write lock while 4 writer2 threads serialize sequentially via wrlock, asserting writing==false upon each acquisition.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-175",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 301,
+      "name": "tryrdlock invalid param",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_tryrdlock"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_tryrdlock with NULL and uninitialized zero rwlock, asserting EINVAL for both.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock try_lock_shared() cannot be called on nullptr or an uninitialized rwlock at compile time"
+    },
+    {
+      "id": "TC-176",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 309,
+      "name": "tryrdlock fails on write-locked rwlock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_tryrdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Write-locks rwlock, asserts pthread_rwlock_tryrdlock returns EBUSY, unlocks, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-177",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 321,
+      "name": "tryrdlock succeeds on read-locked rwlock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_rdlock",
+        "pthread_rwlock_tryrdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Read-locks rwlock, asserts pthread_rwlock_tryrdlock returns 0, unlocks twice, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-178",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 334,
+      "name": "tryrdlock lock statically initialized lock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "PTHREAD_RWLOCK_INITIALIZER",
+        "pthread_rwlock_tryrdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_tryrdlock on PTHREAD_RWLOCK_INITIALIZER asserting 0, unlocks, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-179",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 344,
+      "name": "trywrlock invalid param",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_trywrlock"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_trywrlock with NULL and uninitialized zero rwlock, asserting EINVAL for both.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock try_lock() cannot be called on nullptr or an uninitialized rwlock at compile time"
+    },
+    {
+      "id": "TC-180",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 352,
+      "name": "trywrlock fails on write-locked rwlock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_trywrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Write-locks rwlock, asserts pthread_rwlock_trywrlock returns EBUSY, unlocks, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-181",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 364,
+      "name": "trywrlock fails on read-locked rwlock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_rdlock",
+        "pthread_rwlock_trywrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Read-locks rwlock, asserts pthread_rwlock_trywrlock returns EBUSY, unlocks twice, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-182",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 377,
+      "name": "trywrlock lock statically initialized lock",
+      "tags": "[pthread][rwlock]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "PTHREAD_RWLOCK_INITIALIZER",
+        "pthread_rwlock_trywrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_trywrlock on PTHREAD_RWLOCK_INITIALIZER asserting 0, unlocks, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-183",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 401,
+      "name": "pthread_rwlock_timedrdlock invalid params",
+      "tags": "[pthread][rwlock][timed]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_timedrdlock",
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Asserts pthread_rwlock_timedrdlock returns EINVAL for NULL, uninitialized zero rwlock, and ts.tv_nsec=1000000000 on a write-locked rwlock.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock + std::chrono time_point/duration eliminates null lock, uninitialized lock, and out-of-range timespec.tv_nsec at compile time"
+    },
+    {
+      "id": "TC-184",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 418,
+      "name": "pthread_rwlock_timedwrlock invalid params",
+      "tags": "[pthread][rwlock][timed]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_timedwrlock",
+        "pthread_rwlock_init",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Asserts EINVAL for NULL, uninitialized zero rwlock, and ts.tv_nsec=-1 when rwlock2 is already write-locked (first uncontended call returns 0).",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII RwLock + std::chrono time_point/duration eliminates null lock, uninitialized lock, and negative timespec.tv_nsec at compile time"
+    },
+    {
+      "id": "TC-185",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 435,
+      "name": "pthread_rwlock_timedrdlock succeeds immediately",
+      "tags": "[pthread][rwlock][timed]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_timedrdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_timedrdlock on unlocked rwlock with 200ms deadline asserting 0, unlocks, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-186",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 445,
+      "name": "pthread_rwlock_timedwrlock succeeds immediately",
+      "tags": "[pthread][rwlock][timed]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_timedwrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Calls pthread_rwlock_timedwrlock on unlocked rwlock with 200ms deadline asserting 0, unlocks, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-187",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 455,
+      "name": "pthread_rwlock_timedrdlock times out if writer holds lock",
+      "tags": "[pthread][rwlock][timed]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_wrlock",
+        "pthread_rwlock_timedrdlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Holds write lock, asserts 100ms pthread_rwlock_timedrdlock returns ETIMEDOUT, unlocks, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-188",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_rwlock.c",
+      "line": 467,
+      "name": "pthread_rwlock_timedwrlock times out if reader holds lock",
+      "tags": "[pthread][rwlock][timed]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "pthread_rwlock_init",
+        "pthread_rwlock_rdlock",
+        "pthread_rwlock_timedwrlock",
+        "pthread_rwlock_unlock",
+        "pthread_rwlock_destroy"
+      ],
+      "assertions_summary": "Holds read lock, asserts 100ms pthread_rwlock_timedwrlock returns ETIMEDOUT, unlocks, and destroys rwlock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-189",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 20,
+      "name": "sem_init nullptr",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init"
+      ],
+      "assertions_summary": "Calls sem_init(NULL, 0, 0) and asserts return -1 with errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII Semaphore constructor/factory eliminates passing nullptr sem_t* at compile time"
+    },
+    {
+      "id": "TC-190",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 26,
+      "name": "sem_init semaphore value exceeded",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "SEM_VALUE_MAX"
+      ],
+      "assertions_summary": "Calls sem_init(&semaphore, 0, SEM_VALUE_MAX + 1) and asserts -1 with errno==EINVAL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-191",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 34,
+      "name": "sem_destroy nullptr",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_destroy"
+      ],
+      "assertions_summary": "Calls sem_destroy(NULL) and asserts return -1 with errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII Semaphore destructor eliminates destroying nullptr sem_t* at compile time"
+    },
+    {
+      "id": "TC-192",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 40,
+      "name": "sem_init and destroy work correctly",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes zeroed sem_t with value 1 asserting non-zero handle and 0 return, then calls sem_destroy asserting 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-193",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 49,
+      "name": "sem_wait nulltpr",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_wait"
+      ],
+      "assertions_summary": "Calls sem_wait(NULL) and asserts return -1 with errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII Semaphore::acquire() method eliminates null semaphore pointer at compile time"
+    },
+    {
+      "id": "TC-194",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 55,
+      "name": "sem_post nulltpr",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_post"
+      ],
+      "assertions_summary": "Calls sem_post(NULL) and asserts return -1 with errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII Semaphore::release() method eliminates null semaphore pointer at compile time"
+    },
+    {
+      "id": "TC-195",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 61,
+      "name": "lock and unlock semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_wait",
+        "sem_post",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes semaphore with count 1, calls sem_wait, sem_post, and sem_destroy asserting 0 for every call.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-196",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 72,
+      "name": "sem_post posts up to SEM_VALUE_MAX times",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_post",
+        "sem_destroy",
+        "SEM_VALUE_MAX"
+      ],
+      "assertions_summary": "Initializes semaphore at SEM_VALUE_MAX - 1, calls sem_post asserting 0, and destroys semaphore.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-197",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 83,
+      "name": "sem_post fails on semaphore with SEM_VALUE_MAX",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_post",
+        "sem_destroy",
+        "SEM_VALUE_MAX"
+      ],
+      "assertions_summary": "Initializes semaphore at SEM_VALUE_MAX, calls sem_post asserting -1 and errno==EAGAIN, then destroys semaphore.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-198",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 94,
+      "name": "sem_wait waits on semaphore with SEM_VALUE_MAX",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_wait",
+        "sem_destroy",
+        "SEM_VALUE_MAX"
+      ],
+      "assertions_summary": "Initializes semaphore at SEM_VALUE_MAX, calls sem_wait asserting 0, and destroys semaphore.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-199",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 104,
+      "name": "sem_trywait nulltpr",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_post"
+      ],
+      "assertions_summary": "Calls sem_post(NULL) (upstream copy-paste typo in sem_trywait test) and asserts return -1 with errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII Semaphore::try_acquire()/release() methods eliminate null semaphore pointer at compile time"
+    },
+    {
+      "id": "TC-200",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 110,
+      "name": "sem_trywait on semaphore initialized in locked state",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_trywait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes semaphore with count 0, calls sem_trywait asserting -1 and errno==EAGAIN, and destroys semaphore.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-201",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 121,
+      "name": "sem_trywait on locked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_wait",
+        "sem_trywait",
+        "sem_post",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes count 1, decrements via sem_wait, asserts sem_trywait returns -1 with EAGAIN, then posts and destroys.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-202",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 134,
+      "name": "sem_timedwait fails with semaphore null",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_timedwait"
+      ],
+      "assertions_summary": "Calls sem_timedwait(NULL, &abstime) and asserts -1 with errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII Semaphore::try_acquire_until() method eliminates null semaphore pointer at compile time"
+    },
+    {
+      "id": "TC-203",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 142,
+      "name": "sem_timedwait fails when abstime null, locked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes locked semaphore (0), calls sem_timedwait(&semaphore, NULL) asserting -1 and EINVAL, and destroys semaphore.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Non-nullable std::chrono::time_point/duration parameter eliminates null abstime pointer at compile time"
+    },
+    {
+      "id": "TC-204",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 154,
+      "name": "sem_timedwait fails when abstime null, unlocked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes unlocked semaphore (1), calls sem_timedwait(&semaphore, NULL) asserting -1 and EINVAL, and destroys semaphore.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Non-nullable std::chrono::time_point/duration parameter eliminates null abstime pointer at compile time"
+    },
+    {
+      "id": "TC-205",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 165,
+      "name": "sem_timedwait fails with tv_nsec >= 1 bln, locked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Passes future abstime with tv_nsec=1000000000 to sem_timedwait on a locked semaphore, asserting -1 and errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed std::chrono::time_point/duration eliminates out-of-range timespec.tv_nsec >= 1e9 at compile time"
+    },
+    {
+      "id": "TC-206",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 181,
+      "name": "sem_timedwait fails with tv_nsec >= 1 bln, unlocked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Passes future abstime with tv_nsec=1000000000 to sem_timedwait on an unlocked semaphore, asserting -1 and errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed std::chrono::time_point/duration eliminates out-of-range timespec.tv_nsec >= 1e9 at compile time"
+    },
+    {
+      "id": "TC-207",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 196,
+      "name": "sem_timedwait fails with tv_nsec < 0, locked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Passes future abstime with tv_nsec=-1 to sem_timedwait on a locked semaphore, asserting -1 and errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed std::chrono::time_point/duration eliminates negative timespec.tv_nsec < 0 at compile time"
+    },
+    {
+      "id": "TC-208",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 212,
+      "name": "sem_timedwait fails with tv_nsec < 0, unlocked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Passes future abstime with tv_nsec=-1 to sem_timedwait on an unlocked semaphore, asserting -1 and errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed std::chrono::time_point/duration eliminates negative timespec.tv_nsec < 0 at compile time"
+    },
+    {
+      "id": "TC-209",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 227,
+      "name": "sem_timedwait lock locked semaphore with tv_nsec 0",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Calls sem_timedwait on a locked semaphore with valid future abstime.tv_nsec=0 and asserts -1 with ETIMEDOUT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-210",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 246,
+      "name": "sem_timedwait lock locked semaphore with tv_nsec 999999999",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Calls sem_timedwait on a locked semaphore with valid future abstime.tv_nsec=999999999 and asserts -1 with ETIMEDOUT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-211",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 264,
+      "name": "sem_timedwait still locks unlocked semaphore even if abstime expired ",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes unlocked semaphore (1), calls sem_timedwait with expired past abstime (tv_sec-1), and asserts 0 success.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-212",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 277,
+      "name": "sem_timedwait too old time",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes locked semaphore (0), calls sem_timedwait with past abstime (tv_sec-1), and asserts -1 with ETIMEDOUT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-213",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 291,
+      "name": "sem_timedwait lock unlocked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_post",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes unlocked semaphore (1), calls sem_timedwait with future +1s abstime asserting 0, then posts and destroys.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-214",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 305,
+      "name": "sem_timedwait wait on locked semaphore (timeout)",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "clock_gettime",
+        "sem_init",
+        "sem_timedwait",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes locked semaphore (0), calls sem_timedwait with +20ms deadline, and asserts -1 with ETIMEDOUT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-215",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 323,
+      "name": "sem_getvalue semaphore NULL",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_getvalue"
+      ],
+      "assertions_summary": "Calls sem_getvalue(NULL, &semaphore_value) and asserts -1 with errno==EINVAL.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII Semaphore::value() member method eliminates null semaphore pointer at compile time"
+    },
+    {
+      "id": "TC-216",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 331,
+      "name": "sem_getvalue value ptr NULL",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_getvalue",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes semaphore, calls sem_getvalue(&semaphore, NULL) asserting -1 and errno==EINVAL, and destroys semaphore.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Returning value or Result<int> by value from Semaphore::value() eliminates nullable output pointer at compile time"
+    },
+    {
+      "id": "TC-217",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 342,
+      "name": "sem_getvalue locked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_getvalue",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes semaphore with count 0, calls sem_getvalue asserting 0 return and semaphore_value==0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-218",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 354,
+      "name": "sem_getvalue unlocked semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_getvalue",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes semaphore with count 1, calls sem_getvalue asserting 0 return and semaphore_value==1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-219",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 366,
+      "name": "sem_getvalue changes after waiting and posting",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_getvalue",
+        "sem_wait",
+        "sem_post",
+        "sem_destroy"
+      ],
+      "assertions_summary": "Initializes count 2 and asserts sem_getvalue reports 2, 1 after sem_wait, and 2 after sem_post.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-220",
+      "component": "pthread",
+      "source_file": "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_semaphore.c",
+      "line": 400,
+      "name": "thread is waiting on semaphore",
+      "tags": "[semaphore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "sem_init",
+        "sem_wait",
+        "sem_post",
+        "sem_destroy",
+        "pthread_create",
+        "pthread_join"
+      ],
+      "assertions_summary": "Spawns worker thread blocked on g_thread_waiter, asserts finished_wait==false before sem_post, waits on g_synchronizer, asserts finished_wait==true, and joins.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-221",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 40,
+      "name": "open with invalid message queue name fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open"
+      ],
+      "assertions_summary": "Calls mq_open with empty string, non-leading-slash name, and >255-char name, asserting (mqd_t)-1 and errno==EINVAL for each.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-222",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 63,
+      "name": "name / is valid",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Opens queue \"/\" with O_CREAT|O_WRONLY asserting non-error descriptor, then closes and unlinks asserting 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-223",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 73,
+      "name": "open without create flag fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open"
+      ],
+      "assertions_summary": "Opens nonexistent queue \"/my_queue\" without O_CREAT and asserts (mqd_t)-1 with errno==ENOENT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-224",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 79,
+      "name": "open mq_maxmsg <= 0",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open"
+      ],
+      "assertions_summary": "Calls mq_open with mq_maxmsg=0 and mq_maxmsg=-1 and asserts (mqd_t)-1 with errno==EINVAL for both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-225",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 97,
+      "name": "open mq_msgsize <= 0",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open"
+      ],
+      "assertions_summary": "Calls mq_open with mq_msgsize=0 and mq_msgsize=-1 and asserts (mqd_t)-1 with errno==EINVAL for both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-226",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 115,
+      "name": "creating already existing message queue fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Creates existing queue and calls mq_open with O_CREAT|O_WRONLY|O_EXCL, asserting (mqd_t)-1 and errno==EEXIST.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-227",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 123,
+      "name": "open with default flags",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_getattr",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Opens queue with attr=NULL, asserts mq_getattr returns mq_maxmsg==10 and mq_msgsize==128, then closes and unlinks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-228",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 137,
+      "name": "open propagates attributes correctly",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_getattr",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Opens queue with maxmsg=4 and msgsize=8 and asserts mq_getattr returns matching 4 and 8.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-229",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 147,
+      "name": "message queue does not exceed queue size",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_send",
+        "mq_timedsend",
+        "mq_receive",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Fills 1-slot queue (47), asserts zero-timeout mq_timedsend fails with ETIMEDOUT, and receives 4 bytes equal to 47.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-230",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 163,
+      "name": "sending on invalid mq descriptor fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_send"
+      ],
+      "assertions_summary": "Calls mq_send(nullptr, ...) and asserts return -1 with errno==EBADF.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII MessageQueue member send() eliminates passing null/invalid mqd_t descriptor at compile time"
+    },
+    {
+      "id": "TC-231",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 170,
+      "name": "sending with invalid timeout fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_timedsend",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Calls mq_timedsend with tv_nsec=1000000000 and tv_nsec=-1 and asserts -1 with errno==EINVAL for both.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed std::chrono::time_point/duration eliminates out-of-range/negative timespec.tv_nsec at compile time"
+    },
+    {
+      "id": "TC-232",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 182,
+      "name": "sending with invalid message size fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_send",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Opens msgsize=sizeof(int) queue and sends sizeof(int)+1 bytes, asserting -1 with errno==EMSGSIZE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-233",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 190,
+      "name": "sending does not exceed queue size",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_send",
+        "mq_timedsend",
+        "mq_receive",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Sends 47 into 1-slot queue, asserts zero-timeout mq_timedsend returns -1 with ETIMEDOUT, and receives 47.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-234",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 206,
+      "name": "nonblocking send works",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_send",
+        "mq_timedsend",
+        "mq_receive",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Opens O_NONBLOCK 1-slot queue, fills it, asserts both mq_timedsend and mq_send return -1 with EAGAIN, then receives 47.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-235",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 224,
+      "name": "receiving on invalid mq descriptor fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_receive"
+      ],
+      "assertions_summary": "Calls mq_receive(nullptr, ...) and asserts return -1 with errno==EBADF.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "RAII MessageQueue member receive() eliminates passing null/invalid mqd_t descriptor at compile time"
+    },
+    {
+      "id": "TC-236",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 231,
+      "name": "receiving with invalid timeout fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_timedreceive",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Calls mq_timedreceive with tv_nsec=1000000000 and tv_nsec=-1 and asserts -1 with errno==EINVAL for both.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Typed std::chrono::time_point/duration eliminates out-of-range/negative timespec.tv_nsec at compile time"
+    },
+    {
+      "id": "TC-237",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 243,
+      "name": "receiving with invalid message size fails",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_send",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Opens msgsize=sizeof(int) queue and calls mq_send (upstream test calls mq_send instead of mq_receive) with sizeof(int)+1, asserting -1 and EMSGSIZE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-238",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 251,
+      "name": "receive on empty message queue times out",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_timedreceive",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Calls mq_timedreceive with zero timespec on an empty queue and asserts -1 with errno==ETIMEDOUT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-239",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 261,
+      "name": "nonblocking receive works",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_timedreceive",
+        "mq_receive",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Opens empty O_NONBLOCK queue and asserts both mq_timedreceive and mq_receive return -1 with errno==EAGAIN.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-240",
+      "component": "rt",
+      "source_file": "components/rt/test_apps/posix_rt_test/main/mqueue_test.cpp",
+      "line": 273,
+      "name": "queue sends and receives multiple messages",
+      "tags": "[mqueue]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "mq_open",
+        "mq_send",
+        "mq_receive",
+        "mq_close",
+        "mq_unlink"
+      ],
+      "assertions_summary": "Opens O_NONBLOCK 2-slot queue, sends 47 then 48, and asserts mq_receive returns 4 bytes matching 47 then 48.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [
+    {
+      "id": "TC-DEF-001",
+      "component": "esp_timer",
+      "source_file": "components/esp_timer/test_apps/main/test_esp_timer_etm.c",
+      "line": 22,
+      "name": "esp_timer_etm_event",
+      "tags": "[etm]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "SOC_ETM_SUPPORTED (S2-S4 targets only)"
+      ],
+      "c_api_symbols": [
+        "esp_timer_new_etm_alarm_event",
+        "esp_etm_new_channel",
+        "gpio_new_etm_task",
+        "esp_etm_channel_connect",
+        "esp_etm_channel_enable",
+        "esp_timer_create",
+        "esp_timer_start_periodic"
+      ],
+      "assertions_summary": "Connects esp_timer ETM alarm event to a GPIO-clear ETM task, starts a 500ms periodic timer, asserting GPIO level stays 1 at 100ms and clears to 0 after 1000ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "other_unity_tests": []
+}

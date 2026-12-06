@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C05",
+  "manifest_chunk_id": "C05",
+  "wave": "2C",
+  "tier": 2,
+  "title": "GPIO, Analog (ADC/DAC/SDM) & Sensors (Touch/Temperature)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 40,
+    "manifest_chunk_loc": 5318,
+    "already_in_core_headers": 0,
+    "already_in_core_loc": 0,
+    "remaining_active_s1_headers": 40,
+    "remaining_active_s1_loc": 5318,
+    "layer_c_included_headers": 0,
+    "layer_c_included_loc": 0
+  },
+  "already_in_core": null,
+  "assigned_components": [
+    {
+      "domain": "gpio",
+      "component": "idf_cpp_gpio",
+      "namespace": "idf_cpp::gpio",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_gpio"
+      ],
+      "target_conditional_requires": [
+        "SOC_DEDICATED_GPIO_SUPPORTED (esp32s2/esp32s3)"
+      ],
+      "key_abstractions": "DigitalOut/DigitalIn/InterruptPin (IsrCallback), RtcGpio, GlitchFilter, PinBundle Polyfill #1 (dedic_gpio CSR on S1 / atomic GPIO.out_w1ts/w1tc/in on S0)",
+      "assigned_polyfills": [
+        {
+          "id": "Polyfill #1",
+          "symbol": "idf_cpp::gpio::PinBundle",
+          "s0_strategy": "Atomic GPIO.out_w1ts / GPIO.out_w1tc / GPIO.in bitmasks on esp32",
+          "s1_strategy": "dedic_gpio CPU CSR instructions on esp32s2/esp32s3"
+        }
+      ],
+      "plan_header_note": "11 headers (1,804 LOC: 4 esp_driver_gpio + 5 esp_hal_gpio + 2 rtc_io_channel.h)",
+      "active_header_count": 11,
+      "active_loc": 1804,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "analog",
+      "component": "idf_cpp_analog",
+      "namespace": "idf_cpp::analog",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_adc",
+        "esp_driver_sdm"
+      ],
+      "target_conditional_requires": [
+        "esp_driver_dac (S0 esp32 & S1 esp32s2; concept-gated HasDac)"
+      ],
+      "key_abstractions": "AdcOneshot, AdcContinuous (DMA AsyncTransferHandle), AdcCalibration (LineFit/CurveFit S0/S1 schemes), AdcFilter/Monitor, DacChannel (HasDac), SdmChannel, AnalogOutput Polyfill #4 (DAC/SDM/LEDC)",
+      "assigned_polyfills": [
+        {
+          "id": "Polyfill #4",
+          "symbol": "idf_cpp::analog::AnalogOutput",
+          "s0_strategy": "DacChannel (esp32/esp32s2) or SdmChannel/PwmDacChannel",
+          "s1_strategy": "DacChannel (esp32s2) or SdmChannel/PwmDacChannel (esp32s3)"
+        }
+      ],
+      "plan_header_note": "23 headers (2,164 LOC: 10 esp_adc + 4 dac + 1 sdm + 2 hal_ana_conv + 1 hal_gpio/sdm_types + 5 soc channel headers)",
+      "active_header_count": 23,
+      "active_loc": 2164,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "sens",
+      "component": "idf_cpp_sens",
+      "namespace": "idf_cpp::sens",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_touch_sens"
+      ],
+      "target_conditional_requires": [
+        "esp_driver_tsens (S1 esp32s2/esp32s3; concept-gated HasTempSensor)"
+      ],
+      "key_abstractions": "TouchController / TouchChannel (unifying v1 esp32 & v2 esp32s2/s3), TemperatureSensor (S1 HasTempSensor)",
+      "assigned_polyfills": [],
+      "plan_header_note": "6 headers (1,350 LOC: 4 esp_driver_touch_sens + 1 esp_driver_tsens + 1 hal/temperature_sensor_types.h)",
+      "active_header_count": 6,
+      "active_loc": 1350,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [
+    {
+      "id": "Polyfill #1",
+      "symbol": "idf_cpp::gpio::PinBundle",
+      "s0_strategy": "Atomic GPIO.out_w1ts / GPIO.out_w1tc / GPIO.in bitmasks on esp32",
+      "s1_strategy": "dedic_gpio CPU CSR instructions on esp32s2/esp32s3"
+    },
+    {
+      "id": "Polyfill #4",
+      "symbol": "idf_cpp::analog::AnalogOutput",
+      "s0_strategy": "DacChannel (esp32/esp32s2) or SdmChannel/PwmDacChannel",
+      "s1_strategy": "DacChannel (esp32s2) or SdmChannel/PwmDacChannel (esp32s3)"
+    }
+  ],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/peripherals/adc/adc_calibration.rst",
+      "docs/en/api-reference/peripherals/adc/adc_continuous.rst",
+      "docs/en/api-reference/peripherals/adc/adc_oneshot.rst",
+      "docs/en/api-reference/peripherals/adc/index.rst",
+      "docs/en/api-reference/peripherals/cap_touch_sens.rst",
+      "docs/en/api-reference/peripherals/dac.rst",
+      "docs/en/api-reference/peripherals/dedic_gpio.rst",
+      "docs/en/api-reference/peripherals/gpio.rst",
+      "docs/en/api-reference/peripherals/sdm.rst",
+      "docs/en/api-reference/peripherals/temp_sensor.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_adc/esp32/include/adc_cali_schemes.h",
+      "idf_component": "esp_adc",
+      "loc": 15,
+      "size_bytes": 269,
+      "soc_tier": "S0",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/esp32s2/include/adc_cali_schemes.h",
+      "idf_component": "esp_adc",
+      "loc": 15,
+      "size_bytes": 269,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/esp32s3/include/adc_cali_schemes.h",
+      "idf_component": "esp_adc",
+      "loc": 15,
+      "size_bytes": 270,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_cali.h",
+      "idf_component": "esp_adc",
+      "loc": 58,
+      "size_bytes": 1477,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_cali_scheme.h",
+      "idf_component": "esp_adc",
+      "loc": 134,
+      "size_bytes": 4905,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_continuous.h",
+      "idf_component": "esp_adc",
+      "loc": 311,
+      "size_bytes": 13896,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_filter.h",
+      "idf_component": "esp_adc",
+      "loc": 87,
+      "size_bytes": 2353,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_monitor.h",
+      "idf_component": "esp_adc",
+      "loc": 122,
+      "size_bytes": 4474,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_oneshot.h",
+      "idf_component": "esp_adc",
+      "loc": 159,
+      "size_bytes": 5528,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_adc/interface/adc_cali_interface.h",
+      "idf_component": "esp_adc",
+      "loc": 45,
+      "size_bytes": 1082,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_dac/include/driver/dac_continuous.h",
+      "idf_component": "esp_driver_dac",
+      "loc": 265,
+      "size_bytes": 15760,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_dac/include/driver/dac_cosine.h",
+      "idf_component": "esp_driver_dac",
+      "loc": 97,
+      "size_bytes": 4288,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_dac/include/driver/dac_oneshot.h",
+      "idf_component": "esp_driver_dac",
+      "loc": 70,
+      "size_bytes": 2181,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_dac/include/driver/dac_types.h",
+      "idf_component": "esp_driver_dac",
+      "loc": 56,
+      "size_bytes": 1437,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_gpio/include/driver/dedic_gpio.h",
+      "idf_component": "esp_driver_gpio",
+      "loc": 184,
+      "size_bytes": 8110,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_gpio/include/driver/gpio.h",
+      "idf_component": "esp_driver_gpio",
+      "loc": 630,
+      "size_bytes": 21471,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_gpio/include/driver/gpio_filter.h",
+      "idf_component": "esp_driver_gpio",
+      "loc": 115,
+      "size_bytes": 4880,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_gpio/include/driver/rtc_io.h",
+      "idf_component": "esp_driver_gpio",
+      "loc": 337,
+      "size_bytes": 9631,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_sdm/include/driver/sdm.h",
+      "idf_component": "esp_driver_sdm",
+      "loc": 113,
+      "size_bytes": 4552,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_touch_sens/hw_ver1/include/driver/touch_version_types.h",
+      "idf_component": "esp_driver_touch_sens",
+      "loc": 304,
+      "size_bytes": 15469,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "sens",
+      "target_component": "idf_cpp_sens",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_touch_sens/hw_ver2/include/driver/touch_version_types.h",
+      "idf_component": "esp_driver_touch_sens",
+      "loc": 419,
+      "size_bytes": 24052,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "sens",
+      "target_component": "idf_cpp_sens",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_touch_sens/include/driver/touch_sens.h",
+      "idf_component": "esp_driver_touch_sens",
+      "loc": 346,
+      "size_bytes": 17875,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32",
+        "esp32h4",
+        "esp32p4",
+        "esp32s2",
+        "esp32s3",
+        "esp32s31"
+      ],
+      "target_domain": "sens",
+      "target_component": "idf_cpp_sens",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_touch_sens/include/driver/touch_sens_types.h",
+      "idf_component": "esp_driver_touch_sens",
+      "loc": 33,
+      "size_bytes": 929,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32",
+        "esp32h4",
+        "esp32p4",
+        "esp32s2",
+        "esp32s3",
+        "esp32s31"
+      ],
+      "target_domain": "sens",
+      "target_component": "idf_cpp_sens",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_tsens/include/driver/temperature_sensor.h",
+      "idf_component": "esp_driver_tsens",
+      "loc": 204,
+      "size_bytes": 8414,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sens",
+      "target_component": "idf_cpp_sens",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hal_ana_conv/include/hal/adc_types.h",
+      "idf_component": "esp_hal_ana_conv",
+      "loc": 277,
+      "size_bytes": 11959,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_ana_conv/include/hal/dac_types.h",
+      "idf_component": "esp_hal_ana_conv",
+      "loc": 80,
+      "size_bytes": 2613,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_ana_conv/include/hal/temperature_sensor_types.h",
+      "idf_component": "esp_hal_ana_conv",
+      "loc": 44,
+      "size_bytes": 1157,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sens",
+      "target_component": "idf_cpp_sens",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_gpio/esp32/include/soc/gpio_num.h",
+      "idf_component": "esp_hal_gpio",
+      "loc": 62,
+      "size_bytes": 2557,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_gpio/esp32s2/include/soc/gpio_num.h",
+      "idf_component": "esp_hal_gpio",
+      "loc": 66,
+      "size_bytes": 2791,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_gpio/esp32s3/include/soc/gpio_num.h",
+      "idf_component": "esp_hal_gpio",
+      "loc": 68,
+      "size_bytes": 2906,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s3"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_gpio/include/hal/gpio_types.h",
+      "idf_component": "esp_hal_gpio",
+      "loc": 175,
+      "size_bytes": 8546,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_gpio/include/hal/rtc_io_types.h",
+      "idf_component": "esp_hal_gpio",
+      "loc": 25,
+      "size_bytes": 641,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_gpio/include/hal/sdm_types.h",
+      "idf_component": "esp_hal_gpio",
+      "loc": 24,
+      "size_bytes": 507,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/soc/esp32/include/soc/adc_channel.h",
+      "idf_component": "soc",
+      "loc": 61,
+      "size_bytes": 1400,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "soc_s1_pin_channel"
+    },
+    {
+      "path": "components/soc/esp32/include/soc/dac_channel.h",
+      "idf_component": "soc",
+      "loc": 13,
+      "size_bytes": 301,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "soc_s1_pin_channel"
+    },
+    {
+      "path": "components/soc/esp32/include/soc/rtc_io_channel.h",
+      "idf_component": "soc",
+      "loc": 65,
+      "size_bytes": 1995,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "soc_s1_pin_channel"
+    },
+    {
+      "path": "components/soc/esp32s2/include/soc/adc_channel.h",
+      "idf_component": "soc",
+      "loc": 67,
+      "size_bytes": 1534,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "soc_s1_pin_channel"
+    },
+    {
+      "path": "components/soc/esp32s2/include/soc/dac_channel.h",
+      "idf_component": "soc",
+      "loc": 13,
+      "size_bytes": 301,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "soc_s1_pin_channel"
+    },
+    {
+      "path": "components/soc/esp32s2/include/soc/rtc_io_channel.h",
+      "idf_component": "soc",
+      "loc": 77,
+      "size_bytes": 2392,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2"
+      ],
+      "target_domain": "gpio",
+      "target_component": "idf_cpp_gpio",
+      "rationale": "soc_s1_pin_channel"
+    },
+    {
+      "path": "components/soc/esp32s3/include/soc/adc_channel.h",
+      "idf_component": "soc",
+      "loc": 67,
+      "size_bytes": 1534,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s3"
+      ],
+      "target_domain": "analog",
+      "target_component": "idf_cpp_analog",
+      "rationale": "soc_s1_pin_channel"
+    }
+  ],
+  "layer_c_headers": []
+}

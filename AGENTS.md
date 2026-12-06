@@ -90,8 +90,9 @@ This document is the authoritative ruleset for all human developers, AI agents, 
 
 ## 6. Execution, Test-Mirroring & Hardware Protocols
 
-- **Execution Model (`ADR-004`, `ADR-005`, `ADR-006`):**
-  - **Strategy D (Risk-Weighted Adaptive Hybrid)** + **Mode B+ Hybrid** (`idf_cpp_core` implemented & tested in Phase 1 → syntax-verified `.hpp` contracts & Leg-1 test ledgers across all S1 chunks → **Option 4A Bounded Seam-Only `/swarm` Council** locking the 6 cross-domain seams → strictly out-of-swarm Dual Global Audit → prioritized implementation + test waves).
+- **Execution Model (`ADR-004`, `ADR-005`, `ADR-006`, `ADR-015`):**
+  - **Active Consumer Fast-Track (`ADR-015`):** Execute full vertical Mode A slices (`Stage 1A → Stage 1B`) for `motivating-firmware-project` per [`docs/planning/10_STAGE_1A_1B_FAST_TRACK_PLAN.md`](docs/internal/planning/10_STAGE_1A_1B_FAST_TRACK_PLAN.md) with pre-locked cross-domain seams and `main` kept 100% link-complete, before resuming Mode B+ Hybrid across the remaining S1/Option 1 chunks.
+  - **Mode B+ Hybrid Baseline (`ADR-006`):** `idf_cpp_core` implemented & tested in Phase 1 → syntax-verified `.hpp` contracts & Leg-1 test ledgers across remaining S1 chunks → **Option 4A Bounded Seam-Only `/swarm` Council** locking remaining cross-domain seams → strictly out-of-swarm Dual Global Audit → prioritized implementation + test waves.
   - **Mandatory Phase-0 Layer C Gate (`ADR-010`):** Before chunk design starts, an exhaustive per-header Option 2 audit must be presented and approved by the user to finalize exact Option 1 inclusions.
 - **Anti-Groupthink Audit Invariant:**
   - Auditors and Arbiters **always** run in fresh, zero-shared-context conversations and **always read raw ESP-IDF C headers before reading the author's report**.

@@ -1,0 +1,1324 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C05",
+  "manifest_chunk_id": "C05",
+  "wave": "2C",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "components": [
+    "esp_adc",
+    "esp_driver_dac",
+    "esp_driver_gpio",
+    "esp_driver_sdm",
+    "esp_driver_touch_sens",
+    "esp_driver_tsens"
+  ],
+  "test_apps_roots": [
+    "components/esp_adc/test_apps",
+    "components/esp_driver_dac/test_apps",
+    "components/esp_driver_gpio/test_apps",
+    "components/esp_driver_sdm/test_apps",
+    "components/esp_driver_touch_sens/test_apps",
+    "components/esp_driver_tsens/test_apps"
+  ],
+  "subapps": [
+    "components/esp_adc/test_apps/adc",
+    "components/esp_driver_dac/test_apps/dac",
+    "components/esp_driver_gpio/test_apps/gpio",
+    "components/esp_driver_gpio/test_apps/gpio_extensions",
+    "components/esp_driver_sdm/test_apps/sigma_delta",
+    "components/esp_driver_touch_sens/test_apps/touch_sens",
+    "components/esp_driver_tsens/test_apps/temperature_sensor"
+  ],
+  "source_files": [
+    "components/esp_adc/test_apps/adc/main/test_adc.c",
+    "components/esp_adc/test_apps/adc/main/test_adc_driver.c",
+    "components/esp_adc/test_apps/adc/main/test_adc_driver_iram.c",
+    "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+    "components/esp_adc/test_apps/adc/main/test_adc_tsens.c",
+    "components/esp_adc/test_apps/adc/main/test_adc_wifi.c",
+    "components/esp_adc/test_apps/adc/main/test_app_main.c",
+    "components/esp_adc/test_apps/adc/main/test_common_adc.c",
+    "components/esp_driver_dac/test_apps/dac/main/test_app_main.c",
+    "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+    "components/esp_driver_dac/test_apps/dac/main/test_dac_iram.c",
+    "components/esp_driver_gpio/test_apps/gpio/main/test_app_main.c",
+    "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+    "components/esp_driver_gpio/test_apps/gpio/main/test_rtcio.c",
+    "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_app_main.c",
+    "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_dedicated_gpio.c",
+    "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_gpio_etm.c",
+    "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_gpio_filter.c",
+    "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_hysteresis.c",
+    "components/esp_driver_sdm/test_apps/sigma_delta/main/test_app_main.c",
+    "components/esp_driver_sdm/test_apps/sigma_delta/main/test_sdm.cpp",
+    "components/esp_driver_sdm/test_apps/sigma_delta/main/test_sdm_iram.cpp",
+    "components/esp_driver_sdm/test_apps/sigma_delta/main/test_sdm_sleep.cpp",
+    "components/esp_driver_touch_sens/test_apps/touch_sens/main/test_app_main.c",
+    "components/esp_driver_touch_sens/test_apps/touch_sens/main/test_touch_sens_common.cpp",
+    "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_app_main.c",
+    "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_etm.cpp",
+    "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_phy.cpp",
+    "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_sensor.cpp"
+  ],
+  "shared_harness_files": [],
+  "pytest_files": [
+    "components/esp_adc/test_apps/adc/pytest_adc.py",
+    "components/esp_driver_dac/test_apps/dac/pytest_dac.py",
+    "components/esp_driver_gpio/test_apps/gpio/pytest_gpio.py",
+    "components/esp_driver_gpio/test_apps/gpio_extensions/pytest_gpio_extensions.py",
+    "components/esp_driver_sdm/test_apps/sigma_delta/pytest_sigma_delta.py",
+    "components/esp_driver_touch_sens/test_apps/touch_sens/pytest_touch_sens.py",
+    "components/esp_driver_tsens/test_apps/temperature_sensor/pytest_temperature_sensor.py"
+  ],
+  "build_test_rules_files": [
+    "components/esp_adc/test_apps/.build-test-rules.yml",
+    "components/esp_driver_dac/test_apps/.build-test-rules.yml",
+    "components/esp_driver_gpio/test_apps/.build-test-rules.yml",
+    "components/esp_driver_sdm/test_apps/.build-test-rules.yml",
+    "components/esp_driver_touch_sens/test_apps/.build-test-rules.yml",
+    "components/esp_driver_tsens/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 81,
+    "s0_compatible": 65,
+    "s1_only": 16,
+    "s2_s4_deferred": 3,
+    "total_test_cases_in_scope": 84,
+    "assigned_active_s1_s0_compatible": 65,
+    "layer_c_s0_compatible": 0,
+    "other_unity_macros_in_scope": 3,
+    "other_unity_macros_manifest_total": 3,
+    "other_unity_macros_by_kind": {
+      "TEST_CASE_MULTIPLE_DEVICES": 1,
+      "TEST_CASE_MULTIPLE_STAGES": 2
+    },
+    "other_unity_macros_manifest_by_kind": {
+      "TEST_CASE_MULTIPLE_DEVICES": 1,
+      "TEST_CASE_MULTIPLE_STAGES": 2
+    },
+    "macro_expansion_tests": {}
+  },
+  "excluded_already_in_phase1": null,
+  "test_cases": [
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc.c",
+      "line": 122,
+      "name": "ADC oneshot basic test",
+      "tags": "[adc_oneshot]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc.c",
+      "line": 136,
+      "name": "ADC oneshot stress test that get zero even if convent done",
+      "tags": "[adc_oneshot]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc.c",
+      "line": 304,
+      "name": "test ADC1 Single Read with Light Sleep",
+      "tags": "[adc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_ADC_CALIBRATION_V1_SUPPORTED",
+      "if_guards": [
+        "#if SOC_ADC_CALIBRATION_V1_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc.c",
+      "line": 311,
+      "name": "test ADC2 Single Read with Light Sleep",
+      "tags": "[adc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_ADC_CALIBRATION_V1_SUPPORTED",
+      "if_guards": [
+        "#if SOC_ADC_CALIBRATION_V1_SUPPORTED",
+        "#if (SOC_ADC_PERIPH_NUM >= 2) && !CONFIG_IDF_TARGET_ESP32C3"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc.c",
+      "line": 329,
+      "name": "ADC continuous monitor init_deinit",
+      "tags": "[adc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_ADC_MONITOR_SUPPORTED && CONFIG_SOC_ADC_DMA_SUPPORTE",
+      "if_guards": [
+        "#if SOC_ADC_MONITOR_SUPPORTED && CONFIG_SOC_ADC_DMA_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc.c",
+      "line": 429,
+      "name": "ADC continuous monitor functionary",
+      "tags": "[adc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_ADC_MONITOR_SUPPORTED && CONFIG_SOC_ADC_DMA_SUPPORTE",
+      "if_guards": [
+        "#if SOC_ADC_MONITOR_SUPPORTED && CONFIG_SOC_ADC_DMA_SUPPORTED",
+        "#if SOC_ADC_CALIBRATION_V1_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_driver.c",
+      "line": 62,
+      "name": "ADC oneshot fast work with ISR",
+      "tags": "[adc_oneshot]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_driver.c",
+      "line": 149,
+      "name": "ADC continuous big conv_frame_size test",
+      "tags": "[adc_continuous]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_ADC_DMA_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_driver.c",
+      "line": 210,
+      "name": "ADC continuous flush internal pool",
+      "tags": "[adc_continuous][manual][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_ADC_DMA_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_driver.c",
+      "line": 263,
+      "name": "ADC continuous test after restarting",
+      "tags": "[adc_continuous][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_ADC_DMA_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_driver.c",
+      "line": 308,
+      "name": "ADC filter exhausted allocation",
+      "tags": "[adc_continuous]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_ADC_DIG_IIR_FILTER_SUPPORTED",
+      "if_guards": [
+        "#if SOC_ADC_DMA_SUPPORTED",
+        "#if SOC_ADC_DIG_IIR_FILTER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_driver_iram.c",
+      "line": 71,
+      "name": "ADC oneshot fast work with ISR and Flash",
+      "tags": "[adc_oneshot]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ADC_ONESHOT_CTRL_FUNC_IN_IRAM && CONFIG_GPTIMER_ISR_CACHE_SAFE"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_driver_iram.c",
+      "line": 185,
+      "name": "ADC continuous work with ISR and Flash",
+      "tags": "[adc_continuous]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ADC_CONTINUOUS_ISR_IRAM_SAFE"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+      "line": 261,
+      "name": "ADC1 continuous raw average and std_deviation",
+      "tags": "[adc_continuous][manual]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_ADC_DMA_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+      "line": 278,
+      "name": "ADC1 continuous std deviation performance, no filter",
+      "tags": "[adc_continuous][performance]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_ADC_DMA_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+      "line": 285,
+      "name": "ADC1 continuous std deviation performance, with filter",
+      "tags": "[adc_continuous][performance]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_ADC_DIG_IIR_FILTER_SUPPORTED",
+      "if_guards": [
+        "#if SOC_ADC_DMA_SUPPORTED",
+        "#if SOC_ADC_DIG_IIR_FILTER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+      "line": 384,
+      "name": "ADC continuous sample frequency test",
+      "tags": "[adc_continuous][performance]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_ADC_DMA_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+      "line": 463,
+      "name": "ADC1 oneshot raw average and std_deviation",
+      "tags": "[adc_oneshot][manual]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32 || SOC_ADC_CALIBRATION_V1_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+      "line": 470,
+      "name": "ADC1 oneshot std_deviation performance",
+      "tags": "[adc_oneshot][performance]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32 || SOC_ADC_CALIBRATION_V1_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+      "line": 562,
+      "name": "ADC1 Calibration Speed",
+      "tags": "[adc][manual]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32 || SOC_ADC_CALIBRATION_V1_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_performance.c",
+      "line": 569,
+      "name": "ADC2 Calibration Speed",
+      "tags": "[adc][manual]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32 || SOC_ADC_CALIBRATION_V1_SUPPORTED",
+        "#if (SOC_ADC_PERIPH_NUM >= 2) && !CONFIG_IDF_TARGET_ESP32C3"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_tsens.c",
+      "line": 55,
+      "name": "Test temperature sensor work with ADC oneshot",
+      "tags": "[adc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_TEMP_SENSOR_SUPPORTED && SOC_ADC_SUPPORTED",
+      "if_guards": [
+        "#if SOC_TEMP_SENSOR_SUPPORTED && SOC_ADC_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_tsens.c",
+      "line": 97,
+      "name": "Test temperature sensor work with ADC continuous",
+      "tags": "[adc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_TEMP_SENSOR_SUPPORTED && SOC_ADC_SUPPORTED",
+      "if_guards": [
+        "#if SOC_TEMP_SENSOR_SUPPORTED && SOC_ADC_SUPPORTED",
+        "#if SOC_ADC_DMA_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_wifi.c",
+      "line": 218,
+      "name": "ADC1 work with WiFi",
+      "tags": "[adc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_WIFI_SUPPORTED && SOC_ADC_SUPPORTED",
+        "#if CONFIG_IDF_TARGET_ESP32C6 || CONFIG_IDF_TARGET_ESP32C61"
+      ]
+    },
+    {
+      "component": "esp_adc",
+      "subapp": "components/esp_adc/test_apps/adc",
+      "file": "components/esp_adc/test_apps/adc/main/test_adc_wifi.c",
+      "line": 226,
+      "name": "ADC2 work with WiFi",
+      "tags": "[adc]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_WIFI_SUPPORTED && SOC_ADC_SUPPORTED",
+        "#if (SOC_ADC_PERIPH_NUM >= 2) && !CONFIG_IDF_TARGET_ESP32C3"
+      ]
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+      "line": 40,
+      "name": "DAC_API_basic_logic_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+      "line": 124,
+      "name": "DAC_memory_leak_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+      "line": 164,
+      "name": "DAC_set_voltage_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+      "line": 201,
+      "name": "DAC_dma_write_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+      "line": 239,
+      "name": "DAC_dma_sync_write_resume_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+      "line": 280,
+      "name": "DAC_dma_convert_frequency_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ]
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+      "line": 369,
+      "name": "DAC_cosine_wave_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac.c",
+      "line": 447,
+      "name": "DAC_continuous_mode_concurrency_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_dac",
+      "subapp": "components/esp_driver_dac/test_apps/dac",
+      "file": "components/esp_driver_dac/test_apps/dac/main/test_dac_iram.c",
+      "line": 53,
+      "name": "DAC_IRAM_safe_test",
+      "tags": "[dac]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 76,
+      "name": "GPIO_config_parameters_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 134,
+      "name": "GPIO_rising_edge_interrupt_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 151,
+      "name": "GPIO_falling_edge_interrupt_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 167,
+      "name": "GPIO_both_rising_and_falling_edge_interrupt_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 202,
+      "name": "GPIO_input_high_level_trigger_cut_the_interrupt_source_exit_interrupt_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 218,
+      "name": "GPIO_low_level_interrupt_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 235,
+      "name": "GPIO_multi-level_trigger_cut_the_interrupt_source_exit_interrupt_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 254,
+      "name": "GPIO_enable_and_disable_interrupt_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 281,
+      "name": "GPIO_repeatedly_call_service_and_isr_has_no_memory_leak_test",
+      "tags": "[gpio][timeout=90]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 324,
+      "name": "GPIO_isr_responses_to_correct_gpios_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 381,
+      "name": "GPIO_interrupt_on_other_CPUs_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 421,
+      "name": "GPIO_crosscore_interrupt_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 478,
+      "name": "GPIO_iram_interrupt_safe_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_GPIO_CTRL_FUNC_IN_IRAM"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 515,
+      "name": "GPIO_set_output_level_get_input_level_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 539,
+      "name": "GPIO_get_level_from_fixed_voltage_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 566,
+      "name": "GPIO_io_pull_up/down_function",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 590,
+      "name": "GPIO_mode_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 684,
+      "name": "GPIO_verify_only_the_gpio_with_input_ability_can_be_set_pull/down",
+      "tags": "[gpio][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 775,
+      "name": "GPIO_drive_capability_test",
+      "tags": "[gpio][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 799,
+      "name": "GPIO_input_and_output_of_USB_pins_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_USB_SERIAL_JTAG_SUPPORTED",
+      "if_guards": [
+        "#if SOC_USB_SERIAL_JTAG_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 835,
+      "name": "GPIO_USB_DP_pin_pullup_disable_test",
+      "tags": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "if_guard_s1_only:#if SOC_USB_SERIAL_JTAG_SUPPORTED",
+      "if_guards": [
+        "#if SOC_USB_SERIAL_JTAG_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 864,
+      "name": "GPIO_light_sleep_wake_up_test",
+      "tags": "[gpio][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_rtcio.c",
+      "line": 33,
+      "name": "RTCIO_input/output_test",
+      "tags": "[rtcio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_RTCIO_INPUT_OUTPUT_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_rtcio.c",
+      "line": 77,
+      "name": "RTCIO_pullup/pulldown_test",
+      "tags": "[rtcio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_RTCIO_INPUT_OUTPUT_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_rtcio.c",
+      "line": 129,
+      "name": "RTCIO_output_OD_test",
+      "tags": "[rtcio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_RTCIO_INPUT_OUTPUT_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_rtcio.c",
+      "line": 173,
+      "name": "RTCIO_output_hold_test",
+      "tags": "[rtcio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_RTCIO_INPUT_OUTPUT_SUPPORTED",
+        "#if SOC_RTCIO_HOLD_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_rtcio.c",
+      "line": 242,
+      "name": "RTCIO_interrupt_test",
+      "tags": "[rtcio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_RTCIO_INPUT_OUTPUT_SUPPORTED",
+        "#if SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP && (SOC_RTCIO_PIN_COUNT > 0)"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_dedicated_gpio.c",
+      "line": 21,
+      "name": "Dedicated_GPIO_bundle_install/uninstall",
+      "tags": "[dedic_gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_dedicated_gpio.c",
+      "line": 131,
+      "name": "Dedicated_GPIO_run_on_multiple_CPU_cores",
+      "tags": "[dedic_gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_dedicated_gpio.c",
+      "line": 174,
+      "name": "Dedicated_GPIO_interrupt_and_callback",
+      "tags": "[dedic_gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_gpio_etm.c",
+      "line": 15,
+      "name": "gpio_etm_self_trigger",
+      "tags": "[gpio_etm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_test_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_gpio_etm.c",
+      "line": 97,
+      "name": "gpio_etm_self_trigger_multi_action",
+      "tags": "[gpio_etm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_test_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_gpio_filter.c",
+      "line": 27,
+      "name": "GPIO pin glitch filter life cycle",
+      "tags": "[gpio_filter]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_GPIO_SUPPORT_PIN_GLITCH_FILTER"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_gpio_filter.c",
+      "line": 48,
+      "name": "GPIO flex glitch filter life cycle",
+      "tags": "[gpio_filter]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_GPIO_FLEX_GLITCH_FILTER_NUM > 0"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_gpio_filter.c",
+      "line": 117,
+      "name": "GPIO flex glitch filter enable/disable",
+      "tags": "[gpio_filter]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_GPIO_FLEX_GLITCH_FILTER_NUM > 0",
+        "#if SOC_HAS(DEDICATED_GPIO)"
+      ]
+    },
+    {
+      "component": "esp_driver_gpio",
+      "subapp": "components/esp_driver_gpio/test_apps/gpio_extensions",
+      "file": "components/esp_driver_gpio/test_apps/gpio_extensions/main/test_hysteresis.c",
+      "line": 40,
+      "name": "GPIO Input hysteresis filter",
+      "tags": "[gpio_filter][timeout=50][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_sdm",
+      "subapp": "components/esp_driver_sdm/test_apps/sigma_delta",
+      "file": "components/esp_driver_sdm/test_apps/sigma_delta/main/test_sdm.cpp",
+      "line": 17,
+      "name": "sdm_channel_install_uninstall",
+      "tags": "[sdm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_sdm",
+      "subapp": "components/esp_driver_sdm/test_apps/sigma_delta",
+      "file": "components/esp_driver_sdm/test_apps/sigma_delta/main/test_sdm.cpp",
+      "line": 45,
+      "name": "sdm_channel_set_pulse_density",
+      "tags": "[sdm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_sdm",
+      "subapp": "components/esp_driver_sdm/test_apps/sigma_delta",
+      "file": "components/esp_driver_sdm/test_apps/sigma_delta/main/test_sdm_iram.cpp",
+      "line": 28,
+      "name": "sdm_works_with_cache_disabled",
+      "tags": "[sdm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_sdm",
+      "subapp": "components/esp_driver_sdm/test_apps/sigma_delta",
+      "file": "components/esp_driver_sdm/test_apps/sigma_delta/main/test_sdm_sleep.cpp",
+      "line": 86,
+      "name": "sdm can work after light sleep",
+      "tags": "[sdm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_touch_sens",
+      "subapp": "components/esp_driver_touch_sens/test_apps/touch_sens",
+      "file": "components/esp_driver_touch_sens/test_apps/touch_sens/main/test_touch_sens_common.cpp",
+      "line": 52,
+      "name": "touch_sens_install_uninstall_test",
+      "tags": "[touch]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_touch_sens",
+      "subapp": "components/esp_driver_touch_sens/test_apps/touch_sens",
+      "file": "components/esp_driver_touch_sens/test_apps/touch_sens/main/test_touch_sens_common.cpp",
+      "line": 186,
+      "name": "touch_sens_active_inactive_test",
+      "tags": "[touch]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_touch_sens",
+      "subapp": "components/esp_driver_touch_sens/test_apps/touch_sens",
+      "file": "components/esp_driver_touch_sens/test_apps/touch_sens/main/test_touch_sens_common.cpp",
+      "line": 274,
+      "name": "touch_sens_current_meas_channel_test",
+      "tags": "[touch]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_TOUCH_SENSOR_VERSION > 1"
+      ]
+    },
+    {
+      "component": "esp_driver_tsens",
+      "subapp": "components/esp_driver_tsens/test_apps/temperature_sensor",
+      "file": "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_etm.cpp",
+      "line": 22,
+      "name": "temperature sensor alarm cause gpio pull up",
+      "tags": "[etm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_test_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_tsens",
+      "subapp": "components/esp_driver_tsens/test_apps/temperature_sensor",
+      "file": "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_sensor.cpp",
+      "line": 22,
+      "name": "Temperature_sensor_driver_workflow_test",
+      "tags": "[temperature_sensor]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_component_esp_driver_tsens",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_tsens",
+      "subapp": "components/esp_driver_tsens/test_apps/temperature_sensor",
+      "file": "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_sensor.cpp",
+      "line": 51,
+      "name": "Double install error cause test",
+      "tags": "[temperature_sensor]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_component_esp_driver_tsens",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_tsens",
+      "subapp": "components/esp_driver_tsens/test_apps/temperature_sensor",
+      "file": "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_sensor.cpp",
+      "line": 61,
+      "name": "Double start error cause test",
+      "tags": "[temperature_sensor]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_component_esp_driver_tsens",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_tsens",
+      "subapp": "components/esp_driver_tsens/test_apps/temperature_sensor",
+      "file": "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_sensor.cpp",
+      "line": 73,
+      "name": "Double Start-Stop test",
+      "tags": "[temperature_sensor]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_component_esp_driver_tsens",
+      "if_guards": []
+    },
+    {
+      "component": "esp_driver_tsens",
+      "subapp": "components/esp_driver_tsens/test_apps/temperature_sensor",
+      "file": "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_sensor.cpp",
+      "line": 111,
+      "name": "Temperature sensor callback test",
+      "tags": "[temperature_sensor]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_component_esp_driver_tsens",
+      "if_guards": [
+        "#if SOC_TEMPERATURE_SENSOR_INTR_SUPPORT"
+      ]
+    },
+    {
+      "component": "esp_driver_tsens",
+      "subapp": "components/esp_driver_tsens/test_apps/temperature_sensor",
+      "file": "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_sensor.cpp",
+      "line": 204,
+      "name": "temperature sensor sleep retention test",
+      "tags": "[temperature_sensor]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05",
+      "compatibility": "S1-only",
+      "compatibility_reason": "s1_only_component_esp_driver_tsens",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED && CONFIG_PM_ENABLE"
+      ]
+    }
+  ],
+  "other_unity_macros": [
+    {
+      "component": "esp_driver_gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_gpio.c",
+      "line": 947,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "GPIO_deep_sleep_output_hold_test",
+      "arg1": "[gpio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05"
+    },
+    {
+      "component": "esp_driver_gpio",
+      "file": "components/esp_driver_gpio/test_apps/gpio/main/test_rtcio.c",
+      "line": 329,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "RTCIO_deep_sleep_output_hold_test",
+      "arg1": "[rtcio]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05"
+    },
+    {
+      "component": "esp_driver_tsens",
+      "file": "components/esp_driver_tsens/test_apps/temperature_sensor/main/test_temperature_phy.cpp",
+      "line": 152,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "arg0": "test temperature sensor work together with wifi",
+      "arg1": "[test_env=tsens_phy]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C05"
+    }
+  ]
+}

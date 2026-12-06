@@ -1,0 +1,1206 @@
+{
+  "schema_version": "1.0",
+  "chunk": "C13",
+  "fast_track_key": "prov",
+  "wave": "1A.3",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "protocomm"
+  ],
+  "source_files": [
+    "components/protocomm/test_apps/main/app_main.c",
+    "components/protocomm/test_apps/main/test_protocomm.c",
+    "components/protocomm/test_apps/main/test_security1.c",
+    "components/protocomm/test_apps/main/test_security2.c",
+    "components/protocomm/test_apps/main/test_srp.c"
+  ],
+  "pytest_files": [
+    "components/protocomm/test_apps/pytest_protocomm_ut.py"
+  ],
+  "harness_and_kconfig_notes": {
+    "app_main_setup_teardown": "app_main.c initializes NVS (nvs_flash_init, erasing on NO_FREE_PAGES/NEW_VERSION_FOUND) for PSA Crypto ITS backend and spawns Unity task. setUp() warms up HW SHA (esp_sha), HW MPI (esp_mpi_enable/disable_hardware_hw_op), and PSA AES-128-CBC (including double psa_destroy_key to clear lazy NVS ITS allocation) before test_utils_record_free_mem() with 50-byte warning/critical leak thresholds. tearDown() delays 5 ticks, calls esp_reent_cleanup(), asserts heap_caps_check_integrity(MALLOC_CAP_INVALID, true), and evaluates leaks.",
+    "sdkconfig_defaults": "test_apps/sdkconfig.defaults enables CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0=y, CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y, CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y, CONFIG_HEAP_POISONING_COMPREHENSIVE=y, CONFIG_COMPILER_STACK_CHECK_MODE_STRONG=y, and disables CONFIG_ESP_TASK_WDT_EN.",
+    "kconfig_defaults_and_cmake": "In protocomm/Kconfig, SEC0 and SEC1 default to n while SEC2 and ESP_PROTOCOMM_SUPPORT_SECURITY_PATCH_VERSION default to y. In protocomm/CMakeLists.txt, esp_srp.c and esp_srp_mpi.c are only compiled when CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Note that test_protocomm.c and test_srp.c lack #if guards around SEC0/SEC1/SRP tests and therefore assume sdkconfig.defaults enables all three security versions.",
+    "transport_hooks": "No physical or network transport (protocomm_ble, protocomm_nimble, protocomm_httpd, protocomm_console) is exercised in protocomm/test_apps. All endpoint and security tests invoke protocomm_req_handle() and protocomm_security_t callbacks directly in-process."
+  },
+  "test_case_counts": {
+    "s0_compatible": 29,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 29,
+    "s2_s4_deferred": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {},
+    "assigned_active_s1_s0_compatible": 29,
+    "layer_c_s0_compatible": 0,
+    "total_test_cases_in_scope": 29,
+    "static_assert_candidates": 1
+  },
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "source_file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1124,
+      "name": "leak test",
+      "tags": "[PROTOCOMM]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_set_version",
+        "protocomm_add_endpoint",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security0",
+        "protocomm_security1",
+        "esp_get_free_heap_size"
+      ],
+      "summary": "Runs warmup Sec0 and Sec1 flows, records free heap, executes all 7 Sec0/Sec1 positive and negative scenarios, and verifies zero net heap delta.",
+      "assertions_summary": "Runs Sec0 and Sec1 warmup, captures pre_start_mem, runs all 7 protocomm Sec0/Sec1 subtests, sleeps 1ms, and asserts pre_start_mem == post_stop_mem.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0=y",
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "NVS and PSA Crypto warmed up by app_main/setUp"
+      ],
+      "assertions": [
+        "TEST_ASSERT(pre_start_mem == post_stop_mem) after running test_security0, test_security1, test_security1_no_encryption, test_security1_session_overflow, test_security1_wrong_pop, test_security1_insecure_client, and test_security1_weak_session",
+        "tearDown() verifies heap integrity and <=50B leak threshold"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires Sec0 and Sec1 enabled (test_protocomm.c has no #if guards). Exercises protobuf-c SessionData/Sec1Payload pack/unpack, PSA ECDH Curve25519 + SHA-256 + AES-256-CTR, and direct protocomm_req_handle + protocomm_security_t init/new_transport_session/cleanup hooks. Upstream test does not assert individual subtest return values inside leak test, only heap equality."
+    },
+    {
+      "id": "TC-002",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "source_file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1164,
+      "name": "security 0 basic test",
+      "tags": "[PROTOCOMM]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_set_version",
+        "protocomm_add_endpoint",
+        "protocomm_req_handle",
+        "protocomm_security0"
+      ],
+      "summary": "Tests full Sec0 plaintext workflow: service setup, version endpoint query, 512-byte random echo round-trip on test-ep, and teardown.",
+      "assertions_summary": "Asserts test_security0() == ESP_OK across version verification and 512-byte plaintext echo via protocomm_req_handle.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0=y",
+        "protocomm instance configured with protocomm_security0 (sec_params=NULL), test-ver='<some version string>', and echo handler test-ep with priv_data=&test_priv_data"
+      ],
+      "assertions": [
+        "protocomm_req_handle('test-ver', session_id=8, NULL, 0) returns ESP_OK and exact string '<some version string>'",
+        "protocomm_req_handle('test-ep', session_id=8, 512 random bytes) returns ESP_OK, echo handler verifies priv_data == &test_priv_data (*priv == 1234), and echoed 512 bytes match input",
+        "TEST_ASSERT(test_security0() == ESP_OK)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Sec0 requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0=y (default n in Kconfig). Note that test_new_session/test_sec_endpoint skip protocomm_open_session() when sec_ver==0; no protobuf-c handshake is sent for Sec0 in this test."
+    },
+    {
+      "id": "TC-003",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "source_file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1169,
+      "name": "security 1 basic test",
+      "tags": "[PROTOCOMM]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_set_version",
+        "protocomm_add_endpoint",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1",
+        "protocomm_security1_params_t"
+      ],
+      "summary": "Tests full Sec1 Curve25519 + PoP + AES-256-CTR handshake and encrypted 512-byte endpoint echo round-trip.",
+      "assertions_summary": "Asserts test_security1() == ESP_OK after version check, Sec1 SessionCmd0/Resp0 + SessionCmd1/Resp1 handshake with PoP='test pop', and 512-byte AES-CTR echo.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "NVS/PSA Crypto initialized for Curve25519 (255-bit Montgomery), SHA-256, and AES-256-CTR",
+        "protocomm_security1_params_t pop = 'test pop' (len 8), session_id=7"
+      ],
+      "assertions": [
+        "test-ver returns '<some version string>'",
+        "protocomm_security1.init(&sec_inst), new_transport_session(sec_inst, 7), and protocomm_open_session(test_pc, 7) succeed",
+        "SessionCmd0/Resp0 returns 32B device_pubkey and 16B device_random; client derives ECDH shared key XOR SHA-256(pop)",
+        "SessionCmd1/Resp1 mutual AES-256-CTR verification succeeds (decrypted device_verify_data == client_pubkey)",
+        "Encrypted 512-byte test-ep request and decrypted response match byte-for-byte",
+        "TEST_ASSERT(test_security1() == ESP_OK)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Sec1 requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y (default n in Kconfig). Uses protobuf-c SessionData/Sec1Payload/SessionCmd0/SessionCmd1 and direct protocomm_security_t init/new_transport_session/cleanup hooks alongside protocomm_open_session/protocomm_req_handle."
+    },
+    {
+      "id": "TC-004",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "source_file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1174,
+      "name": "security 1 no encryption test",
+      "tags": "[PROTOCOMM]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_add_endpoint",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1"
+      ],
+      "summary": "Verifies that after a Sec1 handshake completes, sending unencrypted data to an application endpoint fails client verification because the server encrypts/decrypts under Sec1.",
+      "assertions_summary": "Completes Sec1 handshake on session_id=1, switches client sec_ver=0 to send plaintext to test-ep, and asserts test_req_endpoint() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "Sec1 session_id=1 established with pop='test pop'"
+      ],
+      "assertions": [
+        "Sec1 handshake succeeds",
+        "Plaintext request to test-ep returns ciphered/mismatched data such that test_req_endpoint(session) != ESP_OK",
+        "TEST_ASSERT(test_security1_no_encryption() == ESP_OK)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Runtime wire-behavior test (not compile-time eliminable because it models an external peer transmitting unencrypted bytes on an encrypted Sec1 session)."
+    },
+    {
+      "id": "TC-005",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "source_file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1179,
+      "name": "security 1 session overflow test",
+      "tags": "[PROTOCOMM]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1"
+      ],
+      "summary": "Verifies that once Sec1 session1 (id=2) is active, attempting a Sec1 handshake for a different unopened session2 (id=3) is rejected.",
+      "assertions_summary": "Opens and handshakes session1 (id=2), then calls test_sec_endpoint(session2) (id=3) without opening session2 and asserts it fails (!= ESP_OK).",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "session1 (id=2) opened and Sec1 handshake completed"
+      ],
+      "assertions": [
+        "session1 handshake returns ESP_OK",
+        "test_sec_endpoint(session2) with id=3 returns != ESP_OK",
+        "TEST_ASSERT(test_security1_session_overflow() == ESP_OK)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Runtime session-ID dispatch boundary test (not compile-time eliminable because session_id arrives dynamically from transport)."
+    },
+    {
+      "id": "TC-006",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "source_file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1184,
+      "name": "security 1 wrong pop test",
+      "tags": "[PROTOCOMM]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1",
+        "protocomm_security1_params_t"
+      ],
+      "summary": "Verifies that Sec1 handshake fails when client uses an incorrect Proof-of-Possession ('wrong pop' vs server 'test pop').",
+      "assertions_summary": "Starts service with pop='test pop', runs client handshake on session_id=4 with pop='wrong pop', and asserts test_sec_endpoint() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "Server configured with pop='test pop'; client overrides session->pop='wrong pop'"
+      ],
+      "assertions": [
+        "test_sec_endpoint(session) fails (!= ESP_OK) during SessionCmd1/Resp1 verification",
+        "TEST_ASSERT(test_security1_wrong_pop() == ESP_OK)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Runtime cryptographic authentication failure test (PoP mismatch); cannot be eliminated at compile time."
+    },
+    {
+      "id": "TC-007",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "source_file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1189,
+      "name": "security 1 insecure client test",
+      "tags": "[PROTOCOMM]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_add_endpoint",
+        "protocomm_req_handle",
+        "protocomm_security1"
+      ],
+      "summary": "Verifies that calling test-sec or test-ep with an unopened session_id (id=5) fails when protocomm_open_session() was never called.",
+      "assertions_summary": "Starts Sec1 service without calling protocomm_open_session(id=5) and asserts both test_sec_endpoint() and test_req_endpoint() fail (!= ESP_OK).",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "Sec1 service started with pop='test pop', no session opened for id=5"
+      ],
+      "assertions": [
+        "test_sec_endpoint(session) != ESP_OK",
+        "test_req_endpoint(session) != ESP_OK",
+        "TEST_ASSERT(test_security1_insecure_client() == ESP_OK)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Runtime session-lifecycle state validation for protocomm_req_handle() when an external client targets an unopened session_id. Note: if the C++ API additionally models local session operations via RAII typestate handles, direct raw-session_id dispatch must still enforce this runtime check."
+    },
+    {
+      "id": "TC-008",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "source_file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1194,
+      "name": "security 1 weak session test",
+      "tags": "[PROTOCOMM]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_add_endpoint",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1"
+      ],
+      "summary": "Verifies that Sec1 rejects a weak all-zero 32-byte client Curve25519 public key and rejects subsequent endpoint requests on that unauthenticated session.",
+      "assertions_summary": "Opens session_id=6 with weak=1 (all-zero client_pubkey) and asserts both test_sec_endpoint() != ESP_OK and test_req_endpoint() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "session_id=6 opened; client sets client_pubkey to 32 zero bytes"
+      ],
+      "assertions": [
+        "test_sec_endpoint(session) != ESP_OK when client_pubkey is all zeros",
+        "test_req_endpoint(session) != ESP_OK on the failed session",
+        "TEST_ASSERT(test_security1_weak_session() == ESP_OK)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Runtime cryptographic validation against weak/zero Curve25519 peer public key received over the wire."
+    },
+    {
+      "id": "TC-009",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "source_file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 88,
+      "name": "security1 cmd0 missing sc0 payload NULL dereference",
+      "tags": "[PROTOCOMM_SEC1]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1",
+        "SessionData",
+        "Sec1Payload"
+      ],
+      "summary": "Regression test ensuring Sec1 rejects a SessionCmd0 message whose protobuf oneof payload_case is NOT_SET (sc0 == NULL) without NULL pointer dereference.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=1, proto_case=SEC1, msg=Command0, payload_case=NOT_SET, sc0=NULL) to test-sec and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "protocomm instance with protocomm_security1 (pop=NULL) and opened session_id=200"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without crashing",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_cmd0_missing_sc0_payload())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1. Tests malformed protobuf-c input handling at runtime; cannot be compile-time eliminated because wire frames are untrusted runtime bytes."
+    },
+    {
+      "id": "TC-010",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "source_file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 159,
+      "name": "security1 cmd0 msg with sc1 payload oneof type confusion",
+      "tags": "[PROTOCOMM_SEC1]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1",
+        "SessionData",
+        "Sec1Payload",
+        "SessionCmd1"
+      ],
+      "summary": "Regression test ensuring Sec1 rejects a Session_Command0 message carrying an sc1 oneof payload (SessionCmd1) instead of sc0.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=1, msg=Command0, payload_case=SC1) to test-sec on session_id=201 and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "protocomm instance with protocomm_security1 (pop=NULL) and opened session_id=201"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without oneof type confusion",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_cmd0_msg_with_sc1_payload())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1. Runtime protobuf-c wire validation."
+    },
+    {
+      "id": "TC-011",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "source_file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 223,
+      "name": "security1 cmd1 missing sc1 payload NULL dereference",
+      "tags": "[PROTOCOMM_SEC1]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1",
+        "SessionData",
+        "Sec1Payload"
+      ],
+      "summary": "Regression test ensuring Sec1 rejects a Session_Command1 message whose protobuf oneof payload_case is NOT_SET (sc1 == NULL) without NULL pointer dereference.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=1, msg=Command1, payload_case=NOT_SET, sc1=NULL) to test-sec on session_id=202 and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "protocomm instance with protocomm_security1 (pop=NULL) and opened session_id=202"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without crashing",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_cmd1_missing_sc1_payload())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1. Runtime protobuf-c wire validation."
+    },
+    {
+      "id": "TC-012",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "source_file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 294,
+      "name": "security1 cmd1 msg with sc0 payload oneof type confusion",
+      "tags": "[PROTOCOMM_SEC1]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1",
+        "SessionData",
+        "Sec1Payload",
+        "SessionCmd0"
+      ],
+      "summary": "Regression test ensuring Sec1 rejects a Session_Command1 message carrying an sc0 oneof payload (SessionCmd0) instead of sc1.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=1, msg=Command1, payload_case=SC0) to test-sec on session_id=203 and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "protocomm instance with protocomm_security1 (pop=NULL) and opened session_id=203"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without oneof type confusion",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_cmd1_msg_with_sc0_payload())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1. Runtime protobuf-c wire validation."
+    },
+    {
+      "id": "TC-013",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "source_file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 371,
+      "name": "security1 sec2 payload with sec_ver=1 cross-scheme type confusion",
+      "tags": "[PROTOCOMM_SEC1]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security1",
+        "SessionData",
+        "Sec2Payload",
+        "S2SessionCmd0"
+      ],
+      "summary": "Regression test ensuring Sec1 rejects a SessionData frame claiming sec_ver=SecScheme1 while setting proto_case=PROTO_SEC2 carrying a Sec2Payload.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=1, proto_case=PROTO_SEC2, sec2=S2SessionCmd0) to Sec1 test-sec on session_id=204 and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y",
+        "protocomm instance with protocomm_security1 (pop=NULL) and opened session_id=204"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without cross-scheme union type confusion",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_sec2_payload_with_sec1_version())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1; also uses sec2.pb-c.h types to craft the malformed cross-scheme frame. Runtime wire validation."
+    },
+    {
+      "id": "TC-014",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "source_file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 151,
+      "name": "security2 cmd0 oversized username uint16_t truncation heap overflow",
+      "tags": "[PROTOCOMM_SEC2]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security2",
+        "protocomm_security2_params_t",
+        "SessionData",
+        "Sec2Payload",
+        "S2SessionCmd0"
+      ],
+      "summary": "Regression test ensuring Sec2 rejects an S2SessionCmd0 with a 65537-byte (UINT16_MAX + 2) username without uint16_t truncation or heap overflow.",
+      "assertions_summary": "Sends S2SessionCmd0 with client_username.len = UINT16_MAX + 2 and 384-byte client_pubkey to Sec2 test-sec (session_id=100) and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y",
+        "Sufficient heap to allocate 65537-byte username and packed protobuf buffer",
+        "protocomm instance with protocomm_security2 (16B salt, 384B verifier) and opened session_id=100"
+      ],
+      "assertions": [
+        "protocomm_req_handle() rejects oversized username (!= ESP_OK) without heap corruption",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_cmd0_oversized_username())",
+        "tearDown() heap_caps_check_integrity passes under CONFIG_HEAP_POISONING_COMPREHENSIVE"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2 (default y in Kconfig). Runtime wire-input bounds/truncation validation on protobuf-c bytes field; cannot be compile-time eliminated."
+    },
+    {
+      "id": "TC-015",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "source_file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 224,
+      "name": "security2 cmd0 missing sc0 payload NULL dereference",
+      "tags": "[PROTOCOMM_SEC2]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security2",
+        "protocomm_security2_params_t",
+        "SessionData",
+        "Sec2Payload"
+      ],
+      "summary": "Regression test ensuring Sec2 rejects an S2Session_Command0 message whose protobuf oneof payload_case is NOT_SET (sc0 == NULL) without NULL pointer dereference.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=2, proto_case=PROTO_SEC2, msg=S2Session_Command0, payload_case=NOT_SET, sc0=NULL) on session_id=101 and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y",
+        "protocomm instance with protocomm_security2 (16B salt, 384B verifier) and opened session_id=101"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without NULL dereference",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_cmd0_missing_sc0_payload())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2. Runtime protobuf-c wire validation."
+    },
+    {
+      "id": "TC-016",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "source_file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 302,
+      "name": "security2 cmd0 msg with sc1 payload oneof type confusion heap overflow",
+      "tags": "[PROTOCOMM_SEC2]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security2",
+        "protocomm_security2_params_t",
+        "SessionData",
+        "Sec2Payload",
+        "S2SessionCmd1"
+      ],
+      "summary": "Regression test ensuring Sec2 rejects an S2Session_Command0 message carrying an sc1 oneof payload (S2SessionCmd1) instead of sc0.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=2, msg=S2Session_Command0, payload_case=SC1) on session_id=102 and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y",
+        "protocomm instance with protocomm_security2 (16B salt, 384B verifier) and opened session_id=102"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without oneof type confusion or heap overflow",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_cmd0_msg_with_sc1_payload())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2. Runtime protobuf-c wire validation."
+    },
+    {
+      "id": "TC-017",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "source_file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 383,
+      "name": "security2 cmd1 msg with sc0 payload oneof type confusion",
+      "tags": "[PROTOCOMM_SEC2]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security2",
+        "protocomm_security2_params_t",
+        "SessionData",
+        "Sec2Payload",
+        "S2SessionCmd0"
+      ],
+      "summary": "Regression test ensuring Sec2 rejects an S2Session_Command1 message carrying an sc0 oneof payload (S2SessionCmd0) instead of sc1.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=2, msg=S2Session_Command1, payload_case=SC0) on session_id=103 and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y",
+        "protocomm instance with protocomm_security2 (16B salt, 384B verifier) and opened session_id=103"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without oneof type confusion",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_cmd1_msg_with_sc0_payload())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2. Runtime protobuf-c wire validation."
+    },
+    {
+      "id": "TC-018",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "source_file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 460,
+      "name": "security2 sec1 payload with sec_ver=2 cross-scheme type confusion heap overflow",
+      "tags": "[PROTOCOMM_SEC2]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ],
+      "c_api_symbols": [
+        "protocomm_new",
+        "protocomm_delete",
+        "protocomm_set_security",
+        "protocomm_open_session",
+        "protocomm_req_handle",
+        "protocomm_security2",
+        "protocomm_security2_params_t",
+        "SessionData",
+        "Sec1Payload",
+        "SessionCmd0"
+      ],
+      "summary": "Regression test ensuring Sec2 rejects a SessionData frame claiming sec_ver=SecScheme2 while setting proto_case=PROTO_SEC1 carrying a Sec1Payload.",
+      "assertions_summary": "Sends packed SessionData(sec_ver=2, proto_case=PROTO_SEC1, sec1=SessionCmd0) to Sec2 test-sec on session_id=104 and asserts protocomm_req_handle() != ESP_OK.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y",
+        "protocomm instance with protocomm_security2 (16B salt, 384B verifier) and opened session_id=104"
+      ],
+      "assertions": [
+        "protocomm_req_handle() returns non-ESP_OK error without cross-scheme union type confusion or heap overflow",
+        "TEST_ASSERT_EQUAL(ESP_OK, test_sec1_payload_with_sec2_version())"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Guarded by #if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2; uses sec1.pb-c.h types to craft the malformed cross-scheme frame. Runtime wire validation."
+    },
+    {
+      "id": "TC-019",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 282,
+      "name": "SRP init and free test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_free",
+        "ESP_NG_3072"
+      ],
+      "summary": "Initializes a 3072-bit SRP6a context and frees it.",
+      "assertions_summary": "Calls esp_srp_init(ESP_NG_3072), asserts handle is non-NULL, and calls esp_srp_free(handle).",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y (required by protocomm/CMakeLists.txt to compile esp_srp.c)"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(handle)",
+        "esp_srp_free(handle) completes cleanly with zero heap leak"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "test_srp.c has no #if guard, but esp_srp.c is only linked when CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y."
+    },
+    {
+      "id": "TC-020",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 287,
+      "name": "SRP generate salt and verifier test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_gen_salt_verifier"
+      ],
+      "summary": "Generates a 16-byte SRP6a salt and 3072-bit verifier from username/password and frees both output buffers.",
+      "assertions_summary": "Calls esp_srp_gen_salt_verifier('wifiprov', 'abcd1234', salt_len=16), asserting ESP_OK, non-NULL salt/verifier, verifier_len > 0, and frees both.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, err)",
+        "TEST_ASSERT_NOT_NULL(bytes_salt)",
+        "TEST_ASSERT_NOT_NULL(verifier)",
+        "TEST_ASSERT_GREATER_THAN(0, verifier_len) (note: upstream line 69 also has literal TEST_ASSERT_EQUAL(16, 16))"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Caller owns and must free bytes_salt and verifier."
+    },
+    {
+      "id": "TC-021",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 292,
+      "name": "SRP set salt and verifier test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_set_salt_verifier",
+        "esp_srp_srv_pubkey_from_salt_verifier",
+        "esp_srp_free",
+        "ESP_NG_3072"
+      ],
+      "summary": "Sets pre-computed 16-byte salt and 384-byte verifier on an SRP handle and derives a 384-byte server public key B.",
+      "assertions_summary": "Asserts esp_srp_init != NULL, esp_srp_set_salt_verifier == ESP_OK, and esp_srp_srv_pubkey_from_salt_verifier == ESP_OK with len_B == 384.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y",
+        "Pre-computed sec2_salt (16B) and sec2_verifier (384B) for 'wifiprov'/'abcd1234'"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(handle)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_srp_set_salt_verifier(...))",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_srp_srv_pubkey_from_salt_verifier(...))",
+        "TEST_ASSERT_EQUAL(384, len_B)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Per esp_srp.h, *bytes_B is owned by the SRP handle and freed by esp_srp_free()."
+    },
+    {
+      "id": "TC-022",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 297,
+      "name": "SRP server public key test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_srv_pubkey",
+        "esp_srp_free",
+        "ESP_NG_3072"
+      ],
+      "summary": "Generates salt and 384-byte server public key B directly from username and password via esp_srp_srv_pubkey().",
+      "assertions_summary": "Asserts esp_srp_srv_pubkey() returns ESP_OK, non-NULL bytes_B and bytes_salt, and len_B == 384.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(handle)",
+        "TEST_ASSERT_EQUAL(ESP_OK, err)",
+        "TEST_ASSERT_NOT_NULL(bytes_B)",
+        "TEST_ASSERT_NOT_NULL(bytes_salt)",
+        "TEST_ASSERT_EQUAL(384, len_B) (plus literal TEST_ASSERT_EQUAL(16, 16))"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Per esp_srp.h, neither *bytes_B nor *bytes_salt should be freed by caller."
+    },
+    {
+      "id": "TC-023",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 302,
+      "name": "SRP get session key test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_srv_pubkey",
+        "esp_srp_get_session_key",
+        "esp_srp_free",
+        "ESP_NG_3072"
+      ],
+      "summary": "Derives the 64-byte SHA-512 SRP6a session key given server public key B used as a valid non-zero client public key A.",
+      "assertions_summary": "Calls esp_srp_srv_pubkey() then esp_srp_get_session_key(handle, bytes_B, len_B, ...), asserting ESP_OK, non-NULL bytes_key, and len_key == 64.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(handle)",
+        "esp_srp_srv_pubkey returns ESP_OK",
+        "esp_srp_get_session_key returns ESP_OK",
+        "TEST_ASSERT_NOT_NULL(bytes_key)",
+        "TEST_ASSERT_EQUAL(64, len_key)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Per esp_srp.h, *bytes_key is owned by the SRP handle."
+    },
+    {
+      "id": "TC-024",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 307,
+      "name": "SRP exchange proofs test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_srv_pubkey",
+        "esp_srp_get_session_key",
+        "esp_srp_exchange_proofs",
+        "esp_srp_free",
+        "ESP_NG_3072"
+      ],
+      "summary": "Verifies that esp_srp_exchange_proofs() rejects an invalid all-zero 64-byte client proof M1 with ESP_FAIL.",
+      "assertions_summary": "Establishes SRP session key using bytes_B as A, calls esp_srp_exchange_proofs() with zeroed user proof, and asserts ESP_FAIL.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y"
+      ],
+      "assertions": [
+        "esp_srp_srv_pubkey and esp_srp_get_session_key return ESP_OK",
+        "TEST_ASSERT_EQUAL(ESP_FAIL, esp_srp_exchange_proofs(handle, username, len, zeros_64, host_proof_64))"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Runtime cryptographic proof check; cannot be compile-time eliminated."
+    },
+    {
+      "id": "TC-025",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 312,
+      "name": "SRP error handling test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_set_salt_verifier",
+        "esp_srp_free",
+        "ESP_NG_3072"
+      ],
+      "summary": "Tests rejection of NULL pointers and zero lengths for salt and verifier in esp_srp_set_salt_verifier().",
+      "assertions_summary": "Calls esp_srp_set_salt_verifier with (NULL,16), (salt,0), (NULL verifier,384), and (verifier,0), asserting non-ESP_OK for all four.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(handle)",
+        "esp_srp_set_salt_verifier(handle, NULL, 16, sec2_verifier, 384) != ESP_OK",
+        "esp_srp_set_salt_verifier(handle, sec2_salt, 0, sec2_verifier, 384) != ESP_OK",
+        "esp_srp_set_salt_verifier(handle, sec2_salt, 16, NULL, 384) != ESP_OK",
+        "esp_srp_set_salt_verifier(handle, sec2_salt, 16, sec2_verifier, 0) != ESP_OK"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Hybrid: if C++ SRP API accepts non-nullable std::span<const uint8_t> (or fixed-extent std::span<const uint8_t, N>), passing nullptr is eliminated at compile time (static_assert(!requires{...})), while dynamic zero-length spans (salt.empty() / verifier.empty()) remain runtime validation checks.",
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Null-pointer cases are compile-time eliminable via C++ span/view types; empty-span cases remain runtime checks unless fixed-size spans are enforced."
+    },
+    {
+      "id": "TC-026",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 317,
+      "name": "SRP verifier consistency test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_gen_salt_verifier"
+      ],
+      "summary": "Generates two salt/verifier pairs for identical username/password and verifies random salt uniqueness produces distinct verifiers.",
+      "assertions_summary": "Calls esp_srp_gen_salt_verifier twice for 'wifiprov'/'abcd1234', asserting ESP_OK for both, non-equal 16B salts, and non-equal verifiers.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y"
+      ],
+      "assertions": [
+        "Both esp_srp_gen_salt_verifier calls return ESP_OK",
+        "TEST_ASSERT_NOT_EQUAL(0, memcmp(bytes_salt1, bytes_salt2, 16))",
+        "TEST_ASSERT_NOT_EQUAL(0, memcmp(verifier1, verifier2, verifier_len1))"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y."
+    },
+    {
+      "id": "TC-027",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 322,
+      "name": "SRP public key randomness test",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_set_salt_verifier",
+        "esp_srp_srv_pubkey_from_salt_verifier",
+        "esp_srp_free",
+        "ESP_NG_3072",
+        "esp_rom_crc32_le"
+      ],
+      "summary": "Calls esp_srp_srv_pubkey_from_salt_verifier() twice with the same salt/verifier and verifies the generated 384-byte server public keys B differ.",
+      "assertions_summary": "Sets salt/verifier, generates two 384B server public keys B1 and B2, and asserts memcmp(B1, B2, 384) != 0.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y"
+      ],
+      "assertions": [
+        "esp_srp_set_salt_verifier returns ESP_OK",
+        "Both esp_srp_srv_pubkey_from_salt_verifier calls return ESP_OK, non-NULL, and len == 384",
+        "TEST_ASSERT_NOT_EQUAL(0, memcmp(bytes_B1, bytes_B2, len_B1))"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Note: upstream test_srp.c line 277 calls free(bytes_B1) despite esp_srp.h documenting '*bytes_B MUST NOT BE FREED BY THE CALLER'; C++ mirror should follow safe non-owning view/handle ownership rules."
+    },
+    {
+      "id": "TC-028",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 404,
+      "name": "SRP reject A=0 (RFC 5054 2.5.4)",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_srv_pubkey",
+        "esp_srp_get_session_key",
+        "esp_srp_free",
+        "ESP_NG_3072"
+      ],
+      "summary": "Verifies RFC 5054 Section 2.5.4 enforcement rejecting all-zero client public key A=0.",
+      "assertions_summary": "Sets up SRP server, calls esp_srp_get_session_key(handle, zero_A[384], 384, &bytes_key, &len_key), and asserts ESP_ERR_INVALID_ARG with bytes_key == NULL.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y",
+        "SRP server initialized and esp_srp_srv_pubkey() completed"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, err)",
+        "TEST_ASSERT_NULL(bytes_key)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Runtime RFC 5054 Section 2.5.4 wire-key validation (A % N == 0); cannot be compile-time eliminated."
+    },
+    {
+      "id": "TC-029",
+      "component": "protocomm",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "source_file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 409,
+      "name": "SRP reject A=N (RFC 5054 2.5.4)",
+      "tags": "[SRP]",
+      "applicability": {
+        "s0": true,
+        "s1": true,
+        "s2_s4": "deferred_in_scope_test_is_s0_compatible"
+      },
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_srp_init",
+        "esp_srp_srv_pubkey",
+        "esp_srp_get_session_key",
+        "esp_srp_free",
+        "ESP_NG_3072"
+      ],
+      "summary": "Verifies RFC 5054 Section 2.5.4 enforcement rejecting client public key A=N (where N mod N == 0) using the 3072-bit SRP prime N.",
+      "assertions_summary": "Sets up SRP server, calls esp_srp_get_session_key(handle, test_N_3072, 384, &bytes_key, &len_key), and asserts ESP_ERR_INVALID_ARG with bytes_key == NULL.",
+      "preconditions": [
+        "CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y",
+        "SRP server initialized and esp_srp_srv_pubkey() completed"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, err)",
+        "TEST_ASSERT_NULL(bytes_key)"
+      ],
+      "mirror_strategy": "qemu_compatible",
+      "static_assert_candidate": false,
+      "static_assert_reason": null,
+      "kconfig_security_notes": "Requires CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y. Runtime RFC 5054 Section 2.5.4 wire-key validation (A % N == 0); cannot be compile-time eliminated."
+    }
+  ],
+  "deferred_test_cases": [],
+  "other_unity_tests": []
+}

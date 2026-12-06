@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C02B",
+  "manifest_chunk_id": "C02B",
+  "wave": "2A",
+  "tier": 1,
+  "title": "FreeRTOS Timers/Buffers/Config, Pthreads, Event Loop & High-Res Timer",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 20,
+    "manifest_chunk_loc": 8243,
+    "already_in_core_headers": 0,
+    "already_in_core_loc": 0,
+    "remaining_active_s1_headers": 20,
+    "remaining_active_s1_loc": 8243,
+    "layer_c_included_headers": 1,
+    "layer_c_included_loc": 95
+  },
+  "already_in_core": null,
+  "assigned_components": [
+    {
+      "domain": "rtos",
+      "component": "idf_cpp_rtos",
+      "namespace": "idf_cpp::rtos",
+      "idf_requires": [
+        "idf_cpp_core",
+        "freertos",
+        "esp_system",
+        "pthread",
+        "esp_ringbuf",
+        "rt"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "RingBuffer<T>/StreamBuffer/MessageBuffer/EventGroup/SoftwareTimer/mqueue/ScopedPthreadConfig (completes idf_cpp_rtos together with C02A)",
+      "assigned_polyfills": [],
+      "plan_header_note": "14 freertos + 1 esp_ringbuf + 1 rt/mqueue + 1 Layer C esp_pthread.h (95 LOC) = 16 active + 1 Layer C",
+      "active_header_count": 16,
+      "active_loc": 7227,
+      "layer_c_header_count": 1,
+      "layer_c_loc": 95
+    },
+    {
+      "domain": "event",
+      "component": "idf_cpp_event",
+      "namespace": "idf_cpp::event",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_event"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "EventLoop (Seam #2), EventSubscription RAII token, typed post<EventDescriptor>(payload) & register_handler",
+      "assigned_polyfills": [],
+      "plan_header_note": "3 headers (553 LOC)",
+      "active_header_count": 3,
+      "active_loc": 553,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "timer",
+      "component": "idf_cpp_timer",
+      "namespace": "idf_cpp::timer",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_timer"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "HighResTimer (std::chrono, TypestateHandle, TaskCallback vs IsrCallback dispatch method guard), now() time point",
+      "assigned_polyfills": [],
+      "plan_header_note": "1 header (463 LOC)",
+      "active_header_count": 1,
+      "active_loc": 463,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/system/esp_event.rst",
+      "docs/en/api-reference/system/esp_timer.rst",
+      "docs/en/api-reference/system/freertos.rst",
+      "docs/en/api-reference/system/freertos_additions.rst",
+      "docs/en/api-reference/system/freertos_idf.rst",
+      "docs/en/api-reference/system/pthread.rst",
+      "docs/en/api-reference/system/system_time.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_event/include/esp_event.h",
+      "idf_component": "esp_event",
+      "loc": 508,
+      "size_bytes": 24912,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "event",
+      "target_component": "idf_cpp_event",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_event/include/esp_event_base.h",
+      "idf_component": "esp_event",
+      "loc": 34,
+      "size_bytes": 1303,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "event",
+      "target_component": "idf_cpp_event",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_event/include/esp_event_loop.h",
+      "idf_component": "esp_event",
+      "loc": 11,
+      "size_bytes": 234,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "event",
+      "target_component": "idf_cpp_event",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_ringbuf/include/freertos/ringbuf.h",
+      "idf_component": "esp_ringbuf",
+      "loc": 558,
+      "size_bytes": 24735,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_timer/include/esp_timer.h",
+      "idf_component": "esp_timer",
+      "loc": 463,
+      "size_bytes": 19370,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "timer",
+      "target_component": "idf_cpp_timer",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/atomic.h",
+      "idf_component": "freertos",
+      "loc": 423,
+      "size_bytes": 13004,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/event_groups.h",
+      "idf_component": "freertos",
+      "loc": 745,
+      "size_bytes": 30922,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/list.h",
+      "idf_component": "freertos",
+      "loc": 507,
+      "size_bytes": 23991,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/message_buffer.h",
+      "idf_component": "freertos",
+      "loc": 799,
+      "size_bytes": 38039,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/portable.h",
+      "idf_component": "freertos",
+      "loc": 242,
+      "size_bytes": 10082,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/projdefs.h",
+      "idf_component": "freertos",
+      "loc": 134,
+      "size_bytes": 6787,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/stream_buffer.h",
+      "idf_component": "freertos",
+      "loc": 844,
+      "size_bytes": 39323,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/timers.h",
+      "idf_component": "freertos",
+      "loc": 1349,
+      "size_bytes": 61076,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h",
+      "idf_component": "freertos",
+      "loc": 674,
+      "size_bytes": 25538,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/xtensa_rtos.h",
+      "idf_component": "freertos",
+      "loc": 250,
+      "size_bytes": 9439,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/config/include/freertos/FreeRTOSConfig.h",
+      "idf_component": "freertos",
+      "loc": 301,
+      "size_bytes": 13408,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/config/xtensa/include/freertos/FreeRTOSConfig_arch.h",
+      "idf_component": "freertos",
+      "loc": 117,
+      "size_bytes": 5120,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/esp_additions/include/freertos/freertos_debug.h",
+      "idf_component": "freertos",
+      "loc": 120,
+      "size_bytes": 4793,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/freertos/esp_additions/include/freertos/task_snapshot.h",
+      "idf_component": "freertos",
+      "loc": 9,
+      "size_bytes": 322,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "freertos_timers_buffers_config_public"
+    },
+    {
+      "path": "components/rt/include/mqueue.h",
+      "idf_component": "rt",
+      "loc": 155,
+      "size_bytes": 5040,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "rationale": "component_map"
+    }
+  ],
+  "layer_c_headers": [
+    {
+      "path": "components/pthread/include/esp_pthread.h",
+      "idf_component": "pthread",
+      "loc": 95,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "rtos",
+      "target_component": "idf_cpp_rtos",
+      "proposed_cpp_surface": "idf_cpp::rtos::PthreadConfig + idf_cpp::rtos::ScopedPthreadConfig (RAII task-scoped stack size, priority, name, core pinning, inheritance, and heap caps guard for std::thread/std::jthread) + set_default_pthread_config()",
+      "public_symbols_summary": [
+        "PTHREAD_STACK_MIN",
+        "esp_pthread_cfg_t",
+        "esp_pthread_get_default_config",
+        "esp_pthread_set_cfg",
+        "esp_pthread_get_cfg",
+        "esp_pthread_init"
+      ],
+      "rationale": "First-party documented ESP-IDF pthread extension (Doxyfile + pthread.rst) configuring FreeRTOS stack size, stack_alloc_caps, RTOS priority, task name, and core affinity for pthread_create and std::thread/std::jthread; no ISO C++26 STL equivalent. 10 IDF consumers; 0 motivating-firmware-project hits."
+    }
+  ]
+}

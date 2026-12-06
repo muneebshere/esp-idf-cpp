@@ -1,0 +1,2703 @@
+{
+  "schema_version": "1.0",
+  "chunk": "C03",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "esp_driver_dma",
+    "esp_mm",
+    "esp_psram",
+    "heap"
+  ],
+  "source_files": [
+    "components/esp_driver_dma/test_apps/dma/main/gdma_test_utils.c",
+    "components/esp_driver_dma/test_apps/dma/main/test_app_main.c",
+    "components/esp_driver_dma/test_apps/dma/main/test_async_crc.c",
+    "components/esp_driver_dma/test_apps/dma/main/test_async_memcpy.c",
+    "components/esp_driver_dma/test_apps/dma/main/test_dw_gdma.c",
+    "components/esp_driver_dma/test_apps/dma/main/test_gdma.c",
+    "components/esp_driver_dma/test_apps/dma/main/test_gdma_crc.c",
+    "components/esp_driver_dma/test_apps/dma/main/test_gdma_etm.c",
+    "components/esp_driver_dma/test_apps/dma2d/main/dma2d_test_utils.c",
+    "components/esp_driver_dma/test_apps/dma2d/main/test_app_main.c",
+    "components/esp_driver_dma/test_apps/dma2d/main/test_async_color_convert.c",
+    "components/esp_driver_dma/test_apps/dma2d/main/test_dma2d.c",
+    "components/esp_mm/test_apps/components/test_mm_utils/test_cache_utils.c",
+    "components/esp_mm/test_apps/mm/main/test_app_main.c",
+    "components/esp_mm/test_apps/mm/main/test_cache_msync.c",
+    "components/esp_mm/test_apps/mm/main/test_cache_utils.c",
+    "components/esp_mm/test_apps/mm/main/test_mmap.c",
+    "components/esp_mm/test_apps/mmap_hw/main/test_app_main.c",
+    "components/esp_mm/test_apps/mmap_hw/main/test_mmap_hw.c",
+    "components/esp_psram/test_apps/psram/main/test_4mpsram.c",
+    "components/esp_psram/test_apps/psram/main/test_app_main.c",
+    "components/esp_psram/test_apps/psram/main/test_himem.c",
+    "components/esp_psram/test_apps/psram/main/test_psram.c",
+    "components/esp_psram/test_apps/psram/main/test_psram_no_boot_init.c",
+    "components/heap/test_apps/heap_tests/main/test_aligned_alloc_caps.c",
+    "components/heap/test_apps/heap_tests/main/test_allocator_timings.c",
+    "components/heap/test_apps/heap_tests/main/test_corruption_check.c",
+    "components/heap/test_apps/heap_tests/main/test_diram.c",
+    "components/heap/test_apps/heap_tests/main/test_heap_align_hw.c",
+    "components/heap/test_apps/heap_tests/main/test_heap_main.c",
+    "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+    "components/heap/test_apps/heap_tests/main/test_malloc.c",
+    "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+    "components/heap/test_apps/heap_tests/main/test_realloc.c",
+    "components/heap/test_apps/heap_tests/main/test_runtime_heap_reg.c",
+    "components/heap/test_apps/heap_tests/main/test_task_tracking.c",
+    "components/heap/test_apps/heap_tests/main/test_walker.c",
+    "components/heap/test_apps/host_test_linux/main/test_heap_linux.c"
+  ],
+  "pytest_files": [
+    "components/esp_driver_dma/test_apps/dma/pytest_dma.py",
+    "components/esp_driver_dma/test_apps/dma2d/pytest_dma2d.py",
+    "components/esp_mm/test_apps/mm/pytest_mmap.py",
+    "components/esp_mm/test_apps/mmap_hw/pytest_mmap_hw.py",
+    "components/esp_psram/test_apps/psram/pytest_psram.py",
+    "components/heap/test_apps/heap_tests/pytest_heap.py",
+    "components/heap/test_apps/host_test_linux/pytest_heap_linux.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 92,
+    "s1_only": 10,
+    "active_s0_s1_test_cases": 102,
+    "s2_s4_deferred": 12,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {}
+  },
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_crc.c",
+      "line": 85,
+      "name": "async_crc calculation with various CRC polynomials",
+      "tags": "[async_crc]",
+      "compatibility": "S1-only",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED && CONFIG_SOC_GDMA_SUPPORT_CRC",
+        "inner: #if SOC_HAS(AHB_GDMA) / SOC_HAS(AXI_GDMA)"
+      ],
+      "c_api_symbols": [
+        "async_crc_config_t",
+        "async_crc_handle_t",
+        "async_crc_params_t",
+        "esp_async_crc_install_gdma_ahb",
+        "esp_async_crc_install_gdma_axi",
+        "esp_crc_calc_blocking",
+        "esp_async_crc_uninstall"
+      ],
+      "assertions_summary": "Installs 2 concurrent async_crc instances per AHB/AXI GDMA bus (backlog=1, burst=16); runs 4 CRC-8/16 polynomial/reflection/xor vectors via esp_crc_calc_blocking(..., -1) asserting 0x08, 0x1F, 0x0ED7, 0x055C, then uninstalls.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_crc.c",
+      "line": 151,
+      "name": "async_crc calculation with callback",
+      "tags": "[async_crc]",
+      "compatibility": "S1-only",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED && CONFIG_SOC_GDMA_SUPPORT_CRC",
+        "inner: #if SOC_HAS(AHB_GDMA) / SOC_HAS(AXI_GDMA)"
+      ],
+      "c_api_symbols": [
+        "async_crc_config_t",
+        "async_crc_handle_t",
+        "async_crc_params_t",
+        "async_crc_event_data_t",
+        "esp_async_crc_install_gdma_ahb",
+        "esp_async_crc_install_gdma_axi",
+        "esp_async_crc_calc",
+        "esp_async_crc_uninstall"
+      ],
+      "assertions_summary": "Installs async_crc on AHB/AXI GDMA; submits async CRC-16 (poly 0x2025) with ISR callback posting binary semaphore; asserts semaphore take within 100ms, edata->crc_result==0x4372, and clean uninstall.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_crc.c",
+      "line": 199,
+      "name": "async_crc multiple requests",
+      "tags": "[async_crc]",
+      "compatibility": "S1-only",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED && CONFIG_SOC_GDMA_SUPPORT_CRC",
+        "inner: #if SOC_HAS(AHB_GDMA)"
+      ],
+      "c_api_symbols": [
+        "async_crc_config_t",
+        "async_crc_handle_t",
+        "async_crc_params_t",
+        "async_crc_event_data_t",
+        "esp_async_crc_install_gdma_ahb",
+        "esp_async_crc_calc",
+        "esp_async_crc_uninstall"
+      ],
+      "assertions_summary": "Installs AHB GDMA async_crc (backlog=16, burst=32); queues 16 CRC-32 (0x04C11DB7, init 0xFFFFFFFF) esp_async_crc_calc requests; asserts 16 counting-semaphore takes within 100ms each and result==0x6D9BD7D5.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_memcpy.c",
+      "line": 121,
+      "name": "memory copy the same buffer with different content",
+      "tags": "[async mcp]",
+      "compatibility": "S1-only",
+      "guards": [
+        "CMake: CONFIG_SOC_ASYNC_MEMCPY_SUPPORTED",
+        "inner: SOC_HAS(AHB_GDMA)/AXI_GDMA/LP_AHB_GDMA/SOC_CP_DMA_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "ASYNC_MEMCPY_DEFAULT_CONFIG",
+        "async_memcpy_config_t",
+        "async_memcpy_handle_t",
+        "esp_async_memcpy_install_gdma_ahb",
+        "esp_async_memcpy_install_gdma_axi",
+        "esp_async_memcpy_install_cpdma",
+        "esp_async_memcpy_install_gdma_lp_ahb",
+        "esp_async_memcpy",
+        "esp_async_memcpy_uninstall"
+      ],
+      "assertions_summary": "Across all available DMA backends, runs 20x 256B copies on reused DMA-aligned internal buffers while incrementing sbuf[i] after each 10ms delay; asserts TEST_ESP_OK and byte equality sbuf==dbuf each round.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_memcpy.c",
+      "line": 190,
+      "name": "memory copy by DMA (blocking)",
+      "tags": "[async mcp]",
+      "compatibility": "S1-only",
+      "guards": [
+        "CMake: CONFIG_SOC_ASYNC_MEMCPY_SUPPORTED",
+        "inner: SOC_HAS(AHB_GDMA)/AXI_GDMA/LP_AHB_GDMA/SOC_CP_DMA_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "async_memcpy_config_t",
+        "async_memcpy_handle_t",
+        "async_memcpy_event_t",
+        "esp_async_memcpy_install_gdma_ahb",
+        "esp_async_memcpy_install_gdma_axi",
+        "esp_async_memcpy_install_cpdma",
+        "esp_async_memcpy_install_gdma_lp_ahb",
+        "esp_async_memcpy",
+        "esp_async_memcpy_uninstall",
+        "esp_efuse_is_flash_encryption_enabled"
+      ],
+      "assertions_summary": "Tests sizes {256,512,1024,2048,4096,5008} at offsets 0..3 (0 if flash encryption) across all supported DMA backends using ISR semaphore wait (10ms timeout); asserts TEST_ESP_OK, semaphore, and exact byte match.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_memcpy.c",
+      "line": 254,
+      "name": "memory copy with dest address unaligned",
+      "tags": "[async mcp]",
+      "compatibility": "S1-only",
+      "guards": [
+        "CMake: CONFIG_SOC_ASYNC_MEMCPY_SUPPORTED",
+        "inner: skip if esp_efuse_is_flash_encryption_enabled()",
+        "inner: !GDMA_LL_AHB_RX_BURST_NEEDS_ALIGNMENT && !CONFIG_GDMA_ENABLE_WEIGHTED_ARBITRATION"
+      ],
+      "c_api_symbols": [
+        "async_memcpy_config_t",
+        "async_memcpy_handle_t",
+        "esp_async_memcpy_install_cpdma",
+        "esp_async_memcpy_install_gdma_ahb",
+        "esp_async_memcpy_install_gdma_axi",
+        "esp_async_memcpy_install_gdma_lp_ahb",
+        "esp_async_memcpy",
+        "esp_async_memcpy_uninstall",
+        "esp_efuse_is_flash_encryption_enabled"
+      ],
+      "assertions_summary": "Skips under flash encryption; copies 256..5012B with src_offset=off and dst_offset=off+1 (off=0..3) in SRAM and PSRAM (when GDMA_*_PSRAM_CAPABLE && SOC_HAS(SPIRAM)); asserts TEST_ESP_OK, 10ms completion, and exact data.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-007",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_memcpy.c",
+      "line": 363,
+      "name": "memory copy performance 40KB: SRAM->SRAM",
+      "tags": "[async mcp]",
+      "compatibility": "S1-only",
+      "guards": [
+        "CMake: CONFIG_SOC_ASYNC_MEMCPY_SUPPORTED",
+        "inner: SOC_HAS(AHB_GDMA)/AXI_GDMA/LP_AHB_GDMA/SOC_CP_DMA_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "async_memcpy_config_t",
+        "async_memcpy_handle_t",
+        "esp_async_memcpy_install_gdma_ahb",
+        "esp_async_memcpy_install_gdma_axi",
+        "esp_async_memcpy_install_cpdma",
+        "esp_async_memcpy_install_gdma_lp_ahb",
+        "esp_async_memcpy",
+        "esp_async_memcpy_uninstall"
+      ],
+      "assertions_summary": "Benchmarks CPU memcpy vs 16 queued 40KB SRAM->SRAM esp_async_memcpy transfers (backlog=16, burst=32) across supported DMA backends; asserts 1000ms completion semaphore on 16th ISR callback and byte-exact verification.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-008",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_memcpy.c",
+      "line": 401,
+      "name": "memory copy performance 40KB: PSRAM->PSRAM",
+      "tags": "[async mcp]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if SOC_SPIRAM_SUPPORTED",
+        "CMake: CONFIG_SOC_ASYNC_MEMCPY_SUPPORTED",
+        "inner: GDMA_LL_GET(AHB/AXI/LP_AHB_PSRAM_CAPABLE)"
+      ],
+      "c_api_symbols": [
+        "async_memcpy_config_t",
+        "async_memcpy_handle_t",
+        "esp_async_memcpy_install_gdma_ahb",
+        "esp_async_memcpy_install_gdma_axi",
+        "esp_async_memcpy_install_gdma_lp_ahb",
+        "esp_async_memcpy",
+        "esp_async_memcpy_uninstall",
+        "esp_efuse_is_flash_encryption_enabled"
+      ],
+      "assertions_summary": "On PSRAM-capable GDMA buses (skips LP_AHB if flash encrypted without burst support), benchmarks 16x 40KB PSRAM->PSRAM DMA copies (burst=32); asserts 1000ms completion and byte-exact data.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-009",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_memcpy.c",
+      "line": 512,
+      "name": "GDMA M2M Weighted Arbitration Test SRAM->SRAM",
+      "tags": "[GDMA][M2M][async mcp]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_GDMA_ENABLE_WEIGHTED_ARBITRATION",
+        "CMake: CONFIG_SOC_ASYNC_MEMCPY_SUPPORTED",
+        "inner: #if SOC_HAS(AHB_GDMA)"
+      ],
+      "c_api_symbols": [
+        "async_memcpy_config_t",
+        "async_memcpy_handle_t",
+        "esp_async_memcpy_install_gdma_ahb",
+        "esp_async_memcpy",
+        "esp_async_memcpy_uninstall"
+      ],
+      "assertions_summary": "Installs 2 AHB GDMA memcpy drivers (weights 1 and 15) on 200KB SRAM buffer; loops weight-15 transfers while weight-1 runs concurrently; asserts throughput[1]/throughput[0] > 10 and exact copy.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-010",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_async_memcpy.c",
+      "line": 533,
+      "name": "GDMA M2M Weighted Arbitration Test PSRAM->PSRAM",
+      "tags": "[GDMA][M2M][async mcp]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_GDMA_ENABLE_WEIGHTED_ARBITRATION",
+        "#if SOC_SPIRAM_SUPPORTED",
+        "CMake: CONFIG_SOC_ASYNC_MEMCPY_SUPPORTED",
+        "inner: #if SOC_HAS(AHB_GDMA) && GDMA_LL_GET(AHB_PSRAM_CAPABLE)"
+      ],
+      "c_api_symbols": [
+        "async_memcpy_config_t",
+        "async_memcpy_handle_t",
+        "esp_async_memcpy_install_gdma_ahb",
+        "esp_async_memcpy",
+        "esp_async_memcpy_uninstall"
+      ],
+      "assertions_summary": "Installs 2 PSRAM-capable AHB GDMA memcpy drivers (weights 1 and 15, burst=32) on 200KB PSRAM buffers; runs concurrent arbitration loop asserting throughput[1]/throughput[0] > 10 and exact copy.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-011",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_dw_gdma.c",
+      "line": 19,
+      "name": "DW_GDMA channel allocation",
+      "tags": "[DW_GDMA]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DW_GDMA_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "dw_gdma_channel_static_config_t",
+        "dw_gdma_channel_alloc_config_t",
+        "dw_gdma_channel_handle_t",
+        "dw_gdma_new_channel",
+        "dw_gdma_del_channel",
+        "DW_GDMA_LL_GROUPS",
+        "DW_GDMA_LL_CHANNELS_PER_GROUP"
+      ],
+      "assertions_summary": "Allocates all DW_GDMA_LL_GROUPS*DW_GDMA_LL_CHANNELS_PER_GROUP channels (TEST_ESP_OK), asserts next allocation returns ESP_ERR_NOT_FOUND, then deletes all channels cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-012",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_dw_gdma.c",
+      "line": 55,
+      "name": "DW_GDMA M2M Test: Contiguous Mode",
+      "tags": "[DW_GDMA]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DW_GDMA_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "dw_gdma_new_channel",
+        "dw_gdma_channel_register_event_callbacks",
+        "dw_gdma_channel_config_transfer",
+        "dw_gdma_channel_enable_ctrl",
+        "dw_gdma_del_channel",
+        "esp_cache_get_alignment",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Transfers 256B in CONTIGUOUS mode with C2M/M2C cache msync; asserts on_full_trans_done fires once (second semaphore wait times out), dst_buf[i]==i, and deletes channel.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-013",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_dw_gdma.c",
+      "line": 147,
+      "name": "DW_GDMA M2M Test: Reload Mode",
+      "tags": "[DW_GDMA]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DW_GDMA_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "dw_gdma_new_channel",
+        "dw_gdma_channel_register_event_callbacks",
+        "dw_gdma_channel_config_transfer",
+        "dw_gdma_channel_set_block_markers",
+        "dw_gdma_channel_enable_ctrl",
+        "dw_gdma_del_channel",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Configures RELOAD mode with en_trans_done_intr=true; asserts on_block_trans_done semaphore fires 3 consecutive times within 100ms each, dst_buf[i]==i after M2C msync, disables ctrl and deletes channel.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-014",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_dw_gdma.c",
+      "line": 269,
+      "name": "DW_GDMA M2M Test: Shadow Mode",
+      "tags": "[DW_GDMA]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DW_GDMA_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "dw_gdma_new_channel",
+        "dw_gdma_channel_config_transfer",
+        "dw_gdma_channel_set_block_markers",
+        "dw_gdma_channel_register_event_callbacks",
+        "dw_gdma_channel_enable_ctrl",
+        "dw_gdma_channel_continue",
+        "dw_gdma_del_channel",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Configures SHADOW mode; on_invalid_block ISR marks is_last=true,is_valid=true and calls dw_gdma_channel_continue; asserts full_trans_done within 1000ms, invalid_cb count==1, and dst_buf[i]==i.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-015",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_dw_gdma.c",
+      "line": 396,
+      "name": "DW_GDMA M2M Test: Link-List Mode",
+      "tags": "[DW_GDMA]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DW_GDMA_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "dw_gdma_new_channel",
+        "dw_gdma_new_link_list",
+        "dw_gdma_link_list_get_item",
+        "dw_gdma_lli_config_transfer",
+        "dw_gdma_lli_set_block_markers",
+        "dw_gdma_channel_use_link_list",
+        "dw_gdma_channel_enable_ctrl",
+        "dw_gdma_channel_continue",
+        "dw_gdma_del_link_list",
+        "dw_gdma_del_channel",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Tests LIST mode with 2-item singly list (two 128B blocks) asserting dst_buf[i]==i, then 1-item circular list where on_invalid_block clears dst, sets is_last/is_valid, and resumes (count==1, dst_buf[i]==i).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-016",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_dw_gdma.c",
+      "line": 537,
+      "name": "DW_GDMA M2M Test: memory set with fixed address",
+      "tags": "[DW_GDMA]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DW_GDMA_SUPPORTED",
+        "inner: skip if esp_efuse_is_flash_encryption_enabled()"
+      ],
+      "c_api_symbols": [
+        "dw_gdma_new_channel",
+        "dw_gdma_channel_config_transfer",
+        "dw_gdma_channel_enable_ctrl",
+        "dw_gdma_del_channel",
+        "DW_GDMA_BURST_MODE_FIXED",
+        "esp_cache_get_alignment",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Skips under flash encryption; copies 256B from fixed PSRAM src_buf[0]=66 (DW_GDMA_BURST_MODE_FIXED, burst_len=1) to internal SRAM dst_buf; waits 100ms, invalidates cache, asserts all 256 bytes == 66.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-017",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_gdma.c",
+      "line": 32,
+      "name": "GDMA channel allocation",
+      "tags": "[GDMA]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED",
+        "inner: SOC_HAS(AHB/AXI/LP_AHB_GDMA) & PAIRS_PER_GROUP>=2"
+      ],
+      "c_api_symbols": [
+        "gdma_new_ahb_channel",
+        "gdma_new_axi_channel",
+        "gdma_new_lp_ahb_channel",
+        "gdma_del_channel",
+        "gdma_connect",
+        "gdma_disconnect",
+        "gdma_channel_alloc_config_t",
+        "gdma_trigger_t"
+      ],
+      "assertions_summary": "Exhausts TX/RX channels on AHB/AXI/LP_AHB GDMA expecting ESP_ERR_NOT_FOUND; allocates single+paired channels and tests gdma_connect/disconnect, asserting ESP_ERR_INVALID_STATE on duplicate TX trigger connection.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-018",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_gdma.c",
+      "line": 443,
+      "name": "GDMA M2M Mode",
+      "tags": "[GDMA][M2M]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED",
+        "inner: CONFIG_PM_POWER_DOWN_PERIPHERAL_IN_LIGHT_SLEEP && SOC_GDMA_SUPPORT_SLEEP_RETENTION",
+        "inner: SOC_DMA_CAN_ACCESS_FLASH"
+      ],
+      "c_api_symbols": [
+        "gdma_new_ahb_channel",
+        "gdma_new_axi_channel",
+        "gdma_new_lp_ahb_channel",
+        "gdma_apply_strategy",
+        "gdma_config_transfer",
+        "gdma_get_free_m2m_trig_id_mask",
+        "gdma_connect",
+        "gdma_new_link_list",
+        "gdma_get_alignment_constraints",
+        "gdma_link_mount_buffers",
+        "gdma_register_rx_event_callbacks",
+        "gdma_start",
+        "gdma_link_get_owner",
+        "test_gdma_trigger_retention_backup"
+      ],
+      "assertions_summary": "Runs M2M singly link-list copy (128B SRAM + Flash DROM string if SOC_DMA_CAN_ACCESS_FLASH, LLI in PSRAM on AXI if SPIRAM) and optional sleep retention backup; asserts LLI owner==CPU, canary intact, and exact data.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-019",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_gdma.c",
+      "line": 530,
+      "name": "GDMA M2M RX desc empty callback",
+      "tags": "[GDMA][M2M]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED",
+        "inner: SOC_HAS(AHB/AXI/LP_AHB_GDMA)"
+      ],
+      "c_api_symbols": [
+        "gdma_new_ahb_channel",
+        "gdma_new_axi_channel",
+        "gdma_new_lp_ahb_channel",
+        "gdma_register_rx_event_callbacks",
+        "gdma_link_mount_buffers",
+        "gdma_start",
+        "gdma_stop",
+        "gdma_del_link_list",
+        "gdma_del_channel"
+      ],
+      "assertions_summary": "Mounts 128B TX buffer with 64B RX buffer on AHB/AXI/LP_AHB GDMA; asserts on_descr_empty callback fires within 1000ms, then stops both channels and deletes link lists and channels.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-020",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_gdma.c",
+      "line": 639,
+      "name": "GDMA M2M Unaligned RX Buffer Test",
+      "tags": "[GDMA][M2M]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED",
+        "inner: skip if esp_efuse_is_flash_encryption_enabled()"
+      ],
+      "c_api_symbols": [
+        "gdma_new_ahb_channel",
+        "gdma_get_alignment_constraints",
+        "esp_dma_split_rx_buffer_to_cache_aligned",
+        "esp_dma_merge_aligned_rx_buffers",
+        "gdma_link_mount_buffers",
+        "gdma_register_rx_event_callbacks",
+        "gdma_start",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Skips under flash encryption; tests 13 length/offset combinations (len 10..8192, offset 0..60) via esp_dma_split_rx_buffer_to_cache_aligned and EOF ISR merge; asserts byte-exact RX buffer content.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-021",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_gdma.c",
+      "line": 818,
+      "name": "GDMA memory copy SRAM->PSRAM->SRAM",
+      "tags": "[GDMA][M2M]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_SPIRAM_SUPPORTED",
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED",
+        "inner: GDMA_LL_GET(AHB/AXI/LP_AHB_PSRAM_CAPABLE)"
+      ],
+      "c_api_symbols": [
+        "gdma_new_ahb_channel",
+        "gdma_new_axi_channel",
+        "gdma_new_lp_ahb_channel",
+        "gdma_apply_strategy",
+        "gdma_config_transfer",
+        "gdma_connect",
+        "gdma_new_link_list",
+        "gdma_link_mount_buffers",
+        "gdma_start",
+        "esp_cache_msync",
+        "esp_ptr_internal",
+        "esp_ptr_external_ram"
+      ],
+      "assertions_summary": "Copies 40KB internal SRAM->PSRAM, clears SRAM, then copies PSRAM->SRAM across PSRAM-capable GDMA buses (skips LP_AHB under flash enc without burst); asserts both buffers match i%256.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-022",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_gdma.c",
+      "line": 876,
+      "name": "GDMA interrupt priority configuration",
+      "tags": "[GDMA]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED",
+        "inner: #if CONFIG_IDF_TARGET_ESP32C2 || CONFIG_IDF_TARGET_ESP32C3"
+      ],
+      "c_api_symbols": [
+        "gdma_new_ahb_channel",
+        "gdma_register_tx_event_callbacks",
+        "gdma_register_rx_event_callbacks",
+        "gdma_del_channel",
+        "gdma_channel_alloc_config_t"
+      ],
+      "assertions_summary": "Tests TX+RX with matching intr_priority=2 (OK), then TX prio 2 + RX prio 3: asserts ESP_ERR_INVALID_ARG on C2/C3 (shared TX/RX interrupt source) and TEST_ESP_OK on other targets.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-023",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_gdma_crc.c",
+      "line": 161,
+      "name": "GDMA CRC Calculation",
+      "tags": "[GDMA][CRC]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED && CONFIG_SOC_GDMA_SUPPORT_CRC",
+        "inner: #if SOC_HAS(AHB_GDMA) / SOC_HAS(AXI_GDMA)"
+      ],
+      "c_api_symbols": [
+        "gdma_new_ahb_channel",
+        "gdma_new_axi_channel",
+        "gdma_config_transfer",
+        "gdma_connect",
+        "gdma_register_tx_event_callbacks",
+        "gdma_config_crc_calculator",
+        "gdma_reset",
+        "gdma_start",
+        "gdma_crc_get_result",
+        "esp_ptr_in_drom",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Streams DROM string through GDMA M2M raw dma_descriptor_align8_t descriptors; exercises 4 CRC presets on AHB and 3 on AXI asserting results 0x08, 0xCE, 0x0ED7, 0x6D9BD7D5.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-024",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_cache_msync.c",
+      "line": 62,
+      "name": "test cache msync short enough to be in an ISR",
+      "tags": "[cache]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_CACHE_WRITEBACK_SUPPORTED",
+        "inner: #if CONFIG_IDF_TARGET_ESP32S2/S3/P4/C5/C61/H4/S31",
+        "inner: #if CONFIG_SPIRAM"
+      ],
+      "c_api_symbols": [
+        "esp_cache_msync",
+        "ESP_CACHE_MSYNC_FLAG_DIR_C2M",
+        "ESP_CACHE_MSYNC_FLAG_INVALIDATE",
+        "ESP_CACHE_MSYNC_FLAG_UNALIGNED",
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Measures C2M+INVALIDATE+UNALIGNED esp_cache_msync latency, then runs ESP_TIMER_ISR periodic timer at 2x sync_time_us calling esp_cache_msync(..., INVALIDATE) for 10ms without crashing or failing.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-025",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_cache_msync.c",
+      "line": 118,
+      "name": "test cache msync work with Flash operation when XIP from PSRAM",
+      "tags": "[cache]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM_FETCH_INSTRUCTIONS && CONFIG_SPIRAM_RODATA",
+        "CMake: CONFIG_SOC_CACHE_WRITEBACK_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_cache_msync",
+        "esp_partition_find_first",
+        "esp_flash_erase_region",
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Dirties PSRAM cache, runs ESP_TIMER_ISR timer invoking esp_cache_msync(INVALIDATE) concurrently with esp_flash_erase_region on storage1 partition; asserts all operations succeed cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-026",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_cache_msync.c",
+      "line": 197,
+      "name": "test cache msync work with PSRAM stack",
+      "tags": "[cache]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM",
+        "CMake: CONFIG_SOC_CACHE_WRITEBACK_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_cache_msync",
+        "ESP_CACHE_MSYNC_FLAG_INVALIDATE",
+        "esp_ptr_external_ram",
+        "esp_cpu_get_sp",
+        "xTaskCreateStaticPinnedToCore"
+      ],
+      "assertions_summary": "Creates static task with 4KB MALLOC_CAP_SPIRAM stack; asserts SP is external RAM, dirties cache, runs esp_cache_msync(TEST_SYNC_START, 0x8000, INVALIDATE) with TEST_ESP_OK, signals semaphore.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-027",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_cache_msync.c",
+      "line": 214,
+      "name": "test cache msync unaligned flag not work with M2C direction",
+      "tags": "[cache]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_CACHE_WRITEBACK_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_cache_msync",
+        "ESP_CACHE_MSYNC_FLAG_UNALIGNED",
+        "ESP_CACHE_MSYNC_FLAG_DIR_M2C"
+      ],
+      "assertions_summary": "Asserts esp_cache_msync((void *)TEST_SYNC_START, 0x8000, ESP_CACHE_MSYNC_FLAG_UNALIGNED | ESP_CACHE_MSYNC_FLAG_DIR_M2C) returns ESP_ERR_INVALID_ARG.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Incompatible flag pair (UNALIGNED | DIR_M2C) can be rejected at compile time via strong sync direction/mode types or requires constraint"
+    },
+    {
+      "id": "TC-028",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_cache_utils.c",
+      "line": 44,
+      "name": "test esp_cache_freeze_caches_disable_interrupts speed",
+      "tags": "[cache]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_FREERTOS_UNICORE",
+        "CMake: CONFIG_SOC_CACHE_FREEZE_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_cache_freeze_caches_disable_interrupts",
+        "esp_cache_unfreeze_caches_enable_interrupts",
+        "spi_flash_disable_interrupts_caches_and_other_cpu",
+        "spi_flash_enable_interrupts_caches_and_other_cpu",
+        "esp_cpu_get_cycle_count"
+      ],
+      "assertions_summary": "Benchmarks IRAM_ATTR 100-NOP critical sections bracketed by esp_cache_freeze/unfreeze vs spi_flash_disable/enable_interrupts_caches_and_other_cpu; asserts freeze/unfreeze cycle count is strictly smaller.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-029",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_mmap.c",
+      "line": 39,
+      "name": "Can dump mapped block stats",
+      "tags": "[mmu]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_mmu_map",
+        "esp_mmu_map_dump_mapped_blocks",
+        "esp_mmu_unmap",
+        "esp_partition_find_first",
+        "MMU_TARGET_FLASH0",
+        "MMU_MEM_CAP_READ",
+        "MMU_MEM_CAP_EXEC"
+      ],
+      "assertions_summary": "Maps 3 consecutive pages of storage1 flash (READ, EXEC, READ), invokes esp_mmu_map_dump_mapped_blocks(stdout), and unmaps all 3 with TEST_ESP_OK.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-030",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_mmap.c",
+      "line": 58,
+      "name": "Can map partition to a given virtual address",
+      "tags": "[mmu]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_mmu_map_virt",
+        "esp_mmu_unmap",
+        "esp_partition_find_first",
+        "MMU_TARGET_FLASH0",
+        "MMU_MEM_CAP_READ"
+      ],
+      "assertions_summary": "Computes midpoint vaddr in [SOC_DROM_LOW, SOC_DROM_HIGH), maps storage1 via esp_mmu_map_virt(..., &ptr0), unmaps ptr0 with TEST_ESP_OK, and asserts (uint32_t)ptr0 == vaddr.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-031",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_mmap.c",
+      "line": 80,
+      "name": "Cannot map partition to a reserved addresses",
+      "tags": "[mmu]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_SPIRAM_XIP_FROM_PSRAM"
+      ],
+      "c_api_symbols": [
+        "esp_mmu_map_virt",
+        "esp_partition_find_first",
+        "MMU_TARGET_FLASH0",
+        "MMU_MEM_CAP_READ"
+      ],
+      "assertions_summary": "Attempts esp_mmu_map_virt at page-aligned _flash_rodata_start reserved virtual address and asserts return code == ESP_ERR_INVALID_ARG.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-032",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_mmap.c",
+      "line": 94,
+      "name": "Can find paddr caps by any paddr offset",
+      "tags": "[mmu]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_mmu_map",
+        "esp_mmu_paddr_find_caps",
+        "esp_mmu_unmap",
+        "esp_partition_find_first",
+        "MMU_MEM_CAP_READ"
+      ],
+      "assertions_summary": "Maps storage1 with MMU_MEM_CAP_READ; calls esp_mmu_paddr_find_caps at part->address and +0x100 asserting caps == MMU_MEM_CAP_READ for both; unmaps cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-033",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_mmap.c",
+      "line": 147,
+      "name": "Test mmap concurrency",
+      "tags": "[mmu][manual][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_mmu_map",
+        "esp_mmu_unmap",
+        "ESP_MMU_MMAP_FLAG_PADDR_SHARED",
+        "MMU_MEM_CAP_READ",
+        "MMU_MEM_CAP_8BIT",
+        "esp_partition_find_first"
+      ],
+      "assertions_summary": "Manual concurrency test spawning 2 tasks performing 10,000 random-offset shared esp_mmu_map + esp_mmu_unmap loops on storage1; waits for both semaphores without crash/leak.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-034",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mm/main/test_mmap.c",
+      "line": 169,
+      "name": "Can find paddr when mapping to psram",
+      "tags": "[mmu]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM",
+        "#if !CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "esp_mmu_vaddr_to_paddr",
+        "heap_caps_malloc",
+        "MALLOC_CAP_SPIRAM",
+        "MMU_TARGET_PSRAM0"
+      ],
+      "assertions_summary": "Allocates 10B in MALLOC_CAP_SPIRAM, calls esp_mmu_vaddr_to_paddr(vaddr, &paddr, &target), and asserts target == MMU_TARGET_PSRAM0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-035",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mmap_hw/main/test_mmap_hw.c",
+      "line": 86,
+      "name": "test all readable vaddr can map to flash",
+      "tags": "[mmu]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: ESP_MMAP_TEST_ALLOW_MAP_TO_MAPPED_PADDR"
+      ],
+      "c_api_symbols": [
+        "esp_mmu_map",
+        "esp_mmu_unmap",
+        "esp_partition_find_first",
+        "esp_flash_erase_region",
+        "esp_flash_write",
+        "MMU_TARGET_FLASH0",
+        "MMU_MEM_CAP_READ"
+      ],
+      "assertions_summary": "Writes seeded pattern to storage1 flash; exhaustively calls esp_mmu_map(..., MMU_MEM_CAP_READ) until ESP_ERR_NOT_FOUND, asserts read data matches flash from every mapped block, then unmaps/frees all.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-036",
+      "component": "esp_mm",
+      "source_file": "components/esp_mm/test_apps/mmap_hw/main/test_mmap_hw.c",
+      "line": 145,
+      "name": "test all executable vaddr can map to flash",
+      "tags": "[mmu]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: ESP_MMAP_TEST_ALLOW_MAP_TO_MAPPED_PADDR"
+      ],
+      "c_api_symbols": [
+        "esp_mmu_map",
+        "esp_mmu_unmap",
+        "esp_mmu_vaddr_to_paddr",
+        "esp_partition_find_first",
+        "esp_flash_erase_region",
+        "MMU_TARGET_FLASH0",
+        "MMU_MEM_CAP_EXEC"
+      ],
+      "assertions_summary": "Exhaustively calls esp_mmu_map(..., MMU_MEM_CAP_EXEC) until ESP_ERR_NOT_FOUND; asserts esp_mmu_vaddr_to_paddr equals part->address+i across every 0x100 offset of each mapped block, then unmaps/frees all.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-037",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_4mpsram.c",
+      "line": 79,
+      "name": "some spi bus occpied by psram",
+      "tags": "[psram_4m]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32",
+        "#if CONFIG_SPIRAM_OCCUPY_HSPI_HOST || CONFIG_SPIRAM_OCCUPY_VSPI_HOST",
+        "CMake: CONFIG_SPIRAM_BOOT_INIT"
+      ],
+      "c_api_symbols": [
+        "spicommon_periph_claim",
+        "psram_is_32mbit_ver0",
+        "heap_caps_malloc",
+        "MALLOC_CAP_SPIRAM",
+        "SPI2_HOST",
+        "SPI3_HOST"
+      ],
+      "assertions_summary": "On ESP32 32Mbit v0 PSRAM @80MHz, asserts psram_is_32mbit_ver0(), verifies occupied SPI host (HSPI/VSPI) cannot be claimed while other host can, and validates 2KB PSRAM read/write integrity.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-038",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_4mpsram.c",
+      "line": 100,
+      "name": "can use spi when not being used by psram",
+      "tags": "[psram_4m]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32",
+        "ELSE(#if CONFIG_SPIRAM_OCCUPY_HSPI_HOST || CONFIG_SPIRAM_OCCUPY_VSPI_HOST)",
+        "CMake: CONFIG_SPIRAM_BOOT_INIT"
+      ],
+      "c_api_symbols": [
+        "spicommon_periph_claim",
+        "heap_caps_malloc",
+        "MALLOC_CAP_SPIRAM",
+        "SPI2_HOST",
+        "SPI3_HOST"
+      ],
+      "assertions_summary": "When neither HSPI nor VSPI is occupied by PSRAM on ESP32 (requires !80MHz if CONFIG_SPIRAM), asserts both SPI2_HOST and SPI3_HOST can be claimed and tests 2KB PSRAM content if CONFIG_SPIRAM.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-039",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_himem.c",
+      "line": 93,
+      "name": "high psram memory test",
+      "tags": "[himem]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32",
+        "#if CONFIG_SPIRAM_BANKSWITCH_ENABLE",
+        "CMake: CONFIG_SPIRAM_BOOT_INIT"
+      ],
+      "c_api_symbols": [
+        "esp_himem_alloc",
+        "esp_himem_alloc_map_range",
+        "esp_himem_map",
+        "esp_himem_unmap",
+        "esp_himem_free",
+        "esp_himem_free_map_range",
+        "ESP_HIMEM_BLKSZ"
+      ],
+      "assertions_summary": "Tests single-core 4MiB banked himem alloc/map/fill/unmap/remap/verify/free via ESP_ERROR_CHECK and assert, then runs 2 pinned tasks on cores 0 and 1 executing 4x 2MiB himem checks concurrently.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-040",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_himem.c",
+      "line": 114,
+      "name": "psram heap doesn't affect himem",
+      "tags": "[himem]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32",
+        "#if CONFIG_SPIRAM_BANKSWITCH_ENABLE",
+        "CMake: CONFIG_SPIRAM_BOOT_INIT"
+      ],
+      "c_api_symbols": [
+        "esp_himem_alloc",
+        "esp_himem_alloc_map_range",
+        "esp_himem_map",
+        "esp_himem_unmap",
+        "esp_himem_free",
+        "esp_himem_free_map_range",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "MALLOC_CAP_SPIRAM"
+      ],
+      "assertions_summary": "Fills mapped 32KB himem block with 0x42, exhausts PSRAM heap in 16KB chunks filled with 0xAB (asserting >127 blocks allocated), asserts himem contents remain 0x42, then frees all.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-041",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_psram.c",
+      "line": 53,
+      "name": "test psram heap allocable",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SPIRAM_BOOT_INIT",
+        ".build-test-rules: SOC_SPIRAM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "heap_caps_get_largest_free_block",
+        "heap_caps_calloc",
+        "esp_psram_check_ptr_addr",
+        "MALLOC_CAP_SPIRAM"
+      ],
+      "assertions_summary": "Allocates largest MALLOC_CAP_SPIRAM block, asserts non-NULL and esp_psram_check_ptr_addr true for start and end, writes word pattern (i+1)^0xaaaaaaaa, verifies every word, and frees.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-042",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_psram.c",
+      "line": 58,
+      "name": "stress test psram heap allocable",
+      "tags": "[psram][manual][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SPIRAM_BOOT_INIT",
+        ".build-test-rules: SOC_SPIRAM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "heap_caps_get_largest_free_block",
+        "heap_caps_calloc",
+        "esp_psram_check_ptr_addr",
+        "MALLOC_CAP_SPIRAM"
+      ],
+      "assertions_summary": "Manual/ignored stress test executing s_test_psram_heap_allocable() 50 times consecutively to verify PSRAM largest-block allocation, address checks, and data integrity.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-043",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_psram.c",
+      "line": 86,
+      "name": "test psram halfsleep mode (if applicable)",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_SPIRAM_XIP_FROM_PSRAM",
+        "CMake: CONFIG_SPIRAM_BOOT_INIT"
+      ],
+      "c_api_symbols": [
+        "esp_psram_impl_enter_halfsleep_mode",
+        "esp_psram_impl_exit_halfsleep_mode",
+        "esp_psram_impl_resume_from_halfsleep_mode",
+        "esp_ipc_isr_stall_other_cpu",
+        "esp_ipc_isr_release_other_cpu",
+        "rtc_clk_cal",
+        "esp_cpu_branch_prediction_disable",
+        "esp_cpu_branch_prediction_enable"
+      ],
+      "assertions_summary": "Calibrates RTC slow clock, checks PSRAM before, then 3x stalls other CPU, disables branch prediction, enters PSRAM halfsleep 1ms, exits/resumes, releases CPU, and verifies full PSRAM alloc/read/write.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-044",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_psram.c",
+      "line": 131,
+      "name": "test spi1 flash operation after putting .text and .rodata into psram",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM_XIP_FROM_PSRAM",
+        "CMake: CONFIG_SPIRAM_BOOT_INIT"
+      ],
+      "c_api_symbols": [
+        "esp_partition_find_first",
+        "esp_flash_erase_region",
+        "gptimer_new_timer",
+        "gptimer_set_alarm_action",
+        "gptimer_register_event_callbacks",
+        "gptimer_enable",
+        "gptimer_start",
+        "gptimer_stop",
+        "gptimer_disable",
+        "gptimer_del_timer",
+        "esp_rom_spiflash_erase_sector"
+      ],
+      "assertions_summary": "With .text/.rodata in PSRAM, runs 10us gptimer ISR reading PSRAM rodata while SPI1 erases a storage1 flash sector; asserts erase succeeds, s_timer_cb_exe_times > 0, and clean gptimer deletion.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-045",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_psram.c",
+      "line": 182,
+      "name": "test esp_psram_check_ptr_addr with xip rodata and instruction region",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM_XIP_FROM_PSRAM",
+        "CMake: CONFIG_SPIRAM_BOOT_INIT"
+      ],
+      "c_api_symbols": [
+        "esp_psram_check_ptr_addr"
+      ],
+      "assertions_summary": "Asserts esp_psram_check_ptr_addr returns true for both XIP instruction pointer (s_get_partition) and rodata pointer (s_test_buf).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-046",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_psram.c",
+      "line": 195,
+      "name": "test psram unaligned access",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SPIRAM_BOOT_INIT",
+        ".build-test-rules: SOC_SPIRAM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "heap_caps_get_largest_free_block",
+        "heap_caps_calloc",
+        "heap_caps_free",
+        "MALLOC_CAP_SPIRAM",
+        "MALLOC_CAP_8BIT"
+      ],
+      "assertions_summary": "Allocates largest MALLOC_CAP_SPIRAM|8BIT buffer, fills with i&0xff, and verifies 8-bit, 16-bit, and 32-bit loads at unaligned offsets j=1..3 across the entire buffer without LoadStoreAlignment fault.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-047",
+      "component": "esp_psram",
+      "source_file": "components/esp_psram/test_apps/psram/main/test_psram_no_boot_init.c",
+      "line": 11,
+      "name": "test psram no boot init",
+      "tags": "[psram_no_boot_init]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: !CONFIG_SPIRAM_BOOT_INIT",
+        "inner: #if CONFIG_SPIRAM_PRE_CONFIGURE_MEMORY_PROTECTION"
+      ],
+      "c_api_symbols": [
+        "esp_psram_init",
+        "esp_psram_get_heap_size_to_protect"
+      ],
+      "assertions_summary": "Calls esp_psram_init() post-boot (TEST_ESP_OK); if pre-configured memprot enabled, asserts pre-init and post-init esp_psram_get_heap_size_to_protect() match.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-048",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_aligned_alloc_caps.c",
+      "line": 22,
+      "name": "Capabilities aligned allocator test",
+      "tags": "[heap][psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "inner: #if CONFIG_SPIRAM"
+      ],
+      "c_api_symbols": [
+        "memalign",
+        "heap_caps_aligned_alloc",
+        "heap_caps_free",
+        "MALLOC_CAP_SPIRAM"
+      ],
+      "assertions_summary": "Loops alignments 0..1024 via memalign and 0..512KB via heap_caps_aligned_alloc(SPIRAM) when PSRAM enabled: asserts NULL for 0/non-pow2, and aligned writable allocation for powers of 2.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Partial: 0 and non-power-of-two alignment cases can be rejected at compile time if a strong Alignment/NTTP type is used (dynamic size_t stays runtime)"
+    },
+    {
+      "id": "TC-049",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_aligned_alloc_caps.c",
+      "line": 75,
+      "name": "Capabilities aligned calloc test",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "inner: #if CONFIG_SPIRAM"
+      ],
+      "c_api_symbols": [
+        "heap_caps_aligned_calloc",
+        "heap_caps_free",
+        "MALLOC_CAP_DEFAULT",
+        "MALLOC_CAP_32BIT",
+        "MALLOC_CAP_SPIRAM"
+      ],
+      "assertions_summary": "Tests heap_caps_aligned_calloc for alignments 0..1024 (and 0..512KB SPIRAM): NULL on 0/non-pow2, aligned+writable on pow2, zero-filled for 1024*1 and 1*1024, and NULL for alignment=1025 with MALLOC_CAP_32BIT.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Partial: 0/non-power-of-two alignment and MALLOC_CAP_32BIT byte-calloc constraint can be rejected at compile time via strong Alignment/HeapCaps types"
+    },
+    {
+      "id": "TC-050",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_aligned_alloc_caps.c",
+      "line": 143,
+      "name": "aligned_alloc(0) should return a NULL pointer",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_aligned_alloc",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Calls heap_caps_aligned_alloc(32, 0, MALLOC_CAP_DEFAULT) and asserts returned pointer == NULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-051",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_allocator_timings.c",
+      "line": 26,
+      "name": "Heap many random allocations timings",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !defined(CONFIG_HEAP_POISONING_COMPREHENSIVE) && !defined(CONFIG_HEAP_POISONING_LIGHT)"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_realloc",
+        "heap_caps_free",
+        "heap_caps_check_integrity",
+        "heap_caps_dump",
+        "esp_cpu_get_cycle_count",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Runs 5000 randomized malloc/realloc/free operations across 128 slots (<1KB), checks written byte patterns before free, and asserts heap_caps_check_integrity(MALLOC_CAP_DEFAULT, true) throughout and after freeing all.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-052",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_corruption_check.c",
+      "line": 31,
+      "name": "multi_heap poisoning detection",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_HEAP_POISONING_LIGHT) || defined(CONFIG_HEAP_POISONING_COMPREHENSIVE)",
+        "inner: #if CONFIG_HEAP_POISONING_COMPREHENSIVE"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "heap_caps_check_integrity",
+        "MALLOC_CAP_8BIT"
+      ],
+      "assertions_summary": "Frees a 16B/64B block, corrupts each byte of freed payload and checks heap_caps_check_integrity(MALLOC_CAP_8BIT, true): asserts false under COMPREHENSIVE, true under LIGHT, and true after restoring original byte.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-053",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_corruption_check.c",
+      "line": 84,
+      "name": "canary corruption in light or comprehensive poisoning mode",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_HEAP_POISONING_LIGHT) || defined(CONFIG_HEAP_POISONING_COMPREHENSIVE)",
+        "inner: #ifdef CONFIG_HEAP_TASK_TRACKING"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "heap_caps_check_integrity",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Corrupts head canary of 4B block expecting integrity check false, restores expecting true, corrupts tail canary expecting false, restores and frees.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-054",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_diram.c",
+      "line": 46,
+      "name": "Allocate D/IRAM as DRAM",
+      "tags": "[heap][qemu-ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_HEAP_HAS_EXEC_HEAP"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "esp_ptr_in_diram_dram",
+        "esp_ptr_in_diram_iram",
+        "esp_ptr_diram_dram_to_iram",
+        "MALLOC_CAP_8BIT",
+        "MALLOC_CAP_INTERNAL"
+      ],
+      "assertions_summary": "Allocates 1KB D/IRAM via MALLOC_CAP_8BIT|INTERNAL, translates via esp_ptr_diram_dram_to_iram, and asserts bidirectional read/write aliasing across all 256 words.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-055",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_diram.c",
+      "line": 64,
+      "name": "Allocate D/IRAM as IRAM",
+      "tags": "[heap][qemu-ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_HEAP_HAS_EXEC_HEAP"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "esp_ptr_in_diram_dram",
+        "esp_ptr_in_diram_iram",
+        "esp_ptr_diram_iram_to_dram",
+        "MALLOC_CAP_EXEC"
+      ],
+      "assertions_summary": "Allocates 1KB D/IRAM via MALLOC_CAP_EXEC, translates via esp_ptr_diram_iram_to_dram, and asserts bidirectional read/write aliasing across all 256 words.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-056",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_align_hw.c",
+      "line": 19,
+      "name": "test heap_caps_malloc_prefer for dma memory",
+      "tags": "[hw-align]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_malloc_prefer",
+        "esp_ptr_dma_capable",
+        "MALLOC_CAP_DMA"
+      ],
+      "assertions_summary": "Calls heap_caps_malloc_prefer(40, 1, MALLOC_CAP_DMA), asserts non-NULL and esp_ptr_dma_capable(ptr), and frees.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-057",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_align_hw.c",
+      "line": 29,
+      "name": "test heap_caps_calloc_prefer for dma memory",
+      "tags": "[hw-align]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_calloc_prefer",
+        "esp_ptr_dma_capable",
+        "MALLOC_CAP_DMA"
+      ],
+      "assertions_summary": "Calls heap_caps_calloc_prefer(40, 1, 1, MALLOC_CAP_DMA), asserts non-NULL and esp_ptr_dma_capable(ptr), and frees.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-058",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_align_hw.c",
+      "line": 78,
+      "name": "test alignment for dma",
+      "tags": "[hw-align]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "cache_hal_get_cache_line_size",
+        "MALLOC_CAP_DMA",
+        "MALLOC_CAP_DMA_DESC_AHB",
+        "MALLOC_CAP_DMA_DESC_AXI",
+        "MALLOC_CAP_SPIRAM"
+      ],
+      "assertions_summary": "Allocates 100 random buffers (<129B) for DMA, DMA_DESC_AHB, DMA_DESC_AXI, and DMA|SPIRAM; fills up to cache-line-aligned boundary and frees without heap corruption (bool result unchecked in upstream).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-059",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+      "line": 29,
+      "name": "heap trace leak check",
+      "tags": "[heap-trace]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_TRACING"
+      ],
+      "c_api_symbols": [
+        "heap_trace_record_t",
+        "heap_trace_init_standalone",
+        "heap_trace_start",
+        "heap_trace_dump",
+        "heap_trace_get_count",
+        "heap_trace_get",
+        "heap_trace_stop",
+        "HEAP_TRACE_LEAKS"
+      ],
+      "assertions_summary": "In HEAP_TRACE_LEAKS mode (8 records), allocates a and b asserting count==2 and matching addresses, frees a asserting count==1, b shifts to index 0 and recs[0].address clears to 0, frees b and stops.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-060",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+      "line": 74,
+      "name": "heap trace wrapped buffer check",
+      "tags": "[heap-trace]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_TRACING"
+      ],
+      "c_api_symbols": [
+        "heap_trace_record_t",
+        "heap_trace_init_standalone",
+        "heap_trace_start",
+        "heap_trace_get",
+        "heap_trace_get_count",
+        "heap_trace_dump",
+        "heap_trace_stop",
+        "HEAP_TRACE_LEAKS"
+      ],
+      "assertions_summary": "Allocates N+1=9 blocks into an 8-entry trace buffer; verifies ptrs[N-1] is recorded, allocates 'other', frees all N+1 ptrs[], and asserts none of ptrs[] remain while 'other' stays in leak dump.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-061",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+      "line": 151,
+      "name": "can trace allocations made by newlib",
+      "tags": "[heap-trace]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_TRACING",
+        "inner: #if CONFIG_LIBC_NEWLIB / CONFIG_LIBC_PICOLIBC"
+      ],
+      "c_api_symbols": [
+        "heap_trace_init_standalone",
+        "heap_trace_start",
+        "heap_trace_stop",
+        "heap_trace_get_count",
+        "HEAP_TRACE_ALL"
+      ],
+      "assertions_summary": "Runs one-shot FreeRTOS task tracing HEAP_TRACE_ALL around float sprintf (newlib) or fdopen/fclose (picolibc); asserts heap_trace_get_count() > 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-062",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+      "line": 175,
+      "name": "can stop recording allocs but continue recording frees",
+      "tags": "[heap-trace]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_TRACING"
+      ],
+      "c_api_symbols": [
+        "heap_trace_init_standalone",
+        "heap_trace_start",
+        "heap_trace_get_count",
+        "heap_trace_alloc_pause",
+        "heap_trace_resume",
+        "heap_trace_stop",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "HEAP_TRACE_LEAKS"
+      ],
+      "assertions_summary": "Allocates 2 (count==2), frees 1 (count==1), pauses allocs via heap_trace_alloc_pause() asserting new alloc/free keeps count==1, frees tracked block asserting count==0, resumes and allocates asserting count==1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-063",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+      "line": 238,
+      "name": "check for summary value validity",
+      "tags": "[heap-trace]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_TRACING"
+      ],
+      "c_api_symbols": [
+        "heap_trace_init_standalone",
+        "heap_trace_start",
+        "heap_trace_summary",
+        "heap_trace_stop",
+        "heap_trace_summary_t",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "HEAP_TRACE_ALL"
+      ],
+      "assertions_summary": "With capacity=2 trace buffer in HEAP_TRACE_ALL mode, allocates 3 blocks asserting count==2, capacity==2, total_allocations==3, has_overflowed==true; frees all 3 asserting total_frees==3.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-064",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+      "line": 283,
+      "name": "can dump only internal memory allocations",
+      "tags": "[trace-dump][internal]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_TRACING",
+        "#ifdef CONFIG_SPIRAM"
+      ],
+      "c_api_symbols": [
+        "heap_trace_init_standalone",
+        "heap_trace_start",
+        "heap_trace_dump_caps",
+        "heap_trace_stop",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "MALLOC_CAP_INTERNAL",
+        "MALLOC_CAP_SPIRAM",
+        "HEAP_TRACE_ALL"
+      ],
+      "assertions_summary": "Traces 100B internal and 100B SPIRAM allocations under HEAP_TRACE_ALL, invokes heap_trace_dump_caps(MALLOC_CAP_INTERNAL) for pytest dump filtering verification, frees both and stops.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-065",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+      "line": 303,
+      "name": "can dump only external memory allocations",
+      "tags": "[trace-dump][external]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_TRACING",
+        "#ifdef CONFIG_SPIRAM"
+      ],
+      "c_api_symbols": [
+        "heap_trace_init_standalone",
+        "heap_trace_start",
+        "heap_trace_dump_caps",
+        "heap_trace_stop",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "MALLOC_CAP_INTERNAL",
+        "MALLOC_CAP_SPIRAM",
+        "HEAP_TRACE_ALL"
+      ],
+      "assertions_summary": "Traces 100B internal and 100B SPIRAM allocations under HEAP_TRACE_ALL, invokes heap_trace_dump_caps(MALLOC_CAP_SPIRAM) for pytest dump filtering verification, frees both and stops.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-066",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_heap_trace.c",
+      "line": 323,
+      "name": "can dump both external and internal allocations",
+      "tags": "[trace-dump][all]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_TRACING",
+        "#ifdef CONFIG_SPIRAM"
+      ],
+      "c_api_symbols": [
+        "heap_trace_init_standalone",
+        "heap_trace_start",
+        "heap_trace_dump_caps",
+        "heap_trace_stop",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "MALLOC_CAP_INTERNAL",
+        "MALLOC_CAP_SPIRAM",
+        "HEAP_TRACE_ALL"
+      ],
+      "assertions_summary": "Traces 100B internal and 100B SPIRAM allocations under HEAP_TRACE_ALL, invokes heap_trace_dump_caps(MALLOC_CAP_INTERNAL | MALLOC_CAP_SPIRAM) for pytest dump verification, frees both and stops.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-067",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc.c",
+      "line": 56,
+      "name": "Malloc/overwrite, then free all available DRAM",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "malloc",
+        "free"
+      ],
+      "assertions_summary": "Allocates up to 5120x 1KB blocks until NULL, writes/verifies 0xdeadbeef across all blocks, repeats a second pass, and asserts m1 == m2 KB allocated.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-068",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc.c",
+      "line": 69,
+      "name": "Check if default cap allocates in external memory in priority",
+      "tags": "[heap][psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM",
+        "inner: #if (CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL == 0)"
+      ],
+      "c_api_symbols": [
+        "heap_caps_get_free_size",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "malloc",
+        "MALLOC_CAP_DEFAULT",
+        "MALLOC_CAP_INTERNAL",
+        "MALLOC_CAP_SPIRAM"
+      ],
+      "assertions_summary": "Allocates 256B with MALLOC_CAP_DEFAULT (and malloc() when ALWAYSINTERNAL==0); asserts internal free bytes unchanged and external free bytes dropped by >=256B.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-069",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc.c",
+      "line": 125,
+      "name": "alloc overflows should all fail",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "inner: #if CONFIG_HEAP_HAS_EXEC_HEAP"
+      ],
+      "c_api_symbols": [
+        "malloc",
+        "calloc",
+        "heap_caps_malloc",
+        "MALLOC_CAP_32BIT",
+        "MALLOC_CAP_EXEC"
+      ],
+      "assertions_summary": "Asserts NULL on calloc(SIZE_MAX/2+4, 2) multiplication overflow and near-SIZE_MAX (SIZE_MAX-1) requests on malloc, calloc, heap_caps_malloc(32BIT), and heap_caps_malloc(EXEC).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-070",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc.c",
+      "line": 143,
+      "name": "unreasonable allocs should all fail",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "malloc",
+        "calloc",
+        "esp_get_free_heap_size"
+      ],
+      "assertions_summary": "Asserts NULL return for OOM calls: calloc(16, 1MB), malloc(16MB), malloc(SIZE_MAX/2), malloc(SIZE_MAX-256), and malloc(esp_get_free_heap_size()-1).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-071",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc.c",
+      "line": 152,
+      "name": "malloc(0) should return a NULL pointer",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "malloc"
+      ],
+      "assertions_summary": "Calls malloc(0) and asserts returned pointer == NULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-072",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc.c",
+      "line": 166,
+      "name": "malloc/calloc(0) should not call failure callback",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_register_failed_alloc_callback",
+        "malloc",
+        "calloc"
+      ],
+      "assertions_summary": "Registers alloc failure callback (ESP_OK), calls malloc(0) and calloc(0,0), asserts both return NULL and failure_occured remains false.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-073",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc.c",
+      "line": 181,
+      "name": "test get allocated size",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_get_allocated_size",
+        "heap_caps_get_containing_block_size",
+        "heap_caps_free",
+        "MALLOC_CAP_INTERNAL"
+      ],
+      "assertions_summary": "Allocates {1035,1064,1541}B from MALLOC_CAP_INTERNAL; asserts heap_caps_get_allocated_size >= 4B-aligned size and heap_caps_get_containing_block_size >= aligned size for start, middle, and last byte pointers.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-074",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc.c",
+      "line": 240,
+      "name": "test allocation and free function hooks",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_USE_HOOKS"
+      ],
+      "c_api_symbols": [
+        "esp_heap_trace_alloc_hook",
+        "esp_heap_trace_free_hook",
+        "heap_caps_malloc",
+        "heap_caps_calloc",
+        "heap_caps_aligned_alloc",
+        "heap_caps_realloc",
+        "heap_caps_free",
+        "MALLOC_CAP_DEFAULT",
+        "MALLOC_CAP_32BIT"
+      ],
+      "assertions_summary": "Exercises esp_heap_trace_alloc_hook/free_hook across malloc->realloc->free, calloc->realloc->free, and aligned_alloc(0x200)->realloc->free for 1234B asserting call count==2 and matching pointer on free.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-075",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 24,
+      "name": "Capabilities allocator test",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_HEAP_HAS_EXEC_HEAP && !(CONFIG_HEAP_TASK_TRACKING)"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_get_free_size",
+        "esp_ptr_in_dram",
+        "esp_ptr_in_iram",
+        "esp_ptr_in_diram_iram",
+        "MALLOC_CAP_8BIT",
+        "MALLOC_CAP_32BIT",
+        "MALLOC_CAP_INTERNAL",
+        "MALLOC_CAP_EXEC"
+      ],
+      "assertions_summary": "Tests 32BIT>=8BIT free memory, DRAM alloc reduces both, IRAM-only 32BIT leaves 8BIT untouched, impossible 8BIT|EXEC returns NULL, IRAM->DRAM priority spillover on 32BIT, and EXEC still yields IRAM/DIRAM.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-076",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 116,
+      "name": "IRAM_8BIT capability test",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP32_IRAM_AS_8BIT_ACCESSIBLE_MEMORY"
+      ],
+      "c_api_symbols": [
+        "heap_caps_get_free_size",
+        "heap_caps_get_largest_free_block",
+        "heap_caps_malloc",
+        "heap_caps_get_allocated_size",
+        "MALLOC_CAP_IRAM_8BIT",
+        "MALLOC_CAP_32BIT"
+      ],
+      "assertions_summary": "Allocates largest MALLOC_CAP_IRAM_8BIT block; asserts address is in 0x40xxxxxx IRAM region and both IRAM_8BIT and 32BIT free sizes drop by >= allocated size.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-077",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 142,
+      "name": "heap_caps metadata test",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_print_heap_info",
+        "heap_caps_get_info",
+        "heap_caps_malloc",
+        "multi_heap_info_t",
+        "MALLOC_CAP_8BIT"
+      ],
+      "assertions_summary": "Gets multi_heap_info_t for MALLOC_CAP_8BIT, allocates largest_free_block verifying total/largest decrease, frees verifying restoration within 200B and minimum_free_bytes < original total_free_bytes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-078",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 176,
+      "name": "heap caps minimum free bytes monitoring",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_get_minimum_free_size",
+        "heap_caps_monitor_local_minimum_free_size_start",
+        "heap_caps_monitor_local_minimum_free_size_stop",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Starts local min monitoring (ESP_OK), checks local_min>=global_min, allocates/frees 400B verifying local_min drops >=400B, stops monitoring (ESP_OK), checks global_min<=local_min.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-079",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 214,
+      "name": "heap registered after startup should not affect minimum free size",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_get_minimum_free_size",
+        "heap_caps_add_region_with_caps",
+        "malloc",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Adds 3500B runtime heap region with cap (1<<29); asserts minimum_free_size for invented cap == 0 and default minimum did not increase; sets leak threshold -4000.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-080",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 246,
+      "name": "heap caps minimum free bytes fault cases",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_monitor_local_minimum_free_size_start",
+        "heap_caps_monitor_local_minimum_free_size_stop"
+      ],
+      "assertions_summary": "Verifies start->ESP_OK, second start->ESP_OK, stop->ESP_OK, and second stop while inactive returns != ESP_OK.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Calling stop when local-minimum monitoring is inactive is a wrong-lifecycle error eliminable via move-only RAII monitor token"
+    },
+    {
+      "id": "TC-081",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 288,
+      "name": "heap_caps_xxx functions work with flash cache disabled",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_HEAP_HAS_EXEC_HEAP && !CONFIG_HEAP_PLACE_FUNCTION_INTO_FLASH && !CONFIG_HEAP_TASK_TRACKING"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_realloc",
+        "heap_caps_free",
+        "spi_flash_guard_get",
+        "MALLOC_CAP_EXEC"
+      ],
+      "assertions_summary": "Inside IRAM_ATTR stub with flash cache disabled via spi_flash_guard_get()->start(), runs malloc(64, EXEC)->realloc(32, EXEC)->free, re-enables cache, and asserts non-NULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-082",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 295,
+      "name": "When enabled, allocation operation failure generates an abort",
+      "tags": "[heap][reset=abort,SW_CPU_RESET]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_HEAP_ABORT_WHEN_ALLOCATION_FAILS"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Requests 128MiB heap_caps_malloc under CONFIG_HEAP_ABORT_WHEN_ALLOCATION_FAILS; expects abort/backtrace reset before reaching TEST_FAIL_MESSAGE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-083",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 313,
+      "name": "user provided alloc failed hook must be called when allocation fails",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_register_failed_alloc_callback",
+        "heap_caps_malloc",
+        "heap_caps_realloc",
+        "heap_caps_aligned_alloc",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Registers alloc failed hook (ESP_OK) and asserts 128MiB failures in heap_caps_malloc, heap_caps_realloc, and heap_caps_aligned_alloc each invoke the callback.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-084",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 332,
+      "name": "allocation with invalid capability should also trigger the alloc failed hook",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_register_failed_alloc_callback",
+        "heap_caps_malloc",
+        "heap_caps_realloc",
+        "heap_caps_aligned_alloc",
+        "MALLOC_CAP_INVALID"
+      ],
+      "assertions_summary": "Registers alloc failed hook and asserts passing MALLOC_CAP_INVALID to heap_caps_malloc, heap_caps_realloc, and heap_caps_aligned_alloc triggers the hook on each call.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing MALLOC_CAP_INVALID to allocation functions can be eliminated at compile time via strongly-typed valid HeapCaps flags"
+    },
+    {
+      "id": "TC-085",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 359,
+      "name": "RTC memory should be lowest priority and its free size should be big enough",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_SYSTEM_ALLOW_RTC_FAST_MEM_AS_HEAP",
+        "inner: #if !CONFIG_HEAP_TLSF_USE_ROM_IMPL"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "esp_ptr_in_rtc_dram_fast",
+        "heap_caps_get_minimum_free_size",
+        "heap_caps_get_free_size",
+        "MALLOC_CAP_DEFAULT",
+        "MALLOC_CAP_RTCRAM"
+      ],
+      "assertions_summary": "Allocates 4KB with MALLOC_CAP_DEFAULT asserting !esp_ptr_in_rtc_dram_fast; asserts RTCRAM min_free==free_size and >=80% of RTC region when IDF TLSF active.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-086",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_malloc_caps.c",
+      "line": 383,
+      "name": "test memory protection features",
+      "tags": "[heap][mem_prot]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_HEAP_HAS_EXEC_HEAP"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "esp_ptr_in_iram",
+        "MALLOC_CAP_EXEC"
+      ],
+      "assertions_summary": "Allocates 4B with MALLOC_CAP_EXEC asserting non-NULL and esp_ptr_in_iram(iram_ptr) when memprot is inactive, then frees.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-087",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_realloc.c",
+      "line": 21,
+      "name": "realloc shrink buffer in place",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifndef CONFIG_HEAP_POISONING_COMPREHENSIVE"
+      ],
+      "c_api_symbols": [
+        "malloc",
+        "realloc"
+      ],
+      "assertions_summary": "Allocates 64B, reallocs to 48B, and asserts returned pointer equals original address (in-place shrink; intentionally leaks 48B within -300B threshold).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-088",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_realloc.c",
+      "line": 33,
+      "name": "realloc shrink buffer with EXEC CAPS",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_ESP_SYSTEM_MEMPROT"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_realloc",
+        "esp_ptr_executable",
+        "esp_ptr_in_iram",
+        "esp_ptr_in_diram_iram",
+        "MALLOC_CAP_EXEC"
+      ],
+      "assertions_summary": "Allocates 64B with MALLOC_CAP_EXEC, shrinks to 48B via heap_caps_realloc(..., MALLOC_CAP_EXEC), asserts non-NULL and pointer in executable/IRAM/DIRAM_IRAM, then frees.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-089",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_realloc.c",
+      "line": 48,
+      "name": "realloc move data to a new heap type",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_ESP_SYSTEM_MEMPROT"
+      ],
+      "c_api_symbols": [
+        "malloc",
+        "heap_caps_realloc",
+        "heap_caps_check_integrity",
+        "MALLOC_CAP_EXEC",
+        "MALLOC_CAP_8BIT",
+        "MALLOC_CAP_INVALID"
+      ],
+      "assertions_summary": "Moves 64B pattern from DRAM to MALLOC_CAP_EXEC (IRAM) via heap_caps_realloc asserting integrity and 64B preservation, then back to 48B MALLOC_CAP_8BIT asserting integrity and 48B preservation.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-090",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_runtime_heap_reg.c",
+      "line": 21,
+      "name": "Allocate new heap at runtime",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_add_region",
+        "esp_get_free_heap_size",
+        "malloc"
+      ],
+      "assertions_summary": "Registers 3500B malloc'd buffer via heap_caps_add_region (TEST_ESP_OK); asserts esp_get_free_heap_size increases by >= 3500-3248; sets leak threshold -3000.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-091",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_runtime_heap_reg.c",
+      "line": 45,
+      "name": "Allocate new heap with new capability",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_add_region_with_caps",
+        "malloc"
+      ],
+      "assertions_summary": "Asserts alloc with cap (1<<30) returns NULL, adds 3500B region via heap_caps_add_region_with_caps (TEST_ESP_OK), asserts 64B alloc now succeeds; sets leak threshold -4000.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-092",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_runtime_heap_reg.c",
+      "line": 71,
+      "name": "Add .bss memory to heap region runtime",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_add_region",
+        "esp_get_free_heap_size"
+      ],
+      "assertions_summary": "Adds static 3500B .bss buffer via heap_caps_add_region asserting free heap rises by >=252B, and asserts second add of same region fails (!= ESP_OK).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-093",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_runtime_heap_reg.c",
+      "line": 94,
+      "name": "Add heap region address range checks",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_check_add_region_allowed"
+      ],
+      "assertions_summary": "Tests private heap_caps_check_add_region_allowed(0x1000, 0x3000, start, end) on 10 boundary intervals: true for disjoint/enclosed, false for overlaps/equal/superset.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-094",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_task_tracking.c",
+      "line": 90,
+      "name": "heap task tracking reports created / deleted task",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_HEAP_TASK_TRACKING) && defined(CONFIG_HEAP_TRACK_DELETED_TASKS)"
+      ],
+      "c_api_symbols": [
+        "heap_caps_get_all_task_stat",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "heap_all_tasks_stat_t",
+        "task_stat_t",
+        "MALLOC_CAP_32BIT"
+      ],
+      "assertions_summary": "Spawns task_a allocating 36B; asserts heap_caps_get_all_task_stat reports task_a with is_alive==true, then after task frees and is deleted asserts is_alive==false.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-095",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_task_tracking.c",
+      "line": 123,
+      "name": "heap task tracking check alloc array and get all tasks info",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_HEAP_TASK_TRACKING) && defined(CONFIG_HEAP_TRACK_DELETED_TASKS)"
+      ],
+      "c_api_symbols": [
+        "heap_caps_alloc_all_task_stat_arrays",
+        "heap_caps_get_all_task_stat",
+        "heap_caps_free_all_task_stat_arrays",
+        "heap_all_tasks_stat_t"
+      ],
+      "assertions_summary": "Captures baseline task/heap/alloc counts, spawns task_b allocating 36B, re-queries heap_caps_alloc_all_task_stat_arrays + get_all_task_stat asserting all 3 counts grew, then frees arrays and task.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-096",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_task_tracking.c",
+      "line": 238,
+      "name": "heap task tracking check alloc arrays and get info on specific task",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if defined(CONFIG_HEAP_TASK_TRACKING) && defined(CONFIG_HEAP_TRACK_DELETED_TASKS)"
+      ],
+      "c_api_symbols": [
+        "heap_caps_alloc_single_task_stat_arrays",
+        "heap_caps_get_single_task_stat",
+        "heap_caps_free_single_task_stat_arrays",
+        "heap_single_task_stat_t",
+        "heap_caps_malloc",
+        "heap_caps_free",
+        "MALLOC_CAP_32BIT",
+        "MALLOC_CAP_DMA"
+      ],
+      "assertions_summary": "Inside spawned task: verifies 0 heaps/allocs (NULL arrays), allocates 100B (32BIT|DMA) asserting heap_count==1, alloc_count==1, matching caps/size>0/ptr, frees asserting alloc_count==0 and alloc_stat==NULL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-097",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_walker.c",
+      "line": 60,
+      "name": "heap walker",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_walk_all",
+        "walker_heap_into_t",
+        "walker_block_info_t",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Allocates 16B with PASS_CODE 0x9876BAAB, walks all heaps via heap_caps_walk_all checking user_data, non-NULL block ptr, exact block size (16+metadata), used==true, and block_found==true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-098",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/heap_tests/main/test_walker.c",
+      "line": 78,
+      "name": "heap walker corrupted heap detection",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_walk_all",
+        "walker_heap_into_t",
+        "walker_block_info_t",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Overwrites allocated block header size with 0xFF000000 (>heap end) and runs heap_caps_walk_all; walker returns false cleanly without crashing and asserts heap_corrupted==true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-099",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/host_test_linux/main/test_heap_linux.c",
+      "line": 17,
+      "name": "Alloc APIs",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == 'linux'"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc",
+        "heap_caps_realloc",
+        "heap_caps_calloc",
+        "heap_caps_malloc_prefer",
+        "heap_caps_realloc_prefer",
+        "heap_caps_calloc_prefer",
+        "heap_caps_free",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Linux host mock test: runs malloc/realloc(grow, shrink-to-0)/calloc and *_prefer variants with 1000B buffers checking non-NULL, 0xAB preservation, zero-init, and free.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-100",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/host_test_linux/main/test_heap_linux.c",
+      "line": 51,
+      "name": "Size APIs",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == 'linux'"
+      ],
+      "c_api_symbols": [
+        "heap_caps_get_total_size",
+        "heap_caps_get_free_size",
+        "heap_caps_get_minimum_free_size",
+        "heap_caps_get_largest_free_block",
+        "heap_caps_get_info",
+        "heap_caps_check_integrity_all",
+        "heap_caps_check_integrity",
+        "heap_caps_check_integrity_addr",
+        "heap_caps_malloc_extmem_enable",
+        "heap_caps_dump",
+        "heap_caps_dump_all",
+        "heap_caps_get_allocated_size"
+      ],
+      "assertions_summary": "Linux host mock smoke test: invokes all heap size/info/integrity/dump/extmem_enable mocks and asserts heap_caps_get_allocated_size(&info) == 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-101",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/host_test_linux/main/test_heap_linux.c",
+      "line": 76,
+      "name": "Aligned alloc APIs",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == 'linux'"
+      ],
+      "c_api_symbols": [
+        "heap_caps_aligned_alloc",
+        "heap_caps_aligned_calloc",
+        "heap_caps_free",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Linux host mock test: allocates 992B with 0x20 alignment via aligned_alloc and aligned_calloc, verifies alignment mask, fill pattern, zero-init, and free.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-102",
+      "component": "heap",
+      "source_file": "components/heap/test_apps/host_test_linux/main/test_heap_linux.c",
+      "line": 101,
+      "name": "Misc APIs",
+      "tags": "[heap]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == 'linux'"
+      ],
+      "c_api_symbols": [
+        "heap_caps_register_failed_alloc_callback",
+        "heap_caps_malloc",
+        "MALLOC_CAP_DEFAULT"
+      ],
+      "assertions_summary": "Linux host mock test: registers alloc_failed_cb, invokes heap_caps_malloc(SIZE_MAX, MALLOC_CAP_DEFAULT), and asserts alloc_failed == true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [
+    {
+      "id": "DF-001",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma/main/test_gdma_etm.c",
+      "line": 18,
+      "name": "async_memcpy_eof_event",
+      "tags": "[GDMA][ETM]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "CMake: CONFIG_SOC_GDMA_SUPPORTED && CONFIG_SOC_ETM_SUPPORTED && CONFIG_SOC_GDMA_SUPPORT_ETM"
+      ],
+      "c_api_symbols": [
+        "esp_etm_new_channel",
+        "gpio_new_etm_task",
+        "gpio_etm_task_add_gpio",
+        "esp_async_memcpy_install",
+        "esp_async_memcpy_new_etm_event",
+        "esp_etm_channel_connect",
+        "esp_etm_channel_enable",
+        "esp_async_memcpy",
+        "ASYNC_MEMCPY_ETM_EVENT_COPY_DONE"
+      ],
+      "assertions_summary": "Connects async_memcpy COPY_DONE ETM event to GPIO1 toggle task (initial level 1), runs 19x 1KB copies, asserts gpio_get_level(1) == 0, and cleans up ETM/DMA/GPIO handles.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-002",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_async_color_convert.c",
+      "line": 43,
+      "name": "async color convert basic callback",
+      "tags": "[async_color_convert]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_async_color_convert_install_dma2d",
+        "esp_async_color_convert",
+        "esp_async_color_convert_uninstall",
+        "ESP_COLOR_FOURCC_RGB16",
+        "ESP_COLOR_FOURCC_BGR24"
+      ],
+      "assertions_summary": "Installs DMA2D color converter, converts 32x24 RGB16->BGR24 asynchronously with ISR callback semaphore, asserts semaphore wait succeeds (200ms) and cb_called == 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-003",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_async_color_convert.c",
+      "line": 102,
+      "name": "async color convert roundtrip: RGB16<->BGR24",
+      "tags": "[async_color_convert]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_async_color_convert_install_dma2d",
+        "esp_color_convert_blocking",
+        "esp_async_color_convert_uninstall",
+        "ESP_COLOR_FOURCC_RGB16",
+        "ESP_COLOR_FOURCC_BGR24"
+      ],
+      "assertions_summary": "Converts 32x20 RGB16->BGR24->RGB16 via esp_color_convert_blocking(..., -1) and asserts TEST_ASSERT_EQUAL_MEMORY matches original src565.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-004",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_async_color_convert.c",
+      "line": 177,
+      "name": "async color convert bypasses color convert for 2D copy",
+      "tags": "[async_color_convert]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_async_color_convert_install_dma2d",
+        "esp_color_convert_blocking",
+        "esp_async_color_convert_uninstall",
+        "color_hal_pixel_format_fourcc_get_bit_depth",
+        "ESP_COLOR_FOURCC_RGB16"
+      ],
+      "assertions_summary": "Copies 32x18 RGB16 ROI from (5,4) in 48x28 to (7,6) in 64x30 via esp_color_convert_blocking; asserts exact memory match including untouched 0xA5 borders.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-005",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_async_color_convert.c",
+      "line": 308,
+      "name": "async color convert swaps RGB24 and BGR24 byte order",
+      "tags": "[async_color_convert]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_async_color_convert_install_dma2d",
+        "esp_color_convert_blocking",
+        "esp_async_color_convert_uninstall",
+        "ESP_COLOR_FOURCC_RGB24",
+        "ESP_COLOR_FOURCC_BGR24"
+      ],
+      "assertions_summary": "Converts 4x2 RGB24->BGR24 and BGR24->RGB24 via esp_color_convert_blocking and asserts byte-exact swapped output via TEST_ASSERT_EQUAL_MEMORY.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-006",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_async_color_convert.c",
+      "line": 398,
+      "name": "async color convert RGB24 and BGR24 inputs produce identical UYVY output",
+      "tags": "[async_color_convert]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_async_color_convert_install_dma2d",
+        "esp_color_convert_blocking",
+        "esp_async_color_convert_uninstall",
+        "ESP_COLOR_FOURCC_RGB24",
+        "ESP_COLOR_FOURCC_BGR24",
+        "ESP_COLOR_FOURCC_UYVY",
+        "COLOR_CONV_STD_RGB_YUV_BT601"
+      ],
+      "assertions_summary": "Converts byte-swapped 4x2 RGB24 and BGR24 inputs to UYVY (BT601) via esp_color_convert_blocking and asserts both UYVY output buffers are byte-identical.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-007",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_async_color_convert.c",
+      "line": 490,
+      "name": "async color convert UYVY->BGR24 matches reference",
+      "tags": "[async_color_convert]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_async_color_convert_install_dma2d",
+        "esp_color_convert_blocking",
+        "esp_async_color_convert_uninstall",
+        "ESP_COLOR_FOURCC_UYVY",
+        "ESP_COLOR_FOURCC_BGR24",
+        "COLOR_CONV_STD_RGB_YUV_BT601",
+        "COLOR_CONV_STD_RGB_YUV_BT709"
+      ],
+      "assertions_summary": "Converts strided 6x2 UYVY->BGR24 under BT601 and BT709 standards and asserts exact memory match against software reference pixel converter.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-008",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_dma2d.c",
+      "line": 70,
+      "name": "DMA2D_M2M_1D_basic",
+      "tags": "[DMA2D]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1",
+        "inner: esp_efuse_is_flash_encryption_enabled()"
+      ],
+      "c_api_symbols": [
+        "dma2d_m2m_init",
+        "dma2d_m2m",
+        "dma2d_m2m_deinit",
+        "dma2d_descriptor_t",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Queues 12 concurrent 16KB 1D PSRAM->PSRAM DMA2D M2M transfers; waits on counting semaphore, invalidates cache, and asserts byte-exact copy.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-009",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_dma2d.c",
+      "line": 215,
+      "name": "DMA2D_M2M_1D_RGB565_to_RGB888",
+      "tags": "[DMA2D]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1",
+        "inner: esp_efuse_is_flash_encryption_enabled()"
+      ],
+      "c_api_symbols": [
+        "dma2d_m2m_init",
+        "dma2d_m2m",
+        "dma2d_m2m_deinit",
+        "dma2d_csc_config_t",
+        "DMA2D_CSC_TX_RGB565_TO_RGB888",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Queues 12 concurrent 4K-pixel 1D PSRAM RGB565->RGB888 transfers with TX CSC; waits on semaphore and asserts pixel-exact conversion against software reference.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-010",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_dma2d.c",
+      "line": 333,
+      "name": "DMA2D_M2M_2D_basic",
+      "tags": "[DMA2D]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1",
+        "inner: esp_efuse_is_flash_encryption_enabled()"
+      ],
+      "c_api_symbols": [
+        "dma2d_m2m_init",
+        "dma2d_m2m",
+        "dma2d_m2m_deinit",
+        "dma2d_desc_pixel_format_to_pbyte_value",
+        "ESP_COLOR_FOURCC_ALPHA8",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Queues 12 concurrent 128x128 ALPHA8 2D PSRAM transfers; waits on semaphore, invalidates cache, and asserts byte-exact copy.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-011",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_dma2d.c",
+      "line": 471,
+      "name": "DMA2D_M2M_2D_RGB888_to_RGB565",
+      "tags": "[DMA2D]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1",
+        "inner: esp_efuse_is_flash_encryption_enabled()"
+      ],
+      "c_api_symbols": [
+        "dma2d_m2m_init",
+        "dma2d_m2m",
+        "dma2d_m2m_deinit",
+        "dma2d_csc_config_t",
+        "DMA2D_CSC_TX_RGB888_TO_RGB565",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Queues 12 concurrent 64x64 BGR24->RGB565 2D PSRAM transfers with TX CSC; waits on semaphore and asserts pixel-exact match against software RGB888->RGB565 reference.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DF-012",
+      "component": "esp_driver_dma",
+      "source_file": "components/esp_driver_dma/test_apps/dma2d/main/test_dma2d.c",
+      "line": 591,
+      "name": "DMA2D_M2M_2D_window",
+      "tags": "[DMA2D]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "pytest/build-test-rules: SOC_DMA2D_SUPPORTED == 1",
+        "inner: esp_efuse_is_flash_encryption_enabled()"
+      ],
+      "c_api_symbols": [
+        "dma2d_m2m_init",
+        "dma2d_m2m",
+        "dma2d_m2m_deinit",
+        "dma2d_desc_pixel_format_to_pbyte_value",
+        "ESP_COLOR_FOURCC_RGB16",
+        "esp_cache_msync"
+      ],
+      "assertions_summary": "Queues 12 concurrent 8x2 RGB16 2D window writes at offset (8,0) into 24x8 frames; asserts window pixels match source and surrounding pixels remain 0xFFFF.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "other_unity_tests": []
+}

@@ -1,0 +1,1996 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C01_rem",
+  "manifest_chunk_id": "C01",
+  "wave": "2A",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "components": [
+    "console",
+    "efuse",
+    "esp_app_format",
+    "esp_bootloader_format",
+    "esp_stdio",
+    "esp_system",
+    "esp_usb_cdc_rom_console"
+  ],
+  "test_apps_roots": [
+    "components/console/test_apps",
+    "components/efuse/test_apps",
+    "components/esp_app_format/test_apps",
+    "components/esp_bootloader_format/test_apps",
+    "components/esp_stdio/test_apps",
+    "components/esp_system/test_apps",
+    "components/esp_usb_cdc_rom_console/test_apps"
+  ],
+  "subapps": [
+    "components/console/test_apps/console",
+    "components/console/test_apps/usb_serial_jtag_repl_no_input",
+    "components/efuse/test_apps",
+    "components/esp_app_format/test_apps",
+    "components/esp_bootloader_format/test_apps",
+    "components/esp_stdio/test_apps/stdio",
+    "components/esp_system/test_apps/cache_panic",
+    "components/esp_system/test_apps/esp_system_unity_tests",
+    "components/esp_system/test_apps/linux_apis",
+    "components/esp_system/test_apps/sys_init_fn",
+    "components/esp_usb_cdc_rom_console/test_apps/usb_cdc_vfs"
+  ],
+  "source_files": [
+    "components/console/test_apps/console/main/test_app_main.c",
+    "components/console/test_apps/console/main/test_console.c",
+    "components/console/test_apps/usb_serial_jtag_repl_no_input/main/app_main.c",
+    "components/efuse/test_apps/main/one_key_block/esp_efuse_test_table.c",
+    "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+    "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+    "components/efuse/test_apps/main/test_app_main.c",
+    "components/efuse/test_apps/main/test_efuse.c",
+    "components/efuse/test_apps/main/three_key_blocks/esp_efuse_test_table.c",
+    "components/efuse/test_apps/main/three_key_blocks/test_efuse.c",
+    "components/efuse/test_apps/main/three_key_blocks/test_efuse_coding_scheme.c",
+    "components/efuse/test_apps/main/with_key_purposes/esp_efuse_test_table.c",
+    "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+    "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+    "components/esp_app_format/test_apps/main/test_app_desc.c",
+    "components/esp_bootloader_format/test_apps/main/test_bootloader_desc.c",
+    "components/esp_stdio/test_apps/stdio/main/test_app_main.c",
+    "components/esp_system/test_apps/cache_panic/main/test_app_main.c",
+    "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_app_main.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_delay.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_panic.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_shared_stack_printf.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_stack_check.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_system_time.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_systick_etm.c",
+    "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+    "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+    "components/esp_system/test_apps/sys_init_fn/main/test_init_fn_defs.c",
+    "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+    "components/esp_usb_cdc_rom_console/test_apps/usb_cdc_vfs/main/test_app_main.c"
+  ],
+  "shared_harness_files": [],
+  "pytest_files": [
+    "components/console/test_apps/console/pytest_console.py",
+    "components/efuse/test_apps/pytest_efuse.py",
+    "components/esp_app_format/test_apps/pytest_esp_app_format.py",
+    "components/esp_bootloader_format/test_apps/pytest_esp_bootloader_format.py",
+    "components/esp_stdio/test_apps/stdio/pytest_esp_stdio_tests.py",
+    "components/esp_system/test_apps/cache_panic/pytest_cache_panic_test.py",
+    "components/esp_system/test_apps/esp_system_unity_tests/pytest_esp_system_unity_tests.py",
+    "components/esp_system/test_apps/linux_apis/pytest_esp_system_linux.py",
+    "components/esp_system/test_apps/sys_init_fn/pytest_sys_init_fn.py",
+    "components/esp_usb_cdc_rom_console/test_apps/usb_cdc_vfs/pytest_usb_cdc_vfs.py"
+  ],
+  "build_test_rules_files": [
+    "components/console/test_apps/.build-test-rules.yml",
+    "components/efuse/test_apps/.build-test-rules.yml",
+    "components/esp_app_format/test_apps/.build-test-rules.yml",
+    "components/esp_bootloader_format/test_apps/.build-test-rules.yml",
+    "components/esp_stdio/test_apps/.build-test-rules.yml",
+    "components/esp_system/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 103,
+    "s0_compatible": 103,
+    "s1_only": 0,
+    "s2_s4_deferred": 2,
+    "total_test_cases_in_scope": 105,
+    "assigned_active_s1_s0_compatible": 103,
+    "layer_c_s0_compatible": 0,
+    "other_unity_macros_in_scope": 30,
+    "other_unity_macros_manifest_total": 31,
+    "other_unity_macros_by_kind": {
+      "TEST": 2,
+      "TEST_CASE_MULTIPLE_STAGES": 28
+    },
+    "other_unity_macros_manifest_by_kind": {
+      "TEST": 2,
+      "TEST_CASE_MULTIPLE_STAGES": 29
+    },
+    "macro_expansion_tests": {}
+  },
+  "excluded_already_in_phase1": {
+    "reference_ledger": "docs/phase1/C01_core_test_ledger.json",
+    "components_covered": [
+      "esp_common",
+      "log"
+    ],
+    "excluded_literal_test_cases": 9,
+    "excluded_other_unity_macros": 1,
+    "excluded_non_unity_tests": 2,
+    "excluded_by_component": {
+      "esp_common": {
+        "literal_test_cases": 3,
+        "multi_stage_macros": 1,
+        "non_unity_tests": 2
+      },
+      "log": {
+        "literal_test_cases": 6,
+        "multi_stage_macros": 0
+      }
+    },
+    "excluded_test_case_names": [
+      {
+        "component": "esp_common",
+        "file": "components/esp_common/test_apps/esp_common/main/test_attr.c",
+        "line": 59,
+        "name": "Attributes place variables into correct sections"
+      },
+      {
+        "component": "esp_common",
+        "file": "components/esp_common/test_apps/esp_common/main/test_attr.c",
+        "line": 139,
+        "name": "Test variables placed in external .bss segment"
+      },
+      {
+        "component": "esp_common",
+        "file": "components/esp_common/test_apps/esp_common/main/test_esp_check.c",
+        "line": 64,
+        "name": "Tests of example ESP_RETURN_ON_ERROR_CLEANUP"
+      },
+      {
+        "component": "log",
+        "file": "components/log/test_apps/main/test_log.c",
+        "line": 46,
+        "name": "test master logging level performance"
+      },
+      {
+        "component": "log",
+        "file": "components/log/test_apps/main/test_log_level.c",
+        "line": 65,
+        "name": "LOG_LOCAL_LEVEL can be re-defined"
+      },
+      {
+        "component": "log",
+        "file": "components/log/test_apps/main/test_log_level.c",
+        "line": 177,
+        "name": "ESP_LOG constrained_env uses rom vprintf only when constrained_env_safe is enabled"
+      },
+      {
+        "component": "log",
+        "file": "components/log/test_apps/main/test_log_level.c",
+        "line": 228,
+        "name": "ESP_LOG with constrained_env_safe works when cache is disabled"
+      },
+      {
+        "component": "log",
+        "file": "components/log/test_apps/main/test_log_perf.c",
+        "line": 122,
+        "name": "Stack usage for log APIs"
+      },
+      {
+        "component": "log",
+        "file": "components/log/test_apps/main/test_log_perf.c",
+        "line": 317,
+        "name": "Performance measurement for log APIs"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 79,
+      "name": "esp console register with normal and context aware functions set fails",
+      "tags": "[console]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 94,
+      "name": "esp console register with normal and context aware function set to NULL fails",
+      "tags": "[console]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 109,
+      "name": "esp console init function NULL param fails",
+      "tags": "[console]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 116,
+      "name": "esp console init/deinit test",
+      "tags": "[console]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 132,
+      "name": "esp console init/deinit with context test",
+      "tags": "[console]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 174,
+      "name": "esp console repl test",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 210,
+      "name": "esp console repl deinit",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 265,
+      "name": "esp console help command - sorted registration",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 282,
+      "name": "esp console help command - reverse registration",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 295,
+      "name": "esp console init/deinit test, minimal config",
+      "tags": "[console]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 316,
+      "name": "esp console test with context",
+      "tags": "[console]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 367,
+      "name": "esp console help command - set verbose level = 0",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 378,
+      "name": "esp console help command - set verbose level = 1",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 389,
+      "name": "esp console help command - --verbose sub command",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 398,
+      "name": "esp console deregister commands",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 415,
+      "name": "esp console re-register commands",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 438,
+      "name": "esp console repl custom_uart test",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_TARGET_LINUX"
+      ]
+    },
+    {
+      "component": "console",
+      "subapp": "components/console/test_apps/console",
+      "file": "components/console/test_apps/console/main/test_console.c",
+      "line": 466,
+      "name": "esp console repl config respects max_cmdline_args and max_cmdline_length",
+      "tags": "[console][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 29,
+      "name": "Test a write protection",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 52,
+      "name": "Test a read protection",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 73,
+      "name": "Test a key read protection 1",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 96,
+      "name": "Test a key read protection 2",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse.c",
+      "line": 123,
+      "name": "Test a real write (FPGA)2",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 23,
+      "name": "Test keys and purposes, rd, wr, wr_key_purposes are in the initial state",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 110,
+      "name": "Test esp_efuse_write_key for virt mode",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "#ifndef CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 140,
+      "name": "Test 1 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 163,
+      "name": "Test 2 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 182,
+      "name": "Test 3 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 207,
+      "name": "Test esp_efuse_write_keys",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/one_key_block/test_efuse_keys.c",
+      "line": 252,
+      "name": "Test esp_efuse_write_keys for returned errors",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 72,
+      "name": "efuse test read_field_blob",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 100,
+      "name": "efuse test read_field_cnt",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 176,
+      "name": "efuse test write_field_blob",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 280,
+      "name": "efuse test write_field_cnt",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 285,
+      "name": "efuse test single bit functions",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 521,
+      "name": "efuse esp_efuse_table_test",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 534,
+      "name": "Test esp_efuse_read_block esp_efuse_write_block functions",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 590,
+      "name": "Test Bits are not empty. Write operation is forbidden",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 704,
+      "name": "Batch mode is thread-safe",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 764,
+      "name": "Check a case when ESP_ERR_DAMAGED_READING occurs and read and burn are not blocked",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "#if !CONFIG_IDF_TARGET_LINUX"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 807,
+      "name": "Check a case when ESP_ERR_DAMAGED_READING occurs during reading efuses",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 831,
+      "name": "Test a real write (FPGA)",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 867,
+      "name": "Test chip_ver_pkg APIs return the same value",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/test_efuse.c",
+      "line": 873,
+      "name": "Test deferred WR_DIS programming",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/three_key_blocks/test_efuse.c",
+      "line": 52,
+      "name": "Test a write/read protection",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/three_key_blocks/test_efuse_coding_scheme.c",
+      "line": 82,
+      "name": "Test 3/4 Coding Scheme Algorithm",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/three_key_blocks/test_efuse_coding_scheme.c",
+      "line": 104,
+      "name": "Test Coding Scheme for efuse manager",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/three_key_blocks/test_efuse_coding_scheme.c",
+      "line": 180,
+      "name": "Test data does not match the coding scheme",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+      "line": 52,
+      "name": "Test a write/read protection",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+      "line": 86,
+      "name": "Test a real write (FPGA)2",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+      "line": 117,
+      "name": "Test writing order is BLK_MAX->BLK0",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_FPGA_TEST || CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse.c",
+      "line": 141,
+      "name": "Test reading inside of batch mode in a nested way",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_FPGA_TEST || CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 25,
+      "name": "Test keys and purposes, rd, wr, wr_key_purposes are in the initial state",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 56,
+      "name": "Test efuse API blocks burning XTS and ECDSA keys into BLOCK9",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_EFUSE_VIRTUAL",
+        "#if SOC_EFUSE_BLOCK9_KEY_PURPOSE_QUIRK"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 161,
+      "name": "Test esp_efuse_write_key for virt mode",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "#ifndef CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 216,
+      "name": "Test 1 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 262,
+      "name": "Test 2 esp_efuse_write_key for FPGA",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 307,
+      "name": "Test esp_efuse_write_keys",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 389,
+      "name": "Test esp_efuse_write_keys for returned errors",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 422,
+      "name": "Test revocation APIs",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "#if SOC_SUPPORT_SECURE_BOOT_REVOKE_KEY"
+      ]
+    },
+    {
+      "component": "efuse",
+      "subapp": "components/efuse/test_apps",
+      "file": "components/efuse/test_apps/main/with_key_purposes/test_efuse_keys.c",
+      "line": 462,
+      "name": "Test set_write_protect_of_digest_revoke",
+      "tags": "[efuse]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_EFUSE_VIRTUAL || CONFIG_EFUSE_FPGA_TEST",
+        "#if SOC_SUPPORT_SECURE_BOOT_REVOKE_KEY"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/cache_panic",
+      "file": "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+      "line": 38,
+      "name": "spi_flash_cache_enabled() works on both CPUs",
+      "tags": "[spi_flash][esp_flash]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 129,
+      "name": "Test esp_backtrace_print_all_tasks()",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ARCH_XTENSA"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 164,
+      "name": "Backtrace detects ROM functions",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_SYSTEM_USE_FRAME_POINTER"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 192,
+      "name": "Backtrace detects corrupted frames",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_SYSTEM_USE_FRAME_POINTER"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_delay.c",
+      "line": 47,
+      "name": "esp_rom_delay_us produces correct delay on CPUs",
+      "tags": "[delay]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_delay.c",
+      "line": 70,
+      "name": "vTaskDelay produces correct delay on CPUs",
+      "tags": "[delay]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_panic.c",
+      "line": 30,
+      "name": "CPU lockup output",
+      "tags": "[cpu_lockup][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "if_guard_no_s0_s1:#if SOC_CPU_LOCKUP_DEBUG_SUPPORTED",
+      "if_guards": [
+        "#if SOC_CPU_LOCKUP_DEBUG_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 40,
+      "name": "reset reason ESP_RST_POWERON",
+      "tags": "[reset][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_shared_stack_printf.c",
+      "line": 47,
+      "name": "test printf using shared buffer stack",
+      "tags": "[shared_stack]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if !TEMPORARY_DISABLED_FOR_TARGETS(ESP32P4)"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 57,
+      "name": "wake up from light sleep using timer",
+      "tags": "[lightsleep]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 87,
+      "name": "light sleep stress test",
+      "tags": "[lightsleep]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED",
+        "#if !(CONFIG_SPIRAM) || (CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL >= 16384)"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 108,
+      "name": "light sleep stress test with periodic esp_timer",
+      "tags": "[lightsleep]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED",
+        "#if !(CONFIG_SPIRAM) || (CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL >= 16384)"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 139,
+      "name": "light sleep duration is correct",
+      "tags": "[lightsleep][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 178,
+      "name": "light sleep and frequency switching",
+      "tags": "[lightsleep]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 239,
+      "name": "disable source trigger behavior",
+      "tags": "[lightsleep]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED",
+        "#if SOC_RTCIO_INPUT_OUTPUT_SUPPORTED",
+        "#if !TEMPORARY_DISABLED_FOR_TARGETS(ESP32S2, ESP32S3) && SOC_PM_SUPPORT_EXT0_WAKEUP"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+      "line": 16,
+      "name": "esp_sleep_set_console_uart_handling_mode parameter validation",
+      "tags": "[sleep_uart]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+      "line": 40,
+      "name": "UART flush mode output verification",
+      "tags": "[sleep_uart_output]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+      "line": 63,
+      "name": "UART suspend mode output verification",
+      "tags": "[sleep_uart_output]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep_uart.c",
+      "line": 87,
+      "name": "UART discard mode output verification",
+      "tags": "[sleep_uart_output]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if SOC_LIGHT_SLEEP_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_stack_check.c",
+      "line": 28,
+      "name": "stack smashing protection",
+      "tags": "[stack_check] [ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_COMPILER_STACK_CHECK"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_system_time.c",
+      "line": 12,
+      "name": "Test effect of rtc clk calibration compensation on system time",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_systick_etm.c",
+      "line": 18,
+      "name": "rtos_systick_etm_event",
+      "tags": "[etm]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "s2_s4_test_file",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 35,
+      "name": "Task WDT task timeout",
+      "tags": "[task_wdt]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 53,
+      "name": "Task WDT task timeout after peripheral powerdown lightsleep",
+      "tags": "[task_wdt]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN",
+        "#if CONFIG_PM_POWER_DOWN_PERIPHERAL_IN_LIGHT_SLEEP && SOC_MWDT_SUPPORT_SLEEP_RETENTION && SOC_LIGHT_SLEEP_SUPPORTED"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 92,
+      "name": "Task WDT task timeout - CPU Frequency changed",
+      "tags": "[task_wdt]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN",
+        "#if SOC_MWDT_SUPPORT_XTAL"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 119,
+      "name": "Task WDT inactive when no task to watch",
+      "tags": "[task_wdt]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 144,
+      "name": "Task WDT can be reconfigured",
+      "tags": "[task_wdt]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 173,
+      "name": "Task WDT task feed",
+      "tags": "[task_wdt]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 192,
+      "name": "Task WDT user timeout",
+      "tags": "[task_wdt]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/esp_system_unity_tests",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_task_wdt.c",
+      "line": 211,
+      "name": "Task WDT user feed",
+      "tags": "[task_wdt]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TASK_WDT_EN"
+      ]
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/linux_apis",
+      "file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 44,
+      "name": "reset_reason",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/linux_apis",
+      "file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 49,
+      "name": "unregister_handler_works",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/linux_apis",
+      "file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 68,
+      "name": "register_shutdown_handler_twice_fails",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/linux_apis",
+      "file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 76,
+      "name": "register_shutdown_handler_works",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/linux_apis",
+      "file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 91,
+      "name": "register_too_many_shutdown_handler_fails",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/linux_apis",
+      "file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 104,
+      "name": "heap_size_stubs",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/linux_apis",
+      "file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 121,
+      "name": "ESP_ERROR_CHECK_WITHOUT_ABORT",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/linux_apis",
+      "file": "components/esp_system/test_apps/linux_apis/main/esp_system_test.c",
+      "line": 127,
+      "name": "ESP_ERROR_CHECK",
+      "tags": "[esp_system]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/sys_init_fn",
+      "file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 27,
+      "name": "CORE init functions executed",
+      "tags": "[sys_init_fn]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/sys_init_fn",
+      "file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 35,
+      "name": "SECONDARY init functions executed",
+      "tags": "[sys_init_fn]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/sys_init_fn",
+      "file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 43,
+      "name": "all four init functions traced",
+      "tags": "[sys_init_fn]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/sys_init_fn",
+      "file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 50,
+      "name": "CORE stage runs before SECONDARY stage",
+      "tags": "[sys_init_fn]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/sys_init_fn",
+      "file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 74,
+      "name": "priority ordering within CORE stage",
+      "tags": "[sys_init_fn]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_system",
+      "subapp": "components/esp_system/test_apps/sys_init_fn",
+      "file": "components/esp_system/test_apps/sys_init_fn/main/test_sys_init_fn.c",
+      "line": 98,
+      "name": "priority ordering within SECONDARY stage",
+      "tags": "[sys_init_fn]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    }
+  ],
+  "other_unity_macros": [
+    {
+      "component": "esp_app_format",
+      "file": "components/esp_app_format/test_apps/main/test_app_desc.c",
+      "line": 24,
+      "macro": "TEST",
+      "arg0": "esp_app_format",
+      "arg1": "esp_app_get_elf_sha256_test",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_bootloader_format",
+      "file": "components/esp_bootloader_format/test_apps/main/test_bootloader_desc.c",
+      "line": 25,
+      "macro": "TEST",
+      "arg0": "esp_bootloader_format",
+      "arg1": "esp_ota_get_bootloader_description",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+      "line": 107,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "invalid access to cache raises panic (PRO CPU)",
+      "arg1": "[mspi][reset=]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+      "line": 117,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "invalid access to cache raises panic (APP CPU)",
+      "arg1": "[mspi][reset=]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/cache_panic/main/test_cache_disabled.c",
+      "line": 151,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "invalid access to axi bus",
+      "arg1": "[mspi][reset=]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 83,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test backtrace from abort",
+      "arg1": "[reset_reason][reset=abort,SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 101,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test backtrace from interrupt watchdog timeout",
+      "arg1": "[reset_reason][reset=Interrupt wdt timeout on CPU0,SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_backtrace.c",
+      "line": 117,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test backtrace with a ROM function",
+      "arg1": "[reset_reason][reset=StoreProhibited,SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_ipc_isr.c",
+      "line": 54,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test ipc_isr exception in asm func leads to StoreProhibited not to Unhandled debug exception",
+      "arg1": "[ipc][reset=,SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 103,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_DEEPSLEEP",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 140,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_PANIC after exception",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 144,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_PANIC after abort",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 178,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_SW after restart",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 183,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_SW after restart from APP CPU",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 227,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_INT_WDT after interrupt watchdog (panic)",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 232,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_INT_WDT after interrupt watchdog (hw)",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 265,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_TASK_WDT after task watchdog",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 293,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_WDT after RTC watchdog",
+      "arg1": "[reset_reason]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 320,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_BROWNOUT after brownout event",
+      "arg1": "[reset_reason][ignore]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 431,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_SW after restart in a task with spiram stack",
+      "arg1": "[spiram_stack]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_reset_reason.c",
+      "line": 435,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "reset reason ESP_RST_PANIC after an exception in a task with spiram stack",
+      "arg1": "[spiram_stack]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 362,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test PSRAM survives after lightsleep",
+      "arg1": "[lightsleep]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 401,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "enter deep sleep on APP CPU and wake up using timer",
+      "arg1": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 413,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "wake up from deep sleep using timer",
+      "arg1": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 424,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "light sleep followed by deep sleep",
+      "arg1": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 441,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "enter deep sleep more than once",
+      "arg1": "[deepsleep][reset=DEEPSLEEP_RESET,DEEPSLEEP_RESET,DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 459,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "enter deep sleep after abort",
+      "arg1": "[deepsleep][reset=abort,SW_CPU_RESET,DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 490,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "can set sleep wake stub",
+      "arg1": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 552,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "can set sleep wake stub from stack in RTC RAM",
+      "arg1": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    },
+    {
+      "component": "esp_system",
+      "file": "components/esp_system/test_apps/esp_system_unity_tests/main/test_sleep.c",
+      "line": 649,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "check a time after wakeup from deep sleep",
+      "arg1": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C01"
+    }
+  ]
+}

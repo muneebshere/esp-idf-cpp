@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "nimble",
+  "stage": "1A",
+  "wave": "1A.2",
+  "tier": "Tier 1",
+  "chunk_origin": "C17B (Lifecycle/Buffer) + esp_bt_controller_mem_release",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "nimble",
+    "component": "idf_cpp_nimble",
+    "namespace": "idf_cpp::bt::nimble",
+    "idf_requires": [
+      "idf_cpp_core"
+    ],
+    "target_conditional_requires": [
+      "bt (S0 esp32 & S1 esp32s3 when SOC_BT_SUPPORTED == 1; gated off on S1 esp32s2 where SOC_BT_SUPPORTED == 0)",
+      "nvs_flash (when NimBLE bonding store enabled)"
+    ],
+    "key_abstractions": "HostSession (async ble_hs_stop/nimble_port_stop safe outside nimble_host, multi-cycle start/stop), release_classic_bt_memory() (esp_bt_controller_mem_release), UniqueMbuf, BleUuid, BleAddress, GapService, BondStore / NvsBondStore (raw GATT builder deferred to Stage 2; clean SOC_BT_SUPPORTED == 0 gate on esp32s2)",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 2,
+    "active_headers_loc": 1717,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 14,
+    "layer_c_included_loc": 3980,
+    "total_in_scope_headers": 16,
+    "total_in_scope_loc": 5697
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/bluetooth/nimble/index.rst",
+      "docs/en/api-reference/bluetooth/bt_common.rst",
+      "docs/en/api-reference/bluetooth/bt_le.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/bt/include/esp32/include/esp_bt.h",
+      "idf_component": "bt",
+      "loc": 749,
+      "size_bytes": 36523,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "rationale": "bt_controller_s0",
+      "scope_note": "Bounded to esp_bt_controller_mem_release / esp_bt_mem_release & esp_bt_mode_t on S0 (esp32); SOC_BT_SUPPORTED == 0 on esp32s2."
+    },
+    {
+      "path": "components/bt/include/esp32c3/include/esp_bt.h",
+      "idf_component": "bt",
+      "loc": 968,
+      "size_bytes": 46174,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32c3",
+        "esp32s3"
+      ],
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "rationale": "bt_ctrl_s1_shared_esp32c3",
+      "scope_note": "Bounded to esp_bt_controller_mem_release / esp_bt_mem_release & esp_bt_mode_t on S1 (esp32s3 via bt/CMakeLists.txt TARGET_SRC_NAME=esp32c3)."
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": [
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs.h",
+      "idf_component": "bt",
+      "loc": 532,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::HostSession, HostConfig (ordered C++26 builder for ble_hs_cfg), HostError (BLE_HS_* to idf_cpp::Error)",
+      "public_symbols_summary": [
+        "ble_hs_cfg",
+        "ble_hs_is_enabled",
+        "ble_hs_synced",
+        "ble_hs_start",
+        "ble_hs_sched_start",
+        "ble_hs_sched_reset",
+        "ble_hs_evq_set",
+        "ble_hs_init",
+        "ble_hs_shutdown"
+      ],
+      "rationale": "Top-level NimBLE Host API (ble_hs_cfg, ble_hs_start, ble_hs_sched_start/reset, ble_hs_is_enabled, ble_hs_synced, BLE_HS_E* error codes). Directly used by motivating-firmware-project/provisioning-client.cpp (L7,159-164), protocomm_nimble.c, esp_hid, and 174 IDF consumers."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_id.h",
+      "idf_component": "bt",
+      "loc": 132,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::HostIdentity (generate/set random addr, copy identity addr, infer own addr type over ble_hs_id_* using BleAddress)",
+      "public_symbols_summary": [
+        "ble_hs_id_gen_rnd",
+        "ble_hs_id_set_rnd",
+        "ble_hs_id_copy_addr",
+        "ble_hs_id_infer_auto",
+        "H_BLE_HS_ID_"
+      ],
+      "rationale": "Required BLE host identity address API (ble_hs_id_gen_rnd, ble_hs_id_set_rnd, ble_hs_id_copy_addr, ble_hs_id_infer_auto) called during HostSession on_sync() in protocomm_nimble.c (L577,598) and NimBLE apps; references ble_addr_t from nimble/ble.h."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_mbuf.h",
+      "idf_component": "bt",
+      "loc": 82,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::UniqueMbuf::from_bytes / to_bytes / att_packet (std::span factories wrapping ble_hs_mbuf_from_flat, ble_hs_mbuf_to_flat, ble_hs_mbuf_att_pkt)",
+      "public_symbols_summary": [
+        "ble_hs_mbuf_att_pkt",
+        "ble_hs_mbuf_from_flat",
+        "ble_hs_mbuf_to_flat",
+        "H_BLE_HS_MBUF_"
+      ],
+      "rationale": "Host-level os_mbuf flat-buffer serialization and ATT packet allocator (20 IDF consumers incl. esp_blufi.c:244; ble_hs_mbuf_from_flat has 46 callers in graph); directly pairs with UniqueMbuf (os_mbuf.h) for safe span interop."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_hs_stop.h",
+      "idf_component": "bt",
+      "loc": 86,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::HostSession::stop() (async host stop wrapping ble_hs_stop & ble_hs_stop_listener inside .cpp)",
+      "public_symbols_summary": [
+        "ble_hs_stop",
+        "ble_hs_stop_listener",
+        "ble_hs_stop_fn",
+        "H_BLE_HS_STOP_"
+      ],
+      "rationale": "Asynchronous BLE Host stop API (ble_hs_stop, ble_hs_stop_listener) pulled via ble_hs.h:40 by motivating-firmware-project/provisioning-client.cpp and invoked by nimble_port_stop() (nimble_port.c:392) to abort GAP procedures and close connections cleanly. Encapsulates SLIST_ENTRY inside .cpp."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_store.h",
+      "idf_component": "bt",
+      "loc": 460,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::BondStore, StoreStatusPolicy (bonded peer enumeration, deletion, count, clear, and ble_store_util_status_rr overflow handler)",
+      "public_symbols_summary": [
+        "ble_store_read",
+        "ble_store_write",
+        "ble_store_delete",
+        "ble_store_overflow_event",
+        "ble_store_full_event",
+        "ble_store_read_our_sec",
+        "ble_store_write_our_sec",
+        "ble_store_util_status_rr",
+        "ble_store_util_bonded_peers"
+      ],
+      "rationale": "Directly #included by motivating-firmware-project/provisioning-client.cpp (L8,162 for ble_store_util_status_rr) and protocomm_nimble.c (L634) + 14 IDF consumers. Uses ble_addr_t vocabulary type from nimble/ble.h."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/include/host/ble_uuid.h",
+      "idf_component": "bt",
+      "loc": 283,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::BleUuid (constexpr value type wrapping ble_uuid16_t/32/128/any_t with string conversion/parsing, eliminating C99 BLE_UUID*_DECLARE compound-literal UB)",
+      "public_symbols_summary": [
+        "ble_uuid_t",
+        "ble_uuid16_t",
+        "ble_uuid32_t",
+        "ble_uuid128_t",
+        "ble_uuid_any_t",
+        "ble_uuid_init_from_buf",
+        "ble_uuid_cmp",
+        "ble_uuid_copy",
+        "ble_uuid_to_str",
+        "ble_uuid_from_str"
+      ],
+      "rationale": "Core BLE UUID vocabulary type (64 IDF consumers incl. protocomm_nimble.c:22, esp_blufi.c:191, ble_hs.h:45). Eliminates C99 compound-literal address-of-temporary UB in BLE_UUID16_DECLARE / BLE_UUID128_DECLARE under C++26."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/services/gap/include/services/gap/ble_svc_gap.h",
+      "idf_component": "bt",
+      "loc": 71,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::GapService (ble_svc_gap_init/deinit, zstring_view device_name getter/setter, appearance getter/setter)",
+      "public_symbols_summary": [
+        "ble_svc_gap_set_chr_changed_cb",
+        "ble_svc_gap_device_appearance",
+        "ble_svc_gap_init",
+        "ble_svc_gap_device_name_set",
+        "ble_svc_gap_device_name",
+        "ble_svc_gap_device_appearance_set",
+        "ble_svc_gap_device_key_material_set",
+        "ble_svc_gap_deinit"
+      ],
+      "rationale": "Confirmed Include-Opt1 (C17B) per Stage E ruling AUD-L1L2-004: directly #included in motivating-firmware-project/provisioning-client.cpp (L11,172 for ble_svc_gap_device_name_set), protocomm_nimble.c (L24,654,661), ble_hs_deinit(), and 102 IDF callers; mandatory for provisioning-client.cpp parity."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/store/config/include/store/config/ble_store_config.h",
+      "idf_component": "bt",
+      "loc": 39,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::NvsBondStore / HostSession::init_nvs_store() (cleanly wires ble_store_config_init() and ble_store_config_{read,write,delete} callbacks)",
+      "public_symbols_summary": [
+        "ble_store_config_read",
+        "ble_store_config_write",
+        "ble_store_config_delete",
+        "H_BLE_STORE_CONFIG_"
+      ],
+      "rationale": "Primary NVS bond/security store used by provisioning-client.cpp (L17,178), protocomm_nimble.c (L74,676), and NimBLE examples. Note: upstream header omits void ble_store_config_init(void); (defined in ble_store_config.c:1220), forcing callers to hand-write extern \"C\" declarations; C++26 wrapper eliminates this hazard."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/host/util/include/host/util/util.h",
+      "idf_component": "bt",
+      "loc": 46,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::HostIdentity::ensure_address(bool prefer_random) (wraps ble_hs_util_ensure_addr)",
+      "public_symbols_summary": [
+        "ble_hs_util_ensure_addr",
+        "H_HOST_UTIL_"
+      ],
+      "rationale": "Declares ble_hs_util_ensure_addr(), called inside Host on_sync() callbacks across protocomm_nimble.c (L583,590), blufi examples, and 67 IDF files to ensure a valid public/random BLE address before advertising or scanning."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/nimble/include/nimble/ble.h",
+      "idf_component": "bt",
+      "loc": 318,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::BleAddress, OwnAddressType, BleHciError (constexpr C++26 vocabulary types over ble_addr_t and enum ble_error_codes, eliminating C99 BLE_ADDR_ANY compound-literal UB)",
+      "public_symbols_summary": [
+        "ble_addr_t",
+        "ble_encryption_block",
+        "ble_mbuf_hdr_rxinfo",
+        "ble_mbuf_hdr_txinfo",
+        "ble_mbuf_hdr_txiso",
+        "ble_mbuf_hdr",
+        "ble_error_codes",
+        "ble_addr_cmp",
+        "H_BLE_"
+      ],
+      "rationale": "Defines vocabulary types ble_addr_t and enum ble_error_codes (BLE_ERR_*) directly referenced in ble_store.h (Include-Opt1) and ble_hs_id.h signatures (122 IDF consumers). Including as vocabulary-type surface guarantees public HostSession/BondStore signatures never reference Exclude-Forever headers."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/porting/nimble/include/nimble/nimble_port.h",
+      "idf_component": "bt",
+      "loc": 83,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::HostSession (RAII lifecycle over nimble_port_init/deinit, esp_nimble_init/deinit, nimble_port_run/stop; eliminates dual-semaphore teardown races)",
+      "public_symbols_summary": [
+        "nimble_port_init",
+        "nimble_port_deinit",
+        "nimble_port_run",
+        "nimble_port_stop",
+        "esp_nimble_init",
+        "esp_nimble_deinit",
+        "nimble_port_get_dflt_eventq",
+        "nimble_port_ll_task_func"
+      ],
+      "rationale": "Core ESP-IDF NimBLE port lifecycle API used directly by motivating-firmware-project/provisioning-client.cpp (L9,140,197,212,220), protocomm_nimble.c, esp_blufi.c, and 77 IDF files. Encapsulates nimble_port_get_dflt_eventq() internally so ble_npl_eventq* stays hidden from public .hpp; paired FreeRTOS host-task lifecycle resolved via nimble_port_freertos.h addition (AUD-L1L2-001, AUD-L1L2-004)."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/porting/nimble/include/os/os_mbuf.h",
+      "idf_component": "bt",
+      "loc": 1750,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::UniqueMbuf / MbufPoolView (move-only RAII owner freeing chains via os_mbuf_free_chain; std::span append/copydata over os_msys_get_pkthdr, os_mbuf_append, os_mbuf_copydata)",
+      "public_symbols_summary": [
+        "os_mbuf",
+        "os_mbuf_pkthdr",
+        "os_mbuf_pool",
+        "os_msys_get",
+        "os_msys_get_pkthdr",
+        "os_mbuf_append",
+        "os_mbuf_copydata",
+        "os_mbuf_free_chain"
+      ],
+      "rationale": "Explicitly approved micro-item in ADR-010 (52 IDF consumers across comp:bt and esp_ble_audio). Eliminates chained mbuf leaks across early-return error paths while keeping BSD queue/mempool macros encapsulated out of public .hpp."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/porting/npl/esp-idf/include/nimble/nimble_port_freertos.h",
+      "idf_component": "bt",
+      "loc": 41,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::HostSession (internalized esp_nimble_enable / nimble_port_freertos_init / nimble_port_freertos_deinit FreeRTOS host-task lifecycle)",
+      "public_symbols_summary": [
+        "nimble_port_freertos_init",
+        "nimble_port_freertos_deinit",
+        "esp_nimble_enable",
+        "esp_nimble_disable"
+      ],
+      "rationale": "ESP-IDF NPL variant of nimble/nimble_port_freertos.h (41 LOC; sibling to porting/npl/freertos) providing esp_nimble_enable/disable and nimble_port_freertos_init/deinit; matches provisioning-client.cpp:10,181,226, protocomm_nimble.c:20,615,677, and 81 IDF callers. Added via Stage D audit remediation AUD-L1L2-001."
+    },
+    {
+      "path": "components/bt/host/nimble/nimble/porting/npl/freertos/include/nimble/nimble_port_freertos.h",
+      "idf_component": "bt",
+      "loc": 57,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1 (esp32, esp32s3; no BT on esp32s2)",
+      "target_domain": "nimble",
+      "target_component": "idf_cpp_nimble",
+      "proposed_cpp_surface": "idf_cpp::bt::nimble::HostSession (internalized esp_nimble_enable / nimble_port_freertos_init / nimble_port_freertos_deinit FreeRTOS host-task lifecycle)",
+      "public_symbols_summary": [
+        "esp_nimble_enable",
+        "esp_nimble_disable",
+        "nimble_port_freertos_init",
+        "nimble_port_freertos_deinit",
+        "npl_freertos_funcs_init",
+        "npl_freertos_funcs_deinit",
+        "npl_freertos_mempool_init",
+        "npl_freertos_mempool_deinit"
+      ],
+      "rationale": "Mandatory FreeRTOS NimBLE host-task port header directly #included by motivating-firmware-project/provisioning-client.cpp:10,181,226, protocomm_nimble.c:20,615,677, and 81 IDF callers; exported via nimble_host_include_dirs on esp32 (S0) and esp32s3 (S1) when !CONFIG_SOC_ESP_NIMBLE_CONTROLLER. Added via Stage D audit remediation AUD-L1L2-001."
+    }
+  ]
+}

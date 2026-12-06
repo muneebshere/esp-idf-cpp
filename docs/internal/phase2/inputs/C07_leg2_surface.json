@@ -1,0 +1,473 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C07",
+  "manifest_chunk_id": "C07",
+  "wave": "2D",
+  "tier": 2,
+  "title": "Timers, PWM (LEDC/MCPWM), Pulse Counter, RMT & Parallel TX (Shared)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 23,
+    "manifest_chunk_loc": 4078,
+    "already_in_core_headers": 0,
+    "already_in_core_loc": 0,
+    "remaining_active_s1_headers": 23,
+    "remaining_active_s1_loc": 4078,
+    "layer_c_included_headers": 0,
+    "layer_c_included_loc": 0
+  },
+  "already_in_core": null,
+  "assigned_components": [
+    {
+      "domain": "gptimer",
+      "component": "idf_cpp_gptimer",
+      "namespace": "idf_cpp::gptimer",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_gptimer"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "GpTimer (TypestateHandle: Created->Enabled->Running), alarm IsrCallback, resolution/count units",
+      "assigned_polyfills": [],
+      "plan_header_note": "3 headers (363 LOC)",
+      "active_header_count": 3,
+      "active_loc": 363,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "pwm",
+      "component": "idf_cpp_pwm",
+      "namespace": "idf_cpp::pwm",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_ledc",
+        "esp_driver_mcpwm"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "LedcTimer + LedcChannel (HW fade/duty), McpwmTimer -> Operator -> Comparator/Generator/Capture/Fault/Sync (ParentAnchor/ChildHandle)",
+      "assigned_polyfills": [],
+      "plan_header_note": "12 headers (2,447 LOC; 2,446 in plan table summary)",
+      "active_header_count": 12,
+      "active_loc": 2447,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "pcnt",
+      "component": "idf_cpp_pcnt",
+      "namespace": "idf_cpp::pcnt",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_pcnt"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "PcntUnit (ParentAnchor) + PcntChannel (ChildHandle), watchpoints, glitch filter",
+      "assigned_polyfills": [],
+      "plan_header_note": "2 headers (486 LOC)",
+      "active_header_count": 2,
+      "active_loc": 486,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "rmt",
+      "component": "idf_cpp_rmt",
+      "namespace": "idf_cpp::rmt",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_rmt"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "RmtTxChannel/RmtRxChannel (TypestateHandle), IsrCallback RX, ProtocolEncoder Polyfill #7 (constexpr OneWire/WS2812/DShot/IR combinator)",
+      "assigned_polyfills": [
+        {
+          "id": "Polyfill #7",
+          "symbol": "idf_cpp::rmt::ProtocolEncoder",
+          "s0_strategy": "Zero-alloc constexpr RMT waveform combinator over esp_driver_rmt",
+          "s1_strategy": "Zero-alloc constexpr RMT waveform combinator over esp_driver_rmt"
+        }
+      ],
+      "plan_header_note": "6 headers (782 LOC)",
+      "active_header_count": 6,
+      "active_loc": 782,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "parlio",
+      "component": "idf_cpp_parlio",
+      "namespace": "idf_cpp::parlio",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_i2s",
+        "esp_lcd"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "ParallelTxStream Polyfill #3: portable byte-stream concept over I2S Parallel DMA (esp32/esp32s2) & LCD_CAM I80 (esp32s3; parlio HW S3+ extensible) [shared C07/C08]",
+      "assigned_polyfills": [
+        {
+          "id": "Polyfill #3",
+          "symbol": "idf_cpp::parlio::ParallelTxStream",
+          "s0_strategy": "I2S Parallel DMA mode (esp32)",
+          "s1_strategy": "I2S Parallel DMA mode (esp32s2) / LCD_CAM I80 DMA (esp32s3); parlio HW S3+ extensible"
+        }
+      ],
+      "plan_header_note": "0 extra C headers (shared across C07/C08)",
+      "active_header_count": 0,
+      "active_loc": 0,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [
+    {
+      "id": "Polyfill #7",
+      "symbol": "idf_cpp::rmt::ProtocolEncoder",
+      "s0_strategy": "Zero-alloc constexpr RMT waveform combinator over esp_driver_rmt",
+      "s1_strategy": "Zero-alloc constexpr RMT waveform combinator over esp_driver_rmt"
+    },
+    {
+      "id": "Polyfill #3",
+      "symbol": "idf_cpp::parlio::ParallelTxStream",
+      "s0_strategy": "I2S Parallel DMA mode (esp32)",
+      "s1_strategy": "I2S Parallel DMA mode (esp32s2) / LCD_CAM I80 DMA (esp32s3); parlio HW S3+ extensible"
+    }
+  ],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/peripherals/gptimer.rst",
+      "docs/en/api-reference/peripherals/ledc.rst",
+      "docs/en/api-reference/peripherals/mcpwm.rst",
+      "docs/en/api-reference/peripherals/parlio/index.rst",
+      "docs/en/api-reference/peripherals/parlio/parlio_tx.rst",
+      "docs/en/api-reference/peripherals/pcnt.rst",
+      "docs/en/api-reference/peripherals/rmt.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_driver_gptimer/include/driver/gptimer.h",
+      "idf_component": "esp_driver_gptimer",
+      "loc": 260,
+      "size_bytes": 12659,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gptimer",
+      "target_component": "idf_cpp_gptimer",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_gptimer/include/driver/gptimer_types.h",
+      "idf_component": "esp_driver_gptimer",
+      "loc": 42,
+      "size_bytes": 1017,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gptimer",
+      "target_component": "idf_cpp_gptimer",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_ledc/include/driver/ledc.h",
+      "idf_component": "esp_driver_ledc",
+      "loc": 775,
+      "size_bytes": 42871,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_cap.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 262,
+      "size_bytes": 12380,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_cmpr.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 119,
+      "size_bytes": 5181,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_fault.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 113,
+      "size_bytes": 4535,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_gen.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 242,
+      "size_bytes": 10923,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_oper.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 165,
+      "size_bytes": 7346,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_prelude.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 21,
+      "size_bytes": 620,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_sync.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 113,
+      "size_bytes": 4574,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_timer.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 171,
+      "size_bytes": 8055,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/include/driver/mcpwm_types.h",
+      "idf_component": "esp_driver_mcpwm",
+      "loc": 145,
+      "size_bytes": 4151,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_pcnt/include/driver/pulse_cnt.h",
+      "idf_component": "esp_driver_pcnt",
+      "loc": 418,
+      "size_bytes": 20281,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pcnt",
+      "target_component": "idf_cpp_pcnt",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_rmt/include/driver/rmt_common.h",
+      "idf_component": "esp_driver_rmt",
+      "loc": 71,
+      "size_bytes": 2686,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rmt",
+      "target_component": "idf_cpp_rmt",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_rmt/include/driver/rmt_encoder.h",
+      "idf_component": "esp_driver_rmt",
+      "loc": 262,
+      "size_bytes": 10980,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rmt",
+      "target_component": "idf_cpp_rmt",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_rmt/include/driver/rmt_rx.h",
+      "idf_component": "esp_driver_rmt",
+      "loc": 117,
+      "size_bytes": 6155,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rmt",
+      "target_component": "idf_cpp_rmt",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_rmt/include/driver/rmt_tx.h",
+      "idf_component": "esp_driver_rmt",
+      "loc": 199,
+      "size_bytes": 10384,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rmt",
+      "target_component": "idf_cpp_rmt",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_rmt/include/driver/rmt_types.h",
+      "idf_component": "esp_driver_rmt",
+      "loc": 91,
+      "size_bytes": 3461,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rmt",
+      "target_component": "idf_cpp_rmt",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hal_ledc/include/hal/ledc_types.h",
+      "idf_component": "esp_hal_ledc",
+      "loc": 194,
+      "size_bytes": 8317,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_mcpwm/include/hal/mcpwm_types.h",
+      "idf_component": "esp_hal_mcpwm",
+      "loc": 127,
+      "size_bytes": 3984,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pwm",
+      "target_component": "idf_cpp_pwm",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_pcnt/include/hal/pcnt_types.h",
+      "idf_component": "esp_hal_pcnt",
+      "loc": 68,
+      "size_bytes": 2019,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pcnt",
+      "target_component": "idf_cpp_pcnt",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_rmt/include/hal/rmt_types.h",
+      "idf_component": "esp_hal_rmt",
+      "loc": 42,
+      "size_bytes": 1012,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "rmt",
+      "target_component": "idf_cpp_rmt",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_timg/include/hal/timer_types.h",
+      "idf_component": "esp_hal_timg",
+      "loc": 61,
+      "size_bytes": 1639,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "gptimer",
+      "target_component": "idf_cpp_gptimer",
+      "rationale": "hal_public_types"
+    }
+  ],
+  "layer_c_headers": []
+}

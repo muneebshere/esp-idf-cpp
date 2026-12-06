@@ -1,0 +1,4453 @@
+{
+  "schema_version": "1.0",
+  "chunk": "C04",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "app_trace",
+    "esp_coex",
+    "esp_hw_support",
+    "esp_pm",
+    "espcoredump",
+    "perfmon",
+    "ulp"
+  ],
+  "source_files": [
+    "components/app_trace/test_apps/main/test_app_trace_main.c",
+    "components/app_trace/test_apps/main/test_trace.c",
+    "components/esp_coex/test_apps/external_coex_function/main/app_main.c",
+    "components/esp_coex/test_apps/external_coex_function/main/test_enable_extern_coex.c",
+    "components/esp_hw_support/test_apps/cpu/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+    "components/esp_hw_support/test_apps/cpu/main/test_cpu_breakpoint.c",
+    "components/esp_hw_support/test_apps/cpu/main/test_cpu_interrupts.c",
+    "components/esp_hw_support/test_apps/cpu/main/test_cpu_non_recoverable.c",
+    "components/esp_hw_support/test_apps/cpu/main/test_cpu_reset.c",
+    "components/esp_hw_support/test_apps/cpu/main/test_cpu_stall.c",
+    "components/esp_hw_support/test_apps/cpu/main/test_cpu_watchpoint.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_debug_probe.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_esp_clock_output.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_etm_core.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_fp.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_ldo.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_random.c",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_rtc_wdt.c",
+    "components/esp_hw_support/test_apps/host_test_linux/main/test_hw_support_linux.c",
+    "components/esp_hw_support/test_apps/mspi/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/mspi/main/test_flash_psram.c",
+    "components/esp_hw_support/test_apps/mspi/main/test_mspi.c",
+    "components/esp_hw_support/test_apps/mspi_psram_with_dfs/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/mspi_psram_with_dfs/main/test_psram_with_dfs.c",
+    "components/esp_hw_support/test_apps/rtc_8md256/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/rtc_8md256/main/test_rtc_8md256.c",
+    "components/esp_hw_support/test_apps/rtc_clk/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+    "components/esp_hw_support/test_apps/rtc_power_modes/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+    "components/esp_hw_support/test_apps/sleep_retention/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/sleep_retention/main/test_retention.c",
+    "components/esp_hw_support/test_apps/usb_phy/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/vad_wakeup/main/test_app_main.c",
+    "components/esp_hw_support/test_apps/vad_wakeup/main/test_vad_wakeup.c",
+    "components/esp_hw_support/test_apps/wakeup_tests/main/src/io_wakeup_cmd.c",
+    "components/esp_hw_support/test_apps/wakeup_tests/main/test_app_main.c",
+    "components/esp_pm/test_apps/esp_pm/main/test_app_main.c",
+    "components/esp_pm/test_apps/esp_pm/main/test_fpu_retention.c",
+    "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+    "components/espcoredump/test_apps/main/test_coredump_main.c",
+    "components/espcoredump/test_apps/main/test_sections.c",
+    "components/perfmon/test_apps/main/test_perfmon.c",
+    "components/perfmon/test_apps/main/test_perfmon_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_adc.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_counter.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_exception.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_gpio.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_halt.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_i2c.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_isr.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_prefix1.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_prefix2.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_set_timer_wakeup.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_spi_master.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_spi_slave.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_uart.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_uart_wakeup.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_vad.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/lp_core/test_main_wake_stub.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_app_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_adc.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_etm.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_i2c.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_prefix.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_spi.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_vad.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_mem/main/lp_core/test_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_mem/main/test_app_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_mem/main/test_lp_core_hp_mem.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/lp_core/test_hello_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/lp_core/test_lp_rom_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/lp_core/test_main_pmp_access_unmapped.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/lp_core/test_main_pmp_exec_from_data.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/lp_core/test_main_pmp_positive.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/lp_core/test_main_pmp_write_to_text.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/lp_core/test_panic_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/lp_core/test_shared_mem_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_app_main.c",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+    "components/ulp/test_apps/ulp_fsm/main/test_app_main.c",
+    "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+    "components/ulp/test_apps/ulp_fsm/main/test_ulp_manual.c",
+    "components/ulp/test_apps/ulp_riscv/main/test_app_main.c",
+    "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+    "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv_i2c.c",
+    "components/ulp/test_apps/ulp_riscv/main/ulp/test_main.c",
+    "components/ulp/test_apps/ulp_riscv/main/ulp/test_main_cocpu_crash.c",
+    "components/ulp/test_apps/ulp_riscv/main/ulp/test_main_i2c.c",
+    "components/ulp/test_apps/ulp_riscv/main/ulp/test_main_second_cocpu_firmware.c"
+  ],
+  "pytest_files": [
+    "components/esp_coex/test_apps/external_coex_function/pytest_external_coex_function.py",
+    "components/esp_hw_support/test_apps/cpu/pytest_cpu.py",
+    "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/pytest_esp_hw_support.py",
+    "components/esp_hw_support/test_apps/host_test_linux/pytest_esp_hw_support_linux.py",
+    "components/esp_hw_support/test_apps/mspi/pytest_flash_psram.py",
+    "components/esp_hw_support/test_apps/mspi_psram_with_dfs/pytest_psram_with_dfs.py",
+    "components/esp_hw_support/test_apps/rtc_8md256/pytest_rtc_8md256.py",
+    "components/esp_hw_support/test_apps/rtc_clk/pytest_rtc_clk.py",
+    "components/esp_hw_support/test_apps/sleep_retention/pytest_retention.py",
+    "components/esp_hw_support/test_apps/usb_phy/pytest_usb_phy.py",
+    "components/esp_hw_support/test_apps/vad_wakeup/pytest_wakeup_vad.py",
+    "components/esp_hw_support/test_apps/wakeup_tests/pytest_wakeup_tests.py",
+    "components/esp_pm/test_apps/esp_pm/pytest_esp_pm.py",
+    "components/espcoredump/test_apps/pytest_coredump.py",
+    "components/perfmon/test_apps/pytest_perfmon_ut.py",
+    "components/ulp/test_apps/lp_core/lp_core_basic_tests/pytest_lp_core_basic.py",
+    "components/ulp/test_apps/lp_core/lp_core_hp_mem/pytest_lp_core_hp_mem.py",
+    "components/ulp/test_apps/lp_core/lp_core_hp_uart/pytest_lp_core_hp_uart.py",
+    "components/ulp/test_apps/ulp_fsm/pytest_ulp_fsm_app.py",
+    "components/ulp/test_apps/ulp_riscv/pytest_ulp_riscv.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 134,
+    "s1_only": 18,
+    "active_s0_s1_test_cases": 152,
+    "s2_s4_deferred": 31,
+    "total_test_cases_in_scope": 183,
+    "other_unity_macros_in_scope": 64,
+    "other_unity_macros_by_kind": {
+      "TEST_CASE_MULTIPLE_DEVICES": 37,
+      "TEST_CASE_MULTIPLE_STAGES": 27
+    },
+    "manifest_discrepancy": null
+  },
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "app_trace",
+      "source_file": "components/app_trace/test_apps/main/test_trace.c",
+      "line": 397,
+      "name": "App trace test (1 task + 1 crashed timer ISR @ 1 core)",
+      "tags": "[trace][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_apptrace_write",
+        "gptimer_new_timer",
+        "gptimer_register_event_callbacks",
+        "gptimer_start"
+      ],
+      "assertions_summary": "Asserts gptimer setup and semaphore creation succeed before a 1000 us timer ISR writes 100 trace blocks via esp_apptrace_write and intentionally crashes by null dereference.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "app_trace",
+      "source_file": "components/app_trace/test_apps/main/test_trace.c",
+      "line": 424,
+      "name": "App trace test (1 crashed task)",
+      "tags": "[trace][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_apptrace_write",
+        "gptimer_new_timer",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Asserts task semaphore and timestamp gptimer creation succeed while a pinned core-0 task writes 100 1024-byte blocks via esp_apptrace_write and intentionally crashes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "app_trace",
+      "source_file": "components/app_trace/test_apps/main/test_trace.c",
+      "line": 447,
+      "name": "App trace test (2 tasks + 1 timer @ each core",
+      "tags": "[trace][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_UNICORE == 0"
+      ],
+      "c_api_symbols": [
+        "esp_apptrace_write",
+        "gptimer_new_timer",
+        "gptimer_start",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Asserts gptimer creation, callback registration, enable, and start succeed across 4 trace tasks (2 per core) and 2 150 us timer ISRs continuously writing trace blocks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "app_trace",
+      "source_file": "components/app_trace/test_apps/main/test_trace.c",
+      "line": 508,
+      "name": "App trace test (1 task + 1 timer @ 1 core)",
+      "tags": "[trace][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_apptrace_write",
+        "gptimer_new_timer",
+        "gptimer_start",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Asserts gptimer setup succeeds while 1 task and 1 150 us timer ISR on core 0 continuously write 1024-byte timestamped trace buffers via esp_apptrace_write.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "app_trace",
+      "source_file": "components/app_trace/test_apps/main/test_trace.c",
+      "line": 536,
+      "name": "App trace test (2 tasks (nowait): 1 @ each core)",
+      "tags": "[trace][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_UNICORE == 0"
+      ],
+      "c_api_symbols": [
+        "esp_apptrace_write",
+        "gptimer_new_timer",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Spawns 1 nowait trace task per core (timeout 0, period 6700 us) asserting semaphore and timestamp timer setup succeed during concurrent trace writes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "app_trace",
+      "source_file": "components/app_trace/test_apps/main/test_trace.c",
+      "line": 568,
+      "name": "App trace test (2 tasks: 1 @ each core)",
+      "tags": "[trace][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_UNICORE == 0"
+      ],
+      "c_api_symbols": [
+        "esp_apptrace_write",
+        "gptimer_new_timer",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Spawns 1 blocking trace task per core asserting timestamp timer initialization succeeds while continuously streaming 1024-byte trace chunks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-007",
+      "component": "app_trace",
+      "source_file": "components/app_trace/test_apps/main/test_trace.c",
+      "line": 599,
+      "name": "App trace test (1 task)",
+      "tags": "[trace][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_apptrace_write",
+        "gptimer_new_timer",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Spawns 1 blocking trace task on core 0 asserting timestamp gptimer creation succeeds while writing 1024-byte blocks via esp_apptrace_write.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-008",
+      "component": "app_trace",
+      "source_file": "components/app_trace/test_apps/main/test_trace.c",
+      "line": 670,
+      "name": "Log trace test (2 tasks)",
+      "tags": "[trace][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_apptrace_vprintf_to",
+        "esp_apptrace_flush",
+        "ESP_LOGI"
+      ],
+      "assertions_summary": "Spawns 2 tasks executing 10,000 iterations of esp_apptrace_vprintf_to and ESP_LOGI followed by esp_apptrace_flush(ESP_APPTRACE_TMO_INFINITE) until completion semaphores signal.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-009",
+      "component": "esp_coex",
+      "source_file": "components/esp_coex/test_apps/external_coex_function/main/test_enable_extern_coex.c",
+      "line": 18,
+      "name": "enable external coex",
+      "tags": "[external_coex]",
+      "compatibility": "S1-only",
+      "guards": [
+        "pytest_targets: S1+ (excludes esp32)",
+        "#if !SOC_MODEM_CLOCK_IS_INDEPENDENT && !CONFIG_IDF_TARGET_ESP32C2"
+      ],
+      "c_api_symbols": [
+        "esp_external_coex_set_work_mode",
+        "esp_enable_extern_coex_gpio_pin",
+        "esp_disable_extern_coex_gpio_pin",
+        "coex_module_enable",
+        "coex_module_disable"
+      ],
+      "assertions_summary": "Asserts esp_external_coex_set_work_mode and esp_enable_extern_coex_gpio_pin set the hardware WDEV_RW_BT_COEX_EN register bit and esp_disable_extern_coex_gpio_pin clears it.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-010",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 36,
+      "name": "CPU basic: current core id matches pinned task core",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_get_core_id",
+        "xTaskCreatePinnedToCore"
+      ],
+      "assertions_summary": "Pins one task to each core in 0..SOC_CPU_CORES_NUM-1 and asserts esp_cpu_get_core_id() equals the pinned core_id inside each task.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-011",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 64,
+      "name": "CPU basic: stack pointer is near current stack frame",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_get_sp"
+      ],
+      "assertions_summary": "Asserts the absolute address difference between esp_cpu_get_sp() and a stack local variable is less than 4096 bytes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-012",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 74,
+      "name": "CPU basic: cycle count increases",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_get_cycle_count"
+      ],
+      "assertions_summary": "Reads esp_cpu_get_cycle_count() before and after 256 nop instructions and asserts (end - start) > 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-013",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 85,
+      "name": "CPU basic: current privilege level is sane",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_get_curr_privilege_level"
+      ],
+      "assertions_summary": "Asserts esp_cpu_get_curr_privilege_level() returns -1 on Xtensa targets or >= 0 on non-Xtensa targets.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-014",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 96,
+      "name": "CPU basic: pc to addr conversion matches architecture",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_pc_to_addr"
+      ],
+      "assertions_summary": "Asserts esp_cpu_pc_to_addr(0x00001234U) returns 0x40001234U on Xtensa or 0x00001234U on non-Xtensa architectures.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-015",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 107,
+      "name": "CPU basic: call addr delta matches architecture",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_get_call_addr"
+      ],
+      "assertions_summary": "Asserts return_addr - esp_cpu_get_call_addr(return_addr) equals 3 bytes on Xtensa or 4 bytes on RISC-V.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-016",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 116,
+      "name": "CPU basic: compare and set succeeds on matching value",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_compare_and_set"
+      ],
+      "assertions_summary": "Asserts esp_cpu_compare_and_set(&value, 1, 2) returns true and updates value from 1 to 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-017",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 124,
+      "name": "CPU basic: compare and set fails on mismatched value",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_compare_and_set"
+      ],
+      "assertions_summary": "Asserts esp_cpu_compare_and_set(&value, 1, 3) returns false and leaves value unchanged at 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-018",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_basic.c",
+      "line": 132,
+      "name": "CPU basic: thread pointer can be set and restored",
+      "tags": "[cpu][cpu_basic]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_get_threadptr",
+        "esp_cpu_set_threadptr"
+      ],
+      "assertions_summary": "Sets a marker thread pointer via esp_cpu_set_threadptr(), verifies esp_cpu_get_threadptr() readback, and verifies restoring the original pointer.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-019",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_breakpoint.c",
+      "line": 17,
+      "name": "CPU breakpoint: all breakpoints can be set and cleared",
+      "tags": "[cpu][cpu_breakpoint]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_BREAKPOINTS_NUM > 0"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_set_breakpoint",
+        "esp_cpu_clear_breakpoint"
+      ],
+      "assertions_summary": "Asserts esp_cpu_set_breakpoint and esp_cpu_clear_breakpoint return ESP_OK for every index 0..SOC_CPU_BREAKPOINTS_NUM-1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-020",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_breakpoint.c",
+      "line": 28,
+      "name": "CPU breakpoint: invalid index is rejected",
+      "tags": "[cpu][cpu_breakpoint]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_BREAKPOINTS_NUM > 0"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_set_breakpoint",
+        "esp_cpu_clear_breakpoint"
+      ],
+      "assertions_summary": "Asserts esp_cpu_set_breakpoint and esp_cpu_clear_breakpoint return ESP_ERR_INVALID_ARG for indices -1 and SOC_CPU_BREAKPOINTS_NUM.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Bounded breakpoint slot type / unsigned integral_constant prevents negative (-1) or >= SOC_CPU_BREAKPOINTS_NUM slots via static_assert(!requires{...})."
+    },
+    {
+      "id": "TC-021",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_interrupts.c",
+      "line": 48,
+      "name": "CPU intr: descriptor is valid for all interrupt lines",
+      "tags": "[cpu][cpu_intr]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_get_core_id",
+        "esp_cpu_intr_get_desc"
+      ],
+      "assertions_summary": "Iterates all SOC_CPU_INTR_NUM lines via esp_cpu_intr_get_desc() and asserts valid type enum, priority >= -1, and no unknown flag bits.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-022",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_interrupts.c",
+      "line": 63,
+      "name": "CPU intr: handler and arg can be set and cleared",
+      "tags": "[cpu][cpu_intr]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_intr_set_handler",
+        "esp_cpu_intr_has_handler",
+        "esp_cpu_intr_get_handler_arg"
+      ],
+      "assertions_summary": "Sets handler and arg on a free interrupt line asserting esp_cpu_intr_has_handler() true (and arg match on RISC-V), then clears to NULL asserting false.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-023",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_interrupts.c",
+      "line": 82,
+      "name": "CPU intr: enabled mask can be toggled for a free line",
+      "tags": "[cpu][cpu_intr]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_intr_get_enabled_mask",
+        "esp_cpu_intr_disable",
+        "esp_cpu_intr_enable"
+      ],
+      "assertions_summary": "Toggles a free interrupt line bit via esp_cpu_intr_disable() and esp_cpu_intr_enable(), asserting esp_cpu_intr_get_enabled_mask() reflects each state before restoring.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-024",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_interrupts.c",
+      "line": 106,
+      "name": "CPU intr: type can be changed on a free line",
+      "tags": "[cpu][cpu_intr]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_FLEXIBLE_INTC"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_intr_get_type",
+        "esp_cpu_intr_set_type"
+      ],
+      "assertions_summary": "Flips a free interrupt line between edge and level via esp_cpu_intr_set_type(), asserts esp_cpu_intr_get_type() matches, and restores original type.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-025",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_interrupts.c",
+      "line": 121,
+      "name": "CPU intr: priority can be changed on a free line",
+      "tags": "[cpu][cpu_intr]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_FLEXIBLE_INTC"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_intr_get_priority",
+        "esp_cpu_intr_set_priority"
+      ],
+      "assertions_summary": "Updates a free interrupt line priority via esp_cpu_intr_set_priority(), asserts esp_cpu_intr_get_priority() equals the new value, and restores old priority.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-026",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_interrupts.c",
+      "line": 137,
+      "name": "CPU intr: edge ack is callable",
+      "tags": "[cpu][cpu_intr]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_cpu_intr_edge_ack",
+        "esp_cpu_intr_get_desc",
+        "esp_cpu_intr_set_type"
+      ],
+      "assertions_summary": "Calls esp_cpu_intr_edge_ack() on a free edge-triggered interrupt line without faulting (restoring type afterward on flexible INTC targets).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-027",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_stall.c",
+      "line": 31,
+      "name": "CPU stall: other core stops and resumes",
+      "tags": "[cpu][cpu_stall]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_CORES_NUM > 1"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_get_core_id",
+        "esp_cpu_stall",
+        "esp_cpu_unstall"
+      ],
+      "assertions_summary": "Asserts a counter task on the opposite core halts across 20 ms during esp_cpu_stall(other_core) and resumes incrementing after esp_cpu_unstall(other_core).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-028",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_watchpoint.c",
+      "line": 16,
+      "name": "CPU watchpoint: invalid index is rejected",
+      "tags": "[cpu][cpu_watchpoint]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_WATCHPOINTS_NUM > 0"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_set_watchpoint"
+      ],
+      "assertions_summary": "Asserts esp_cpu_set_watchpoint() returns ESP_ERR_INVALID_ARG for indices -1 and SOC_CPU_WATCHPOINTS_NUM.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Bounded watchpoint slot type / unsigned integral_constant prevents negative (-1) or >= SOC_CPU_WATCHPOINTS_NUM slots via static_assert(!requires{...})."
+    },
+    {
+      "id": "TC-029",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_watchpoint.c",
+      "line": 24,
+      "name": "CPU watchpoint: invalid non-power-of-two size is rejected",
+      "tags": "[cpu][cpu_watchpoint]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_WATCHPOINTS_NUM > 0"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_set_watchpoint"
+      ],
+      "assertions_summary": "Asserts esp_cpu_set_watchpoint() returns ESP_ERR_INVALID_ARG when given size 0 or 3.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Strong WatchpointSize enum or power-of-two concept (std::has_single_bit) rejects non-power-of-two sizes 0 and 3 at compile time."
+    },
+    {
+      "id": "TC-030",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_watchpoint.c",
+      "line": 32,
+      "name": "CPU watchpoint: misaligned address is rejected",
+      "tags": "[cpu][cpu_watchpoint]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_WATCHPOINTS_NUM > 0"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_set_watchpoint"
+      ],
+      "assertions_summary": "Asserts esp_cpu_set_watchpoint() returns ESP_ERR_INVALID_ARG for a 4-byte watchpoint on an unaligned address ((uintptr_t)&target + 1).",
+      "static_assert_candidate": false,
+      "static_assert_reason": "Runtime pointer alignment check on an arbitrary memory address unless API restricts inputs to statically aligned typed T*."
+    },
+    {
+      "id": "TC-031",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_watchpoint.c",
+      "line": 40,
+      "name": "CPU watchpoint: all watchpoints can be set and cleared",
+      "tags": "[cpu][cpu_watchpoint]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_WATCHPOINTS_NUM > 0"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_set_watchpoint",
+        "esp_cpu_clear_watchpoint"
+      ],
+      "assertions_summary": "Asserts esp_cpu_set_watchpoint() and esp_cpu_clear_watchpoint() return ESP_OK for every index 0..SOC_CPU_WATCHPOINTS_NUM-1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-032",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_watchpoint.c",
+      "line": 52,
+      "name": "CPU watchpoint: invalid clear index is rejected",
+      "tags": "[cpu][cpu_watchpoint]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_WATCHPOINTS_NUM > 0"
+      ],
+      "c_api_symbols": [
+        "esp_cpu_clear_watchpoint"
+      ],
+      "assertions_summary": "Asserts esp_cpu_clear_watchpoint() returns ESP_ERR_INVALID_ARG for indices -1 and SOC_CPU_WATCHPOINTS_NUM.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Bounded watchpoint slot type and RAII watchpoint guard eliminate out-of-range clear(-1 / SOC_CPU_WATCHPOINTS_NUM) at compile time."
+    },
+    {
+      "id": "TC-033",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_debug_probe.c",
+      "line": 16,
+      "name": "debug probe install & uninstall",
+      "tags": "[debug_probe]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DEBUG_PROBE_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "debug_probe_new_unit",
+        "debug_probe_new_channel",
+        "debug_probe_del_channel",
+        "debug_probe_del_unit"
+      ],
+      "assertions_summary": "Exhaustively installs all SOC_DEBUG_PROBE_NUM_UNIT units and DEBUG_PROBE_LL_CHANNELS_PER_UNIT channels, asserting ESP_ERR_NOT_FOUND on extra allocations before deleting all handles.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-034",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_debug_probe.c",
+      "line": 55,
+      "name": "debug probe HP read",
+      "tags": "[debug_probe]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DEBUG_PROBE_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "debug_probe_new_unit",
+        "debug_probe_new_channel",
+        "debug_probe_chan_add_signal_by_byte",
+        "debug_probe_unit_merge16",
+        "debug_probe_unit_read",
+        "debug_probe_del_channel",
+        "debug_probe_del_unit"
+      ],
+      "assertions_summary": "Routes MSPI_FLASH and HP_CORE byte-15 signals into two channels on DEBUG_PROBE_UNIT_HP merged via debug_probe_unit_merge16() and asserts debug_probe_unit_read() equals 0xE0006.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-035",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_debug_probe.c",
+      "line": 97,
+      "name": "debug probe LP read",
+      "tags": "[debug_probe]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_DEBUG_PROBE_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "debug_probe_new_unit",
+        "debug_probe_new_channel",
+        "debug_probe_chan_add_signal_by_byte",
+        "debug_probe_unit_merge16",
+        "debug_probe_unit_read",
+        "debug_probe_del_channel",
+        "debug_probe_del_unit"
+      ],
+      "assertions_summary": "Routes LP_PMU and LP_CORE byte-15 signals into two channels on DEBUG_PROBE_UNIT_LP merged via debug_probe_unit_merge16() and asserts debug_probe_unit_read() equals 0x1F0025.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-036",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+      "line": 121,
+      "name": "access DPORT and APB at same time",
+      "tags": "[esp32]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "DPORT_REG_READ",
+        "REG_READ",
+        "esp_clk_cpu_freq"
+      ],
+      "assertions_summary": "Runs concurrent DPORT_DATE_REG and UART_DATE_REG(0) read loops across cores for 10 s and asserts zero register read mismatches.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-037",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+      "line": 173,
+      "name": "access DPORT and APB at same time (Freq CPU and APB = 80 MHz)",
+      "tags": "[esp32] [ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_cpu_freq_get_config",
+        "rtc_clk_cpu_freq_mhz_to_config",
+        "rtc_clk_cpu_freq_set_config",
+        "DPORT_REG_READ",
+        "REG_READ"
+      ],
+      "assertions_summary": "Switches CPU/APB clock to 80 MHz, asserts concurrent DPORT and APB reads incur zero corruption over 10 s, and restores previous CPU frequency.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-038",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+      "line": 178,
+      "name": "access DPORT and APB at same time (Freq CPU and APB = 40 MHz (XTAL))",
+      "tags": "[esp32]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_cpu_freq_set_config",
+        "esp_clk_xtal_freq",
+        "DPORT_REG_READ",
+        "REG_READ"
+      ],
+      "assertions_summary": "Switches CPU/APB clock to XTAL frequency (40 MHz), asserts concurrent DPORT and APB reads incur zero corruption over 10 s, and restores previous CPU frequency.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-039",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+      "line": 251,
+      "name": "test for DPORT access performance",
+      "tags": "[esp32]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "DPORT_STALL_OTHER_CPU_START",
+        "DPORT_STALL_OTHER_CPU_END",
+        "_DPORT_REG_READ",
+        "DPORT_REG_READ",
+        "REG_READ"
+      ],
+      "assertions_summary": "Measures solo vs concurrent DPORT/APB operation counts for stall-other-CPU vs pre-read-APB workarounds over five 5 s runs while asserting read consistency.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-040",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+      "line": 320,
+      "name": "BENCHMARK for DPORT access performance",
+      "tags": "[freertos]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "DPORT_STALL_OTHER_CPU_START",
+        "DPORT_REG_READ",
+        "DPORT_SEQUENCE_REG_READ",
+        "_DPORT_REG_READ",
+        "REG_READ"
+      ],
+      "assertions_summary": "Benchmarks cycle costs across 10,000 iterations each of stall-DPORT, pre-read-DPORT, sequence-pre-read-DPORT, REG_READ, and raw _DPORT_REG_READ without Unity assertions.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-041",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+      "line": 398,
+      "name": "Check stall workaround DPORT and Hi-interrupt",
+      "tags": "[esp32]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "DPORT_STALL_OTHER_CPU_START",
+        "_DPORT_REG_READ",
+        "DPORT_STALL_OTHER_CPU_END"
+      ],
+      "assertions_summary": "Allocates a level-5 IRAM timer2 interrupt on CPU1 and asserts CPU0 stall-workaround _DPORT_REG_READ loops suffer zero register read errors over 10 s.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-042",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+      "line": 433,
+      "name": "Check pre-read workaround DPORT and Hi-interrupt",
+      "tags": "[esp32]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "DPORT_REG_READ",
+        "REG_READ"
+      ],
+      "assertions_summary": "Runs APB reads on CPU0 concurrently with CPU1 DPORT_REG_READ loops under level-5 timer2 interrupts for 10 s, asserting zero DPORT or APB read corruption.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-043",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_dport.c",
+      "line": 509,
+      "name": "Check pre-read workaround DPORT and Hi-interrupt (2)",
+      "tags": "[esp32]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "DPORT_REG_READ",
+        "REG_READ"
+      ],
+      "assertions_summary": "Sweeps CCOMPARE2 interrupt offsets against inline-asm APB-pre-read DPORT reads on CPU1 concurrently with CPU0 APB reads for 10 s, asserting zero read corruption.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-044",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_esp_clock_output.c",
+      "line": 80,
+      "name": "GPIO output internal clock",
+      "tags": "[gpio_output_clock][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GPIO_CLOCKOUT_BY_GPIO_MATRIX || CONFIG_SOC_GPIO_CLOCKOUT_BY_IO_MUX"
+      ],
+      "c_api_symbols": [
+        "esp_clock_output_start",
+        "esp_clock_output_set_divider",
+        "esp_clock_output_stop"
+      ],
+      "assertions_summary": "Runs concurrent tasks starting/stopping internal clock outputs (and setting divider 8 when supported) for 100 loops, asserting ESP_OK and restoring ESP32 UART0 pins.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-045",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_esp_clock_output.c",
+      "line": 108,
+      "name": "GPIO output internal clock one-to-many",
+      "tags": "[gpio_output_clock][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPIO_CLOCKOUT_BY_GPIO_MATRIX",
+        "CMake: CONFIG_SOC_GPIO_CLOCKOUT_BY_GPIO_MATRIX || CONFIG_SOC_GPIO_CLOCKOUT_BY_IO_MUX"
+      ],
+      "c_api_symbols": [
+        "esp_clock_output_start",
+        "esp_clock_output_stop"
+      ],
+      "assertions_summary": "Asserts NULL out-handle rejection (ESP_ERR_INVALID_ARG), handle refcount reuse on identical signal+IO, one-to-many fanout, conflicting signal error, channel exhaustion (ESP_FAIL), and channel recycling.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL out-handle check (line 111: esp_clock_output_start(..., NULL) -> ESP_ERR_INVALID_ARG) is eliminated by returning Result<ClockOutputMapping>."
+    },
+    {
+      "id": "TC-046",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_fp.c",
+      "line": 126,
+      "name": "test FP add",
+      "tags": "[fp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [],
+      "assertions_summary": "Executes Xtensa FPU add.s on 100.0f + 0.5f and asserts result is within 1e-6 of 100.5f.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-047",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_fp.c",
+      "line": 136,
+      "name": "test FP mul",
+      "tags": "[fp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [],
+      "assertions_summary": "Executes Xtensa FPU mul.s on 100.0f * 0.05f and asserts result is within 1e-6 of 5.0f.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-048",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_fp.c",
+      "line": 146,
+      "name": "test FP div",
+      "tags": "[fp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [],
+      "assertions_summary": "Executes Xtensa FPU division sequence for 100.0f / 5.0f and asserts result is within 1e-6 of 20.0f.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-049",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_fp.c",
+      "line": 156,
+      "name": "test FP sqrt",
+      "tags": "[fp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [],
+      "assertions_summary": "Executes Xtensa FPU sqrt sequence on 100.0f and asserts result is within 1e-6 of 10.0f.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-050",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_fp.c",
+      "line": 192,
+      "name": "context switch saves FP registers",
+      "tags": "[fp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "xTaskCreatePinnedToCore",
+        "xSemaphoreCreateCounting"
+      ],
+      "assertions_summary": "Runs 4 concurrent tasks across cores each performing 100,000 chained FPU calculations and asserts zero register corruption (state.fail == 0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-051",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_fp.c",
+      "line": 234,
+      "name": "floating point division performance",
+      "tags": "[fp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "TEST_PERFORMANCE_LESS_THAN"
+      ],
+      "assertions_summary": "Measures Xtensa CPU cycles per float division over 1000 iterations and asserts cycles meet IDF_PERFORMANCE_MIN_CYCLES_PER_DIV.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-052",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_fp.c",
+      "line": 270,
+      "name": "floating point square root performance",
+      "tags": "[fp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "TEST_PERFORMANCE_LESS_THAN"
+      ],
+      "assertions_summary": "Measures Xtensa CPU cycles per sqrtf over 200 iterations and asserts cycles meet IDF_PERFORMANCE_MIN_CYCLES_PER_SQRT.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-053",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 115,
+      "name": "Intr_alloc test, private ints",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_HAS(GPTIMER)"
+      ],
+      "c_api_symbols": [
+        "gptimer_new_timer",
+        "gptimer_get_intr_handle",
+        "esp_intr_get_intno",
+        "esp_intr_disable"
+      ],
+      "assertions_summary": "Allocates all GPTimers with private interrupts, asserts timer ISR counts are non-zero after 1 s, disables via esp_intr_disable(), and asserts counts remain 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-054",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 120,
+      "name": "Intr_alloc test, shared ints",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_HAS(GPTIMER)"
+      ],
+      "c_api_symbols": [
+        "gptimer_new_timer",
+        "gptimer_get_intr_handle",
+        "esp_intr_get_intno",
+        "esp_intr_disable"
+      ],
+      "assertions_summary": "Allocates all GPTimers with intr_shared=true asserting identical esp_intr_get_intno(), verifies non-zero callbacks after 1 s, disables interrupts, and asserts zero callbacks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-055",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 133,
+      "name": "Intr_alloc test, private ints cannot have names",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc_info"
+      ],
+      "assertions_summary": "Asserts esp_intr_alloc_info() returns ESP_ERR_INVALID_ARG when bind_by.name is set without shared interrupt flags.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Separate private vs named-shared allocation functions or tagged config structs prevent passing a group name to private interrupt allocation at compile time."
+    },
+    {
+      "id": "TC-056",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 150,
+      "name": "Intr_alloc test, shared interrupts don't affect level",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_get_intno",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Allocates two ESP_INTR_FLAG_SHARED interrupts at LEVEL1 and LEVEL2 and asserts they receive distinct CPU interrupt numbers before freeing both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-057",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 178,
+      "name": "Intr_alloc test, shared interrupts groups don't affect each other",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc_info",
+        "esp_intr_get_intno",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Allocates two LEVEL1 ESP_INTR_FLAG_SHARED interrupts with distinct bind_by.name groups ('group1' vs 'group2') and asserts they map to distinct CPU interrupt lines.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-058",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 219,
+      "name": "Intr_alloc test, shared interrupts custom level cleared",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CPU_HAS_FLEXIBLE_INTC"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_get_intno",
+        "esp_cpu_intr_get_priority",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Allocates a LEVEL1 shared interrupt, frees it, reallocates a LEVEL2 shared interrupt, and asserts the same CPU line is reused with updated priority 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-059",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 254,
+      "name": "Intr_alloc test, shared interrupt line for two sources",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_alloc_bind",
+        "esp_intr_get_intno",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Binds a second source via esp_intr_alloc_bind() at matching LEVEL1 asserting equal intno, and asserts ESP_ERR_INVALID_ARG when binding with mismatched LEVEL2 or IRAM flag.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-060",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 294,
+      "name": "Intr_alloc test, shared interrupt line for two sources using name",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc_info",
+        "esp_intr_get_intno",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Binds two sources via matching bind_by.name at LEVEL1 asserting equal intno, then asserts ESP_ERR_INVALID_ARG when reallocating the second source at LEVEL2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-061",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 333,
+      "name": "Intr_alloc test, privately shared interrupt line for two sources",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_alloc_bind",
+        "esp_intr_get_intno",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Allocates a ESP_INTR_FLAG_SHARED_PRIVATE interrupt, binds a second source via esp_intr_alloc_bind(), and asserts both share the same intno before freeing both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-062",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 359,
+      "name": "Intr_alloc test, privately shared interrupt line for two sources using name",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc_info",
+        "esp_intr_get_intno",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Allocates two sources with ESP_INTR_FLAG_SHARED_PRIVATE and identical bind_by.name, asserting both share the same intno before freeing both.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-063",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 393,
+      "name": "Intr_alloc test, privately shared interrupt line does not affect other shared interrupts",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_alloc_bind",
+        "esp_intr_get_intno",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Asserts binding a public SHARED source to a SHARED_PRIVATE handle fails with ESP_ERR_INVALID_ARG, while allocating unbound SHARED assigns a different CPU interrupt line.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-064",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 425,
+      "name": "Intr_alloc test, public shared interrupt cannot be allocated to a private group using a name",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc_info",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Creates a named ESP_INTR_FLAG_SHARED_PRIVATE group and asserts esp_intr_alloc_info() returns ESP_ERR_INVALID_ARG when allocating ESP_INTR_FLAG_SHARED into the same group name.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-065",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 453,
+      "name": "Intr_alloc test, shared ints fails giving both handler and name",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc_info",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Asserts esp_intr_alloc_info() returns ESP_ERR_INVALID_ARG when both bind_by.name and bind_by.handle are populated simultaneously.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Using std::variant<SharedIntrRef, zstring_view> or mutually exclusive bind overloads makes supplying both handle and name unrepresentable at compile time."
+    },
+    {
+      "id": "TC-066",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 503,
+      "name": "Intr_alloc test, shared ints fails giving a handler on other core",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_ESP_SYSTEM_SINGLE_CORE_MODE"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc_info",
+        "esp_intr_free",
+        "esp_cpu_get_core_id"
+      ],
+      "assertions_summary": "Creates a named private-shared group on one core and asserts calling esp_intr_alloc_info() from the opposite core returns ESP_ERR_INVALID_STATE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-067",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 534,
+      "name": "Intr_alloc test, named group gets freed when the last interrupt is freed",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc_info",
+        "esp_intr_get_intno",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Allocates a named shared interrupt, frees it, reallocates with a different group name, and asserts the reclaimed intno equals the original line.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-068",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 569,
+      "name": "Allocate previously freed interrupt, with different flags",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Allocates GPIO_LL_INTR_SOURCE0 at LEVEL2, frees it, and asserts reallocating the same source at LEVEL3 succeeds (ESP_OK).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-069",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 619,
+      "name": "allocate 2 handlers for a same source and remove the later one",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPSPI_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Registers two shared handlers on SPI2 IRQ (asserting non-shared fails with ESP_ERR_NOT_FOUND), triggers IRQ verifying both fire, frees handle2, and verifies only handle1 fires on re-trigger.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-070",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 689,
+      "name": "Can allocate IRAM int only with an IRAM handler",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPSPI_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free"
+      ],
+      "assertions_summary": "Asserts esp_intr_alloc with ESP_INTR_FLAG_IRAM rejects a flash-placed function (ESP_ERR_INVALID_ARG) while accepting IRAM_ATTR (and RTC_IRAM_ATTR when supported) handlers.",
+      "static_assert_candidate": false,
+      "static_assert_reason": "Linker section placement (IRAM_ATTR vs Flash) is not encoded in C++ function pointer types unless wrapped by caller."
+    },
+    {
+      "id": "TC-071",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 747,
+      "name": "alloc and free isr handle on different core",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPSPI_SUPPORTED",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "esp_intr_get_cpu"
+      ],
+      "assertions_summary": "Allocates an SPI2 interrupt on the current core and asserts a task pinned to !xPortGetCoreID() successfully frees it via esp_intr_free().",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-072",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 752,
+      "name": "alloc and free isr handle on different core when isr_free_task is NO_AFFINITY",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_GPSPI_SUPPORTED",
+        "#ifndef CONFIG_FREERTOS_UNICORE"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_free",
+        "esp_intr_get_cpu"
+      ],
+      "assertions_summary": "Allocates an SPI2 interrupt on the current core and asserts a tskNO_AFFINITY task successfully frees it via esp_intr_free().",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-073",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_intr_alloc.c",
+      "line": 812,
+      "name": "Intr_alloc test, CPU-local int source",
+      "tags": "[intr_alloc]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if __XTENSA__"
+      ],
+      "c_api_symbols": [
+        "esp_intr_alloc",
+        "esp_intr_disable",
+        "esp_intr_enable",
+        "esp_intr_free",
+        "esp_intr_get_intno"
+      ],
+      "assertions_summary": "Allocates ETS_INTERNAL_TIMER1_INTR_SOURCE, asserts counter advances when enabled and stalls when disabled, and verifies reallocating with ESP_INTR_FLAG_INTRDISABLED starts disabled.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-074",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_ldo.c",
+      "line": 14,
+      "name": "LDO channel acquire and release (no adjustable)",
+      "tags": "[LDO]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GP_LDO_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31"
+      ],
+      "c_api_symbols": [
+        "esp_ldo_acquire_channel",
+        "esp_ldo_channel_adjust_voltage",
+        "esp_ldo_release_channel"
+      ],
+      "assertions_summary": "Acquires same fixed LDO channel 3 times, asserts mismatched voltage/adjustable flags fail (ESP_ERR_INVALID_ARG) and adjust_voltage fails (ESP_ERR_NOT_SUPPORTED), releases 3 times, and asserts 4th release returns ESP_ERR_INVALID_STATE.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Distinct FixedLdoChannel vs AdjustableLdoChannel types plus RAII release eliminate calling adjust_voltage() on non-adjustable channels and double-releasing at compile time."
+    },
+    {
+      "id": "TC-075",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_ldo.c",
+      "line": 47,
+      "name": "LDO channel acquire and release (adjustable)",
+      "tags": "[LDO]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GP_LDO_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31"
+      ],
+      "c_api_symbols": [
+        "esp_ldo_acquire_channel",
+        "esp_ldo_channel_adjust_voltage",
+        "esp_ldo_release_channel"
+      ],
+      "assertions_summary": "Acquires an adjustable LDO channel, asserts duplicate acquire fails (ESP_ERR_INVALID_ARG), adjusts voltage to 2500 mV and 3300 mV, and releases cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-076",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_ldo.c",
+      "line": 70,
+      "name": "LDO channel state dump",
+      "tags": "[LDO][manual][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "CMake: CONFIG_SOC_GP_LDO_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31"
+      ],
+      "c_api_symbols": [
+        "esp_ldo_acquire_channel",
+        "esp_ldo_dump"
+      ],
+      "assertions_summary": "Acquires LDO channels 2, 3, and 4 at 1800/2500/1100 mV, calls esp_ldo_dump(stdout), and spins indefinitely for manual inspection.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-077",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_random.c",
+      "line": 26,
+      "name": "call esp_random()",
+      "tags": "[random]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_random"
+      ],
+      "assertions_summary": "Samples 127 calls to esp_random() and asserts every bit 0..31 observes at least one 0 and one 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-078",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_random.c",
+      "line": 46,
+      "name": "call esp_fill_random()",
+      "tags": "[random]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_fill_random"
+      ],
+      "assertions_summary": "Fills 200 16-byte buffers via esp_fill_random(), asserting pairwise inequality and 0/1 coverage for all bit positions.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-079",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_random.c",
+      "line": 84,
+      "name": "verify esp_random() bit balance 0/1 ratio",
+      "tags": "[random]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_random",
+        "esp_light_sleep_start",
+        "esp_sleep_enable_timer_wakeup"
+      ],
+      "assertions_summary": "Enters 1 s light sleep (when SOC_LIGHT_SLEEP_SUPPORTED) and samples 500,000 esp_random() values, asserting each bit's 1-ratio deviates by < 0.01 from 0.5.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-080",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_rtc_wdt.c",
+      "line": 71,
+      "name": "RTC WDT triggers interrupt at expected time for all stages",
+      "tags": "[rtc_wdt][intr]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "wdt_hal_init",
+        "wdt_hal_config_stage",
+        "wdt_hal_enable",
+        "wdt_hal_feed",
+        "rtc_isr_register",
+        "esp_intr_alloc"
+      ],
+      "assertions_summary": "Configures RWDT stages 0..3 for interrupt timeouts (100/500/1000/3000 ms), verifies all 4 stage ISRs fire, and asserts stage latencies lie within +/-30% tolerance.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-081",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/host_test_linux/main/test_hw_support_linux.c",
+      "line": 16,
+      "name": "call esp_random()",
+      "tags": "[random]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_random"
+      ],
+      "assertions_summary": "Samples 127 calls to esp_random() on Linux host and asserts all 32 bit positions observe both 0 and 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-082",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/host_test_linux/main/test_hw_support_linux.c",
+      "line": 34,
+      "name": "call esp_fill_random()",
+      "tags": "[random]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_fill_random"
+      ],
+      "assertions_summary": "Fills 200 16-byte buffers via esp_fill_random() on Linux host, asserting pairwise uniqueness and full 0/1 bit coverage.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-083",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/host_test_linux/main/test_hw_support_linux.c",
+      "line": 72,
+      "name": "esp_fill_random() fills exactly one byte",
+      "tags": "[random]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_fill_random"
+      ],
+      "assertions_summary": "Calls esp_fill_random(buf, 1) 127 times into a 2-byte buffer, asserting byte 0 is non-zero and canary byte 1 stays 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-084",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/host_test_linux/main/test_hw_support_linux.c",
+      "line": 90,
+      "name": "esp_fill_random() fills exactly 256 bytes",
+      "tags": "[random]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_fill_random"
+      ],
+      "assertions_summary": "Calls esp_fill_random(buf, 256) 127 times into a 257-byte buffer, asserting bytes 0 and 255 are non-zero while canary byte 256 stays 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-085",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/host_test_linux/main/test_hw_support_linux.c",
+      "line": 108,
+      "name": "esp_fill_random() fills exactly 257 bytes",
+      "tags": "[random]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET == linux"
+      ],
+      "c_api_symbols": [
+        "esp_fill_random"
+      ],
+      "assertions_summary": "Calls esp_fill_random(buf, 257) 127 times into a 258-byte buffer, asserting bytes 0 and 256 are non-zero while canary byte 257 stays 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-086",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/mspi/main/test_flash_psram.c",
+      "line": 36,
+      "name": "MSPI: Test_SPI0_PSRAM",
+      "tags": "[mspi]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM",
+        ".build-test-rules: IDF_TARGET in [esp32s3,esp32p4,esp32c61,esp32c5,esp32s31]"
+      ],
+      "c_api_symbols": [
+        "heap_caps_malloc"
+      ],
+      "assertions_summary": "Allocates 128 KiB (512 KiB octal) in MALLOC_CAP_SPIRAM, writes 1 KiB pseudo-random blocks across it, and fails if memcmp detects any mismatch.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-087",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/mspi/main/test_flash_psram.c",
+      "line": 90,
+      "name": "MSPI: Test_SPI1_Flash",
+      "tags": "[mspi]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32s3,esp32p4,esp32c61,esp32c5,esp32s31]"
+      ],
+      "c_api_symbols": [
+        "esp_partition_find_first",
+        "esp_flash_erase_region",
+        "esp_flash_write",
+        "esp_flash_read"
+      ],
+      "assertions_summary": "Erases the 'flash_test' partition and performs 8 512-byte esp_flash_write/esp_flash_read cycles, failing if readback differs from written data.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-088",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/mspi/main/test_flash_psram.c",
+      "line": 132,
+      "name": "MSPI: Test_SPI0_Flash",
+      "tags": "[mspi]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32s3,esp32p4,esp32c61,esp32c5,esp32s31]"
+      ],
+      "c_api_symbols": [],
+      "assertions_summary": "Asserts a 32-byte const array resides in [_flash_rodata_start, _rodata_reserved_end) and reads back identically via SPI0 cache.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-089",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/mspi/main/test_flash_psram.c",
+      "line": 175,
+      "name": "test Flash API work with PSRAM stack when XIP_PSRAM",
+      "tags": "[psram]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM_FETCH_INSTRUCTIONS && CONFIG_SPIRAM_RODATA"
+      ],
+      "c_api_symbols": [
+        "esp_partition_find_first",
+        "esp_flash_erase_region",
+        "esp_flash_write",
+        "esp_flash_read",
+        "xTaskCreateStaticPinnedToCore"
+      ],
+      "assertions_summary": "Runs a static task whose stack is allocated in MALLOC_CAP_SPIRAM to erase/write/read 'flash_test' partition and asserts read_val == 0x55.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-090",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/mspi/main/test_mspi.c",
+      "line": 36,
+      "name": "MSPI: Test mspi timing tuning time cost",
+      "tags": "[mspi]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32s3,esp32p4,esp32c61,esp32c5,esp32s31]"
+      ],
+      "c_api_symbols": [
+        "mspi_timing_change_speed_mode_cache_safe",
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Times mspi_timing_change_speed_mode_cache_safe(true/false) over TEST_TIME_CNT runs and asserts both median durations are below TEST_TIME_LIMIT_US.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-091",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/mspi_psram_with_dfs/main/test_psram_with_dfs.c",
+      "line": 153,
+      "name": "MSPI: Test_SPI0_PSRAM with DFS",
+      "tags": "[mspi]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_SPIRAM",
+        ".build-test-rules: IDF_TARGET == esp32s3"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_clk_cpu_freq",
+        "esp_clk_xtal_freq",
+        "heap_caps_malloc"
+      ],
+      "assertions_summary": "Runs 50 PSRAM write/verify passes on Core 1 concurrently with Core 0 DFS frequency switches and auto light-sleep toggles, asserting zero memcmp errors or timeouts.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-092",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_8md256/main/test_rtc_8md256.c",
+      "line": 37,
+      "name": "Can use 8MD256 as RTC clock source in deepsleep",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_RTC_SLOW_CLK_SUPPORT_RC_FAST_D256 == 1"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_deep_sleep_start"
+      ],
+      "assertions_summary": "Enables a 2 s timer wakeup and calls esp_deep_sleep_start(), verified by pytest expecting a deep-sleep reset under 8MD256 clock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-093",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_8md256/main/test_rtc_8md256.c",
+      "line": 115,
+      "name": "Can use 8MD256 as RTC clock source in lightsleep",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_RTC_SLOW_CLK_SUPPORT_RC_FAST_D256 == 1"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start",
+        "esp_sleep_get_wakeup_causes"
+      ],
+      "assertions_summary": "Loops 2 s timer-woken esp_light_sleep_start() cycles printing 'Returned from light sleep, reason: timer' for pytest verification under 8MD256.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-094",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_8md256/main/test_rtc_8md256.c",
+      "line": 121,
+      "name": "Can use 8MD256 as RTC clock source in deepsleep (force rtc_periph)",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_PM_SUPPORT_RTC_PERIPH_PD"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_sleep_pd_config",
+        "esp_deep_sleep_start"
+      ],
+      "assertions_summary": "Forces ESP_PD_DOMAIN_RTC_PERIPH ON, enables 2 s timer wakeup, and calls esp_deep_sleep_start() under 8MD256 RTC clock.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-095",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_8md256/main/test_rtc_8md256.c",
+      "line": 126,
+      "name": "Can use 8MD256 as RTC clock source in lightsleep (force rtc_periph)",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_PM_SUPPORT_RTC_PERIPH_PD"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_sleep_pd_config",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Forces ESP_PD_DOMAIN_RTC_PERIPH ON and loops 2 s timer-woken esp_light_sleep_start() cycles printing wakeup reason for pytest.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-096",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 46,
+      "name": "RTC_SLOW_CLK sources calibration",
+      "tags": "[rtc_clk]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_CLK_TREE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_cal",
+        "rtc_clk_slow_src_get",
+        "rtc_clk_slow_src_set",
+        "rtc_clk_32k_enable",
+        "rtc_clk_8m_enable",
+        "rtc_clk_32k_enable_external"
+      ],
+      "assertions_summary": "Calibrates and switches across supported RTC_SLOW_CLK sources (RC_SLOW, XTAL32K, RC_FAST_D256, OSC_SLOW), asserting non-zero rtc_clk_cal() results before restoring default source.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-097",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 116,
+      "name": "Test RTC_SLOW_CLK sources switching",
+      "tags": "[rtc_clk]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_RTC_SLOW_CLK_SUPPORT_RC_FAST_D256"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_slow_src_get",
+        "rtc_clk_slow_src_set",
+        "rtc_clk_8m_enable"
+      ],
+      "assertions_summary": "Randomly switches between RC_SLOW and RC_FAST_D256 100 times via rtc_clk_slow_src_set(), asserting rtc_clk_slow_src_get() reflects each change.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-098",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 136,
+      "name": "Calculate RC_FAST clock frequency",
+      "tags": "[rtc_clk]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CLK_RC_FAST_SUPPORT_CALIBRATION"
+      ],
+      "c_api_symbols": [
+        "esp_clk_tree_src_get_freq_hz"
+      ],
+      "assertions_summary": "Calls esp_clk_tree_src_get_freq_hz(SOC_MOD_CLK_RC_FAST, PRECISION_EXACT, ...) and asserts measured Hz is within +/-15% of SOC_CLK_RC_FAST_FREQ_APPROX.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-099",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 170,
+      "name": "Test switching between PLL and XTAL",
+      "tags": "[rtc_clk]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_CLK_TREE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_cpu_freq_get_config",
+        "rtc_clk_cpu_freq_mhz_to_config",
+        "rtc_clk_cpu_freq_set_config",
+        "rtc_clk_xtal_freq_get"
+      ],
+      "assertions_summary": "Continuously toggles CPU frequency between PLL and XTAL for 10 s via rtc_clk_cpu_freq_set_config() without stalling or faulting.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-100",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 175,
+      "name": "Test fast switching between PLL and XTAL",
+      "tags": "[rtc_clk]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_CLK_TREE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_cpu_freq_get_config",
+        "rtc_clk_cpu_freq_mhz_to_config",
+        "rtc_clk_cpu_freq_set_config_fast",
+        "rtc_clk_xtal_freq_get"
+      ],
+      "assertions_summary": "Continuously toggles CPU frequency between PLL and XTAL for 10 s via rtc_clk_cpu_freq_set_config_fast() without stalling or faulting.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-101",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 276,
+      "name": "Test starting external RTC quartz",
+      "tags": "[rtc_clk][test_env=xtal32k]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CLK_XTAL32K_SUPPORTED",
+        "#if !defined(CONFIG_IDF_CI_BUILD) || !CONFIG_SPIRAM_BANKSWITCH_ENABLE"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_32k_bootstrap",
+        "rtc_clk_32k_enable",
+        "rtc_clk_slow_src_set"
+      ],
+      "assertions_summary": "Discharges external 32 kHz crystal 3 times, calls rtc_clk_32k_bootstrap() + rtc_clk_select_rtc_slow_clk(), and asserts startup completes within TIMEOUT_TEST_MS.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-102",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 318,
+      "name": "Test starting 'External 32kHz XTAL' on the board with it.",
+      "tags": "[rtc_clk][test_env=xtal32k]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CLK_XTAL32K_SUPPORTED",
+        "#if !defined(CONFIG_IDF_CI_BUILD) || !CONFIG_SPIRAM_BANKSWITCH_ENABLE"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_32k_bootstrap",
+        "rtc_clk_slow_src_get",
+        "esp_clk_rtc_time",
+        "esp_clk_slowclk_cal_get"
+      ],
+      "assertions_summary": "Bootstraps 32 kHz XTAL with 200 ms and 0 ms delays across 3 trials each, asserting selection of SOC_RTC_SLOW_CLK_SRC_XTAL32K and 1 s RTC time delta within [0.9 s, 1.1 s].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-103",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 324,
+      "name": "Test starting 'External 32kHz XTAL' on the board without it.",
+      "tags": "[rtc_clk][test_env=noXtal32k]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_CLK_XTAL32K_SUPPORTED",
+        "#if !defined(CONFIG_IDF_CI_BUILD) || !CONFIG_SPIRAM_BANKSWITCH_ENABLE"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_32k_bootstrap",
+        "rtc_clk_slow_src_get",
+        "esp_clk_rtc_time"
+      ],
+      "assertions_summary": "Attempts 32 kHz XTAL bootstrap on a crystal-less board, asserting fallback to SOC_RTC_SLOW_CLK_SRC_DEFAULT and 1 s RTC time delta within [0.9 s, 1.1 s].",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-104",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 342,
+      "name": "Test rtc clk calibration compensation",
+      "tags": "[rtc_clk]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !SOC_RTC_TIMER_V1"
+      ],
+      "c_api_symbols": [
+        "esp_rtc_get_time_us",
+        "esp_clk_slowclk_cal_get",
+        "esp_clk_slowclk_cal_set"
+      ],
+      "assertions_summary": "Halves then doubles slowclk calibration factor across 1 s delays via esp_clk_slowclk_cal_set() and asserts esp_rtc_get_time_us() advances monotonically past t1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-105",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 469,
+      "name": "Output 150k clock to GPIO25",
+      "tags": "[ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [],
+      "assertions_summary": "Configures ESP32 RTC_IO/SENS debug mux registers to output the 150 kHz slow clock onto GPIO25 for manual oscilloscope inspection.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-106",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 474,
+      "name": "Output 32k XTAL clock to GPIO25",
+      "tags": "[ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_32k_enable"
+      ],
+      "assertions_summary": "Enables the 32 kHz XTAL via rtc_clk_32k_enable(true) and muxes it to ESP32 GPIO25 for manual inspection.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-107",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 480,
+      "name": "Output 8M clock to GPIO25",
+      "tags": "[ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "rtc_clk_8m_enable"
+      ],
+      "assertions_summary": "Enables the 8 MHz RC_FAST oscillator via rtc_clk_8m_enable(true, true) and muxes it ungated to ESP32 GPIO25 for manual inspection.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-108",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+      "line": 101,
+      "name": "Power Test: LSLP_XTAL_FPU",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32s2,esp32s3,esp32c2,esp32c3]"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_pd_config",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Keeps ESP_PD_DOMAIN_XTAL powered on via esp_sleep_pd_config() and runs 5 cycles of 2 s timer-woken esp_light_sleep_start().",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-109",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+      "line": 109,
+      "name": "Power Test: LSLP_LEDC8M",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32s2,esp32s3,esp32c2,esp32c3]"
+      ],
+      "c_api_symbols": [
+        "ledc_timer_config",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Configures LEDC timer 0 with LEDC_USE_RC_FAST_CLK and executes 5 cycles of 2 s timer-woken esp_light_sleep_start().",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-110",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+      "line": 124,
+      "name": "Power Test: LSLP_8MD256",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32s2,esp32s3,esp32c2,esp32c3]"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Fails if CONFIG_RTC_CLK_SRC_INT_8MD256 is unset, otherwise runs 5 cycles of 2 s timer-woken esp_light_sleep_start().",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-111",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+      "line": 135,
+      "name": "Power Test: LSLP_ADC_TSENS",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_RTC_CLK_SRC_INT_8MD256"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_sub_mode_config",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Enables ESP_SLEEP_USE_ADC_TSEN_MONITOR_MODE, runs 5 cycles of 2 s esp_light_sleep_start(), and disables the sub-mode afterward.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-112",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+      "line": 143,
+      "name": "Power Test: LSLP_DEFAULT",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_RTC_CLK_SRC_INT_8MD256"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Executes 5 cycles of 2 s timer-woken esp_light_sleep_start() under default power domain configuration.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-113",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/usb_phy/main/test_app_main.c",
+      "line": 78,
+      "name": "Init internal PHY target",
+      "tags": "[phy]",
+      "compatibility": "S1-only",
+      "guards": [
+        "pytest_soc_filter: SOC_USB_OTG_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "usb_new_phy",
+        "usb_del_phy"
+      ],
+      "assertions_summary": "Tests usb_new_phy() and usb_del_phy() on USB_PHY_TARGET_INT in both Host and Device modes, asserting ESP_OK when INT_PHY_SUPPORTED or failure+NULL otherwise.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-114",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/usb_phy/main/test_app_main.c",
+      "line": 122,
+      "name": "Init external FSLS PHY",
+      "tags": "[phy]",
+      "compatibility": "S1-only",
+      "guards": [
+        "pytest_soc_filter: SOC_USB_OTG_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "usb_new_phy",
+        "usb_del_phy"
+      ],
+      "assertions_summary": "Asserts usb_new_phy() for USB_PHY_TARGET_EXT fails with ext_io_conf == NULL, then asserts ESP_OK and usb_del_phy() when valid ext_io_conf is supplied on EXT_PHY_SUPPORTED chips.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Variant/tagged PHY configuration requiring non-nullable UsbPhyExtIoConf for external PHY eliminates missing ext_io_conf (NULL) at compile time."
+    },
+    {
+      "id": "TC-115",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/usb_phy/main/test_app_main.c",
+      "line": 162,
+      "name": "Init internal UTMI PHY",
+      "tags": "[phy]",
+      "compatibility": "S1-only",
+      "guards": [
+        "pytest_soc_filter: SOC_USB_OTG_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "usb_new_phy",
+        "usb_del_phy"
+      ],
+      "assertions_summary": "Tests usb_new_phy() and usb_del_phy() on USB_PHY_TARGET_UTMI in Host mode, asserting ESP_OK when UTMI_PHY_SUPPORTED or failure+NULL otherwise.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-116",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/usb_phy/main/test_app_main.c",
+      "line": 186,
+      "name": "Init all PHYs in a loop",
+      "tags": "[phy]",
+      "compatibility": "S1-only",
+      "guards": [
+        "pytest_soc_filter: SOC_USB_OTG_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "usb_new_phy",
+        "usb_del_phy"
+      ],
+      "assertions_summary": "Loops twice initializing USB_PHY_TARGET_INT alongside UTMI or EXT PHY (asserting failure when INT aliases UTMI) and deletes allocated PHY handles cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-117",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/usb_phy/main/test_app_main.c",
+      "line": 248,
+      "name": "ESP32-P4 TinyUSB backward compatibility",
+      "tags": "[phy]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32P4",
+        "pytest_soc_filter: SOC_USB_OTG_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "usb_new_phy",
+        "usb_del_phy"
+      ],
+      "assertions_summary": "Asserts USB_PHY_TARGET_INT in device mode on ESP32-P4 succeeds and deletes cleanly for both USB_PHY_SPEED_UNDEFINED and USB_PHY_SPEED_HIGH.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-118",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_fpu_retention.c",
+      "line": 60,
+      "name": "Test PD_CPU lightsleep preserves FP registers",
+      "tags": "[rv_fp]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_clk_cpu_freq",
+        "esp_clk_xtal_freq"
+      ],
+      "assertions_summary": "Enables DFS+light sleep when CONFIG_PM_ENABLE, runs 4 FPU tasks across 20 sleep/delay steps, and asserts zero floating-point context errors.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-119",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 48,
+      "name": "Can dump power management lock stats",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pm_dump_locks"
+      ],
+      "assertions_summary": "Calls esp_pm_dump_locks(stdout) and verifies lock stats dumping completes without crashing or leaking memory.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-120",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 53,
+      "name": "Test get PM lock statistics API",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pm_get_lock_stats_all",
+        "esp_pm_lock_create",
+        "esp_pm_lock_acquire",
+        "esp_pm_lock_release",
+        "esp_pm_lock_delete"
+      ],
+      "assertions_summary": "Stalls other CPU, asserts esp_pm_get_lock_stats_all() accurately tracks created/acquired/deleted lock deltas across all 3 lock types and rejects NULL with ESP_ERR_INVALID_ARG (or ESP_ERR_NOT_SUPPORTED when PM disabled).",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL stats buffer check (esp_pm_get_lock_stats_all(NULL) -> ESP_ERR_INVALID_ARG) is eliminated by returning Result<std::array<PmLockStats, ...>> or taking std::span."
+    },
+    {
+      "id": "TC-121",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 121,
+      "name": "Test get PM lock instance statistics API",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "c_api_symbols": [
+        "esp_pm_lock_create",
+        "esp_pm_lock_get_stats",
+        "esp_pm_lock_acquire",
+        "esp_pm_lock_release",
+        "esp_pm_lock_delete"
+      ],
+      "assertions_summary": "Asserts esp_pm_lock_get_stats() tracks recursive acquire/release counts and profiling time_held within 10 ms, and returns ESP_ERR_INVALID_ARG for NULL handle or NULL stats pointer.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL lock handle and NULL stats output pointer checks (ESP_ERR_INVALID_ARG) are eliminated by RAII PmLock::stats() returning Result<PmLockInstanceStats>."
+    },
+    {
+      "id": "TC-122",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 247,
+      "name": "Can switch frequency using esp_pm_configure",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_PM_ENABLE"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_clk_cpu_freq",
+        "esp_clk_xtal_freq"
+      ],
+      "assertions_summary": "Cycles through target-specific CPU frequencies via esp_pm_configure() and asserts esp_clk_cpu_freq() / MHz matches each step before restoring initial frequency.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-123",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 284,
+      "name": "Automatic light occurs when tasks are suspended",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_PM_ENABLE",
+        "#if CONFIG_FREERTOS_USE_TICKLESS_IDLE"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "gptimer_new_timer",
+        "gptimer_get_pm_lock",
+        "esp_pm_lock_release",
+        "gptimer_get_raw_count"
+      ],
+      "assertions_summary": "Releases GPTimer's PM lock, enables auto light sleep, and asserts gptimer_get_raw_count() delta over vTaskDelay is at most ticks * us_per_tick (confirming sleep occurred).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-124",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 343,
+      "name": "Can wake up from automatic light sleep by GPIO",
+      "tags": "[pm][ignore]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_PM_ENABLE",
+        "#if CONFIG_FREERTOS_USE_TICKLESS_IDLE",
+        "#if CONFIG_ULP_COPROC_TYPE_FSM",
+        "#if !TEMPORARY_DISABLED_FOR_TARGETS(ESP32S2, ESP32S3)"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_sleep_enable_ext1_wakeup_io",
+        "rtc_gpio_init",
+        "ulp_process_macros_and_load",
+        "ulp_run",
+        "esp_clk_rtc_time"
+      ],
+      "assertions_summary": "Uses ULP FSM to drive RTC GPIO25 for EXT1 wakeup during 10 200 ms vTaskDelay auto-light-sleep cycles, asserting tick, esp_timer, and RTC elapsed times match within tolerance.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-125",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 433,
+      "name": "vTaskDelay duration is correct with light sleep enabled",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_PM_ENABLE",
+        "#if CONFIG_FREERTOS_USE_TICKLESS_IDLE"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_clk_rtc_time",
+        "vTaskDelay"
+      ],
+      "assertions_summary": "Runs vTaskDelay(10..250 ms) on Core 0 (and Core 1 if dual-core) with auto light sleep enabled and asserts esp_clk_rtc_time() elapsed duration stays within 2 ticks + 5%.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-126",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 473,
+      "name": "esp_timer produces correct delays with light sleep",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_PM_ENABLE",
+        "#if CONFIG_FREERTOS_USE_TICKLESS_IDLE"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_delete",
+        "esp_clk_rtc_time"
+      ],
+      "assertions_summary": "Fires 16 intervals of a 100 ms periodic esp_timer (with 10 ms callback delay) under auto light sleep and asserts each RTC-measured interval matches (i+1)*100 ms within 2 OS ticks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-127",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 542,
+      "name": "esp_timer with SKIP_UNHANDLED_EVENTS does not wake up CPU from sleep",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_PM_ENABLE",
+        "#if CONFIG_FREERTOS_USE_TICKLESS_IDLE"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_timer_create",
+        "esp_timer_start_periodic",
+        "esp_timer_stop",
+        "esp_timer_delete"
+      ],
+      "assertions_summary": "Runs a 50 ms skip_unhandled_events periodic esp_timer during five 500 ms light-sleep delays and asserts callback count is within 5 +/- 1 rather than 50.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-128",
+      "component": "esp_pm",
+      "source_file": "components/esp_pm/test_apps/esp_pm/main/test_pm.c",
+      "line": 573,
+      "name": "Test USJ printing doesn't block CPU on chip wake-up",
+      "tags": "[pm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_PM_ENABLE",
+        "#if CONFIG_FREERTOS_USE_TICKLESS_IDLE"
+      ],
+      "c_api_symbols": [
+        "esp_pm_configure",
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Prints and fsyncs 20 dummy lines interleaved with 10 ms sleep delays under auto light sleep and asserts average print+flush latency is under 5000 us.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-129",
+      "component": "espcoredump",
+      "source_file": "components/espcoredump/test_apps/main/test_sections.c",
+      "line": 37,
+      "name": "test variables presence in core dump sections",
+      "tags": "[espcoredump]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32,esp32c3,esp32c2]"
+      ],
+      "c_api_symbols": [
+        "COREDUMP_DRAM_ATTR",
+        "COREDUMP_IRAM_DATA_ATTR",
+        "COREDUMP_RTC_DATA_ATTR",
+        "COREDUMP_RTC_FAST_ATTR"
+      ],
+      "assertions_summary": "Asserts coredump DRAM (and IRAM/RTC/RTC_FAST when supported) linker sections have non-zero size and contain their respective COREDUMP_*_ATTR global test variables.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-130",
+      "component": "perfmon",
+      "source_file": "components/perfmon/test_apps/main/test_perfmon.c",
+      "line": 28,
+      "name": "Start/stop/reset sanity check",
+      "tags": "[perfmon]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32,esp32s2,esp32s3]"
+      ],
+      "c_api_symbols": [
+        "xtensa_perfmon_init",
+        "xtensa_perfmon_reset",
+        "xtensa_perfmon_start",
+        "xtensa_perfmon_stop",
+        "eri_read"
+      ],
+      "assertions_summary": "Asserts ERI_PERFMON_PM0 is 0 after reset, >0 after start+delay, unchanged after stop, and higher after a doubled delay.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-131",
+      "component": "perfmon",
+      "source_file": "components/perfmon/test_apps/main/test_perfmon.c",
+      "line": 72,
+      "name": "xtensa_perfmon_exec custom callback",
+      "tags": "[perfmon]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32,esp32s2,esp32s3]"
+      ],
+      "c_api_symbols": [
+        "xtensa_perfmon_exec",
+        "xtensa_perfmon_overflow",
+        "xtensa_perfmon_select_mask_all"
+      ],
+      "assertions_summary": "Executes xtensa_perfmon_exec() over xtensa_perfmon_select_mask_all asserting no counter overflow (ESP_OK) and custom callback count equals num_counters.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-132",
+      "component": "perfmon",
+      "source_file": "components/perfmon/test_apps/main/test_perfmon.c",
+      "line": 97,
+      "name": "xtensa_perfmon_view_cb test",
+      "tags": "[perfmon]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: IDF_TARGET in [esp32,esp32s2,esp32s3]"
+      ],
+      "c_api_symbols": [
+        "xtensa_perfmon_exec",
+        "xtensa_perfmon_view_cb"
+      ],
+      "assertions_summary": "Runs xtensa_perfmon_exec() with xtensa_perfmon_view_cb into open_memstream() and asserts formatted descriptions for all 7 performance counter entries appear in order.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-133",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 53,
+      "name": "ULP FSM addition test",
+      "tags": "[ulp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_ULP_FSM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_process_macros_and_load",
+        "ulp_run"
+      ],
+      "assertions_summary": "Loads and runs a ULP FSM program adding RTC_SLOW_MEM[16] (10) and [17] (11) and asserts RTC_SLOW_MEM[18] equals 21.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-134",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 84,
+      "name": "ULP FSM subtraction and branch test",
+      "tags": "[ulp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_ULP_FSM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_process_macros_and_load",
+        "ulp_run"
+      ],
+      "assertions_summary": "Loads and runs a looping ULP FSM subtraction program (42 - 18) and asserts RTC_SLOW_MEM[34..63] equal 24 while [64] remains 0.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-135",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 127,
+      "name": "ULP FSM JUMPS instruction test",
+      "tags": "[ulp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_ULP_FSM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_load_binary",
+        "ulp_run"
+      ],
+      "assertions_summary": "Loads assembly ULP binary via ulp_load_binary(), runs from &ulp_test_jumps, and asserts ULP interrupt raw bit is set with ulp_jumps_fail == 0 and ulp_jumps_pass == 1.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-136",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 155,
+      "name": "ULP FSM light-sleep wakeup test",
+      "tags": "[ulp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_ULP_FSM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_process_macros_and_load",
+        "ulp_run",
+        "esp_sleep_enable_ulp_wakeup",
+        "esp_light_sleep_start",
+        "esp_sleep_get_wakeup_causes"
+      ],
+      "assertions_summary": "Runs ULP FSM program ending with I_WAKE() during esp_light_sleep_start() and asserts esp_sleep_get_wakeup_causes() includes BIT(ESP_SLEEP_WAKEUP_ULP).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-137",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 250,
+      "name": "ULP FSM can write and read peripheral registers",
+      "tags": "[ulp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_ULP_FSM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_process_macros_and_load",
+        "ulp_run"
+      ],
+      "assertions_summary": "Executes ULP FSM I_RD_REG/I_WR_REG against RTC_CNTL_STORE1_REG and RTC_CNTL_STORE0_REG, asserting exact 32-bit/16-bit bitfield values before restoring registers.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-138",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 308,
+      "name": "ULP FSM I_WR_REG instruction test",
+      "tags": "[ulp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_ULP_FSM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_process_macros_and_load",
+        "ulp_run"
+      ],
+      "assertions_summary": "Tests 48 (low, width) I_WR_REG bitfield combinations clearing RTC_CNTL_STORE0_REG and setting RTC_CNTL_STORE1_REG, asserting exact masked register outputs.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-139",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 381,
+      "name": "ULP FSM timer setting",
+      "tags": "[ulp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_ULP_FSM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_process_macros_and_load",
+        "ulp_run",
+        "ulp_timer_stop",
+        "ulp_set_wakeup_period",
+        "ulp_timer_resume"
+      ],
+      "assertions_summary": "Tests 7 wakeup periods (10 ms..1 s) with ulp_set_wakeup_period()/ulp_timer_resume()/ulp_timer_stop() for 1 s each and asserts counter lies within +/-15% of expected count.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-140",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 453,
+      "name": "ULP FSM interrupt signal can be handled via ISRs on the main core",
+      "tags": "[ulp]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        ".build-test-rules: SOC_ULP_FSM_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_isr_register",
+        "ulp_isr_deregister",
+        "ulp_process_macros_and_load",
+        "ulp_run"
+      ],
+      "assertions_summary": "Registers a main-core ISR via ulp_isr_register(), runs a ULP I_WAKE() program, asserts ISR semaphore release, and deregisters cleanly.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-141",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 56,
+      "name": "ULP-RISC-V and main CPU are able to exchange data",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_set_wakeup_period",
+        "ulp_riscv_run",
+        "esp_sleep_enable_ulp_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Sends XOR-masked 0x12345678 to ULP-RISC-V during light sleep and asserts ulp_command_resp, RISCV_COMMAND_OK, and echoed ulp_riscv_test_data_out == 0x12345678.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-142",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 91,
+      "name": "ULP-RISC-V is able to wakeup main CPU from light sleep",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_riscv_run",
+        "esp_sleep_enable_ulp_wakeup",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Runs RISCV_LIGHT_SLEEP_WAKEUP_TEST across two consecutive esp_light_sleep_start() cycles and asserts RISCV_COMMAND_OK response after both wakeups.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-143",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 150,
+      "name": "ULP-RISC-V can be stopped and resumed from main CPU",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_riscv_run",
+        "ulp_riscv_timer_stop",
+        "ulp_riscv_halt",
+        "ulp_riscv_timer_resume"
+      ],
+      "assertions_summary": "Asserts ulp_riscv_counter increments while running, stops advancing after ulp_riscv_timer_stop()+ulp_riscv_halt(), and resumes after ulp_riscv_timer_resume().",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-144",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 169,
+      "name": "ULP-RISC-V can be loaded with and run multiple firmwares",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_riscv_run",
+        "ulp_riscv_timer_stop",
+        "ulp_riscv_halt"
+      ],
+      "assertions_summary": "Halts and sequentially loads firmware 1, firmware 2, and firmware 1 again, asserting each binary's counter variable increments only while active.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-145",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 201,
+      "name": "ULP-RISC-V can be reloaded with a good firmware after a crash",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_riscv_run",
+        "ulp_riscv_timer_stop",
+        "ulp_riscv_halt",
+        "ulp_riscv_reset",
+        "esp_sleep_get_wakeup_causes"
+      ],
+      "assertions_summary": "Loads crashing firmware 3 asserting ESP_SLEEP_WAKEUP_COCPU_TRAP_TRIG wakes main CPU, calls ulp_riscv_reset(), reloads good firmware 1, and asserts counter resumes.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-146",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 237,
+      "name": "ULP-RISC-V can stop itself and be resumed from the main CPU",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_riscv_run",
+        "ulp_riscv_timer_resume"
+      ],
+      "assertions_summary": "Sends RISCV_STOP_TEST so ULP-RISC-V halts itself (asserting counter freezes), then resumes via ulp_riscv_timer_resume() asserting counter advances again.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-147",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 265,
+      "name": "ULP-RISC-V mutex",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_lock_acquire",
+        "ulp_riscv_lock_release"
+      ],
+      "assertions_summary": "Main CPU and ULP-RISC-V each increment ulp_riscv_incrementer MUTEX_TEST_ITERATIONS times under ulp_riscv_lock_acquire()/release(), asserting total equals 2 * MUTEX_TEST_ITERATIONS.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-148",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 379,
+      "name": "ULP-RISC-V interrupt signals can be handled via ISRs on the main core",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_isr_register",
+        "ulp_riscv_isr_deregister",
+        "ulp_riscv_reset"
+      ],
+      "assertions_summary": "Registers ISR for ULP_RISCV_SW_INT | ULP_RISCV_TRAP_INT, asserts SW interrupt on good firmware and TRAP interrupt on faulty firmware, then deregisters and restores good firmware.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-149",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 441,
+      "name": "ULP ADC can init-deinit-init",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_adc_init",
+        "ulp_adc_deinit",
+        "adc_oneshot_new_unit",
+        "adc_oneshot_config_channel",
+        "adc_oneshot_del_unit"
+      ],
+      "assertions_summary": "Asserts ulp_adc_init()/deinit(), subsequent HP adc_oneshot unit create/config/delete, and second ulp_adc_init()/deinit() all succeed with ESP_OK.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-150",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 474,
+      "name": "Test ULP RISCV delay",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_riscv_run",
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Commands ULP-RISC-V to delay 5,000,000 us and asserts HP esp_timer_get_time() elapsed time falls within 5,000,000 +/- 500,000 us.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-151",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 624,
+      "name": "Test delay calibration for ulp_riscv_delay_cycles",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_riscv_run"
+      ],
+      "assertions_summary": "Calibrates ulp_riscv_delay_cycles across 45 delays (0..100,000 us), asserting 0 out-of-range error points and average tick correction within +/-7.0 ticks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-152",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 629,
+      "name": "Test delay calibration for ulp_riscv_delay_us",
+      "tags": "[ulp]",
+      "compatibility": "S1-only",
+      "guards": [
+        ".build-test-rules: SOC_RISCV_COPROC_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_load_binary",
+        "ulp_riscv_run"
+      ],
+      "assertions_summary": "Calibrates ulp_riscv_delay_us across 45 delays (0..100,000 us), asserting 0 out-of-range error points and average tick correction within +/-7.0 ticks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [
+    {
+      "id": "DT-001",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_etm_core.c",
+      "line": 15,
+      "name": "etm_channel_install_uninstall",
+      "tags": "[etm]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "CMake: CONFIG_SOC_ETM_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_etm_new_channel",
+        "esp_etm_channel_enable",
+        "esp_etm_dump",
+        "esp_etm_del_channel",
+        "esp_etm_channel_disable"
+      ],
+      "assertions_summary": "Exhaustively allocates ETM channels asserting ESP_ERR_NOT_FOUND on overflow, asserts esp_etm_del_channel fails with ESP_ERR_INVALID_STATE while enabled, then disables and deletes all channels.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Deleting an enabled ETM channel (ESP_ERR_INVALID_STATE) is prevented at compile time via typestate Enabled/Disabled channel types or RAII destructor auto-disabling."
+    },
+    {
+      "id": "DT-002",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/sleep_retention/main/test_retention.c",
+      "line": 20,
+      "name": "retention: can go to retention",
+      "tags": "[retention]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if CONFIG_PM_POWER_DOWN_PERIPHERAL_IN_LIGHT_SLEEP",
+        "pytest: SOC_PAU_SUPPORTED == 1 && SOC_LIGHT_SLEEP_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_timer_wakeup",
+        "sleep_cpu_configure",
+        "peripheral_domain_pd_allowed",
+        "sleep_retention_dump_modules",
+        "esp_light_sleep_start"
+      ],
+      "assertions_summary": "Enables 1 s timer wakeup and CPU retention, asserts peripheral_domain_pd_allowed() is true before and after esp_light_sleep_start(), dumps modules, and disables CPU retention.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-003",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 93,
+      "name": "LP core boots and executes code",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Loads and runs LP-core counter firmware and asserts ulp_counter > 0 within 1000 ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-004",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 111,
+      "name": "LP core and main CPU are able to exchange data",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Passes XOR-masked 0x12345678 via RTC shared memory to LP-core and asserts LP_CORE_READ_WRITE_TEST response and ulp_test_data_out == 0x12345678.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-005",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 143,
+      "name": "Test LP core delay",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run",
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Commands LP-core to delay 5,000,000 us and asserts esp_timer_get_time() elapsed time falls within 5,000,000 +/- 500,000 us.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-006",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 289,
+      "name": "Test delay calibration for ulp_lp_core_delay_cycles",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Calibrates ulp_lp_core_delay_cycles across 45 delays (0..100,000 us), asserting 0 out-of-range error points (+/-0.30 us) and mean correction within +/-5.0 ticks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-007",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 294,
+      "name": "Test delay calibration for ulp_lp_core_delay_us",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Calibrates ulp_lp_core_delay_us across 45 delays (0..100,000 us), asserting 0 out-of-range error points (+/-0.30 us) and mean correction within +/-5.0 ticks.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-008",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 481,
+      "name": "LP Timer can wakeup lp core periodically",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run",
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Runs LP-core with 20 ms ULP_LP_CORE_WAKEUP_SOURCE_LP_TIMER over 5 s and asserts ulp_counter matches expected wakeups within +/-5.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-009",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 522,
+      "name": "LP core can be stopped and and started again from main CPU",
+      "tags": "[ulp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run",
+        "ulp_lp_core_stop"
+      ],
+      "assertions_summary": "Repeats 10 cycles of ulp_lp_core_stop() and ulp_lp_core_run(), asserting ulp_counter halts when stopped and resumes when started.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-010",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 544,
+      "name": "LP core can schedule next wake-up time by itself",
+      "tags": "[ulp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if SOC_RTC_TIMER_SUPPORTED",
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run",
+        "esp_timer_get_time"
+      ],
+      "assertions_summary": "Runs self-scheduling LP-core firmware alternating 1x/2x wakeup periods for 5 s and asserts ulp_set_timer_wakeup_counter matches expected count within +/-5.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-011",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 572,
+      "name": "LP core gpio tests",
+      "tags": "[ulp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if SOC_RTC_TIMER_SUPPORTED",
+        "#if SOC_RTCIO_PIN_COUNT > 0 && (SOC_RTCIO_INPUT_OUTPUT_SUPPORTED || SOC_LP_GPIO_MATRIX_SUPPORTED)"
+      ],
+      "c_api_symbols": [
+        "rtc_gpio_init",
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Initializes RTC GPIO 0, runs LP-core GPIO test firmware until ulp_gpio_test_finished, and asserts ulp_gpio_test_succeeded is true.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-012",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 595,
+      "name": "LP core ISR tests",
+      "tags": "[ulp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run",
+        "lp_core_ll_hp_wake_lp",
+        "rtc_gpio_init",
+        "rtc_gpio_set_direction"
+      ],
+      "assertions_summary": "Sends 100 HP->LP wake pulses via lp_core_ll_hp_wake_lp() and 100 LP IO interrupts, asserting ulp_pmu_isr_counter == 100 and ulp_io_isr_counter == 100.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-013",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_adc.c",
+      "line": 136,
+      "name": "LP ADC 1 raw read test",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32P4"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run",
+        "lp_core_lp_adc_init",
+        "lp_core_lp_adc_config_channel",
+        "lp_core_lp_adc_deinit",
+        "gpio_set_pull_mode",
+        "rtc_gpio_pullup_en",
+        "rtc_gpio_pulldown_en"
+      ],
+      "assertions_summary": "Drives all 8 LP ADC1 channel pins low then high and asserts LP-core ulp_adc_raw[0..7] values fall below ADC_TEST_LOW_VAL and above ADC_TEST_HIGH_VAL.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-014",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_adc.c",
+      "line": 179,
+      "name": "LP ADC 1 raw read stress test",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32P4"
+      ],
+      "c_api_symbols": [
+        "lp_core_lp_adc_init",
+        "lp_core_lp_adc_config_channel",
+        "lp_core_lp_adc_deinit"
+      ],
+      "assertions_summary": "Loops 100 cycles of LP ADC1 init, channel 0 config, pullup read asserting non-zero ulp_adc_raw[0], and lp_core_lp_adc_deinit().",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-015",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_adc.c",
+      "line": 190,
+      "name": "Test temperature sensor does not affect LP ADC",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32P4"
+      ],
+      "c_api_symbols": [
+        "temperature_sensor_install",
+        "temperature_sensor_enable",
+        "temperature_sensor_get_celsius",
+        "temperature_sensor_disable",
+        "temperature_sensor_uninstall",
+        "lp_core_lp_adc_init",
+        "lp_core_lp_adc_config_channel",
+        "lp_core_lp_adc_deinit"
+      ],
+      "assertions_summary": "Reads temperature sensor before and after running LP ADC1 channel 0 on LP-core, asserting all sensor and LP ADC init/config/deinit calls return ESP_OK.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-016",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_etm.c",
+      "line": 51,
+      "name": "LP core can be woken up by ETM event",
+      "tags": "[ulp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_etm_new_channel",
+        "lp_core_new_etm_task",
+        "gptimer_new_timer",
+        "gptimer_new_etm_event",
+        "esp_etm_channel_connect",
+        "esp_etm_channel_enable",
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Connects GPTimer 10 ms alarm ETM event to LP_CORE_TASK_WAKEUP_CPU for 50 alarms and asserts timer_cb_count == 50 and ulp_counter == 50.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-017",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_prefix.c",
+      "line": 30,
+      "name": "LP-Core header prefix test",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Sequentially loads two LP-core binaries with custom prefixes (ulp1_/ulp2_) and asserts ulp1_g_var == 1, ulp2_g_array[i] == i, and ulp2_g_var == 2.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-018",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_spi.c",
+      "line": 231,
+      "name": "LP-Core LP-SPI master loopback test",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "lp_core_lp_spi_bus_initialize",
+        "lp_core_lp_spi_bus_add_device",
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Initializes LP-SPI master with MOSI-MISO loopback, transfers 42 bytes on LP-core, and asserts ulp_spi_master_rx_buf matches expected_data.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-019",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_spi.c",
+      "line": 241,
+      "name": "LP-Core LP-SPI master loopback test with active high CS line",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "lp_core_lp_spi_bus_initialize",
+        "lp_core_lp_spi_bus_add_device",
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Initializes LP-SPI master loopback with LP_SPI_DEVICE_CS_ACTIVE_HIGH and asserts 42-byte ulp_spi_master_rx_buf matches expected_data.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-020",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 46,
+      "name": "LP-Core LP-UART initialization test",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "lp_core_uart_init",
+        "rtc_gpio_deinit"
+      ],
+      "assertions_summary": "Asserts lp_core_uart_init() accepts default config, rejects NULL config and oversized rx_flow_ctrl_thresh, and checks non-default TX/RX pins per SOC_LP_GPIO_MATRIX_SUPPORTED.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL config pointer check (lp_core_uart_init(NULL) != ESP_OK) is eliminated by taking const LpUartConfig& reference."
+    },
+    {
+      "id": "DT-021",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 90,
+      "name": "LP-Core LP-UART data_bits parameter validation",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "lp_core_uart_init",
+        "rtc_gpio_deinit"
+      ],
+      "assertions_summary": "Asserts lp_core_uart_init() succeeds for UART_DATA_5_BITS..UART_DATA_8_BITS and rejects sentinel UART_DATA_BITS_MAX.",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Strong enum class UartDataBits omitting sentinel UART_DATA_BITS_MAX prevents passing invalid sentinel value at compile time."
+    },
+    {
+      "id": "DT-022",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_vad.c",
+      "line": 150,
+      "name": "LP VAD wakeup test",
+      "tags": "[lp_core][lp_vad]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if CONFIG_TEST_LP_CORE_VAD_ENABLE",
+        ".build-test-rules: SOC_LP_VAD_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "lp_i2s_new_channel",
+        "i2s_new_channel",
+        "lp_core_lp_vad_init",
+        "lp_core_lp_vad_enable",
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Streams PCM audio from HP I2S to LP I2S with LP-VAD enabled until ulp_vad_wakup triggers on LP-core, then disables and deletes all I2S channels.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-023",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_mem/main/test_lp_core_hp_mem.c",
+      "line": 123,
+      "name": "LP-Core can run from HP memory",
+      "tags": "[lp_core][hp_mem]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run",
+        "esp_ptr_in_dram"
+      ],
+      "assertions_summary": "Asserts oversized LP-core ELF segments and symbols reside in HP SRAM, loads/runs the binary, and verifies HP SRAM data/BSS/done markers update.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-024",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+      "line": 64,
+      "name": "lp-print can output to hp-uart",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Loads and runs LP-core print firmware for 1 s so pytest asserts 'Hello, World!', '1234abcd', and '56' on HP UART.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-025",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+      "line": 78,
+      "name": "LP-Core panic",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Loads and runs LP-core panic firmware for 1 s so pytest asserts 'Guru Meditation Error: LP Core panic'ed Breakpoint' register dump.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-026",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+      "line": 92,
+      "name": "LP-Core Shared-mem",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_memory_shared_cfg_get",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Fills ulp_lp_core_memory_shared_cfg_get() region with SHARED_MEM_INIT_VALUE, runs LP-core, and asserts all bytes update to SHARED_MEM_END_VALUE.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-027",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+      "line": 122,
+      "name": "LP-Core LP-ROM",
+      "tags": "[lp_core]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if ESP_ROM_HAS_LP_ROM",
+        ".build-test-rules: SOC_LP_CORE_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Loads and runs LP-ROM test firmware until ulp_lp_rom_test_finished is set while pytest verifies 'ULP: all tests passed'.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-028",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+      "line": 143,
+      "name": "LP core PMP: normal operation succeeds",
+      "tags": "[lp_core][pmp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if SOC_LP_CORE_HAS_PMP"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Loads and runs PMP-compliant LP-core firmware and asserts ulp_pmp_positive_result equals 0xA5A5A5A5 within 2000 ms.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-029",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+      "line": 159,
+      "name": "LP core PMP: write to .text triggers Store access fault",
+      "tags": "[lp_core][pmp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if SOC_LP_CORE_HAS_PMP"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Loads and runs LP-core firmware writing to .text so pytest asserts 'LP Core panic'ed Store access fault'.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-030",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+      "line": 168,
+      "name": "LP core PMP: execute from .data triggers Instruction access fault",
+      "tags": "[lp_core][pmp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if SOC_LP_CORE_HAS_PMP"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Loads and runs LP-core firmware executing from .data so pytest asserts 'LP Core panic'ed Instruction access fault'.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "DT-031",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/lp_core/lp_core_hp_uart/main/test_lp_core.c",
+      "line": 177,
+      "name": "LP core PMP: access unmapped region triggers Load access fault",
+      "tags": "[lp_core][pmp]",
+      "compatibility": "S2-S4-deferred",
+      "guards": [
+        "#if SOC_LP_CORE_HAS_PMP"
+      ],
+      "c_api_symbols": [
+        "ulp_lp_core_load_binary",
+        "ulp_lp_core_run"
+      ],
+      "assertions_summary": "Loads and runs LP-core firmware reading unmapped address so pytest asserts 'LP Core panic'ed Load access fault'.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "other_unity_tests": [
+    {
+      "id": "OM-001",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_non_recoverable.c",
+      "line": 39,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "CPU breakpoint: trigger causes panic",
+      "tags": "[cpu][cpu_breakpoint][cpu_non_recoverable][reset=,SW_CPU_RESET]",
+      "summary": "2-stage test (#if SOC_CPU_BREAKPOINTS_NUM > 0; tag expands CPU_DEBUG_EXCEPTION_REASON to 'Unhandled debug exception' on Xtensa or 'Breakpoint' on RISC-V): Stage 1 sets breakpoint 0 and calls target to panic, Stage 2 asserts esp_reset_reason() == ESP_RST_PANIC."
+    },
+    {
+      "id": "OM-002",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_non_recoverable.c",
+      "line": 74,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "CPU watchpoint: store trigger causes panic",
+      "tags": "[cpu][cpu_watchpoint][cpu_non_recoverable][reset=,SW_CPU_RESET]",
+      "summary": "2-stage test (#if SOC_CPU_WATCHPOINTS_NUM > 0; tag uses CPU_DEBUG_EXCEPTION_REASON macro): Stage 1 sets ESP_CPU_WATCHPOINT_STORE on watchpoint 0 and stores to target to panic, Stage 2 asserts ESP_RST_PANIC."
+    },
+    {
+      "id": "OM-003",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_non_recoverable.c",
+      "line": 89,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "CPU watchpoint: load trigger causes panic",
+      "tags": "[cpu][cpu_watchpoint][cpu_non_recoverable][reset=,SW_CPU_RESET]",
+      "summary": "2-stage test (#if SOC_CPU_WATCHPOINTS_NUM > 0; tag uses CPU_DEBUG_EXCEPTION_REASON macro): Stage 1 sets ESP_CPU_WATCHPOINT_LOAD on watchpoint 0 and reads target to panic, Stage 2 asserts ESP_RST_PANIC."
+    },
+    {
+      "id": "OM-004",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/cpu/main/test_cpu_reset.c",
+      "line": 25,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "CPU reset: current core reset reboots the chip",
+      "tags": "[cpu][cpu_reset][reset=SW_CPU_RESET]",
+      "summary": "2-stage test (#if SOC_CPU_CORES_NUM == 1): Stage 1 calls esp_cpu_reset(esp_cpu_get_core_id()), Stage 2 asserts esp_reset_reason() == ESP_RST_SW."
+    },
+    {
+      "id": "OM-005",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_rtc_wdt.c",
+      "line": 259,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "RTC WDT resets SYSTEM and verifies reset reason",
+      "tags": "[rtc_wdt][intr][reset]",
+      "summary": "2-stage test: Stage 1 arms RWDT stage 0 with WDT_STAGE_ACTION_RESET_SYSTEM (3000 ms), Stage 2 asserts RESET_REASON_CORE_RTC_WDT/RWDT."
+    },
+    {
+      "id": "OM-006",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_rtc_wdt.c",
+      "line": 266,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "RTC WDT resets RTC and verifies reset reason",
+      "tags": "[rtc_wdt][intr][reset]",
+      "summary": "2-stage test: Stage 1 arms RWDT stage 0 with WDT_STAGE_ACTION_RESET_RTC (3000 ms), Stage 2 asserts RESET_REASON_SYS_RTC_WDT/RWDT."
+    },
+    {
+      "id": "OM-007",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_rtc_wdt.c",
+      "line": 274,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Light sleep prepare timeout then RTC WDT resets RTC",
+      "tags": "[rtc_wdt][lightsleep][reset]",
+      "summary": "2-stage test (#if SOC_LIGHT_SLEEP_SUPPORTED && CONFIG_ESP_SLEEP_ENABLE_RTC_WDT_IN_SLEEP): Stage 1 arms 1000 ms RWDT before light sleep, Stage 2 asserts RESET_REASON_SYS_RTC_WDT/RWDT."
+    },
+    {
+      "id": "OM-008",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/esp_hw_support_unity_tests/main/test_rtc_wdt.c",
+      "line": 283,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Deep sleep prepare timeout then RTC WDT resets RTC",
+      "tags": "[rtc_wdt][deepsleep][reset]",
+      "summary": "2-stage test (#if SOC_DEEP_SLEEP_SUPPORTED && CONFIG_ESP_SLEEP_ENABLE_RTC_WDT_IN_SLEEP): Stage 1 arms 1000 ms RWDT before deep sleep, Stage 2 asserts RESET_REASON_SYS_RTC_WDT/RWDT."
+    },
+    {
+      "id": "OM-009",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/rtc_8md256/main/test_rtc_8md256.c",
+      "line": 62,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Can use 8MD256 as RTC clock source in deepsleep (enter sleep by core1)",
+      "tags": "[pm]",
+      "summary": "2-stage test: Stage 1 spawns task pinned to Core 1 calling esp_deep_sleep_start() under 8MD256, Stage 2 asserts ESP_RST_DEEPSLEEP."
+    },
+    {
+      "id": "OM-010",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/rtc_8md256/main/test_rtc_8md256.c",
+      "line": 83,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Can use 8MD256 as RTC clock source in deepsleep after reset",
+      "tags": "[pm]",
+      "summary": "4-stage test: esp_restart() -> assert ESP_RST_SW & esp_rom_software_reset_system() -> assert ESP_RST_SW & deep sleep -> assert ESP_RST_DEEPSLEEP."
+    },
+    {
+      "id": "OM-011",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 449,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test rtc clk calibration compensation across deep sleep",
+      "tags": "[rtc_clk]",
+      "summary": "3-stage test (#if SOC_DEEP_SLEEP_SUPPORTED): halves then doubles slowclk_cal across two 10 s + 5 ms deep-sleep cycles, asserting esp_rtc_get_time_us() > start after each wakeup."
+    },
+    {
+      "id": "OM-012",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 507,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "test rtc_clk in flash after restart",
+      "tags": "[rtc_clk]",
+      "summary": "2-stage test (#if !CONFIG_RTC_CLK_FUNC_IN_IRAM): Stage 1 calls esp_restart(), Stage 2 asserts esp_reset_reason() == ESP_RST_SW."
+    },
+    {
+      "id": "OM-013",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/rtc_clk/main/test_rtc_clk.c",
+      "line": 512,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "test rtc_clk in flash after restart from APP CPU",
+      "tags": "[rtc_clk]",
+      "summary": "2-stage test (#if !CONFIG_RTC_CLK_FUNC_IN_IRAM && CONFIG_FREERTOS_NUMBER_OF_CORES > 1): Stage 1 calls esp_restart() from Core 1, Stage 2 asserts ESP_RST_SW."
+    },
+    {
+      "id": "OM-014",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+      "line": 47,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Power Test: DSLP_8MD256",
+      "tags": "[pm]",
+      "summary": "4-stage test: enable ESP_SLEEP_USE_ADC_TSEN_MONITOR_MODE -> deep sleep 2 s -> assert ESP_RST_DEEPSLEEP -> disable sub-mode and assert 0."
+    },
+    {
+      "id": "OM-015",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+      "line": 56,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Power Test: DSLP_DEFAULT",
+      "tags": "[pm]",
+      "summary": "2-stage test (#if !CONFIG_RTC_CLK_SRC_INT_8MD256): Stage 1 enters 2 s timer-woken deep sleep, Stage 2 asserts ESP_RST_DEEPSLEEP."
+    },
+    {
+      "id": "OM-016",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/rtc_power_modes/main/test_rtc_power.c",
+      "line": 71,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Power Test: DSLP_ULTRA_LOW",
+      "tags": "[pm]",
+      "summary": "4-stage test (#if !CONFIG_RTC_CLK_SRC_INT_8MD256): enable ESP_SLEEP_ULTRA_LOW_MODE -> deep sleep 2 s -> assert ESP_RST_DEEPSLEEP -> disable sub-mode."
+    },
+    {
+      "id": "OM-017",
+      "component": "esp_hw_support",
+      "file": "components/esp_hw_support/test_apps/vad_wakeup/main/test_vad_wakeup.c",
+      "line": 148,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "test LP VAD wakeup",
+      "tags": "[vad][ignore][manual]",
+      "summary": "2-device test (S2-S4 LP_VAD): Device 1 streams 8k PCM via HP I2S TX; Device 2 configures LP I2S RX + lp_core_lp_vad and wakes from light sleep on VAD."
+    },
+    {
+      "id": "OM-018",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 339,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "LP-core is able to wakeup main CPU from deep sleep after a short delay",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S2-S4 LP-Core): Stage 1 starts LP-core short-delay wakeup command and enters deep sleep, Stage 2 asserts ESP_SLEEP_WAKEUP_ULP cause."
+    },
+    {
+      "id": "OM-019",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 344,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "LP-core is able to wakeup main CPU from deep sleep after a long delay",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S2-S4 LP-Core): Stage 1 starts LP-core long-delay wakeup command and enters deep sleep, Stage 2 asserts ESP_SLEEP_WAKEUP_ULP cause."
+    },
+    {
+      "id": "OM-020",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 395,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "LP Timer can wakeup lp core periodically during deep sleep",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S2-S4 LP-Core): Stage 1 sets 50 LP-timer wakeups (20 ms) before deep sleep, Stage 2 asserts ULP wakeup and sleep duration within +/-1000 ms."
+    },
+    {
+      "id": "OM-021",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 473,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "LP core wake stub can sleep again without immediate re-wakeup",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S2-S4 LP-Core, wake stub): Stage 1 installs deep sleep wake stub re-sleeping 9 times on 200 ms LP timer, Stage 2 asserts 10 stub runs and elapsed ticks >= 900 ms."
+    },
+    {
+      "id": "OM-022",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 659,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "LP-core exception can wakeup main cpu",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S2-S4 LP-Core): Stage 1 runs faulting LP-core firmware before deep sleep, Stage 2 asserts ESP_SLEEP_WAKEUP_COCPU_TRAP_TRIG bit."
+    },
+    {
+      "id": "OM-023",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core.c",
+      "line": 696,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "HP core wakeup causes are saved after LP core halt",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S2-S4 LP-Core, #if SOC_LP_CORE_HW_AUTO_CLRWAKEUPCAUSE): Stage 1 runs halt firmware + deep sleep, Stage 2 asserts RTC_LP_CORE_TRIG_EN and ESP_SLEEP_WAKEUP_ULP saved."
+    },
+    {
+      "id": "OM-024",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_i2c.c",
+      "line": 198,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core I2C read and write test",
+      "tags": "[lp_core][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): DUT runs LP I2C master firmware reading/writing expected arrays against peer HP I2C slave device."
+    },
+    {
+      "id": "OM-025",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_spi.c",
+      "line": 252,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-SPI master and LP-SPI slave read write test",
+      "tags": "[lp_core_spi][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-SPI master and LP-SPI slave exchange 42 bytes in standard 4-wire mode and assert equal byte arrays."
+    },
+    {
+      "id": "OM-026",
+      "component": "ulp",
+      "source_file_note": "test_lp_core_spi.c",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_spi.c",
+      "line": 255,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-SPI master and LP-SPI slave in 3-Wire SPI mode",
+      "tags": "[lp_core_spi][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-SPI master and LP-SPI slave exchange 42 bytes with LP_SPI_DEVICE_3WIRE flag."
+    },
+    {
+      "id": "OM-027",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_spi.c",
+      "line": 258,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-SPI master and LP-SPI in LSB first SPI mode",
+      "tags": "[lp_core_spi][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-SPI master and LP-SPI slave exchange 42 bytes with LP_SPI_DEVICE_BIT_LSBFIRST flag."
+    },
+    {
+      "id": "OM-028",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 887,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART write test - default config",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-UART transmits 234 bytes at 115200 8N1 to peer HP UART and asserts exact byte array match."
+    },
+    {
+      "id": "OM-029",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 890,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART write test - optional config",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-UART transmits 234 bytes at 9600 8O2 to peer HP UART and asserts exact match."
+    },
+    {
+      "id": "OM-030",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 893,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART write test - 5-bit data",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-UART transmits 234 5-bit masked bytes to peer HP UART and asserts exact match."
+    },
+    {
+      "id": "OM-031",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 896,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART write test - 6-bit data",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-UART transmits 234 6-bit masked bytes to peer HP UART and asserts exact match."
+    },
+    {
+      "id": "OM-032",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 899,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART write test - 7-bit data",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-UART transmits 234 7-bit masked bytes to peer HP UART and asserts exact match."
+    },
+    {
+      "id": "OM-033",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 902,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART write test - even parity",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-UART transmits 234 bytes at 115200 8E1 to peer HP UART and asserts exact match."
+    },
+    {
+      "id": "OM-034",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 907,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read test - default config",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): HP UART transmits 234 bytes at 115200 8N1 to LP-UART and asserts exact received array."
+    },
+    {
+      "id": "OM-035",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 910,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read test - optional config",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): HP UART transmits 234 bytes at 9600 8O2 to LP-UART and asserts exact received array."
+    },
+    {
+      "id": "OM-036",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 913,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read test - 5-bit data",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): HP UART transmits 234 5-bit masked bytes to LP-UART and asserts exact received array."
+    },
+    {
+      "id": "OM-037",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 916,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read test - 6-bit data",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): HP UART transmits 234 6-bit masked bytes to LP-UART and asserts exact received array."
+    },
+    {
+      "id": "OM-038",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 919,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read test - 7-bit data",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): HP UART transmits 234 7-bit masked bytes to LP-UART and asserts exact received array."
+    },
+    {
+      "id": "OM-039",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 922,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read test - even parity",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): HP UART transmits 234 bytes at 115200 8E1 to LP-UART and asserts exact received array."
+    },
+    {
+      "id": "OM-040",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 927,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read test - word length mismatch FRAM_ERR recovery",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device negative test (S2-S4 LP-Core): HP transmits 8-bit frames while LP reads 5-bit frames; asserts LP recovers from FRAM_ERR without hanging and buffer does not match."
+    },
+    {
+      "id": "OM-041",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 930,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART write test - word length mismatch garbled HP receive",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device negative test (S2-S4 LP-Core): LP transmits 5-bit frames while HP receives 8-bit frames; asserts HP received data differs from expected 5-bit pattern."
+    },
+    {
+      "id": "OM-042",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 936,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART write test - LP GPIO Matrix routing",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core, #if SOC_LP_GPIO_MATRIX_SUPPORTED): LP-UART transmits 234 bytes on swapped non-default pins via LP GPIO Matrix to HP UART."
+    },
+    {
+      "id": "OM-043",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 939,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read test - LP GPIO Matrix routing",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core, #if SOC_LP_GPIO_MATRIX_SUPPORTED): HP UART transmits 234 bytes to LP-UART configured on swapped pins via LP GPIO Matrix."
+    },
+    {
+      "id": "OM-044",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 945,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART print test",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): LP-core formats string/long-string/int/uint/hex/char via lp_core_printf over LP-UART and peer HP UART asserts all formatted substrings."
+    },
+    {
+      "id": "OM-045",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 1060,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read_bytes return value test",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): HP sends LP_UART_READ_RETURN_VALUE_BURST_LEN bytes and asserts lp_core_uart_read_bytes() return value equals burst length."
+    },
+    {
+      "id": "OM-046",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart.c",
+      "line": 1063,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "LP-Core LP-UART read_bytes buffer bounds test",
+      "tags": "[lp_core][uart][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S2-S4 LP-Core): HP sends burst exceeding short LP user buffer and asserts return length <= buffer size with intact pre/post guard bytes."
+    },
+    {
+      "id": "OM-047",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 277,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "Hello sequence - positive hello",
+      "tags": "[uart][wakeup][seq][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets CHAR_SEQ 'he**o', host sends 'hello' and asserts LP-core wakes and echoes 'Hello world'."
+    },
+    {
+      "id": "OM-048",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 280,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "Hello sequence - negative hello",
+      "tags": "[uart][wakeup][seq][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets CHAR_SEQ 'he**o', host sends 'hwllo' and asserts LP-core does not wake up."
+    },
+    {
+      "id": "OM-049",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 283,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "QWERTY sequence - positive",
+      "tags": "[uart][wakeup][seq][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets CHAR_SEQ 'qwert', host sends 'qwert' and asserts LP-core wakes up."
+    },
+    {
+      "id": "OM-050",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 286,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "QWERTY sequence - negative",
+      "tags": "[uart][wakeup][seq][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets CHAR_SEQ 'qwert', host sends 'Qwert' and asserts case-mismatch does not wake LP-core."
+    },
+    {
+      "id": "OM-051",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 289,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "Start bit sequence - valid data",
+      "tags": "[uart][wakeup][start_bit][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets UART_WK_MODE_START_BIT, host sends '@' and asserts LP-core wakes up."
+    },
+    {
+      "id": "OM-052",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 292,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "Start bit sequence - no data",
+      "tags": "[uart][wakeup][start_bit][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets UART_WK_MODE_START_BIT, host sends 0 bytes and asserts LP-core does not wake up."
+    },
+    {
+      "id": "OM-053",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 295,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "RX FIFO - 8 bytes",
+      "tags": "[uart][wakeup][rx_fifo][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets rx_fifo_threshold=8, host sends 8 bytes and asserts LP-core does not wake (threshold requires >8)."
+    },
+    {
+      "id": "OM-054",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 298,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "RX FIFO - 9 bytes",
+      "tags": "[uart][wakeup][rx_fifo][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets rx_fifo_threshold=8, host sends 9 bytes and asserts LP-core wakes up."
+    },
+    {
+      "id": "OM-055",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 301,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "RX FIFO - 10 bytes",
+      "tags": "[uart][wakeup][rx_fifo][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets rx_fifo_threshold=10, host sends 10 bytes and asserts LP-core does not wake."
+    },
+    {
+      "id": "OM-056",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 304,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "RX FIFO - 11 bytes",
+      "tags": "[uart][wakeup][rx_fifo][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets rx_fifo_threshold=10, host sends 11 bytes and asserts LP-core wakes up."
+    },
+    {
+      "id": "OM-057",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 307,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "Active threshold - 8",
+      "tags": "[uart][wakeup][edge][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets rx_edge_threshold=8, host sends 'TT' (8 rising edges in 8N1) and asserts LP-core wakes up."
+    },
+    {
+      "id": "OM-058",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/lp_core/lp_core_basic_tests/main/test_lp_core_uart_wakeup.c",
+      "line": 310,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "Active threshold - 7",
+      "tags": "[uart][wakeup][edge][timeout=5]",
+      "summary": "2-device test (S2-S4 LP-UART): Slave sets rx_edge_threshold=8, host sends 'Ta' (7 rising edges in 8N1) and asserts LP-core does not wake."
+    },
+    {
+      "id": "OM-059",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/ulp_fsm/main/test_ulp.c",
+      "line": 246,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "ULP FSM deep-sleep wakeup test",
+      "tags": "[deepsleep][reset=DEEPSLEEP_RESET]",
+      "summary": "2-stage test (S0-compatible ULP FSM): Stage 1 loads ULP FSM I_WAKE() program and enters deep sleep, Stage 2 asserts ESP_RST_DEEPSLEEP and ESP_SLEEP_WAKEUP_ULP."
+    },
+    {
+      "id": "OM-060",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 325,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "ULP-RISC-V is able to wakeup main CPU from deep sleep after a long delay",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S1-only ULP-RISC-V): Stage 1 triggers RISCV_DEEP_SLEEP_WAKEUP_LONG_DELAY_TEST with RTC periph PD, Stage 2 asserts ESP_SLEEP_WAKEUP_ULP."
+    },
+    {
+      "id": "OM-061",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 334,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "ULP-RISC-V is able to wakeup main CPU from deep sleep after a long delay, RTC periph powerup",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S1-only ULP-RISC-V): Stage 1 forces RTC_PERIPH ON and triggers long-delay wakeup from deep sleep, Stage 2 asserts ESP_SLEEP_WAKEUP_ULP."
+    },
+    {
+      "id": "OM-062",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 343,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "ULP-RISC-V is able to wakeup main CPU from deep sleep after a short delay",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S1-only ULP-RISC-V): Stage 1 triggers RISCV_DEEP_SLEEP_WAKEUP_SHORT_DELAY_TEST with RTC periph PD, Stage 2 asserts ESP_SLEEP_WAKEUP_ULP."
+    },
+    {
+      "id": "OM-063",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv.c",
+      "line": 352,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "ULP-RISC-V is able to wakeup main CPU from deep sleep after a short delay, RTC periph powerup",
+      "tags": "[ulp]",
+      "summary": "2-stage test (S1-only ULP-RISC-V): Stage 1 forces RTC_PERIPH ON and triggers short-delay wakeup from deep sleep, Stage 2 asserts ESP_SLEEP_WAKEUP_ULP."
+    },
+    {
+      "id": "OM-064",
+      "component": "ulp",
+      "file": "components/ulp/test_apps/ulp_riscv/main/test_ulp_riscv_i2c.c",
+      "line": 221,
+      "macro": "TEST_CASE_MULTIPLE_DEVICES",
+      "name": "ULP RISC-V RTC I2C read and write test",
+      "tags": "[ulp][test_env=generic_multi_device][timeout=150]",
+      "summary": "2-device test (S1-only ULP-RISC-V): DUT initializes RTC I2C master firmware to read/write patterns against peer HP I2C slave device and asserts exact byte array match."
+    }
+  ],
+  "non_unity_tests": [
+    {
+      "id": "NU-01",
+      "kind": "interactive_console_repl_multi_device",
+      "component": "esp_hw_support",
+      "source_file": "components/esp_hw_support/test_apps/wakeup_tests/main/src/io_wakeup_cmd.c",
+      "line": 440,
+      "name": "IO wakeup console REPL test app (EXT1 deep sleep, RTCIO deep sleep, GPIO light sleep)",
+      "pytest_file": "components/esp_hw_support/test_apps/wakeup_tests/pytest_wakeup_tests.py",
+      "guards": [
+        "SOC_DEEP_SLEEP_SUPPORTED == 1 && SOC_LIGHT_SLEEP_SUPPORTED == 1"
+      ],
+      "c_api_symbols": [
+        "esp_sleep_enable_ext1_wakeup_io",
+        "esp_sleep_disable_ext1_wakeup_io",
+        "esp_sleep_enable_gpio_wakeup",
+        "gpio_wakeup_enable",
+        "gpio_wakeup_disable",
+        "esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown",
+        "gpio_wakeup_disable_on_hp_periph_powerdown_sleep",
+        "esp_sleep_get_wakeup_causes",
+        "esp_sleep_get_ext1_wakeup_status",
+        "esp_sleep_get_gpio_wakeup_status",
+        "esp_light_sleep_start",
+        "esp_deep_sleep_start"
+      ],
+      "summary": "Two-board console harness where pytest drives wakee ('ext1', 'rtcio', 'gpio', 'sleep', 'cause') and waker ('gpio_control') across all board-available GPIOs/RTCIOs."
+    },
+    {
+      "id": "NU-02",
+      "kind": "manual_unregistered_test_helpers",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_fsm/main/test_ulp_manual.c",
+      "line": 34,
+      "name": "ULP FSM manual test functions (RTC IO LED blink, power consumption, temp sens, ADC)",
+      "pytest_file": null,
+      "guards": [
+        "#if !DISABLED_FOR_TARGETS(ESP32) on ulp_fsm_temp_sens"
+      ],
+      "c_api_symbols": [
+        "ulp_process_macros_and_load",
+        "ulp_run",
+        "ulp_set_wakeup_period",
+        "rtc_gpio_init",
+        "esp_sleep_enable_ulp_wakeup",
+        "esp_deep_sleep_start"
+      ],
+      "summary": "Four un-registered helper functions (ulp_fsm_controls_rtc_io, ulp_fsm_power_consumption, ulp_fsm_temp_sens, ulp_fsm_adc) intended for manual bench verification."
+    },
+    {
+      "id": "NU-03",
+      "kind": "coprocessor_firmware_binaries",
+      "component": "ulp",
+      "source_file": "components/ulp/test_apps/ulp_riscv/main/ulp/test_main.c",
+      "line": 1,
+      "name": "ULP-RISC-V and LP-Core coprocessor firmware translation units",
+      "pytest_file": null,
+      "guards": [
+        "Compiled separately for ULP-RISC-V / LP-Core target and embedded as binary blobs"
+      ],
+      "c_api_symbols": [
+        "ulp_riscv_*",
+        "ulp_lp_core_*"
+      ],
+      "summary": "Coprocessor-side C firmware files (26 files across lp_core_basic_tests, lp_core_hp_mem, lp_core_hp_uart, ulp_riscv) containing zero HP-side Unity test macros."
+    }
+  ]
+}

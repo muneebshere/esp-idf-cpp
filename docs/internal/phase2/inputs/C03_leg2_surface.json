@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C03",
+  "manifest_chunk_id": "C03",
+  "wave": "2B",
+  "tier": 1,
+  "title": "Memory, Heap, MMU, PSRAM, Cache & DMA",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 13,
+    "manifest_chunk_loc": 2348,
+    "already_in_core_headers": 0,
+    "already_in_core_loc": 0,
+    "remaining_active_s1_headers": 13,
+    "remaining_active_s1_loc": 2348,
+    "layer_c_included_headers": 0,
+    "layer_c_included_loc": 0
+  },
+  "already_in_core": null,
+  "assigned_components": [
+    {
+      "domain": "mem",
+      "component": "idf_cpp_mem",
+      "namespace": "idf_cpp::mem",
+      "idf_requires": [
+        "idf_cpp_core",
+        "heap",
+        "esp_mm",
+        "esp_psram"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "CapsAllocator<Caps> / DmaBuffer<T>, MmuRegion / CacheSync (esp_cache_msync), PsramInfo / S0 HimemWindow RAII, heap trace/info guards",
+      "assigned_polyfills": [],
+      "plan_header_note": "10 headers (1,968 LOC)",
+      "active_header_count": 10,
+      "active_loc": 1968,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "dma",
+      "component": "idf_cpp_dma",
+      "namespace": "idf_cpp::dma",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_dma"
+      ],
+      "target_conditional_requires": [
+        "S1 GDMA/CP_DMA/CRC/AsyncMemcpy capabilities"
+      ],
+      "key_abstractions": "Seam #1 DMA Channel/Descriptors/Buffer Alignment, AsyncMemcpy Polyfill #5 (GDMA/CP_DMA on S1, transparent SW fallback on S0 w/ is_hw_accelerated()), AsyncCrc (S1 concepts)",
+      "assigned_polyfills": [
+        {
+          "id": "Polyfill #5",
+          "symbol": "idf_cpp::dma::AsyncMemcpy",
+          "s0_strategy": "Transparent synchronous/memcpy fallback with is_hw_accelerated() == false",
+          "s1_strategy": "esp_async_memcpy (CP_DMA on esp32s2, GDMA on esp32s3) with is_hw_accelerated() == true"
+        }
+      ],
+      "plan_header_note": "3 headers (380 LOC)",
+      "active_header_count": 3,
+      "active_loc": 380,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [
+    {
+      "id": "Polyfill #5",
+      "symbol": "idf_cpp::dma::AsyncMemcpy",
+      "s0_strategy": "Transparent synchronous/memcpy fallback with is_hw_accelerated() == false",
+      "s1_strategy": "esp_async_memcpy (CP_DMA on esp32s2, GDMA on esp32s3) with is_hw_accelerated() == true"
+    }
+  ],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/peripherals/async_crc.rst",
+      "docs/en/api-reference/peripherals/async_memcpy.rst",
+      "docs/en/api-reference/system/heap_debug.rst",
+      "docs/en/api-reference/system/himem.rst",
+      "docs/en/api-reference/system/mem_alloc.rst",
+      "docs/en/api-reference/system/mm.rst",
+      "docs/en/api-reference/system/mm_sync.rst"
+    ],
+    "api_guides": [
+      "docs/en/api-guides/external-ram.rst",
+      "docs/en/api-guides/flash_psram_config.rst",
+      "docs/en/api-guides/memory-types.rst"
+    ]
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_driver_dma/include/esp_async_crc.h",
+      "idf_component": "esp_driver_dma",
+      "loc": 161,
+      "size_bytes": 6896,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "dma",
+      "target_component": "idf_cpp_dma",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_dma/include/esp_async_memcpy.h",
+      "idf_component": "esp_driver_dma",
+      "loc": 204,
+      "size_bytes": 8023,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "dma",
+      "target_component": "idf_cpp_dma",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_dma/include/esp_dma_utils.h",
+      "idf_component": "esp_driver_dma",
+      "loc": 15,
+      "size_bytes": 205,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "dma",
+      "target_component": "idf_cpp_dma",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_mm/include/esp_cache.h",
+      "idf_component": "esp_mm",
+      "loc": 95,
+      "size_bytes": 3635,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_mm/include/esp_mmu_map.h",
+      "idf_component": "esp_mm",
+      "loc": 209,
+      "size_bytes": 9949,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_psram/include/esp32/himem.h",
+      "idf_component": "esp_psram",
+      "loc": 144,
+      "size_bytes": 5241,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_psram/include/esp_psram.h",
+      "idf_component": "esp_psram",
+      "loc": 65,
+      "size_bytes": 1979,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/heap/include/esp_heap_caps.h",
+      "idf_component": "heap",
+      "loc": 523,
+      "size_bytes": 21880,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/heap/include/esp_heap_caps_init.h",
+      "idf_component": "heap",
+      "loc": 111,
+      "size_bytes": 4358,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/heap/include/esp_heap_task_info.h",
+      "idf_component": "heap",
+      "loc": 259,
+      "size_bytes": 12802,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/heap/include/esp_heap_trace.h",
+      "idf_component": "heap",
+      "loc": 200,
+      "size_bytes": 7799,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/heap/include/heap_memory_layout.h",
+      "idf_component": "heap",
+      "loc": 104,
+      "size_bytes": 3741,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/heap/include/multi_heap.h",
+      "idf_component": "heap",
+      "loc": 258,
+      "size_bytes": 10344,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "mem",
+      "target_component": "idf_cpp_mem",
+      "rationale": "component_map"
+    }
+  ],
+  "layer_c_headers": []
+}

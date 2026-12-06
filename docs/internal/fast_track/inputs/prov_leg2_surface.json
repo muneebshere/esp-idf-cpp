@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "prov",
+  "stage": "1A",
+  "wave": "1A.3",
+  "tier": "Tier 1 (Elevated)",
+  "chunk_origin": "C13 + Registry (espressif/network_provisioning)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "prov",
+    "component": "idf_cpp_prov",
+    "namespace": "idf_cpp::prov",
+    "idf_requires": [
+      "idf_cpp_core",
+      "idf_cpp_event",
+      "idf_cpp_http",
+      "protocomm",
+      "protobuf-c",
+      "espressif__network_provisioning"
+    ],
+    "target_conditional_requires": [
+      "bt (S0 esp32 & S1 esp32s3 when SOC_BT_SUPPORTED == 1; BleTransport gated off on S1 esp32s2 where SOC_BT_SUPPORTED == 0)"
+    ],
+    "key_abstractions": "UniqueProtobufMessage<T>, typestate ProtocommSession (transport-start-before-endpoint/sec/ver), Sec2/Sec1/Sec0, 'proto-ver' JSON builder, Middle Way 1 'prov-config' (0xFF52) / 'prov-scan' (0xFF50) / self-contained 'prov-ctrl' (0xFF4F) + custom 0xFF54+, BleTransport (nu_lookup, keep_ble_on=0, multi-cycle start/stop, clean disconnect reset), HttpdTransport (port 80 or HttpServerView)",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 9,
+    "active_headers_loc": 1112,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 1,
+    "layer_c_included_loc": 1110,
+    "total_in_scope_headers": 10,
+    "total_in_scope_loc": 2222
+  },
+  "external_registry_dependencies": [
+    {
+      "slug": "espressif/network_provisioning",
+      "version_constraint": "^1.4.0",
+      "verified_latest": "1.4.0",
+      "transitive_deps": [
+        "espressif/json_generator ^2.0.0"
+      ],
+      "seam_contract": "Middle Way 1: unmodified component-local idf_component.yml; imports public decoupled handlers network_provisioning/network_config.h, network_provisioning/network_scan.h, and ctrl.pb-c.h; implements self-contained 'prov-ctrl' (0xFF4F) with zero src/network_ctrl.h private symbol coupling; ELF dead-strip gate requires 0 network_prov_mgr_* symbols linked.",
+      "reference_annex": "docs/phase0/03_C13_REGISTRY_SEAM_ANNEX.md"
+    }
+  ],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/provisioning/protocomm.rst",
+      "docs/en/api-reference/provisioning/provisioning.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/protocomm/include/common/protocomm.h",
+      "idf_component": "protocomm",
+      "loc": 280,
+      "size_bytes": 10671,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/protocomm/include/crypto/srp6a/esp_srp.h",
+      "idf_component": "protocomm",
+      "loc": 236,
+      "size_bytes": 9386,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/protocomm/include/security/protocomm_security.h",
+      "idf_component": "protocomm",
+      "loc": 146,
+      "size_bytes": 4073,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/protocomm/include/security/protocomm_security0.h",
+      "idf_component": "protocomm",
+      "loc": 27,
+      "size_bytes": 525,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/protocomm/include/security/protocomm_security1.h",
+      "idf_component": "protocomm",
+      "loc": 27,
+      "size_bytes": 530,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/protocomm/include/security/protocomm_security2.h",
+      "idf_component": "protocomm",
+      "loc": 28,
+      "size_bytes": 555,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/protocomm/include/transports/protocomm_ble.h",
+      "idf_component": "protocomm",
+      "loc": 194,
+      "size_bytes": 5006,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/protocomm/include/transports/protocomm_console.h",
+      "idf_component": "protocomm",
+      "loc": 67,
+      "size_bytes": 2171,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/protocomm/include/transports/protocomm_httpd.h",
+      "idf_component": "protocomm",
+      "loc": 107,
+      "size_bytes": 3481,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": [
+    {
+      "path": "components/protobuf-c/protobuf-c/protobuf-c/protobuf-c.h",
+      "idf_component": "protobuf-c",
+      "loc": 1110,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "prov",
+      "target_component": "idf_cpp_prov",
+      "proposed_cpp_surface": "idf_cpp::prov::UniqueProtobufMessage<MsgT> (move-only RAII deleter calling protobuf_c_message_free_unpacked, span-safe unpack/pack helpers over descriptor)",
+      "public_symbols_summary": [
+        "ProtobufCMessage",
+        "ProtobufCMessageDescriptor",
+        "ProtobufCAllocator",
+        "ProtobufCBinaryData",
+        "protobuf_c_message_unpack",
+        "protobuf_c_message_free_unpacked",
+        "protobuf_c_message_get_packed_size",
+        "protobuf_c_message_pack"
+      ],
+      "rationale": "Approved ADR-010 micro-item eliminating manual protobuf_c_message_free_unpacked() leak/double-free hazards across protocomm/esp_local_ctrl/network_provisioning seams without wrapping full RPC service descriptors."
+    }
+  ]
+}

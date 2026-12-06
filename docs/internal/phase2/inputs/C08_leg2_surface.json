@@ -1,0 +1,439 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C08",
+  "manifest_chunk_id": "C08",
+  "wave": "2D",
+  "tier": 2,
+  "title": "Audio (I2S), Display (LCD) & Parallel TX (Shared)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 24,
+    "manifest_chunk_loc": 4132,
+    "already_in_core_headers": 0,
+    "already_in_core_loc": 0,
+    "remaining_active_s1_headers": 24,
+    "remaining_active_s1_loc": 4132,
+    "layer_c_included_headers": 0,
+    "layer_c_included_loc": 0
+  },
+  "already_in_core": null,
+  "assigned_components": [
+    {
+      "domain": "i2s",
+      "component": "idf_cpp_i2s",
+      "namespace": "idf_cpp::i2s",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_i2s"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "I2sChannel (Std/Pdm/Tdm modes via TypestateHandle), full-duplex slot pairs, DMA callbacks",
+      "assigned_polyfills": [],
+      "plan_header_note": "6 headers (2,032 LOC)",
+      "active_header_count": 6,
+      "active_loc": 2032,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "lcd",
+      "component": "idf_cpp_lcd",
+      "namespace": "idf_cpp::lcd",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_lcd"
+      ],
+      "target_conditional_requires": [
+        "RGB panel gated on SOC_LCD_RGB_SUPPORTED (esp32s3)"
+      ],
+      "key_abstractions": "LcdPanelIo (Spi/I80/I2c, ParentAnchor), LcdPanel (ChildHandle, ST7789/SSD1306/RGB on S1 esp32s3; MIPI_DSI explicitly Deferred (S4))",
+      "assigned_polyfills": [],
+      "plan_header_note": "18 headers (2,100 LOC; esp_lcd_mipi_dsi.h explicitly Deferred S4)",
+      "active_header_count": 18,
+      "active_loc": 2100,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "parlio",
+      "component": "idf_cpp_parlio",
+      "namespace": "idf_cpp::parlio",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_driver_i2s",
+        "esp_lcd"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "ParallelTxStream Polyfill #3 (shared across C07/C08)",
+      "assigned_polyfills": [
+        {
+          "id": "Polyfill #3",
+          "symbol": "idf_cpp::parlio::ParallelTxStream",
+          "s0_strategy": "I2S Parallel DMA mode (esp32)",
+          "s1_strategy": "I2S Parallel DMA mode (esp32s2) / LCD_CAM I80 DMA (esp32s3); parlio HW S3+ extensible"
+        }
+      ],
+      "plan_header_note": "0 extra C headers (shared across C07/C08)",
+      "active_header_count": 0,
+      "active_loc": 0,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [
+    {
+      "id": "Polyfill #3",
+      "symbol": "idf_cpp::parlio::ParallelTxStream",
+      "s0_strategy": "I2S Parallel DMA mode (esp32)",
+      "s1_strategy": "I2S Parallel DMA mode (esp32s2) / LCD_CAM I80 DMA (esp32s3); parlio HW S3+ extensible"
+    }
+  ],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/peripherals/i2s.rst",
+      "docs/en/api-reference/peripherals/lcd/i2c_lcd.rst",
+      "docs/en/api-reference/peripherals/lcd/i80_lcd.rst",
+      "docs/en/api-reference/peripherals/lcd/index.rst",
+      "docs/en/api-reference/peripherals/lcd/parl_lcd.rst",
+      "docs/en/api-reference/peripherals/lcd/rgb_lcd.rst",
+      "docs/en/api-reference/peripherals/lcd/spi_lcd.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_driver_i2s/include/driver/i2s_common.h",
+      "idf_component": "esp_driver_i2s",
+      "loc": 380,
+      "size_bytes": 21628,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2s",
+      "target_component": "idf_cpp_i2s",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_i2s/include/driver/i2s_pdm.h",
+      "idf_component": "esp_driver_i2s",
+      "loc": 588,
+      "size_bytes": 32302,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2s",
+      "target_component": "idf_cpp_i2s",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_i2s/include/driver/i2s_std.h",
+      "idf_component": "esp_driver_i2s",
+      "loc": 371,
+      "size_bytes": 16740,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2s",
+      "target_component": "idf_cpp_i2s",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_i2s/include/driver/i2s_tdm.h",
+      "idf_component": "esp_driver_i2s",
+      "loc": 270,
+      "size_bytes": 13480,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2s",
+      "target_component": "idf_cpp_i2s",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_driver_i2s/include/driver/i2s_types.h",
+      "idf_component": "esp_driver_i2s",
+      "loc": 162,
+      "size_bytes": 6748,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2s",
+      "target_component": "idf_cpp_i2s",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hal_i2s/include/hal/i2s_types.h",
+      "idf_component": "esp_hal_i2s",
+      "loc": 261,
+      "size_bytes": 12309,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "i2s",
+      "target_component": "idf_cpp_i2s",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_hal_lcd/include/hal/lcd_types.h",
+      "idf_component": "esp_hal_lcd",
+      "loc": 66,
+      "size_bytes": 2008,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "hal_public_types"
+    },
+    {
+      "path": "components/esp_lcd/dsi/include/esp_lcd_mipi_dsi.h",
+      "idf_component": "esp_lcd",
+      "loc": 312,
+      "size_bytes": 14102,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32p4"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_io_i2c.h",
+      "idf_component": "esp_lcd",
+      "loc": 55,
+      "size_bytes": 2261,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_io_i80.h",
+      "idf_component": "esp_lcd",
+      "loc": 122,
+      "size_bytes": 5783,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_io_parl.h",
+      "idf_component": "esp_lcd",
+      "loc": 75,
+      "size_bytes": 3300,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_io_spi.h",
+      "idf_component": "esp_lcd",
+      "loc": 63,
+      "size_bytes": 3046,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_panel_commands.h",
+      "idf_component": "esp_lcd",
+      "loc": 55,
+      "size_bytes": 3575,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_panel_dev.h",
+      "idf_component": "esp_lcd",
+      "loc": 33,
+      "size_bytes": 1050,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_panel_io.h",
+      "idf_component": "esp_lcd",
+      "loc": 99,
+      "size_bytes": 4505,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_panel_ops.h",
+      "idf_component": "esp_lcd",
+      "loc": 173,
+      "size_bytes": 7343,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_panel_ssd1306.h",
+      "idf_component": "esp_lcd",
+      "loc": 65,
+      "size_bytes": 1679,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_panel_st7789.h",
+      "idf_component": "esp_lcd",
+      "loc": 31,
+      "size_bytes": 818,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_panel_vendor.h",
+      "idf_component": "esp_lcd",
+      "loc": 11,
+      "size_bytes": 237,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/include/esp_lcd_types.h",
+      "idf_component": "esp_lcd",
+      "loc": 77,
+      "size_bytes": 3056,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/interface/esp_lcd_panel_interface.h",
+      "idf_component": "esp_lcd",
+      "loc": 171,
+      "size_bytes": 7173,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/interface/esp_lcd_panel_io_interface.h",
+      "idf_component": "esp_lcd",
+      "loc": 93,
+      "size_bytes": 3747,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_lcd/rgb/include/esp_lcd_panel_rgb.h",
+      "idf_component": "esp_lcd",
+      "loc": 289,
+      "size_bytes": 17317,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32p4",
+        "esp32s3",
+        "esp32s31"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/hal/include/hal/color_types.h",
+      "idf_component": "hal",
+      "loc": 310,
+      "size_bytes": 9183,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "lcd",
+      "target_component": "idf_cpp_lcd",
+      "rationale": "hal_color_types"
+    }
+  ],
+  "layer_c_headers": []
+}

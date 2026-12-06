@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "prov",
+  "stage": "1A",
+  "wave": "1A.3",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "protocomm"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/protocomm/test_apps"
+  ],
+  "subapps": [
+    "components/protocomm/test_apps"
+  ],
+  "source_files": [
+    "components/protocomm/test_apps/main/app_main.c",
+    "components/protocomm/test_apps/main/test_protocomm.c",
+    "components/protocomm/test_apps/main/test_security1.c",
+    "components/protocomm/test_apps/main/test_security2.c",
+    "components/protocomm/test_apps/main/test_srp.c"
+  ],
+  "pytest_files": [
+    "components/protocomm/test_apps/pytest_protocomm_ut.py"
+  ],
+  "build_test_rules_files": [
+    "components/protocomm/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 29,
+    "s0_compatible": 29,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 29,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {}
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1124,
+      "name": "leak test",
+      "tags": "[PROTOCOMM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1164,
+      "name": "security 0 basic test",
+      "tags": "[PROTOCOMM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1169,
+      "name": "security 1 basic test",
+      "tags": "[PROTOCOMM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1174,
+      "name": "security 1 no encryption test",
+      "tags": "[PROTOCOMM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1179,
+      "name": "security 1 session overflow test",
+      "tags": "[PROTOCOMM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1184,
+      "name": "security 1 wrong pop test",
+      "tags": "[PROTOCOMM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1189,
+      "name": "security 1 insecure client test",
+      "tags": "[PROTOCOMM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_protocomm.c",
+      "line": 1194,
+      "name": "security 1 weak session test",
+      "tags": "[PROTOCOMM]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 88,
+      "name": "security1 cmd0 missing sc0 payload NULL dereference",
+      "tags": "[PROTOCOMM_SEC1]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 159,
+      "name": "security1 cmd0 msg with sc1 payload oneof type confusion",
+      "tags": "[PROTOCOMM_SEC1]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 223,
+      "name": "security1 cmd1 missing sc1 payload NULL dereference",
+      "tags": "[PROTOCOMM_SEC1]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 294,
+      "name": "security1 cmd1 msg with sc0 payload oneof type confusion",
+      "tags": "[PROTOCOMM_SEC1]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security1.c",
+      "line": 371,
+      "name": "security1 sec2 payload with sec_ver=1 cross-scheme type confusion",
+      "tags": "[PROTOCOMM_SEC1]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 151,
+      "name": "security2 cmd0 oversized username uint16_t truncation heap overflow",
+      "tags": "[PROTOCOMM_SEC2]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 224,
+      "name": "security2 cmd0 missing sc0 payload NULL dereference",
+      "tags": "[PROTOCOMM_SEC2]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 302,
+      "name": "security2 cmd0 msg with sc1 payload oneof type confusion heap overflow",
+      "tags": "[PROTOCOMM_SEC2]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 383,
+      "name": "security2 cmd1 msg with sc0 payload oneof type confusion",
+      "tags": "[PROTOCOMM_SEC2]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_security2.c",
+      "line": 460,
+      "name": "security2 sec1 payload with sec_ver=2 cross-scheme type confusion heap overflow",
+      "tags": "[PROTOCOMM_SEC2]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2"
+      ]
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 282,
+      "name": "SRP init and free test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 287,
+      "name": "SRP generate salt and verifier test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 292,
+      "name": "SRP set salt and verifier test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 297,
+      "name": "SRP server public key test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 302,
+      "name": "SRP get session key test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 307,
+      "name": "SRP exchange proofs test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 312,
+      "name": "SRP error handling test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 317,
+      "name": "SRP verifier consistency test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 322,
+      "name": "SRP public key randomness test",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 404,
+      "name": "SRP reject A=0 (RFC 5054 2.5.4)",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "protocomm",
+      "subapp": "components/protocomm/test_apps",
+      "file": "components/protocomm/test_apps/main/test_srp.c",
+      "line": 409,
+      "name": "SRP reject A=N (RFC 5054 2.5.4)",
+      "tags": "[SRP]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    }
+  ],
+  "other_unity_macros": []
+}

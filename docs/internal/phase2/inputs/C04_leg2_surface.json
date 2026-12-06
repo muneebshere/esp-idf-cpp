@@ -1,0 +1,952 @@
+{
+  "schema_version": "1.0.0",
+  "chunk_id": "C04",
+  "manifest_chunk_id": "C04",
+  "wave": "2B",
+  "tier": 1,
+  "title": "Power Management, Clocks, Interrupts, ULP & Diagnostics",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "header_accounting": {
+    "manifest_chunk_headers": 63,
+    "manifest_chunk_loc": 10565,
+    "already_in_core_headers": 0,
+    "already_in_core_loc": 0,
+    "remaining_active_s1_headers": 63,
+    "remaining_active_s1_loc": 10565,
+    "layer_c_included_headers": 0,
+    "layer_c_included_loc": 0
+  },
+  "already_in_core": null,
+  "assigned_components": [
+    {
+      "domain": "pm",
+      "component": "idf_cpp_pm",
+      "namespace": "idf_cpp::pm",
+      "idf_requires": [
+        "idf_cpp_core",
+        "esp_pm",
+        "esp_hw_support",
+        "esp_coex",
+        "esp_driver_gpio"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "PmLock & Sleep/Wakeup (Seam #6), IntrHandle (esp_intr_alloc), ClkTree, Brownout, Random, Crc, SignalRoute Polyfill #2 (S0+S1 GPIO-Matrix internal loopback; ETM-ready concept), Coex",
+      "assigned_polyfills": [
+        {
+          "id": "Polyfill #2",
+          "symbol": "idf_cpp::hw::SignalRoute (exported via idf_cpp_pm / idf_cpp::pm)",
+          "s0_strategy": "GPIO-Matrix internal loopback (SOC_ETM_SUPPORTED undef on esp32)",
+          "s1_strategy": "GPIO-Matrix internal loopback (ADR-009 empirical probe: SOC_ETM_SUPPORTED begins at S2+ RISC-V; ETM-ready concept)"
+        }
+      ],
+      "plan_header_note": "26 headers (4,678 LOC; references C01_rem clk_tree_defs.h)",
+      "active_header_count": 26,
+      "active_loc": 4678,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "ulp",
+      "component": "idf_cpp_ulp",
+      "namespace": "idf_cpp::ulp",
+      "idf_requires": [
+        "idf_cpp_core",
+        "ulp"
+      ],
+      "target_conditional_requires": [
+        "SOC_ULP_RISCV_SUPPORTED (esp32s2/esp32s3)"
+      ],
+      "key_abstractions": "UlpFsm (S0+S1) vs UlpRiscv (S1 esp32s2/esp32s3 gated via SOC_ULP_RISCV_SUPPORTED), RtcWakeStub, shared-lock/ADC helpers",
+      "assigned_polyfills": [],
+      "plan_header_note": "18 headers (3,996 LOC)",
+      "active_header_count": 18,
+      "active_loc": 3996,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    },
+    {
+      "domain": "diag",
+      "component": "idf_cpp_diag",
+      "namespace": "idf_cpp::diag",
+      "idf_requires": [
+        "idf_cpp_core",
+        "app_trace",
+        "esp_trace",
+        "espcoredump",
+        "perfmon",
+        "esp_gdbstub"
+      ],
+      "target_conditional_requires": [],
+      "key_abstractions": "AppTrace host/SYSVIEW, EspTrace, CoreDump summary reader, Xtensa Perfmon counters, GdbStub",
+      "assigned_polyfills": [],
+      "plan_header_note": "19 headers (1,891 LOC)",
+      "active_header_count": 19,
+      "active_loc": 1891,
+      "layer_c_header_count": 0,
+      "layer_c_loc": 0
+    }
+  ],
+  "assigned_polyfills": [
+    {
+      "id": "Polyfill #2",
+      "symbol": "idf_cpp::hw::SignalRoute (exported via idf_cpp_pm / idf_cpp::pm)",
+      "s0_strategy": "GPIO-Matrix internal loopback (SOC_ETM_SUPPORTED undef on esp32)",
+      "s1_strategy": "GPIO-Matrix internal loopback (ADR-009 empirical probe: SOC_ETM_SUPPORTED begins at S2+ RISC-V; ETM-ready concept)"
+    }
+  ],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/peripherals/clk_tree.rst",
+      "docs/en/api-reference/system/app_trace.rst",
+      "docs/en/api-reference/system/inc/power_management_esp32.rst",
+      "docs/en/api-reference/system/inc/power_management_esp32s2.rst",
+      "docs/en/api-reference/system/inc/power_management_esp32s3.rst",
+      "docs/en/api-reference/system/internal-unstable.rst",
+      "docs/en/api-reference/system/intr_alloc.rst",
+      "docs/en/api-reference/system/perfmon.rst",
+      "docs/en/api-reference/system/power_management.rst",
+      "docs/en/api-reference/system/random.rst",
+      "docs/en/api-reference/system/sleep_modes.rst",
+      "docs/en/api-reference/system/ulp.rst",
+      "docs/en/api-reference/system/ulp-fsm.rst",
+      "docs/en/api-reference/system/ulp-risc-v.rst",
+      "docs/en/api-reference/system/ulp_instruction_set.rst",
+      "docs/en/api-reference/system/ulp_macros.rst"
+    ],
+    "api_guides": [
+      "docs/en/api-guides/app_trace.rst",
+      "docs/en/api-guides/coexist.rst",
+      "docs/en/api-guides/core_dump.rst",
+      "docs/en/api-guides/core_dump_internals.rst",
+      "docs/en/api-guides/deep-sleep-stub.rst",
+      "docs/en/api-guides/hlinterrupts.rst",
+      "docs/en/api-guides/jtag-debugging/index.rst"
+    ]
+  },
+  "active_headers": [
+    {
+      "path": "components/app_trace/include/esp_app_trace.h",
+      "idf_component": "app_trace",
+      "loc": 294,
+      "size_bytes": 10441,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/app_trace/include/esp_app_trace_config.h",
+      "idf_component": "app_trace",
+      "loc": 51,
+      "size_bytes": 1410,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/app_trace/include/esp_app_trace_types.h",
+      "idf_component": "app_trace",
+      "loc": 95,
+      "size_bytes": 2853,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/app_trace/include/esp_app_trace_util.h",
+      "idf_component": "app_trace",
+      "loc": 159,
+      "size_bytes": 4912,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/app_trace/include/esp_dbg_stubs.h",
+      "idf_component": "app_trace",
+      "loc": 69,
+      "size_bytes": 1770,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_coex/include/esp_coexist.h",
+      "idf_component": "esp_coex",
+      "loc": 236,
+      "size_bytes": 8169,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_gdbstub/include/esp_gdbstub.h",
+      "idf_component": "esp_gdbstub",
+      "loc": 19,
+      "size_bytes": 311,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/clk_ctrl_os.h",
+      "idf_component": "esp_hw_support",
+      "loc": 104,
+      "size_bytes": 4577,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/dport_access.h",
+      "idf_component": "esp_hw_support",
+      "loc": 27,
+      "size_bytes": 616,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_chip_info.h",
+      "idf_component": "esp_hw_support",
+      "loc": 76,
+      "size_bytes": 2259,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_clk_tree.h",
+      "idf_component": "esp_hw_support",
+      "loc": 63,
+      "size_bytes": 2335,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_clock_output.h",
+      "idf_component": "esp_hw_support",
+      "loc": 63,
+      "size_bytes": 2428,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_cpu.h",
+      "idf_component": "esp_hw_support",
+      "loc": 706,
+      "size_bytes": 21380,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_crc.h",
+      "idf_component": "esp_hw_support",
+      "loc": 97,
+      "size_bytes": 2624,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_intr_alloc.h",
+      "idf_component": "esp_hw_support",
+      "loc": 470,
+      "size_bytes": 22831,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_intr_types.h",
+      "idf_component": "esp_hw_support",
+      "loc": 34,
+      "size_bytes": 1004,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_mac.h",
+      "idf_component": "esp_hw_support",
+      "loc": 184,
+      "size_bytes": 7226,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_memory_utils.h",
+      "idf_component": "esp_hw_support",
+      "loc": 434,
+      "size_bytes": 11913,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_memprot.h",
+      "idf_component": "esp_hw_support",
+      "loc": 200,
+      "size_bytes": 8506,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_memprot_err.h",
+      "idf_component": "esp_hw_support",
+      "loc": 29,
+      "size_bytes": 1289,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_memprot_types.h",
+      "idf_component": "esp_hw_support",
+      "loc": 36,
+      "size_bytes": 1063,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_random.h",
+      "idf_component": "esp_hw_support",
+      "loc": 49,
+      "size_bytes": 1413,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_rtc_time.h",
+      "idf_component": "esp_hw_support",
+      "loc": 26,
+      "size_bytes": 457,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_sleep.h",
+      "idf_component": "esp_hw_support",
+      "loc": 991,
+      "size_bytes": 40212,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_wake_stub.h",
+      "idf_component": "esp_hw_support",
+      "loc": 68,
+      "size_bytes": 2186,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/rtc_wdt.h",
+      "idf_component": "esp_hw_support",
+      "loc": 194,
+      "size_bytes": 5943,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/include/spinlock.h",
+      "idf_component": "esp_hw_support",
+      "loc": 209,
+      "size_bytes": 7162,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_hw_support/power_supply/include/esp_brownout.h",
+      "idf_component": "esp_hw_support",
+      "loc": 37,
+      "size_bytes": 918,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_pm/include/esp32/pm.h",
+      "idf_component": "esp_pm",
+      "loc": 13,
+      "size_bytes": 292,
+      "soc_tier": "S0",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_pm/include/esp32s2/pm.h",
+      "idf_component": "esp_pm",
+      "loc": 13,
+      "size_bytes": 294,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_pm/include/esp32s3/pm.h",
+      "idf_component": "esp_pm",
+      "loc": 13,
+      "size_bytes": 294,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_pm/include/esp_pm.h",
+      "idf_component": "esp_pm",
+      "loc": 306,
+      "size_bytes": 11731,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "pm",
+      "target_component": "idf_cpp_pm",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_trace/include/esp_trace.h",
+      "idf_component": "esp_trace",
+      "loc": 151,
+      "size_bytes": 3876,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_trace/include/esp_trace_freertos.h",
+      "idf_component": "esp_trace",
+      "loc": 23,
+      "size_bytes": 627,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_trace/include/esp_trace_port_encoder.h",
+      "idf_component": "esp_trace",
+      "loc": 98,
+      "size_bytes": 3036,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_trace/include/esp_trace_port_transport.h",
+      "idf_component": "esp_trace",
+      "loc": 142,
+      "size_bytes": 4592,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_trace/include/esp_trace_registry.h",
+      "idf_component": "esp_trace",
+      "loc": 69,
+      "size_bytes": 2632,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_trace/include/esp_trace_types.h",
+      "idf_component": "esp_trace",
+      "loc": 29,
+      "size_bytes": 571,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_trace/include/esp_trace_util.h",
+      "idf_component": "esp_trace",
+      "loc": 204,
+      "size_bytes": 6704,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/espcoredump/include/esp_core_dump.h",
+      "idf_component": "espcoredump",
+      "loc": 170,
+      "size_bytes": 6634,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/espcoredump/include/port/xtensa/esp_core_dump_summary_port.h",
+      "idf_component": "espcoredump",
+      "loc": 42,
+      "size_bytes": 1241,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/perfmon/include/perfmon.h",
+      "idf_component": "perfmon",
+      "loc": 21,
+      "size_bytes": 412,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/perfmon/include/xtensa_perfmon_access.h",
+      "idf_component": "perfmon",
+      "loc": 117,
+      "size_bytes": 2298,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32",
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/perfmon/include/xtensa_perfmon_apis.h",
+      "idf_component": "perfmon",
+      "loc": 72,
+      "size_bytes": 2844,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32",
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/perfmon/include/xtensa_perfmon_masks.h",
+      "idf_component": "perfmon",
+      "loc": 66,
+      "size_bytes": 1703,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32",
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "diag",
+      "target_component": "idf_cpp_diag",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/ulp/ulp_common/include/ulp_adc.h",
+      "idf_component": "ulp",
+      "loc": 41,
+      "size_bytes": 972,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_common/include/ulp_common.h",
+      "idf_component": "ulp",
+      "loc": 67,
+      "size_bytes": 2436,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32",
+        "esp32c5",
+        "esp32c6",
+        "esp32p4",
+        "esp32s2",
+        "esp32s3",
+        "esp32s31"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_common/include/ulp_common_defs.h",
+      "idf_component": "ulp",
+      "loc": 21,
+      "size_bytes": 359,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_fsm/include/esp32/ulp.h",
+      "idf_component": "ulp",
+      "loc": 1023,
+      "size_bytes": 37204,
+      "soc_tier": "S0",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_fsm/include/esp32s2/ulp.h",
+      "idf_component": "ulp",
+      "loc": 1145,
+      "size_bytes": 46406,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_fsm/include/esp32s3/ulp.h",
+      "idf_component": "ulp",
+      "loc": 1145,
+      "size_bytes": 46406,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s3"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_fsm/include/ulp_fsm_common.h",
+      "idf_component": "ulp",
+      "loc": 106,
+      "size_bytes": 4122,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32",
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/esp32s2/ulp_riscv.h",
+      "idf_component": "ulp",
+      "loc": 9,
+      "size_bytes": 285,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/ulp_riscv.h",
+      "idf_component": "ulp",
+      "loc": 142,
+      "size_bytes": 4643,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/ulp_riscv/ulp_riscv.h",
+      "idf_component": "ulp",
+      "loc": 9,
+      "size_bytes": 380,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/ulp_riscv/ulp_riscv_gpio.h",
+      "idf_component": "ulp",
+      "loc": 10,
+      "size_bytes": 286,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/ulp_riscv/ulp_riscv_register_ops.h",
+      "idf_component": "ulp",
+      "loc": 9,
+      "size_bytes": 299,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/ulp_riscv/ulp_riscv_utils.h",
+      "idf_component": "ulp",
+      "loc": 9,
+      "size_bytes": 285,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/ulp_riscv_adc.h",
+      "idf_component": "ulp",
+      "loc": 24,
+      "size_bytes": 392,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/ulp_riscv_i2c.h",
+      "idf_component": "ulp",
+      "loc": 143,
+      "size_bytes": 5507,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/include/ulp_riscv_lock.h",
+      "idf_component": "ulp",
+      "loc": 38,
+      "size_bytes": 886,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/shared/include/ulp_riscv_cpu_freq_shared.h",
+      "idf_component": "ulp",
+      "loc": 20,
+      "size_bytes": 649,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    },
+    {
+      "path": "components/ulp/ulp_riscv/shared/include/ulp_riscv_lock_shared.h",
+      "idf_component": "ulp",
+      "loc": 35,
+      "size_bytes": 975,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "esp32s2",
+        "esp32s3"
+      ],
+      "target_domain": "ulp",
+      "target_component": "idf_cpp_ulp",
+      "rationale": "ulp_main_cpu_api"
+    }
+  ],
+  "layer_c_headers": []
+}
