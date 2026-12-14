@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "http_s1b",
+  "stage": "1B",
+  "wave": "1B.2",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "esp_http_client",
+    "tcp_transport",
+    "esp_https_server"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/esp_http_client/test_apps",
+    "components/tcp_transport/test_apps"
+  ],
+  "subapps": [
+    "components/esp_http_client/test_apps",
+    "components/tcp_transport/test_apps"
+  ],
+  "source_files": [
+    "components/esp_http_client/test_apps/main/test_http_client.c",
+    "components/esp_http_client/test_apps/main/test_http_header.c",
+    "components/tcp_transport/test_apps/main/test_app_main.c",
+    "components/tcp_transport/test_apps/main/test_transport_basic.c",
+    "components/tcp_transport/test_apps/main/test_transport_connect.c",
+    "components/tcp_transport/test_apps/main/test_transport_fixtures.c"
+  ],
+  "pytest_files": [
+    "components/esp_http_client/test_apps/pytest_esp_http_client_ut.py",
+    "components/tcp_transport/test_apps/pytest_tcp_transport_ut.py"
+  ],
+  "build_test_rules_files": [
+    "components/esp_http_client/test_apps/.build-test-rules.yml",
+    "components/tcp_transport/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 13,
+    "s0_compatible": 13,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 13,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 10,
+    "other_unity_macros_by_kind": {
+      "TEST": 10
+    }
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 21,
+      "name": "Test in common case: Only URL and hostname are specified.",
+      "tags": "[ESP HTTP CLIENT]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 47,
+      "name": "Get username and password after initialization.",
+      "tags": "[ESP HTTP CLIENT]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 76,
+      "name": "Username is unmodified when we change to new path",
+      "tags": "[ESP HTTP CLIENT]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 104,
+      "name": "Username and password will not reset if new absolute URL does not specify auth credentials.",
+      "tags": "[ESP HTTP CLIENT]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 141,
+      "name": "esp_http_client_init() should return NULL if configured with wrong url",
+      "tags": "[ESP HTTP CLIENT]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 154,
+      "name": "esp_http_client_get_url() should return URL in the correct format",
+      "tags": "[ESP HTTP CLIENT]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 171,
+      "name": "esp_http_client_set_header() should not return error if header value is NULL",
+      "tags": "[esp_http_client]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 201,
+      "name": "esp_http_client_close() and cleanup() should not dispatch duplicate disconnect events",
+      "tags": "[esp_http_client]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 244,
+      "name": "esp_http_client_request_send fails when a header exceeds tx buffer",
+      "tags": "[ESP HTTP CLIENT]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER"
+      ]
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 279,
+      "name": "esp_http_client_request_send fails when an oversized header is mid-list",
+      "tags": "[ESP HTTP CLIENT]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER",
+        "#if CONFIG_ESP_HTTP_CLIENT_ENABLE_CUSTOM_TRANSPORT"
+      ]
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "line": 17,
+      "name": "http_header_generate_string: empty list returns 0 without touching buffer",
+      "tags": "[http_header]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "line": 33,
+      "name": "http_header_generate_string: all headers fit in one call",
+      "tags": "[http_header]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "line": 52,
+      "name": "http_header_generate_string: pagination across two calls",
+      "tags": "[http_header]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    }
+  ],
+  "other_unity_macros": [
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_basic.c",
+      "line": 30,
+      "macro": "TEST",
+      "arg0": "transport_basic",
+      "arg1": "transport_list_init_and_destroy",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_basic.c",
+      "line": 38,
+      "macro": "TEST",
+      "arg0": "transport_basic",
+      "arg1": "transport_ssl_init_destroy_no_list",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_basic.c",
+      "line": 44,
+      "macro": "TEST",
+      "arg0": "transport_basic",
+      "arg1": "transport_ws_init_destroy_no_list",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_basic.c",
+      "line": 52,
+      "macro": "TEST",
+      "arg0": "transport_basic",
+      "arg1": "transport_list_init_multiple_and_destroy",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 59,
+      "macro": "TEST",
+      "arg0": "transport_connect",
+      "arg1": "tcp_connect_timeout",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 71,
+      "macro": "TEST",
+      "arg0": "transport_connect",
+      "arg1": "ssl_connect_timeout",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 86,
+      "macro": "TEST",
+      "arg0": "transport_connect",
+      "arg1": "tcp_keep_alive",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 115,
+      "macro": "TEST",
+      "arg0": "transport_connect",
+      "arg1": "ssl_keep_alive",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 146,
+      "macro": "TEST",
+      "arg0": "transport_connect",
+      "arg1": "ws_keep_alive",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    },
+    {
+      "component": "tcp_transport",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 178,
+      "macro": "TEST",
+      "arg0": "transport_connect",
+      "arg1": "ssl_set_parameter_independently",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C13"
+    }
+  ]
+}

@@ -1946,17 +1946,24 @@ TEST_CASE("security2 cmd0 oversized username uint16_t truncation heap overflow [
 
             constexpr std::size_t kOversizedUsernameLen =
                 static_cast<std::size_t>(std::numeric_limits<uint16_t>::max()) + 2U;
-            auto username_res = idf_cpp::prov::ProtocommBuffer::allocate(kOversizedUsernameLen);
-            alloc_ok = username_res.has_value();
+            // Use a compact Flash-resident chunk? No: protobuf_pack only reads client_username.
+            // Keep a single 65537B DRAM allocation (packed) by pointing client_username at a
+            // static const Flash .rodata buffer so Stage 1B's larger BSS/socket tables never
+            // hit contiguous-DRAM fragmentation from two simultaneous 65 KiB allocations.
+            static constexpr auto kOversizedUsername = []() constexpr {
+                std::array<uint8_t, kOversizedUsernameLen> arr{};
+                for (auto &b : arr) {
+                    b = static_cast<uint8_t>('A');
+                }
+                return arr;
+            }();
+            alloc_ok = true;
             if (sec_ok && open_ok && alloc_ok) {
-                std::memset(username_res->mutable_bytes().data(), 'A', kOversizedUsernameLen);
-
                 std::array<uint8_t, 384> client_pubkey{};
                 client_pubkey.fill(0xABU);
 
                 S2SessionCmd0 cmd0 = S2_SESSION_CMD0__INIT;
-                cmd0.client_username.data =
-                    reinterpret_cast<uint8_t *>(username_res->mutable_bytes().data());
+                cmd0.client_username.data = const_cast<uint8_t *>(kOversizedUsername.data());
                 cmd0.client_username.len = kOversizedUsernameLen;
                 cmd0.client_pubkey.data = client_pubkey.data();
                 cmd0.client_pubkey.len = client_pubkey.size();
@@ -1972,7 +1979,6 @@ TEST_CASE("security2 cmd0 oversized username uint16_t truncation heap overflow [
                 req.sec2 = &payload;
 
                 auto packed = idf_cpp::prov::protobuf_pack(req);
-                username_res = idf_cpp::prov::ProtocommBuffer{}; // Free 65537B staging buffer before dispatch
                 packed_ok = packed.has_value();
                 if (packed_ok) {
                     const auto resp = pc.handle_request("test-sec", kSessionId, packed->bytes());

@@ -1484,6 +1484,12 @@ core::Status HttpServerView::ws_send_data_async(
 
 namespace detail {
 
+void purge_server_callbacks(httpd_handle_t handle) noexcept {
+    if (handle != nullptr) {
+        callback_registry().purge_handle(handle);
+    }
+}
+
 void HttpServerTraits::destroy(Pointer handle) noexcept {
     if (handle != nullptr) {
         if (httpd_stop(handle) == ESP_OK) {

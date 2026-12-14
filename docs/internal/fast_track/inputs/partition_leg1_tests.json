@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "partition",
+  "stage": "1B",
+  "wave": "1B.2",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "esp_partition"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/esp_partition/test_apps"
+  ],
+  "subapps": [
+    "components/esp_partition/test_apps"
+  ],
+  "source_files": [
+    "components/esp_partition/test_apps/main/test_part_app.c"
+  ],
+  "pytest_files": [
+    "components/esp_partition/test_apps/pytest_esp_partition.py"
+  ],
+  "build_test_rules_files": [
+    "components/esp_partition/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 0,
+    "s0_compatible": 0,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 0,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 5,
+    "other_unity_macros_by_kind": {
+      "TEST": 5
+    }
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [],
+  "other_unity_macros": [
+    {
+      "component": "esp_partition",
+      "file": "components/esp_partition/test_apps/main/test_part_app.c",
+      "line": 24,
+      "macro": "TEST",
+      "arg0": "esp_partition",
+      "arg1": "test_bdl_interface",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "esp_partition",
+      "file": "components/esp_partition/test_apps/main/test_part_app.c",
+      "line": 54,
+      "macro": "TEST",
+      "arg0": "esp_partition",
+      "arg1": "test_bdl_interface_external",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "esp_partition",
+      "file": "components/esp_partition/test_apps/main/test_part_app.c",
+      "line": 91,
+      "macro": "TEST",
+      "arg0": "esp_partition",
+      "arg1": "test_bdl_two_partitions",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "esp_partition",
+      "file": "components/esp_partition/test_apps/main/test_part_app.c",
+      "line": 147,
+      "macro": "TEST",
+      "arg0": "esp_partition",
+      "arg1": "test_bdl_interface_limits",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "esp_partition",
+      "file": "components/esp_partition/test_apps/main/test_part_app.c",
+      "line": 188,
+      "macro": "TEST",
+      "arg0": "esp_partition",
+      "arg1": "test_bdl_interface_readonly",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    }
+  ]
+}

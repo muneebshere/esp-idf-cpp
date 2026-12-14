@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "ip",
+  "stage": "1B",
+  "wave": "1B.3",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "lwip"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/lwip/test_apps"
+  ],
+  "subapps": [
+    "components/lwip/test_apps"
+  ],
+  "source_files": [
+    "components/lwip/test_apps/main/lwip_test.c"
+  ],
+  "pytest_files": [
+    "components/lwip/test_apps/pytest_lwip.py"
+  ],
+  "build_test_rules_files": [
+    "components/lwip/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 0,
+    "s0_compatible": 0,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 0,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 18,
+    "other_unity_macros_by_kind": {
+      "TEST": 18
+    }
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [],
+  "other_unity_macros": [
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 90,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "localhost_ping_test",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 143,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcp_server_init_deinit",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 215,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcp_server_start_stop_localhost",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 350,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcp_arp_probe_self_mac_is_ok",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 363,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcp_server_dns_options",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 475,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "sntp_client_time_2015",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 481,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "sntp_client_time_2048",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 507,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_well_formed_discover",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 517,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_well_formed_request_ack",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 528,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_pad_bytes_skipped",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 541,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_truncated_length_byte",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 550,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_truncated_option_data",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 559,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_oversized_length",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 567,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_no_end_marker",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 575,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_empty",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 582,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_only_pads",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 589,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_unknown_option_skipped",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    },
+    {
+      "component": "lwip",
+      "file": "components/lwip/test_apps/main/lwip_test.c",
+      "line": 601,
+      "macro": "TEST",
+      "arg0": "lwip",
+      "arg1": "dhcps_parse_options_req_ipaddr_truncated",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C12"
+    }
+  ]
+}

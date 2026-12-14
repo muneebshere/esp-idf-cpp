@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "ota",
+  "stage": "1B",
+  "wave": "1B.2",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "app_update",
+    "esp_https_ota"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/app_update/test_apps"
+  ],
+  "subapps": [
+    "components/app_update/test_apps/test_app_update"
+  ],
+  "source_files": [
+    "components/app_update/test_apps/test_app_update/main/app_main.c",
+    "components/app_update/test_apps/test_app_update/main/test_bootloader_update.c",
+    "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+    "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+    "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+    "components/app_update/test_apps/test_app_update/main/utils_update.c"
+  ],
+  "pytest_files": [
+    "components/app_update/test_apps/test_app_update/pytest_app_update_ut.py"
+  ],
+  "build_test_rules_files": [
+    "components/app_update/test_apps/test_app_update/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 7,
+    "s0_compatible": 7,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 7,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 18,
+    "other_unity_macros_by_kind": {
+      "TEST_CASE_MULTIPLE_STAGES": 18
+    }
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [
+    {
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "line": 22,
+      "name": "esp_ota_begin() verifies arguments",
+      "tags": "[ota]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "line": 48,
+      "name": "esp_ota_get_next_update_partition logic",
+      "tags": "[ota]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "line": 92,
+      "name": "esp_ota_get_partition_description",
+      "tags": "[ota]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "line": 118,
+      "name": "esp_ota_get_running_partition points to correct address",
+      "tags": "[spi_flash]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 137,
+      "name": "OTA update of NVS partition",
+      "tags": "[nvs_ota]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 218,
+      "name": "OTA update of NVS partition via a free ota partition",
+      "tags": "[nvs_ota]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 519,
+      "name": "Test bootloader_common_get_sha256_of_partition returns ESP_ERR_IMAGE_INVALID when image is invalid",
+      "tags": "[partitions]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    }
+  ],
+  "other_unity_macros": [
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_bootloader_update.c",
+      "line": 85,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Recovery bootloader feature",
+      "arg1": "[recovery_bootloader][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 81,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "OTA update of bootloader via temp partition",
+      "arg1": "[bootloader_ota][reset=SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 97,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "OTA update of bootloader via primary partition",
+      "arg1": "[bootloader_ota][reset=SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 119,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "OTA update of partition_table via temp partition",
+      "arg1": "[partition_table_ota][reset=SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 135,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "OTA update of partition_table via primary partition",
+      "arg1": "[partition_table_ota][reset=SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 198,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "OTA update of bootloader via a free ota partition",
+      "arg1": "[bootloader_ota][reset=SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 216,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "OTA update of partition_table via a free ota partition",
+      "arg1": "[partition_table_ota][reset=SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 75,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Switching between factory, OTA0, OTA1, OTA0",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 114,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Switching between factory, OTA0, corrupt ota_sec1, factory",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 160,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Switching between factory, OTA0, OTA1, corrupt ota_sec2, OTA0",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 206,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Switching between factory, OTA0, sets pin_factory_reset, factory",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, SW_CPU_RESET, DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 248,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Switching between factory, test, factory",
+      "arg1": "[app_update][timeout=90][reset=SW_CPU_RESET, SW_CPU_RESET, DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 331,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test rollback. factory, OTA0, OTA0, rollback -> factory",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 432,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test rollback. factory, OTA0, OTA1, rollback -> OTA0",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 486,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test erase_last_boot_app_partition. factory, OTA1, OTA0, factory",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 517,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Switching between factory, OTA0 using esp_ota_write_with_offset",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 620,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test rollback. Updated partition invalidated after esp_ota_begin",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    },
+    {
+      "component": "app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 668,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "arg0": "Test esp_rewrite_otadata. Updated sequence number for non-running partition always",
+      "arg1": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C09"
+    }
+  ]
+}

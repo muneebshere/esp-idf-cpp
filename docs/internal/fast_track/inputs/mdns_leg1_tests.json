@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "mdns",
+  "stage": "1B",
+  "wave": "1B.3",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [],
+  "subapps": [],
+  "source_files": [],
+  "pytest_files": [],
+  "build_test_rules_files": [],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 0,
+    "s0_compatible": 0,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 0,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {}
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [],
+  "other_unity_macros": []
+}

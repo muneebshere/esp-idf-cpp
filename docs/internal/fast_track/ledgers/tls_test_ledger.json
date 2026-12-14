@@ -1,0 +1,552 @@
+{
+  "schema_version": "1.0",
+  "fast_track_key": "tls",
+  "stage": "1B",
+  "wave": "1B.1",
+  "chunk": "C10B",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "esp-tls",
+    "bootloader_support"
+  ],
+  "source_files": [
+    "components/bootloader_support/test_apps/bootloader_support/main/test_app_main.c",
+    "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+    "components/bootloader_support/test_apps/rtc_custom_section/main/test_main.c",
+    "components/esp-tls/test_apps/main/app_main.c",
+    "components/esp-tls/test_apps/main/test_esp_tls.c"
+  ],
+  "pytest_files": [
+    "components/bootloader_support/test_apps/bootloader_support/pytest_bootloader_support.py",
+    "components/bootloader_support/test_apps/rtc_custom_section/pytest_rtc_mem.py",
+    "components/esp-tls/test_apps/pytest_esp_tls.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 13,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 13,
+    "s2_s4_deferred": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {},
+    "assigned_active_s1_s0_compatible": 13,
+    "layer_c_s0_compatible": 0,
+    "total_test_cases_in_scope": 13,
+    "excluded_non_s0_hw_crypto": 0,
+    "static_assert_candidates": 2
+  },
+  "notes": [
+    "components/bootloader_support/test_apps/rtc_custom_section/main/test_main.c is a standalone reboot-persistence app_main() harness (bootloader_common_get_rtc_retain_mem()->custom[0] = 0x42987561 across esp_restart(), printing 'SUCCESS: data were saved across reboot' on the second boot) driven by pytest_rtc_mem.py (SOC_RTC_MEM_SUPPORTED == 1, supported on esp32, esp32s2, esp32s3); it defines no Unity TEST_CASE macros.",
+    "components/bootloader_support/test_apps/bootloader_support/main/test_app_main.c provides Unity setUp()/tearDown() asserting esp_ota_get_running_partition() != NULL and checking MALLOC_CAP_8BIT and MALLOC_CAP_32BIT heap deltas >= -700 bytes.",
+    "components/esp-tls/test_apps/main/app_main.c provides Unity setUp()/tearDown() that warms up lazy SHA, PSA AES, and MPI lock allocations before recording free heap with test_utils_set_leak_level(0, ...) and checks heap integrity plus zero leaks in tearDown().",
+    "In components/esp-tls/Kconfig, CONFIG_ESP_TLS_USING_MBEDTLS (default, gating TC-010..TC-012) and CONFIG_ESP_TLS_CUSTOM_STACK (gating TC-013) are mutually exclusive choices under ESP_TLS_LIBRARY_CHOOSE.",
+    "CI .build-test-rules.yml files limit automated IDF CI runs to ['esp32', 'esp32s3', 'esp32c3'] for bootloader_support and ['esp32c3'] for esp-tls ('Testing on one target is enough'), while all 13 TEST_CASEs are S0-compatible."
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "source_file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 57,
+      "name": "Verify bootloader image in flash",
+      "tags": "[bootloader_support]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "ESP_BOOTLOADER_OFFSET",
+        "ESP_PARTITION_TABLE_OFFSET",
+        "CONFIG_ESP_TASK_WDT_INIT=n (subapp sdkconfig.defaults)"
+      ],
+      "c_api_symbols": [
+        "esp_partition_pos_t",
+        "esp_image_metadata_t",
+        "esp_image_verify",
+        "ESP_IMAGE_VERIFY",
+        "esp_image_verify_bootloader",
+        "ESP_BOOTLOADER_OFFSET",
+        "ESP_PARTITION_TABLE_OFFSET"
+      ],
+      "summary": "Verifies the bootloader image stored in flash at [ESP_BOOTLOADER_OFFSET, ESP_PARTITION_TABLE_OFFSET) using both esp_image_verify(ESP_IMAGE_VERIFY, ...) and esp_image_verify_bootloader(), confirming both succeed with identical non-zero image length.",
+      "assertions_summary": "Asserts esp_image_verify returns ESP_OK, data.image_len != 0, esp_image_verify_bootloader returns ESP_OK, and bootloader_length == data.image_len.",
+      "preconditions": [
+        "Valid flashed bootloader image at ESP_BOOTLOADER_OFFSET..ESP_PARTITION_TABLE_OFFSET",
+        "setUp() verified esp_ota_get_running_partition() != NULL"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX(ESP_OK, esp_image_verify(ESP_IMAGE_VERIFY, &fake_bootloader_partition, &data))",
+        "TEST_ASSERT_NOT_EQUAL(0, data.image_len)",
+        "TEST_ASSERT_EQUAL_HEX(ESP_OK, esp_image_verify_bootloader(&bootloader_length))",
+        "TEST_ASSERT_EQUAL(data.image_len, bootloader_length)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Flash bootloader image verification test; qemu_compatible on esp32 (S0) when bootloader image is present in flash.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "source_file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 72,
+      "name": "Verify unit test app image",
+      "tags": "[bootloader_support]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_TASK_WDT_INIT=n (subapp sdkconfig.defaults)"
+      ],
+      "c_api_symbols": [
+        "esp_image_metadata_t",
+        "esp_partition_t",
+        "esp_ota_get_running_partition",
+        "esp_partition_pos_t",
+        "esp_image_verify",
+        "ESP_IMAGE_VERIFY"
+      ],
+      "summary": "Verifies the currently running unit test app partition image using esp_image_verify(ESP_IMAGE_VERIFY, ...), confirming valid partition geometry, ESP_OK result, and 0 < data.image_len <= running->size.",
+      "assertions_summary": "Asserts running != NULL, running->address > 0, running->size > 0, esp_image_verify returns ESP_OK, data.image_len != 0, and data.image_len <= running->size.",
+      "preconditions": [
+        "Valid running app partition returned by esp_ota_get_running_partition()"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_EQUAL(NULL, running)",
+        "TEST_ASSERT_GREATER_THAN(0, running->address)",
+        "TEST_ASSERT_GREATER_THAN(0, running->size)",
+        "TEST_ASSERT_EQUAL_HEX(ESP_OK, esp_image_verify(ESP_IMAGE_VERIFY, &running_pos, &data))",
+        "TEST_ASSERT_NOT_EQUAL(0, data.image_len)",
+        "TEST_ASSERT_TRUE(data.image_len <= running->size)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies running app image in flash; qemu_compatible on esp32 (S0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "source_file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 89,
+      "name": "Verify unit test app image with split first segment",
+      "tags": "[bootloader_support]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MMU_PAGE_SIZE",
+        "CONFIG_IDF_TARGET_ESP32 (gates internal s_first_segment_app_desc_check_count check via #if !CONFIG_IDF_TARGET_ESP32)",
+        "Linker flags: -Wl,--wrap=bootloader_mmap_get_free_pages, -Wl,--wrap=bootloader_common_check_efuse_blk_validity"
+      ],
+      "c_api_symbols": [
+        "esp_image_metadata_t",
+        "esp_partition_t",
+        "esp_ota_get_running_partition",
+        "esp_partition_pos_t",
+        "esp_image_verify",
+        "ESP_IMAGE_VERIFY",
+        "bootloader_mmap_get_free_pages",
+        "bootloader_common_check_efuse_blk_validity"
+      ],
+      "summary": "Ensures segment 0 exceeds CONFIG_MMU_PAGE_SIZE via s_split_test_rodata, verifies the running app image normally, then overrides bootloader_mmap_get_free_pages() to 2 pages via linker --wrap and verifies split-segment image verification still succeeds (and checks efuse block validity exactly once on !ESP32 targets).",
+      "assertions_summary": "Asserts s_split_test_rodata sentinels (0xA5, 0x5A), running != NULL, normal esp_image_verify == ESP_OK with segment 0 data_len > CONFIG_MMU_PAGE_SIZE and non-page-aligned start, split-MMU esp_image_verify == ESP_OK with non-zero image_len, and s_first_segment_app_desc_check_count == 1 when !CONFIG_IDF_TARGET_ESP32.",
+      "preconditions": [
+        "Static rodata buffer s_split_test_rodata of size CONFIG_MMU_PAGE_SIZE + 64 embedded in image segment 0",
+        "Linker --wrap=bootloader_mmap_get_free_pages (and --wrap=bootloader_common_check_efuse_blk_validity on !ESP32) active",
+        "s_mmap_free_pages_override set to SPLIT_TEST_FREE_MMU_PAGES (2) for second verification pass and reset to 0 immediately after"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8(0xA5, rodata[0])",
+        "TEST_ASSERT_EQUAL_HEX8(0x5A, rodata[SPLIT_TEST_RODATA_SIZE - 1])",
+        "TEST_ASSERT_NOT_NULL(running)",
+        "TEST_ASSERT_EQUAL_HEX(ESP_OK, esp_image_verify(ESP_IMAGE_VERIFY, &running_pos, &metadata))",
+        "TEST_ASSERT_GREATER_THAN(SPLIT_TEST_MMU_PAGE_SIZE, metadata.segments[0].data_len)",
+        "TEST_ASSERT_NOT_EQUAL(0, metadata.segment_data[0] & (SPLIT_TEST_MMU_PAGE_SIZE - 1))",
+        "TEST_ASSERT_EQUAL_HEX(ESP_OK, ret) after s_mmap_free_pages_override = SPLIT_TEST_FREE_MMU_PAGES",
+        "TEST_ASSERT_NOT_EQUAL(0, metadata.image_len)",
+        "TEST_ASSERT_EQUAL_UINT32(1, s_first_segment_app_desc_check_count) [#if !CONFIG_IDF_TARGET_ESP32]"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Requires linker --wrap=bootloader_mmap_get_free_pages (and --wrap=bootloader_common_check_efuse_blk_validity on !ESP32) and >1 MMU page of rodata in test binary; qemu_compatible on esp32 (S0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "source_file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 138,
+      "name": "Test label_search",
+      "tags": "[bootloader_support]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "bootloader_common_label_search"
+      ],
+      "summary": "Tests bootloader_common_label_search(list, label) across NULL inputs, comma/whitespace-delimited partition label lists, prefix/substring non-matches, and 14/15/16/17-character labels truncated to 16 characters matching gen_esp32part.py.",
+      "assertions_summary": "Asserts false for (NULL, NULL) and (\"nvs\", NULL), plus 21 comma-separated label lookup cases including 16-char truncation boundary cases.",
+      "preconditions": [
+        "Helper check_label_search copies t_label into char label[17] via strncpy(label, t_label, 16) to simulate 16-char partition label truncation"
+      ],
+      "assertions": [
+        "TEST_ASSERT_FALSE(bootloader_common_label_search(NULL, NULL))",
+        "TEST_ASSERT_FALSE(bootloader_common_label_search(\"nvs\", NULL))",
+        "TEST_ASSERT_MESSAGE(ret == result, \"Test failed\") for cases 1..14 (exact token vs prefix/substring matches across \"nvs\", \"nvs1\", \"nvs12\", \"phy\", \"ota_data\")",
+        "TEST_ASSERT_MESSAGE(ret == result, \"Test failed\") for cases 20..25 (14/15/16/17-char label matching with 16-char truncation: 17-char in list returns false; 16-char in list matches 17-char input truncated to 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure string-matching test of bootloader_common_label_search; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "source_file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 169,
+      "name": "Test regions_overlap",
+      "tags": "[bootloader_support]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "bootloader_util_regions_overlap"
+      ],
+      "summary": "Tests bootloader_util_regions_overlap(start1, end1, start2, end2) across identical, enclosing, enclosed, partially overlapping, adjacent non-overlapping, and disjoint half-open intervals.",
+      "assertions_summary": "Asserts true for 7 overlapping interval pairs and false for 4 adjacent/disjoint interval pairs.",
+      "preconditions": [],
+      "assertions": [
+        "TEST_ASSERT(bootloader_util_regions_overlap(1, 2, 1, 2))",
+        "TEST_ASSERT(bootloader_util_regions_overlap(1, 2, 0, 2))",
+        "TEST_ASSERT(bootloader_util_regions_overlap(1, 2, 1, 3))",
+        "TEST_ASSERT(bootloader_util_regions_overlap(1, 2, 0, 3))",
+        "TEST_ASSERT(bootloader_util_regions_overlap(0, 2, 1, 2))",
+        "TEST_ASSERT(bootloader_util_regions_overlap(1, 3, 1, 2))",
+        "TEST_ASSERT(bootloader_util_regions_overlap(0, 3, 1, 2))",
+        "TEST_ASSERT(!bootloader_util_regions_overlap(2, 3, 1, 2))",
+        "TEST_ASSERT(!bootloader_util_regions_overlap(1, 2, 2, 3))",
+        "TEST_ASSERT(!bootloader_util_regions_overlap(3, 4, 1, 2))",
+        "TEST_ASSERT(!bootloader_util_regions_overlap(1, 2, 3, 4))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure interval-overlap arithmetic test; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "source_file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 66,
+      "name": "esp_tls_conn_write/read reject NULL tls",
+      "tags": "[esp-tls]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_tls_conn_write",
+        "esp_tls_conn_read"
+      ],
+      "summary": "Verifies that esp_tls_conn_write and esp_tls_conn_read reject a NULL esp_tls_t* handle by returning -1.",
+      "assertions_summary": "Asserts esp_tls_conn_write(NULL, buf, sizeof(buf)) == -1 and esp_tls_conn_read(NULL, buf, sizeof(buf)) == -1.",
+      "preconditions": [
+        "char buf[16] = {0}"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(-1, esp_tls_conn_write(NULL, buf, sizeof(buf)))",
+        "TEST_ASSERT_EQUAL(-1, esp_tls_conn_read(NULL, buf, sizeof(buf)))"
+      ],
+      "mirror_strategy": "static_assert_eliminated",
+      "mirror_notes": "In C++26, write/read are member functions on an RAII-owned non-null TLS session class with no free function accepting nullptr, eliminating NULL-handle calls at compile time via static_assert(!requires{...}).",
+      "static_assert_candidate": true,
+      "static_assert_reason": "NULL esp_tls_t* handle eliminated by RAII non-null member methods (write/read on owned TLS session)."
+    },
+    {
+      "id": "TC-007",
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "source_file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 73,
+      "name": "esp_tls_conn_write reject NULL data buffer",
+      "tags": "[esp-tls]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_tls_t",
+        "esp_tls_init",
+        "esp_tls_conn_write",
+        "esp_tls_conn_destroy"
+      ],
+      "summary": "Verifies that esp_tls_conn_write rejects a NULL data buffer pointer with non-zero length (16) by returning -1.",
+      "assertions_summary": "Initializes tls via esp_tls_init(), asserts non-NULL, asserts esp_tls_conn_write(tls, NULL, 16) == -1, and destroys tls.",
+      "preconditions": [
+        "esp_tls_init() returns non-NULL esp_tls_t*"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(tls)",
+        "TEST_ASSERT_EQUAL(-1, esp_tls_conn_write(tls, NULL, 16))"
+      ],
+      "mirror_strategy": "static_assert_eliminated",
+      "mirror_notes": "C++26 write() takes std::span<const std::byte>, eliminating uncoupled (NULL, nonzero_len) arguments at compile time via static_assert(!requires{...}).",
+      "static_assert_candidate": true,
+      "static_assert_reason": "Passing (NULL, nonzero_len) is eliminated at compile time when write() accepts std::span<const std::byte> instead of raw (const void*, size_t)."
+    },
+    {
+      "id": "TC-008",
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "source_file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 81,
+      "name": "esp_tls_conn_read accepts zero datalen",
+      "tags": "[esp-tls]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Private header esp_tls_private.h required in C test (mutates tls->is_tls, tls->read, esp_tls_set_conn_state)"
+      ],
+      "c_api_symbols": [
+        "esp_tls_t",
+        "esp_tls_init",
+        "esp_tls_set_conn_state",
+        "ESP_TLS_DONE",
+        "esp_tls_conn_read",
+        "esp_tls_conn_destroy"
+      ],
+      "summary": "Verifies that esp_tls_conn_read(tls, NULL, 0) accepts datalen == 0 when the connection is in ESP_TLS_DONE with is_tls=true and a valid read callback, returning 0.",
+      "assertions_summary": "Asserts esp_tls_init() != NULL, esp_tls_set_conn_state(tls, ESP_TLS_DONE) == ESP_OK, and esp_tls_conn_read(tls, NULL, 0) == 0.",
+      "preconditions": [
+        "esp_tls_init() returns non-NULL esp_tls_t*",
+        "tls->is_tls = true and tls->read = dummy_read (via esp_tls_private.h)",
+        "esp_tls_set_conn_state(tls, ESP_TLS_DONE) == ESP_OK"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(tls)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_tls_set_conn_state(tls, ESP_TLS_DONE))",
+        "TEST_ASSERT_EQUAL(0, esp_tls_conn_read(tls, NULL, 0))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies zero-length read (empty std::span<std::byte>{}) returns 0 bytes read on a connected TLS session; note C test uses esp_tls_private.h internals to reach ESP_TLS_DONE without a socket.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-009",
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "source_file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 93,
+      "name": "esp_tls_conn_write/read reject unconnected tls",
+      "tags": "[esp-tls]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_tls_t",
+        "esp_tls_init",
+        "esp_tls_conn_write",
+        "esp_tls_conn_read",
+        "esp_tls_conn_destroy"
+      ],
+      "summary": "Verifies that esp_tls_conn_write and esp_tls_conn_read reject a freshly initialized, unconnected esp_tls_t (with NULL read/write callbacks) by returning -1.",
+      "assertions_summary": "Asserts esp_tls_init() != NULL, esp_tls_conn_write(tls, buf, sizeof(buf)) == -1, and esp_tls_conn_read(tls, buf, sizeof(buf)) == -1.",
+      "preconditions": [
+        "esp_tls_init() returns freshly initialized unconnected esp_tls_t*",
+        "char buf[16] = {0}"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(tls)",
+        "TEST_ASSERT_EQUAL(-1, esp_tls_conn_write(tls, buf, sizeof(buf)))",
+        "TEST_ASSERT_EQUAL(-1, esp_tls_conn_read(tls, buf, sizeof(buf)))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime state check that write/read fail on an unconnected session; if Leg-2 models connected vs unconnected via distinct typestate types, unconnected write/read may alternatively be verified via static_assert(!requires{...}).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-010",
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "source_file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 105,
+      "name": "esp-tls init deinit",
+      "tags": "[esp-tls]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TLS_USING_MBEDTLS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_TLS_USING_MBEDTLS",
+        "CONFIG_MBEDTLS_TLS_ENABLED"
+      ],
+      "c_api_symbols": [
+        "esp_tls_t",
+        "esp_tls_init",
+        "esp_tls_conn_destroy"
+      ],
+      "summary": "Verifies basic esp_tls handle allocation via esp_tls_init() and cleanup via esp_tls_conn_destroy() returning 0 with zero heap leaks.",
+      "assertions_summary": "Asserts esp_tls_init() != NULL and esp_tls_conn_destroy(tls) == 0.",
+      "preconditions": [
+        "CONFIG_ESP_TLS_USING_MBEDTLS enabled"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(tls)",
+        "TEST_ASSERT_EQUAL(0, esp_tls_conn_destroy(tls))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "RAII create/destroy lifecycle and leak check; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-011",
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "source_file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 113,
+      "name": "esp-tls global_ca_store set free",
+      "tags": "[esp-tls]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TLS_USING_MBEDTLS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_TLS_USING_MBEDTLS",
+        "CONFIG_MBEDTLS_TLS_ENABLED"
+      ],
+      "c_api_symbols": [
+        "esp_tls_init_global_ca_store",
+        "esp_tls_set_global_ca_store",
+        "esp_tls_free_global_ca_store"
+      ],
+      "summary": "Tests initializing the global CA store, loading a PEM certificate (including NUL terminator), and freeing the global CA store cleanly.",
+      "assertions_summary": "Asserts esp_tls_init_global_ca_store() == ESP_OK and esp_tls_set_global_ca_store(test_cert_pem, strlen(test_cert_pem) + 1) == ESP_OK, then frees store.",
+      "preconditions": [
+        "CONFIG_ESP_TLS_USING_MBEDTLS enabled",
+        "Valid PEM certificate test_cert_pem with length strlen(test_cert_pem) + 1"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_tls_init_global_ca_store())",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_tls_set_global_ca_store((const unsigned char *)test_cert_pem, strlen(test_cert_pem) + 1))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Global CA store init/set/free and PEM parsing test; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-012",
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "source_file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 122,
+      "name": "esp_tls_server session create delete",
+      "tags": "[esp-tls]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TLS_USING_MBEDTLS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_TLS_USING_MBEDTLS",
+        "CONFIG_MBEDTLS_TLS_ENABLED"
+      ],
+      "c_api_symbols": [
+        "esp_tls_t",
+        "esp_tls_init",
+        "esp_tls_cfg_server_t",
+        "esp_tls_server_session_create",
+        "esp_tls_server_session_delete"
+      ],
+      "summary": "Creates an esp_tls server session with valid PEM cert/key and invalid socket fd (-1), verifying esp_tls_server_session_create fails (< 0) after allocating internal TLS state and esp_tls_server_session_delete frees all resources without leaks.",
+      "assertions_summary": "Asserts esp_tls_init() != NULL and esp_tls_server_session_create(&cfg, -1, tls) < 0, followed by esp_tls_server_session_delete(tls).",
+      "preconditions": [
+        "CONFIG_ESP_TLS_USING_MBEDTLS enabled",
+        "esp_tls_cfg_server_t populated with test_cert_pem (strlen+1) and test_key_pem (strlen+1)",
+        "Invalid socket fd = -1 passed to force handshake failure without network"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(tls)",
+        "TEST_ASSERT_LESS_THAN_INT(0, esp_tls_server_session_create(&cfg, -1, tls))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Offline server TLS session create-failure and delete cleanup test; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-013",
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "source_file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 174,
+      "name": "esp_tls custom stack registration",
+      "tags": "[esp-tls][custom-stack]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_TLS_CUSTOM_STACK"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_TLS_CUSTOM_STACK (mutually exclusive with CONFIG_ESP_TLS_USING_MBEDTLS)"
+      ],
+      "c_api_symbols": [
+        "esp_tls_stack_ops_t",
+        "esp_tls_register_stack",
+        "esp_tls_get_registered_stack",
+        "esp_tls_unregister_stack"
+      ],
+      "summary": "Tests the custom TLS stack registration state machine: rejecting NULL ops with ESP_ERR_INVALID_ARG, initial NULL stack pointer, rejecting unregister when none registered with ESP_ERR_INVALID_STATE, registering valid ops (ESP_OK), retrieving matching pointer, rejecting duplicate registration (ESP_ERR_INVALID_STATE), unregistering (ESP_OK), and verifying NULL after unregister.",
+      "assertions_summary": "Asserts ESP_ERR_INVALID_ARG on NULL register, initial NULL getter, ESP_ERR_INVALID_STATE on premature unregister, ESP_OK on valid register, equal pointer from getter, ESP_ERR_INVALID_STATE on double register, ESP_OK on unregister, and NULL after unregister.",
+      "preconditions": [
+        "CONFIG_ESP_TLS_CUSTOM_STACK enabled",
+        "No custom TLS stack registered initially",
+        "Static esp_tls_stack_ops_t s_stub_ops defined with stub callbacks"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_tls_register_stack(NULL, NULL))",
+        "TEST_ASSERT_NULL(esp_tls_get_registered_stack())",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_STATE, esp_tls_unregister_stack())",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_tls_register_stack(&s_stub_ops, NULL))",
+        "TEST_ASSERT_EQUAL_PTR(&s_stub_ops, esp_tls_get_registered_stack())",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_STATE, esp_tls_register_stack(&s_stub_ops, NULL))",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_tls_unregister_stack())",
+        "TEST_ASSERT_NULL(esp_tls_get_registered_stack())"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Guarded by CONFIG_ESP_TLS_CUSTOM_STACK (mutually exclusive with CONFIG_ESP_TLS_USING_MBEDTLS). State-machine checks remain runtime_unity; NULL ops rejection could supplementally be static_assert-checked if C++26 wrapper takes non-null ops reference.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [],
+  "other_unity_tests": []
+}

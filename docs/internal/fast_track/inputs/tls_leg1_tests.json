@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "tls",
+  "stage": "1B",
+  "wave": "1B.1",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "esp-tls",
+    "bootloader_support"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/bootloader_support/test_apps",
+    "components/esp-tls/test_apps"
+  ],
+  "subapps": [
+    "components/bootloader_support/test_apps/bootloader_support",
+    "components/bootloader_support/test_apps/rtc_custom_section",
+    "components/esp-tls/test_apps"
+  ],
+  "source_files": [
+    "components/bootloader_support/test_apps/bootloader_support/main/test_app_main.c",
+    "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+    "components/bootloader_support/test_apps/rtc_custom_section/main/test_main.c",
+    "components/esp-tls/test_apps/main/app_main.c",
+    "components/esp-tls/test_apps/main/test_esp_tls.c"
+  ],
+  "pytest_files": [
+    "components/bootloader_support/test_apps/bootloader_support/pytest_bootloader_support.py",
+    "components/bootloader_support/test_apps/rtc_custom_section/pytest_rtc_mem.py",
+    "components/esp-tls/test_apps/pytest_esp_tls.py"
+  ],
+  "build_test_rules_files": [
+    "components/bootloader_support/test_apps/.build-test-rules.yml",
+    "components/esp-tls/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 13,
+    "s0_compatible": 13,
+    "s1_only": 0,
+    "s2_s4_deferred": 0,
+    "total_test_cases_in_scope": 13,
+    "excluded_non_s0_hw_crypto": 0,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {}
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [],
+  "test_cases": [
+    {
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 57,
+      "name": "Verify bootloader image in flash",
+      "tags": "[bootloader_support]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 72,
+      "name": "Verify unit test app image",
+      "tags": "[bootloader_support]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 89,
+      "name": "Verify unit test app image with split first segment",
+      "tags": "[bootloader_support]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 138,
+      "name": "Test label_search",
+      "tags": "[bootloader_support]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "bootloader_support",
+      "subapp": "components/bootloader_support/test_apps/bootloader_support",
+      "file": "components/bootloader_support/test_apps/bootloader_support/main/test_verify_image.c",
+      "line": 169,
+      "name": "Test regions_overlap",
+      "tags": "[bootloader_support]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 66,
+      "name": "esp_tls_conn_write/read reject NULL tls",
+      "tags": "[esp-tls]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 73,
+      "name": "esp_tls_conn_write reject NULL data buffer",
+      "tags": "[esp-tls]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 81,
+      "name": "esp_tls_conn_read accepts zero datalen",
+      "tags": "[esp-tls]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 93,
+      "name": "esp_tls_conn_write/read reject unconnected tls",
+      "tags": "[esp-tls]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 105,
+      "name": "esp-tls init deinit",
+      "tags": "[esp-tls]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TLS_USING_MBEDTLS"
+      ]
+    },
+    {
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 113,
+      "name": "esp-tls global_ca_store set free",
+      "tags": "[esp-tls]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TLS_USING_MBEDTLS"
+      ]
+    },
+    {
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 122,
+      "name": "esp_tls_server session create delete",
+      "tags": "[esp-tls]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TLS_USING_MBEDTLS"
+      ]
+    },
+    {
+      "component": "esp-tls",
+      "subapp": "components/esp-tls/test_apps",
+      "file": "components/esp-tls/test_apps/main/test_esp_tls.c",
+      "line": 174,
+      "name": "esp_tls custom stack registration",
+      "tags": "[esp-tls][custom-stack]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "default_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_TLS_CUSTOM_STACK"
+      ]
+    }
+  ],
+  "other_unity_macros": []
+}

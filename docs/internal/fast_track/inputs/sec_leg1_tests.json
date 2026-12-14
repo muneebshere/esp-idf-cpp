@@ -1,0 +1,2578 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "sec",
+  "stage": "1B",
+  "wave": "1B.1",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-1 blind test extraction input ONLY; C++ library component paths are strictly excluded.",
+  "idf_components_in_scope": [
+    "mbedtls",
+    "esp_security"
+  ],
+  "pre_extracted_ledger": null,
+  "test_apps_roots": [
+    "components/esp_security/test_apps",
+    "components/mbedtls/test_apps"
+  ],
+  "subapps": [
+    "components/esp_security/test_apps/crypto_drivers",
+    "components/esp_security/test_apps/fault_assert_opt_check",
+    "components/mbedtls/test_apps/mbedtls_ut",
+    "components/mbedtls/test_apps/persistent_storage_format"
+  ],
+  "source_files": [
+    "components/esp_security/test_apps/crypto_drivers/main/test_app_main.c",
+    "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+    "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+    "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+    "components/esp_security/test_apps/fault_assert_opt_check/main/test_fault_assert.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/app_main.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_apb_dport_access.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_ds_sign_and_decrypt.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls_mpi.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls_utils.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_perf.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_parallel.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cipher.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_gcm.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_rsa.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_sha.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_sha_perf.c",
+    "components/mbedtls/test_apps/persistent_storage_format/main/app_main.c",
+    "components/mbedtls/test_apps/persistent_storage_format/main/test_persistent_format.c"
+  ],
+  "pytest_files": [
+    "components/esp_security/test_apps/crypto_drivers/pytest_crypto_drivers.py",
+    "components/mbedtls/test_apps/mbedtls_ut/pytest_mbedtls_ut.py",
+    "components/mbedtls/test_apps/persistent_storage_format/pytest_persistent_storage_format.py"
+  ],
+  "build_test_rules_files": [
+    "components/esp_security/test_apps/.build-test-rules.yml",
+    "components/mbedtls/test_apps/.build-test-rules.yml"
+  ],
+  "expected_counts": {
+    "active_s0_s1_test_cases": 113,
+    "s0_compatible": 83,
+    "s1_only": 30,
+    "s2_s4_deferred": 13,
+    "total_test_cases_in_scope": 126,
+    "excluded_non_s0_hw_crypto": 45,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {}
+  },
+  "excluded_non_s0_hw_crypto_test_cases": [
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ds_sign_and_decrypt.c",
+      "line": 54,
+      "name": "ds sign test pkcs1_v15 PSA validation",
+      "tags": "[ds_rsa_psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ds_peripheral_s1_only",
+      "if_guards": [
+        "#ifdef CONFIG_MBEDTLS_HARDWARE_RSA_DS_PERIPHERAL"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ds_sign_and_decrypt.c",
+      "line": 100,
+      "name": "ds sign test pkcs1_v15 PSA",
+      "tags": "[ds_rsa_psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ds_peripheral_s1_only",
+      "if_guards": [
+        "#ifdef CONFIG_MBEDTLS_HARDWARE_RSA_DS_PERIPHERAL"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ds_sign_and_decrypt.c",
+      "line": 169,
+      "name": "ds sign test pkcs1_v21 PSA",
+      "tags": "[ds_rsa_psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ds_peripheral_s1_only",
+      "if_guards": [
+        "#ifdef CONFIG_MBEDTLS_HARDWARE_RSA_DS_PERIPHERAL",
+        "#ifdef CONFIG_MBEDTLS_SSL_PROTO_TLS1_3"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ds_sign_and_decrypt.c",
+      "line": 232,
+      "name": "ds decrypt test pkcs1_v21 PSA",
+      "tags": "[ds_rsa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ds_peripheral_s1_only",
+      "if_guards": [
+        "#ifdef CONFIG_MBEDTLS_HARDWARE_RSA_DS_PERIPHERAL",
+        "#ifdef CONFIG_MBEDTLS_SSL_PROTO_TLS1_3"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ds_sign_and_decrypt.c",
+      "line": 295,
+      "name": "ds decrypt test pkcs1_v15 PSA",
+      "tags": "[ds_rsa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ds_peripheral_s1_only",
+      "if_guards": [
+        "#ifdef CONFIG_MBEDTLS_HARDWARE_RSA_DS_PERIPHERAL"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 328,
+      "name": "mbedtls ECP point multiply with SECP256R1",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_ecc_s2_s4",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECC"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 338,
+      "name": "mbedtls ECP point multiply with SECP384R1",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_ecc_s2_s4",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECC",
+        "#if SOC_ECC_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 390,
+      "name": "mbedtls ECP point verify with SECP256R1",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_ecc_s2_s4",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECC"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 396,
+      "name": "mbedtls ECP point verify with SECP384R1",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_ecc_s2_s4",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECC",
+        "#if SOC_ECC_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 228,
+      "name": "psa MD5 performance",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_crypto_perf_benchmark",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 956,
+      "name": "mbedtls CFB-8 AES-256 test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "disabled_if0_in_mbedtls",
+      "if_guards": [
+        "#if 0"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1383,
+      "name": "mbedtls CFB8 stream test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "disabled_if0_in_mbedtls",
+      "if_guards": [
+        "#if 0"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 476,
+      "name": "mbedtls AES GCM performance, multi-part",
+      "tags": "[aes-gcm]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_crypto_perf_benchmark",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 564,
+      "name": "mbedtls AES GCM performance, one-shot",
+      "tags": "[aes-gcm]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_crypto_perf_benchmark",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_perf.c",
+      "line": 22,
+      "name": "mbedtls AES performance",
+      "tags": "[aes][timeout=60]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_crypto_perf_benchmark",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cipher.c",
+      "line": 38,
+      "name": "PSA ARIA-256-ECB encrypt test vector",
+      "tags": "[psa][psa_cipher][aria]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_aria_s1_esp32s3_only",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_ARIA_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 294,
+      "name": "mbedtls ECDSA signature verification performance on SECP256R1",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECC || CONFIG_MBEDTLS_HARDWARE_ECDSA_VERIFY"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 305,
+      "name": "mbedtls ECDSA signature verification performance on SECP384R1",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECC || CONFIG_MBEDTLS_HARDWARE_ECDSA_VERIFY",
+        "#ifdef SOC_ECDSA_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 350,
+      "name": "mbedtls ECDSA signature verification rejects out-of-range r, s on SECP256R1",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECC || CONFIG_MBEDTLS_HARDWARE_ECDSA_VERIFY"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 371,
+      "name": "mbedtls ECDSA signature verification rejects out-of-range r, s on SECP384R1",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECC || CONFIG_MBEDTLS_HARDWARE_ECDSA_VERIFY",
+        "#ifdef SOC_ECDSA_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 496,
+      "name": "mbedtls ECDSA signature generation on SECP256R1",
+      "tags": "[mbedtls][efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 505,
+      "name": "mbedtls ECDSA signature generation on SECP384R1",
+      "tags": "[mbedtls][efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 540,
+      "name": "mbedtls ECDSA signature generation on SECP256R1",
+      "tags": "[mbedtls][key_manager_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#if SOC_KEY_MANAGER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 558,
+      "name": "mbedtls ECDSA signature generation on SECP384R1",
+      "tags": "[mbedtls][key_manager_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#if SOC_KEY_MANAGER_SUPPORTED",
+        "#ifdef SOC_ECDSA_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 580,
+      "name": "mbedtls ECDSA deterministic signature generation on SECP256R1",
+      "tags": "[mbedtls][efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_DETERMINISTIC_MODE"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 593,
+      "name": "mbedtls ECDSA deterministic signature generation on SECP384R1",
+      "tags": "[mbedtls][efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_DETERMINISTIC_MODE",
+        "#ifdef SOC_ECDSA_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 604,
+      "name": "mbedtls ECDSA deterministic signature generation on SECP256R1",
+      "tags": "[mbedtls][key_manager_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_DETERMINISTIC_MODE",
+        "#if SOC_KEY_MANAGER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 627,
+      "name": "mbedtls ECDSA deterministic signature generation on SECP384R1",
+      "tags": "[mbedtls][key_manager_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_DETERMINISTIC_MODE",
+        "#if SOC_KEY_MANAGER_SUPPORTED",
+        "#if SOC_ECDSA_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 717,
+      "name": "mbedtls ECDSA export public key on SECP256R1",
+      "tags": "[mbedtls][efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_EXPORT_PUBKEY"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 726,
+      "name": "mbedtls ECDSA export public key on SECP384R1",
+      "tags": "[mbedtls][efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_EXPORT_PUBKEY",
+        "#ifdef SOC_ECDSA_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 738,
+      "name": "mbedtls ECDSA export public key on SECP256R1",
+      "tags": "[mbedtls][key_manager_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_EXPORT_PUBKEY",
+        "#if SOC_KEY_MANAGER_SUPPORTED"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 756,
+      "name": "mbedtls ECDSA export public key on SECP384R1",
+      "tags": "[mbedtls][key_manager_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_EXPORT_PUBKEY",
+        "#if SOC_KEY_MANAGER_SUPPORTED",
+        "#ifdef SOC_ECDSA_SUPPORT_CURVE_P384"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+      "line": 914,
+      "name": "mbedtls ECDSA signature generation verification, import and export error codes",
+      "tags": "[mbedtls][efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_ecdsa_s2_s4_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN",
+        "#ifdef SOC_ECDSA_SUPPORT_EXPORT_PUBKEY"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_gcm.c",
+      "line": 24,
+      "name": "PSA ARIA-GCM multipart",
+      "tags": "[psa-gcm][aria]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_aria_s1_esp32s3_only",
+      "if_guards": [
+        "#ifdef CONFIG_MBEDTLS_ARIA_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_gcm.c",
+      "line": 134,
+      "name": "PSA ARIA-GCM one-shot",
+      "tags": "[psa-gcm][aria]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_aria_s1_esp32s3_only",
+      "if_guards": [
+        "#ifdef CONFIG_MBEDTLS_ARIA_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 254,
+      "name": "PSA HMAC opaque driver compute and verify",
+      "tags": "[psa_hmac][efuse_hmac_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hmac_opaque_efuse_s1_only",
+      "if_guards": [
+        "#if defined(ESP_HMAC_OPAQUE_DRIVER_ENABLED) && defined(CONFIG_MBEDTLS_TEST_HMAC_OPAQUE_EFUSE_KEY)"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 290,
+      "name": "PSA HMAC opaque driver empty input compute and verify",
+      "tags": "[psa_hmac][efuse_hmac_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hmac_opaque_efuse_s1_only",
+      "if_guards": [
+        "#if defined(ESP_HMAC_OPAQUE_DRIVER_ENABLED) && defined(CONFIG_MBEDTLS_TEST_HMAC_OPAQUE_EFUSE_KEY)"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_rsa.c",
+      "line": 218,
+      "name": "test performance RSA key operations",
+      "tags": "[bignum]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_crypto_perf_benchmark",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 579,
+      "name": "mbedtls SHA512/t",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "disabled_if0_in_mbedtls",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#if 0",
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA && SOC_SHA_SUPPORT_SHA512_T"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 653,
+      "name": "mbedtls SHA256 PSRAM DMA large buffer",
+      "tags": "[hw_crypto]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_sha_dma_s1_only",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#ifdef CONFIG_SPIRAM_USE_MALLOC",
+        "#if SOC_SHA_SUPPORT_DMA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_sha_perf.c",
+      "line": 24,
+      "name": "psa SHA256 performance",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_hw_crypto_perf_benchmark",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/persistent_storage_format",
+      "file": "components/mbedtls/test_apps/persistent_storage_format/main/test_persistent_format.c",
+      "line": 112,
+      "name": "efuse persistent fixture capture v1 (one-shot, all drivers)",
+      "tags": "[fixture_capture]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_persistent_storage_s2_s3_hw_crypto",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/persistent_storage_format",
+      "file": "components/mbedtls/test_apps/persistent_storage_format/main/test_persistent_format.c",
+      "line": 218,
+      "name": "rsa-ds persistent NVS fixture v1 sign",
+      "tags": "[persistent_format][rsa_ds]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_persistent_storage_s2_s3_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_RSA_DS_PERIPHERAL"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/persistent_storage_format",
+      "file": "components/mbedtls/test_apps/persistent_storage_format/main/test_persistent_format.c",
+      "line": 253,
+      "name": "hmac efuse persistent NVS fixture v1 mac",
+      "tags": "[persistent_format][hmac_efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_persistent_storage_s2_s3_hw_crypto",
+      "if_guards": [
+        "#ifdef ESP_HMAC_OPAQUE_DRIVER_ENABLED"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/persistent_storage_format",
+      "file": "components/mbedtls/test_apps/persistent_storage_format/main/test_persistent_format.c",
+      "line": 301,
+      "name": "ecdsa efuse persistent NVS fixture v1 sign and verify",
+      "tags": "[persistent_format][ecdsa_efuse_key]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "non-S0-HW-crypto-excluded",
+      "compatibility_reason": "mbedtls_persistent_storage_s2_s3_hw_crypto",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_ECDSA_SIGN"
+      ]
+    }
+  ],
+  "test_cases": [
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 76,
+      "name": "Digital Signature Parameter Encryption data NULL",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 85,
+      "name": "Digital Signature Parameter Encryption iv NULL",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 94,
+      "name": "Digital Signature Parameter Encryption p_data NULL",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 103,
+      "name": "Digital Signature Parameter Encryption key NULL",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 112,
+      "name": "Digital Signature Parameter Encryption",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 136,
+      "name": "Digital Signature start Invalid message",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 145,
+      "name": "Digital Signature start Invalid data",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 153,
+      "name": "Digital Signature start Invalid context",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 162,
+      "name": "Digital Signature RSA length 0",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 171,
+      "name": "Digital Signature RSA length too long",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 180,
+      "name": "Digital Signature start HMAC key out of range",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 191,
+      "name": "Digital Signature finish Invalid signature ptr",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 198,
+      "name": "Digital Signature finish Invalid context",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 205,
+      "name": "Digital Signature Blocking Invalid message",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 214,
+      "name": "Digital Signature Blocking Invalid data",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 222,
+      "name": "Digital Signature Blocking Invalid signature ptr",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 231,
+      "name": "Digital Signature Blocking RSA length 0",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 241,
+      "name": "Digital Signature Blocking RSA length too long",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 251,
+      "name": "Digital Signature Blocking HMAC key out of range",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 297,
+      "name": "Digital Signature wrong HMAC key purpose (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 310,
+      "name": "Digital Signature Blocking wrong HMAC key purpose (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 321,
+      "name": "Digital Signature Operation (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 358,
+      "name": "Digital Signature Blocking Operation (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 396,
+      "name": "Digital Signature Invalid Data (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 29,
+      "name": "HMAC 'downstream' JTAG Enable mode",
+      "tags": "[hw_crypto]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 50,
+      "name": "HMAC 'downstream' JTAG Disable",
+      "tags": "[hw_crypto]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 56,
+      "name": "HMAC 'upstream' MAC generation with zeroes",
+      "tags": "[hw_crypto]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 72,
+      "name": "HMAC 'upstream' MAC generation from data",
+      "tags": "[hw_crypto]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 84,
+      "name": "HMAC 'upstream' wait lock",
+      "tags": "[hw_crypto]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 102,
+      "name": "HMAC key out of range",
+      "tags": "[hw_crypto]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S1-only",
+      "compatibility_reason": "esp_security_ds_or_hmac_s1_only",
+      "if_guards": []
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 160,
+      "name": "Key Manager AES mode: XTS-AES-128 key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_FE_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 186,
+      "name": "Key Manager ECDH0 mode: XTS-AES-128 key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_FE_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 213,
+      "name": "Key Manager Random mode: XTS-AES-128 key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_FE_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 235,
+      "name": "Key Manager ECDH1 mode: XTS-AES-128 key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_FE_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 267,
+      "name": "Key Manager random mode: ECDSA key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_ECDSA_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 300,
+      "name": "Key Manager AES mode: HMAC key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_HMAC_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 325,
+      "name": "Key Manager ECDH0 mode: HMAC key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_HMAC_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 351,
+      "name": "Key Manager random mode: HMAC key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_HMAC_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 372,
+      "name": "Key Manager ECDH1 mode: HMAC key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_HMAC_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 426,
+      "name": "Key Manager AES mode: DS key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_DS_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 451,
+      "name": "Key Manager ECDH0 mode: DS key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_DS_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 477,
+      "name": "Key Manager random mode: DS key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_DS_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 498,
+      "name": "Key Manager ECDH1 mode: DS key deployment",
+      "tags": "[hw_crypto] [key_mgr]",
+      "bucket": "Assigned_Active_S1",
+      "chunk_id": "C10",
+      "compatibility": "S2-S4-deferred",
+      "compatibility_reason": "security_s2_s4_hw",
+      "if_guards": [
+        "#if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31",
+        "#if SOC_KEY_MANAGER_DS_KEY_DEPLOY"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 56,
+      "name": "mbedtls ECDH Generate Key",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 74,
+      "name": "mbedtls ECP self-tests",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 79,
+      "name": "mbedtls ECP mul w/ koblitz",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 380,
+      "name": "custom certificate bundle",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 421,
+      "name": "custom certificate bundle - weak hash",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 441,
+      "name": "custom certificate bundle - wrong signature",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 467,
+      "name": "custom certificate bundle - ECDSA signature verification",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 509,
+      "name": "custom certificate bundle init API - bound checking - NULL certificate bundle",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 518,
+      "name": "custom certificate bundle init API - bound checking - Invalid size of certificate bundle",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 528,
+      "name": "custom certificate bundle init API - bound checking - Invalid first certificate offset",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 556,
+      "name": "custom certificate bundle init API - bound checking - Certificates count overflow",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 574,
+      "name": "custom certificate bundle init API - bound checking - Incorrect certificate offset",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 614,
+      "name": "certificate bundle - expired cert rejected with time-date check",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA",
+        "#if defined(CONFIG_MBEDTLS_HAVE_TIME_DATE)"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 714,
+      "name": "cross-signed certificate bundle with time-date check",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if !CONFIG_IDF_ENV_FPGA",
+        "#if defined(CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY) && defined(CONFIG_MBEDTLS_HAVE_TIME_DATE)"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls.c",
+      "line": 28,
+      "name": "mbedtls AES self-tests",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls.c",
+      "line": 35,
+      "name": "mbedtls MPI self-tests",
+      "tags": "[bignum]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls.c",
+      "line": 42,
+      "name": "mbedtls RSA self-tests",
+      "tags": "[bignum]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls_mpi.c",
+      "line": 111,
+      "name": "test MPI multiplication",
+      "tags": "[bignum]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls_mpi.c",
+      "line": 221,
+      "name": "test MPI modexp",
+      "tags": "[bignum]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 19,
+      "name": "Test PSA MD5 with known test vectors",
+      "tags": "[hw_crypto][psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_psa_md5_functional",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 49,
+      "name": "Test PSA MD5 error cases",
+      "tags": "[hw_crypto][psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_psa_md5_functional",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 109,
+      "name": "Test PSA MD5 clone operation",
+      "tags": "[hw_crypto][psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_psa_md5_functional",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 155,
+      "name": "Test PSA MD5 with zero-length input",
+      "tags": "[hw_crypto][psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_psa_md5_functional",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 191,
+      "name": "Test PSA MD5 incremental updates",
+      "tags": "[hw_crypto][psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_psa_md5_functional",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 51,
+      "name": "PSA AES-ECB multipart",
+      "tags": "[psa-aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 215,
+      "name": "mbedtls CBC AES-256 test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 220,
+      "name": "PSA AES-CBC multipart",
+      "tags": "[psa-aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 302,
+      "name": "PSA AES-CBC-PKCS7 multipart",
+      "tags": "[psa-aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 448,
+      "name": "mbedtls CBC AES-256 DMA buffer align test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 619,
+      "name": "mbedtls CTR AES-256 test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 624,
+      "name": "PSA AES-CTR multipart",
+      "tags": "[psa-aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 789,
+      "name": "mbedtls OFB AES-256 test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 794,
+      "name": "PSA AES-OFB multipart",
+      "tags": "[psa-aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1046,
+      "name": "mbedtls CFB-128 AES-256 test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1164,
+      "name": "mbedtls CTR stream test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1275,
+      "name": "mbedtls OFB stream test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1389,
+      "name": "PSA AES-CFB multipart",
+      "tags": "[psa-aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1568,
+      "name": "mbedtls CFB128 stream test",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1577,
+      "name": "mbedtls CTR, input buf = output buf",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1660,
+      "name": "mbedtls OFB, chained DMA descriptors",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1841,
+      "name": "mbedtls AES internal mem alignment tests",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2021,
+      "name": "mbedtls AES PSRAM tests",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_SPIRAM_USE_MALLOC"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2033,
+      "name": "mbedtls AES external flash tests",
+      "tags": "[aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#ifdef CONFIG_SPIRAM_USE_MALLOC"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2052,
+      "name": "mbedtls AES stack in RTC RAM",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_ESP_SYSTEM_RTC_FAST_MEM_AS_HEAP_DEPCHECK && !CONFIG_IDF_TARGET_ESP32H2"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2075,
+      "name": "mbedtls AES stack in PSRAM",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM && CONFIG_SPIRAM_USE_MALLOC"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2103,
+      "name": "PSA AES-CBC-192",
+      "tags": "[psa-aes]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 48,
+      "name": "mbedtls GCM stream test",
+      "tags": "[aes-gcm]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 299,
+      "name": "mbedtls AES GCM",
+      "tags": "[aes-gcm]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 398,
+      "name": "mbedtls AES GCM - Different add messages",
+      "tags": "[aes-gcm]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 637,
+      "name": "mbedtls AES GCM - Combine different IV/Key/Plaintext/AAD lengths",
+      "tags": "[aes-gcm]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 939,
+      "name": "mbedtls AES GCM - Different Authentication Tag lengths",
+      "tags": "[aes-gcm]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_parallel.c",
+      "line": 133,
+      "name": "mbedtls AES/SHA multithreading",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES || CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 110,
+      "name": "Test shared using AES SHA512 SHA256",
+      "tags": "[hw_crypto]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 159,
+      "name": "Test shared using AES RSA",
+      "tags": "[hw_crypto]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 193,
+      "name": "Test shared using SHA512 RSA",
+      "tags": "[hw_crypto]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 227,
+      "name": "Test shared using SHA256 RSA",
+      "tags": "[hw_crypto]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 261,
+      "name": "Test shared using AES SHA RSA",
+      "tags": "[hw_crypto]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 60,
+      "name": "PSA CMAC AES-128 test",
+      "tags": "[psa_cmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 104,
+      "name": "PSA CMAC AES-256 test",
+      "tags": "[psa_cmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 147,
+      "name": "PSA CMAC AES-128 multipart test",
+      "tags": "[psa_cmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 199,
+      "name": "PSA CMAC AES-128 multipart verify test",
+      "tags": "[psa_cmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 258,
+      "name": "PSA CMAC zero-length test",
+      "tags": "[psa_cmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 301,
+      "name": "PSA CMAC memory alignment test",
+      "tags": "[psa_cmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 354,
+      "name": "PSA CMAC verify failure test",
+      "tags": "[psa_cmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 133,
+      "name": "PSA HMAC SHA-1 test",
+      "tags": "[psa_hmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 152,
+      "name": "PSA HMAC SHA-256 test",
+      "tags": "[psa_hmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 171,
+      "name": "PSA HMAC SHA-256 empty input test",
+      "tags": "[psa_hmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 192,
+      "name": "PSA HMAC SHA-256 multipart test",
+      "tags": "[psa_hmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 223,
+      "name": "PSA HMAC SHA-256 truncated test",
+      "tags": "[psa_hmac]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": []
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 52,
+      "name": "mbedtls SHA interleaving",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 157,
+      "name": "mbedtls SHA multithreading",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 245,
+      "name": "mbedtls SHA self-tests multithreaded",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 261,
+      "name": "mbedtls SHA512 clone",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 303,
+      "name": "mbedtls SHA384 clone",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 346,
+      "name": "mbedtls SHA256 clone",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 413,
+      "name": "mbedtls SHA session passed between tasks",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 491,
+      "name": "mbedtls SHA, input in flash",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 614,
+      "name": "mbedtls SHA256 PSRAM DMA",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#ifdef CONFIG_SPIRAM_USE_MALLOC"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 697,
+      "name": "mbedtls SHA stack in RTC RAM",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#if CONFIG_ESP_SYSTEM_RTC_FAST_MEM_AS_HEAP_DEPCHECK && !CONFIG_IDF_TARGET_ESP32H2"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 721,
+      "name": "mbedtls SHA stack in PSRAM",
+      "tags": "[mbedtls]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#if CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM && CONFIG_SPIRAM_USE_MALLOC"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 743,
+      "name": "Test PSA SHA-384 with clone",
+      "tags": "[hw_crypto][psa]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_sha.c",
+      "line": 33,
+      "name": "Test esp_sha()",
+      "tags": "[hw_crypto]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if SOC_SHA_SUPPORTED && CONFIG_MBEDTLS_HARDWARE_SHA"
+      ]
+    },
+    {
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_sha.c",
+      "line": 121,
+      "name": "Test esp_sha() function with long input",
+      "tags": "[hw_crypto]",
+      "bucket": "LayerC_Pending_Gate",
+      "chunk_id": "C10",
+      "compatibility": "S0-compatible",
+      "compatibility_reason": "mbedtls_functional_s0_compatible",
+      "if_guards": [
+        "#if SOC_SHA_SUPPORTED && CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#if !CONFIG_SECURE_ENABLE_TEE"
+      ]
+    }
+  ],
+  "other_unity_macros": []
+}

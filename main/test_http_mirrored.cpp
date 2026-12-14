@@ -500,8 +500,8 @@ TEST_CASE("HttpServer max allowed sockets and stack_size bounds validation",
     TEST_ASSERT_TRUE(ok_res.has_value());
     TEST_ASSERT_TRUE(ok_res->stop().has_value());
 
-    // 2. Default max_open_sockets + 1 exceeds LWIP socket budget and must fail
-    cfg.max_open_sockets = static_cast<uint16_t>(cfg.max_open_sockets + 1U);
+    // 2. Exceeding LWIP socket budget (CONFIG_LWIP_MAX_SOCKETS - 3) must fail
+    cfg.max_open_sockets = static_cast<uint16_t>(CONFIG_LWIP_MAX_SOCKETS - 2);
     auto over_sockets_res = idf_cpp::http::HttpServer::create(cfg);
     if (over_sockets_res.has_value()) {
         const idf_cpp::Status cleanup_stop = over_sockets_res->stop();

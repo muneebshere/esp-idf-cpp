@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "ota",
+  "stage": "1B",
+  "wave": "1B.2",
+  "tier": "Tier 1",
+  "chunk_origin": "C09 + C13",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "ota",
+    "component": "idf_cpp_ota",
+    "namespace": "idf_cpp::ota",
+    "idf_requires": [
+      "idf_cpp_core",
+      "idf_cpp_partition",
+      "idf_cpp_http",
+      "idf_cpp_tls",
+      "app_update",
+      "esp_https_ota"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "OtaUpdateSession (begin/write/end/abort/set_boot_partition), mark_app_valid_cancel_rollback(), BootPartitionInfo, HttpsOtaClient (pull OTA), push-OTA HttpsServer receiver helper",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 2,
+    "active_headers_loc": 785,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 0,
+    "layer_c_included_loc": 0,
+    "total_in_scope_headers": 2,
+    "total_in_scope_loc": 785
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/system/ota.rst",
+      "docs/en/api-reference/system/esp_https_ota.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/app_update/include/esp_ota_ops.h",
+      "idf_component": "app_update",
+      "loc": 482,
+      "size_bytes": 25187,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "ota",
+      "target_component": "idf_cpp_ota",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_https_ota/include/esp_https_ota.h",
+      "idf_component": "esp_https_ota",
+      "loc": 303,
+      "size_bytes": 14042,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "ota",
+      "target_component": "idf_cpp_ota",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": []
+}

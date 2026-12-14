@@ -1,0 +1,903 @@
+{
+  "schema_version": "1.0",
+  "fast_track_key": "http_s1b",
+  "stage": "1B",
+  "wave": "1B.2",
+  "chunk": "C13",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "esp_http_client",
+    "tcp_transport",
+    "esp_https_server"
+  ],
+  "source_files": [
+    "components/esp_http_client/test_apps/main/test_http_client.c",
+    "components/esp_http_client/test_apps/main/test_http_header.c",
+    "components/tcp_transport/test_apps/main/test_app_main.c",
+    "components/tcp_transport/test_apps/main/test_transport_basic.c",
+    "components/tcp_transport/test_apps/main/test_transport_connect.c",
+    "components/tcp_transport/test_apps/main/test_transport_fixtures.c"
+  ],
+  "pytest_files": [
+    "components/esp_http_client/test_apps/pytest_esp_http_client_ut.py",
+    "components/tcp_transport/test_apps/pytest_tcp_transport_ut.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 13,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 13,
+    "s2_s4_deferred": 0,
+    "other_unity_macros_in_scope": 10,
+    "other_unity_macros_by_kind": {
+      "TEST": 10
+    },
+    "assigned_active_s1_s0_compatible": 13,
+    "layer_c_s0_compatible": 0,
+    "total_test_cases_in_scope": 13,
+    "excluded_non_s0_hw_crypto": 0,
+    "static_assert_candidates": 0
+  },
+  "notes": [
+    "esp_https_server has no test_apps/ directory or Unity TEST_CASE/TEST macros in ESP-IDF v6.1.",
+    "components/esp_http_client/test_apps/sdkconfig.ci.strict_header sets CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER=y and CONFIG_ESP_HTTP_CLIENT_ENABLE_CUSTOM_TRANSPORT=y, gating TC-009 and TC-010.",
+    "components/esp_http_client/test_apps/main/CMakeLists.txt adds ../../lib/include to PRIV_INCLUDE_DIRS so test_http_header.c can directly unit-test the internal private http_header.h API (TC-011..TC-013).",
+    "components/esp_http_client/test_apps/.build-test-rules.yml only limits CONFIG_NAME == 'client_only_mbedtls' to esp32c3; pytest_esp_http_client_ut.py runs ['default', 'strict_header'] across supported_targets. All 13 TEST_CASEs are S0-compatible.",
+    "components/tcp_transport/test_apps uses Unity Fixture macros (TEST_GROUP, TEST_SETUP, TEST_TEAR_DOWN, TEST, TEST_GROUP_RUNNER) rather than TEST_CASE; its 10 TEST(...) cases (UT-001..UT-010) are cataloged in other_unity_tests.",
+    "In tcp_transport/test_apps, TEST_SETUP/TEST_TEAR_DOWN enforce zero critical general heap leaks via test_utils_set_leak_level(0, ESP_LEAK_TYPE_CRITICAL, ESP_COMP_LEAK_GENERAL). test_transport_fixtures.c spawns pinned FreeRTOS listener/connect tasks on core 0 using localhost/loopback sockets (port 80) and checks timeout timing under #if !CONFIG_FREERTOS_SMP."
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 21,
+      "name": "Test in common case: Only URL and hostname are specified.",
+      "tags": "[ESP HTTP CLIENT]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Tests esp_http_client_init() with an all-zero config (returns NULL), with only .url specified (succeeds and cleans up with ESP_OK), and with only .host and .path specified (succeeds and cleans up with ESP_OK).",
+      "assertions_summary": "Asserts esp_http_client_init(&config_incorrect) == NULL, init(&config_with_url) != NULL with cleanup == ESP_OK, and init(&config_with_hostname_path) != NULL with cleanup == ESP_OK.",
+      "preconditions": [
+        "test_case_uses_tcpip() invoked at start of test"
+      ],
+      "assertions": [
+        "TEST_ASSERT(client == NULL) for config_incorrect = {0}",
+        "TEST_ASSERT(client != NULL) for config_with_url = { .url = \"http://httpbin.org/get\" }",
+        "TEST_ASSERT(esp_http_client_cleanup(client) == ESP_OK)",
+        "TEST_ASSERT(client != NULL) for config_with_hostname_path = { .host = \"httpbin.org\", .path = \"/get\" }",
+        "TEST_ASSERT(esp_http_client_cleanup(client) == ESP_OK)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies empty/invalid config failure alongside valid URL-only and host+path initialization/cleanup; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 47,
+      "name": "Get username and password after initialization.",
+      "tags": "[ESP HTTP CLIENT]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_get_username",
+        "esp_http_client_get_password",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Initializes an HTTP client with host, path, username, and password, then reads back both username and password via esp_http_client_get_username() and esp_http_client_get_password() and verifies exact string equality.",
+      "assertions_summary": "Asserts init != NULL, get_username returns ESP_OK with non-NULL \"user\", and get_password returns ESP_OK with non-NULL \"challenge\".",
+      "preconditions": [
+        "Config initialized with host=\"httpbin.org\", path=\"/\", username=\"user\", password=\"challenge\""
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(client)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_get_username(client, &value))",
+        "TEST_ASSERT_NOT_NULL(value)",
+        "TEST_ASSERT_EQUAL_STRING(\"user\", value)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_get_password(client, &value))",
+        "TEST_ASSERT_NOT_NULL(value)",
+        "TEST_ASSERT_EQUAL_STRING(\"challenge\", value)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure local config/credential getter test; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 76,
+      "name": "Username is unmodified when we change to new path",
+      "tags": "[ESP HTTP CLIENT]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_get_username",
+        "esp_http_client_set_url",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Verifies that calling esp_http_client_set_url() with a relative path (\"/something-else/\") preserves the configured username.",
+      "assertions_summary": "Asserts init != NULL and esp_http_client_get_username() returns ESP_OK with non-NULL \"user\" both before and after esp_http_client_set_url(client, \"/something-else/\").",
+      "preconditions": [
+        "Config initialized with host=\"httpbin.org\", path=\"/\", username=\"user\", password=\"challenge\""
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(client)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_get_username(client, &value)) (before set_url)",
+        "TEST_ASSERT_NOT_NULL(value) (before set_url)",
+        "TEST_ASSERT_EQUAL_STRING(\"user\", value) (before set_url)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_get_username(client, &value)) (after set_url(\"/something-else/\"))",
+        "TEST_ASSERT_NOT_NULL(value) (after set_url)",
+        "TEST_ASSERT_EQUAL_STRING(\"user\", value) (after set_url)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure local URL-path update and credential-preservation test; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 104,
+      "name": "Username and password will not reset if new absolute URL does not specify auth credentials.",
+      "tags": "[ESP HTTP CLIENT]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_get_username",
+        "esp_http_client_set_url",
+        "esp_http_client_set_username",
+        "esp_http_client_set_password",
+        "esp_http_client_get_password",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Tests changing the client URL to a new absolute URL without embedded credentials (\"http://httpbin.org/get\"), then explicitly updating username/password via esp_http_client_set_username(client, value) and esp_http_client_set_password(client, \"user\") and verifying both remain set (non-NULL).",
+      "assertions_summary": "Asserts init != NULL, initial get_username == ESP_OK with \"user\", and after set_url + set_username + set_password both get_username and get_password return ESP_OK with non-NULL pointers.",
+      "preconditions": [
+        "Config initialized with host=\"httpbin.org\", path=\"/\", username=\"user\", password=\"challenge\""
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(client)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_get_username(client, &value)) (initial)",
+        "TEST_ASSERT_NOT_NULL(value) (initial)",
+        "TEST_ASSERT_EQUAL_STRING(\"user\", value) (initial)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_get_username(client, &value)) (after set_url/set_username/set_password)",
+        "TEST_ASSERT_NOT_NULL(value) (username)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_get_password(client, &value)) (after set_url/set_username/set_password)",
+        "TEST_ASSERT_NOT_NULL(value) (password)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure local credential setter/getter and URL update test; note C test passes the pointer previously obtained from get_username() to set_username(), which reallocates and invalidates the old pointer; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 141,
+      "name": "esp_http_client_init() should return NULL if configured with wrong url",
+      "tags": "[ESP HTTP CLIENT]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Verifies that esp_http_client_init() returns NULL when configured with a malformed URL lacking a valid scheme/hostname (\"//httpbin.org/post\"), and safely calls esp_http_client_cleanup(NULL).",
+      "assertions_summary": "Asserts esp_http_client_init(&config) == NULL for .url = \"//httpbin.org/post\".",
+      "preconditions": [
+        "config = { .url = \"//httpbin.org/post\" }"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NULL(client)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime URL validation failure on malformed URL string; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 154,
+      "name": "esp_http_client_get_url() should return URL in the correct format",
+      "tags": "[ESP HTTP CLIENT]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_get_url",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Initializes a client with \"http://httpbin.org:8080/post\" (explicit non-default port) and verifies esp_http_client_get_url() formats the reconstructed URL identically.",
+      "assertions_summary": "Asserts init != NULL and esp_http_client_get_url() writes \"http://httpbin.org:8080/post\" into a 32-byte buffer.",
+      "preconditions": [
+        "url = \"http://httpbin.org:8080/post\"",
+        "char client_url[32]"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(client)",
+        "TEST_ASSERT_EQUAL_STRING(\"http://httpbin.org:8080/post\", client_url)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Pure local URL formatting roundtrip test; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-007",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 171,
+      "name": "esp_http_client_set_header() should not return error if header value is NULL",
+      "tags": "[esp_http_client]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_set_header",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Sets a request header (\"Test-Header\": \"dummy_value\") and then deletes it by calling esp_http_client_set_header(client, \"Test-Header\", NULL), verifying ESP_OK rather than ESP_ERR_INVALID_ARG.",
+      "assertions_summary": "Asserts init != NULL, set_header(\"Test-Header\", \"dummy_value\") == ESP_OK, and set_header(\"Test-Header\", NULL) == ESP_OK.",
+      "preconditions": [
+        "Client initialized with url = \"http://httpbin.org:8080/post\""
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(client)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_set_header(client, \"Test-Header\", \"dummy_value\"))",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_set_header(client, \"Test-Header\", NULL))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies header set followed by header deletion (NULL value / delete_header semantics) succeeds without ESP_ERR_INVALID_ARG; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-008",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 201,
+      "name": "esp_http_client_close() and cleanup() should not dispatch duplicate disconnect events",
+      "tags": "[esp_http_client]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_event_t",
+        "HTTP_EVENT_DISCONNECTED",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_close",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Initializes a client with an event_handler counting HTTP_EVENT_DISCONNECTED events, calls esp_http_client_close() followed by esp_http_client_cleanup(), and verifies at most 1 disconnect event is dispatched.",
+      "assertions_summary": "Asserts init != NULL, close == ESP_OK, cleanup == ESP_OK, and disconnect_event_count <= 1.",
+      "preconditions": [
+        "disconnect_event_count reset to 0",
+        "Client initialized with url = \"http://httpbin.org/get\" and event_handler = disconnect_event_handler"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(client)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_close(client))",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_cleanup(client))",
+        "TEST_ASSERT_LESS_OR_EQUAL(1, disconnect_event_count)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies close + RAII cleanup idempotency with respect to HTTP_EVENT_DISCONNECTED dispatch; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-009",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 244,
+      "name": "esp_http_client_request_send fails when a header exceeds tx buffer",
+      "tags": "[ESP HTTP CLIENT]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER=y"
+      ],
+      "c_api_symbols": [
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_set_header",
+        "esp_http_client_request_send",
+        "ESP_ERR_HTTP_HEADER_TOO_LONG",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Configures a client with buffer_size_tx=128, removes default User-Agent and Host headers, sets a 199-char X-Huge header as the first header, and verifies esp_http_client_request_send(client, 0) fails with ESP_ERR_HTTP_HEADER_TOO_LONG without touching the transport.",
+      "assertions_summary": "Asserts init != NULL, set_header(\"X-Huge\", huge_value) == ESP_OK, and esp_http_client_request_send(client, 0) == ESP_ERR_HTTP_HEADER_TOO_LONG.",
+      "preconditions": [
+        "CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER enabled",
+        "Client initialized with url=\"http://example.com/\", buffer_size_tx=128",
+        "Default User-Agent and Host headers deleted via set_header(..., NULL)",
+        "huge_value[200] filled with 199 'A' characters + NUL"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(client)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_set_header(client, \"X-Huge\", huge_value))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_HTTP_HEADER_TOO_LONG, esp_http_client_request_send(client, 0))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Guarded by CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER (enabled in sdkconfig.ci.strict_header); offline test (no transport write attempted); qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-010",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_client.c",
+      "line": 279,
+      "name": "esp_http_client_request_send fails when an oversized header is mid-list",
+      "tags": "[ESP HTTP CLIENT]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER",
+        "#if CONFIG_ESP_HTTP_CLIENT_ENABLE_CUSTOM_TRANSPORT"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER=y",
+        "CONFIG_ESP_HTTP_CLIENT_ENABLE_CUSTOM_TRANSPORT=y"
+      ],
+      "c_api_symbols": [
+        "esp_transport_handle_t",
+        "esp_transport_init",
+        "esp_transport_set_func",
+        "esp_transport_destroy",
+        "esp_http_client_config_t",
+        "esp_http_client_handle_t",
+        "esp_http_client_init",
+        "esp_http_client_set_header",
+        "esp_http_client_request_send",
+        "ESP_ERR_HTTP_HEADER_TOO_LONG",
+        "esp_http_client_cleanup"
+      ],
+      "summary": "Installs a custom stub esp_transport_handle_t whose write always succeeds, sets buffer_size_tx=128, removes default headers, adds a small header (K1: V1) followed by an oversized header (X-Huge, 199 'A's), and verifies esp_http_client_request_send(client, 0) fails on the second header with ESP_ERR_HTTP_HEADER_TOO_LONG.",
+      "assertions_summary": "Asserts stub != NULL, esp_transport_set_func == ESP_OK, client != NULL, both set_header calls == ESP_OK, and esp_http_client_request_send(client, 0) == ESP_ERR_HTTP_HEADER_TOO_LONG.",
+      "preconditions": [
+        "CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER and CONFIG_ESP_HTTP_CLIENT_ENABLE_CUSTOM_TRANSPORT enabled",
+        "Stub transport configured with stub_transport_{connect,read,write,close,poll,destroy} returning success",
+        "Client initialized with url=\"http://example.com/\", buffer_size_tx=128, transport=stub",
+        "Default User-Agent and Host headers deleted via set_header(..., NULL)"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(stub)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_transport_set_func(stub, stub_transport_connect, stub_transport_read, stub_transport_write, stub_transport_close, stub_transport_poll, stub_transport_poll, stub_transport_destroy))",
+        "TEST_ASSERT_NOT_NULL(client)",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_set_header(client, \"K1\", \"V1\"))",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_http_client_set_header(client, \"X-Huge\", huge_value))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_HTTP_HEADER_TOO_LONG, esp_http_client_request_send(client, 0))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Guarded by both CONFIG_ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER and CONFIG_ESP_HTTP_CLIENT_ENABLE_CUSTOM_TRANSPORT; uses custom stub transport without network; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-011",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "line": 17,
+      "name": "http_header_generate_string: empty list returns 0 without touching buffer",
+      "tags": "[http_header]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Private internal header esp_http_client/lib/include/http_header.h required in C test"
+      ],
+      "c_api_symbols": [
+        "http_header_handle_t",
+        "http_header_init",
+        "http_header_generate_string",
+        "http_header_destroy"
+      ],
+      "summary": "Initializes an empty http_header_handle_t and calls http_header_generate_string(hdr, 0, buf, &buf_len), verifying return value 0, unchanged buf_len (64), and untouched buffer contents (\"untouched\").",
+      "assertions_summary": "Asserts hdr != NULL, ret == 0, buf_len == sizeof(buf), and buf remains \"untouched\".",
+      "preconditions": [
+        "http_header_init() returns empty header list",
+        "char buf[64] = \"untouched\", int buf_len = sizeof(buf)"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(hdr)",
+        "TEST_ASSERT_EQUAL_INT(0, ret)",
+        "TEST_ASSERT_EQUAL_INT((int)sizeof(buf), buf_len)",
+        "TEST_ASSERT_EQUAL_STRING(\"untouched\", buf)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Tests internal esp_http_client/lib/include/http_header.h symbol http_header_generate_string(); qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-012",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "line": 33,
+      "name": "http_header_generate_string: all headers fit in one call",
+      "tags": "[http_header]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Private internal header esp_http_client/lib/include/http_header.h required in C test"
+      ],
+      "c_api_symbols": [
+        "http_header_handle_t",
+        "http_header_init",
+        "http_header_set",
+        "http_header_generate_string",
+        "http_header_destroy"
+      ],
+      "summary": "Adds two headers (K1: V1, K2: V2) and calls http_header_generate_string(hdr, 0, buf, &buf_len) with a 64-byte buffer, verifying return index 2, output \"K1: V1\\r\\nK2: V2\\r\\n\\r\\n\", and exact byte count.",
+      "assertions_summary": "Asserts hdr != NULL, both http_header_set calls == ESP_OK, ret == 2, buf equals \"K1: V1\\r\\nK2: V2\\r\\n\\r\\n\", and buf_len == strlen(expected).",
+      "preconditions": [
+        "http_header_init() returns valid handle",
+        "char buf[64] = {0}, int buf_len = sizeof(buf)"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(hdr)",
+        "TEST_ASSERT_EQUAL(ESP_OK, http_header_set(hdr, \"K1\", \"V1\"))",
+        "TEST_ASSERT_EQUAL(ESP_OK, http_header_set(hdr, \"K2\", \"V2\"))",
+        "TEST_ASSERT_EQUAL_INT(2, ret)",
+        "TEST_ASSERT_EQUAL_STRING(\"K1: V1\\r\\nK2: V2\\r\\n\\r\\n\", buf)",
+        "TEST_ASSERT_EQUAL_INT((int)strlen(expected), buf_len)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Tests internal http_header_generate_string() single-pass formatting; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-013",
+      "component": "esp_http_client",
+      "subapp": "components/esp_http_client/test_apps",
+      "file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "source_file": "components/esp_http_client/test_apps/main/test_http_header.c",
+      "line": 52,
+      "name": "http_header_generate_string: pagination across two calls",
+      "tags": "[http_header]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Private internal header esp_http_client/lib/include/http_header.h required in C test"
+      ],
+      "c_api_symbols": [
+        "http_header_handle_t",
+        "http_header_init",
+        "http_header_set",
+        "http_header_generate_string",
+        "http_header_destroy"
+      ],
+      "summary": "Adds K1: V1 and K2: V2 and calls http_header_generate_string() twice with a 12-byte buffer: index 0 emits \"K1: V1\\r\\n\" returning 1, and index 1 emits \"K2: V2\\r\\n\\r\\n\" returning 2.",
+      "assertions_summary": "Asserts first call returns 1 with \"K1: V1\\r\\n\" (len 8) and second call from index 1 returns 2 with \"K2: V2\\r\\n\\r\\n\" (len 10).",
+      "preconditions": [
+        "http_header_init() returns valid handle",
+        "K1: V1 and K2: V2 set",
+        "char buf[12] = {0}, int buf_len = sizeof(buf)"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(hdr)",
+        "TEST_ASSERT_EQUAL(ESP_OK, http_header_set(hdr, \"K1\", \"V1\"))",
+        "TEST_ASSERT_EQUAL(ESP_OK, http_header_set(hdr, \"K2\", \"V2\"))",
+        "TEST_ASSERT_EQUAL_INT(1, ret) (call 1, index 0)",
+        "TEST_ASSERT_EQUAL_STRING(\"K1: V1\\r\\n\", buf) (call 1)",
+        "TEST_ASSERT_EQUAL_INT((int)strlen(\"K1: V1\\r\\n\"), buf_len) (call 1)",
+        "TEST_ASSERT_EQUAL_INT(2, ret) (call 2, index 1)",
+        "TEST_ASSERT_EQUAL_STRING(\"K2: V2\\r\\n\\r\\n\", buf) (call 2)",
+        "TEST_ASSERT_EQUAL_INT((int)strlen(\"K2: V2\\r\\n\\r\\n\"), buf_len) (call 2)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Tests internal http_header_generate_string() paginated formatting across buffer boundaries; qemu_compatible.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [],
+  "other_unity_tests": [
+    {
+      "id": "UT-001",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_basic.c",
+      "line": 30,
+      "macro": "TEST",
+      "group": "transport_basic",
+      "name": "transport_list_init_and_destroy",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "TEST_SETUP enforces zero critical general heap leaks"
+      ],
+      "c_api_symbols": [
+        "esp_transport_list_handle_t",
+        "esp_transport_list_init",
+        "esp_transport_handle_t",
+        "esp_transport_tcp_init",
+        "esp_transport_list_add",
+        "esp_transport_list_destroy"
+      ],
+      "summary": "Initializes a transport list, adds a TCP transport under scheme \"tcp\", and destroys the list (freeing contained transports with zero heap leaks).",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_transport_list_destroy(transport_list))"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_basic, ...); RAII list/transport lifecycle + leak check."
+    },
+    {
+      "id": "UT-002",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_basic.c",
+      "line": 38,
+      "macro": "TEST",
+      "group": "transport_basic",
+      "name": "transport_ssl_init_destroy_no_list",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "TEST_SETUP enforces zero critical general heap leaks"
+      ],
+      "c_api_symbols": [
+        "esp_transport_handle_t",
+        "esp_transport_ssl_init",
+        "esp_transport_destroy"
+      ],
+      "summary": "Initializes a standalone SSL transport without a transport list and destroys it directly.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_transport_destroy(h))"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_basic, ...); standalone SSL transport RAII lifecycle."
+    },
+    {
+      "id": "UT-003",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_basic.c",
+      "line": 44,
+      "macro": "TEST",
+      "group": "transport_basic",
+      "name": "transport_ws_init_destroy_no_list",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "TEST_SETUP enforces zero critical general heap leaks"
+      ],
+      "c_api_symbols": [
+        "esp_transport_handle_t",
+        "esp_transport_tcp_init",
+        "esp_transport_ws_init",
+        "esp_transport_destroy"
+      ],
+      "summary": "Initializes a TCP transport and a wrapping WebSocket transport without a transport list, then destroys ws and tcp individually.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_transport_destroy(ws))",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_transport_destroy(tcp))"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_basic, ...); standalone WS+parent TCP RAII lifecycle."
+    },
+    {
+      "id": "UT-004",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_basic.c",
+      "line": 52,
+      "macro": "TEST",
+      "group": "transport_basic",
+      "name": "transport_list_init_multiple_and_destroy",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "TEST_SETUP enforces zero critical general heap leaks"
+      ],
+      "c_api_symbols": [
+        "esp_transport_list_handle_t",
+        "esp_transport_list_init",
+        "esp_transport_tcp_init",
+        "esp_transport_ssl_init",
+        "esp_transport_ws_init",
+        "esp_transport_list_add",
+        "esp_transport_list_destroy"
+      ],
+      "summary": "Adds tcp, ssl, ws(tcp), and wss(ssl) transports into a single transport list and verifies esp_transport_list_destroy() returns ESP_OK with zero leaks.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_transport_list_destroy(transport_list))"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_basic, ...); multi-scheme transport list ownership and cleanup."
+    },
+    {
+      "id": "UT-005",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 59,
+      "macro": "TEST",
+      "group": "transport_connect",
+      "name": "tcp_connect_timeout",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "test_transport_fixtures.c checks connect_return_value == -1 and tick timing within #if !CONFIG_FREERTOS_SMP",
+        "Requires lwIP loopback TCP/IP stack (test_case_uses_tcpip())"
+      ],
+      "c_api_symbols": [
+        "esp_transport_list_init",
+        "esp_transport_tcp_init",
+        "esp_transport_list_add",
+        "esp_transport_connect",
+        "esp_transport_close",
+        "esp_transport_list_destroy"
+      ],
+      "summary": "Uses localhost listener fixture consuming socket backlog (port 80) to verify synchronous esp_transport_connect() on TCP transport times out in ~200 ms returning -1.",
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(test)",
+        "TEST_ASSERT_EQUAL(TCP_CONNECT_DONE, TCP_CONNECT_DONE & bits)",
+        "TEST_ASSERT_EQUAL(-1, test->connect_return_value) [#if !CONFIG_FREERTOS_SMP]",
+        "TEST_ASSERT_INT_WITHIN(pdMS_TO_TICKS(200/5), pdMS_TO_TICKS(200), end-start) [#if !CONFIG_FREERTOS_SMP]",
+        "TEST_ASSERT_EQUAL(false, t->tcp_listener_failed)"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_connect, ...); loopback socket backlog exhaustion timeout test."
+    },
+    {
+      "id": "UT-006",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 71,
+      "macro": "TEST",
+      "group": "transport_connect",
+      "name": "ssl_connect_timeout",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "test_transport_fixtures.c checks connect_return_value == -1 and tick timing within #if !CONFIG_FREERTOS_SMP",
+        "Requires lwIP loopback TCP/IP stack (test_case_uses_tcpip())"
+      ],
+      "c_api_symbols": [
+        "esp_transport_list_init",
+        "esp_transport_tcp_init",
+        "esp_transport_ssl_init",
+        "esp_transport_list_add",
+        "esp_transport_connect",
+        "esp_transport_close",
+        "esp_transport_list_destroy"
+      ],
+      "summary": "Uses localhost listener fixture consuming socket backlog (port 80) to verify synchronous esp_transport_connect() on SSL transport times out in ~200 ms returning -1.",
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(test)",
+        "TEST_ASSERT_EQUAL(TCP_CONNECT_DONE, TCP_CONNECT_DONE & bits)",
+        "TEST_ASSERT_EQUAL(-1, test->connect_return_value) [#if !CONFIG_FREERTOS_SMP]",
+        "TEST_ASSERT_INT_WITHIN(pdMS_TO_TICKS(200/5), pdMS_TO_TICKS(200), end-start) [#if !CONFIG_FREERTOS_SMP]",
+        "TEST_ASSERT_EQUAL(false, t->tcp_listener_failed)"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_connect, ...); loopback socket backlog exhaustion timeout test for SSL transport."
+    },
+    {
+      "id": "UT-007",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 86,
+      "macro": "TEST",
+      "group": "transport_connect",
+      "name": "tcp_keep_alive",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Requires lwIP loopback TCP/IP stack (test_case_uses_tcpip())"
+      ],
+      "c_api_symbols": [
+        "esp_transport_list_init",
+        "esp_transport_tcp_init",
+        "esp_transport_list_add",
+        "esp_transport_keep_alive_t",
+        "esp_transport_tcp_set_keep_alive",
+        "esp_transport_tcp_set_interface_name",
+        "esp_transport_connect_async",
+        "esp_transport_connect",
+        "esp_transport_get_socket",
+        "esp_transport_close",
+        "esp_transport_list_destroy"
+      ],
+      "summary": "Configures TCP keep-alive (idle=4, interval=5, count=3, enable=true) and interface \"lo0\", connects both asynchronously and synchronously to localhost listener, and verifies SO_KEEPALIVE/TCP_KEEPIDLE/TCP_KEEPINTVL/TCP_KEEPCNT via getsockopt().",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(getsockopt(sock, level, optname, &value, &optlen), 0) for SO_KEEPALIVE, TCP_KEEPIDLE, TCP_KEEPINTVL, TCP_KEEPCNT (async=true and async=false)",
+        "TEST_ASSERT_EQUAL((bool)value, true) for SO_KEEPALIVE",
+        "TEST_ASSERT_EQUAL(value, 4) for TCP_KEEPIDLE",
+        "TEST_ASSERT_EQUAL(value, 5) for TCP_KEEPINTVL",
+        "TEST_ASSERT_EQUAL(value, 3) for TCP_KEEPCNT",
+        "TEST_ASSERT_EQUAL(false, t->tcp_listener_failed)"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_connect, ...); verifies TCP keep-alive socket options on sync and async connect."
+    },
+    {
+      "id": "UT-008",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 115,
+      "macro": "TEST",
+      "group": "transport_connect",
+      "name": "ssl_keep_alive",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Requires lwIP loopback TCP/IP stack (test_case_uses_tcpip())"
+      ],
+      "c_api_symbols": [
+        "esp_transport_list_init",
+        "esp_transport_ssl_init",
+        "esp_transport_list_add",
+        "esp_tls_init_global_ca_store",
+        "esp_transport_ssl_enable_global_ca_store",
+        "esp_transport_keep_alive_t",
+        "esp_transport_ssl_set_keep_alive",
+        "esp_transport_ssl_set_interface_name",
+        "esp_transport_connect_async",
+        "esp_transport_get_socket",
+        "esp_transport_close",
+        "esp_transport_list_destroy"
+      ],
+      "summary": "Configures SSL transport with global CA store, keep-alive (idle=3, interval=2, count=4, enable=true), and interface \"lo0\", performs async connect to localhost listener, and verifies SO_KEEPALIVE/TCP_KEEPIDLE/TCP_KEEPINTVL/TCP_KEEPCNT via getsockopt().",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(getsockopt(sock, level, optname, &value, &optlen), 0) for SO_KEEPALIVE, TCP_KEEPIDLE, TCP_KEEPINTVL, TCP_KEEPCNT (async=true)",
+        "TEST_ASSERT_EQUAL((bool)value, true) for SO_KEEPALIVE",
+        "TEST_ASSERT_EQUAL(value, 3) for TCP_KEEPIDLE",
+        "TEST_ASSERT_EQUAL(value, 2) for TCP_KEEPINTVL",
+        "TEST_ASSERT_EQUAL(value, 4) for TCP_KEEPCNT",
+        "TEST_ASSERT_EQUAL(false, t->tcp_listener_failed)"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_connect, ...); async-only SSL socket-level keep-alive verification."
+    },
+    {
+      "id": "UT-009",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 146,
+      "macro": "TEST",
+      "group": "transport_connect",
+      "name": "ws_keep_alive",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Requires lwIP loopback TCP/IP stack (test_case_uses_tcpip())"
+      ],
+      "c_api_symbols": [
+        "esp_transport_list_init",
+        "esp_transport_tcp_init",
+        "esp_transport_ws_init",
+        "esp_transport_list_add",
+        "esp_transport_keep_alive_t",
+        "esp_transport_tcp_set_keep_alive",
+        "esp_transport_ssl_set_interface_name",
+        "esp_transport_connect",
+        "esp_transport_get_socket",
+        "esp_transport_close",
+        "esp_transport_list_destroy"
+      ],
+      "summary": "Configures underlying TCP transport with keep-alive (idle=22, interval=11, count=33, enable=true) and interface \"lo0\" (via esp_transport_ssl_set_interface_name on tcp), wraps in WS transport, connects synchronously, and verifies socket keep-alive options.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(getsockopt(sock, level, optname, &value, &optlen), 0) for SO_KEEPALIVE, TCP_KEEPIDLE, TCP_KEEPINTVL, TCP_KEEPCNT (async=false)",
+        "TEST_ASSERT_EQUAL((bool)value, true) for SO_KEEPALIVE",
+        "TEST_ASSERT_EQUAL(value, 22) for TCP_KEEPIDLE",
+        "TEST_ASSERT_EQUAL(value, 11) for TCP_KEEPINTVL",
+        "TEST_ASSERT_EQUAL(value, 33) for TCP_KEEPCNT",
+        "TEST_ASSERT_EQUAL(false, t->tcp_listener_failed)"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_connect, ...); sync-only WS keep-alive verification (ws does not support async connect)."
+    },
+    {
+      "id": "UT-010",
+      "component": "tcp_transport",
+      "subapp": "components/tcp_transport/test_apps",
+      "file": "components/tcp_transport/test_apps/main/test_transport_connect.c",
+      "line": 178,
+      "macro": "TEST",
+      "group": "transport_connect",
+      "name": "ssl_set_parameter_independently",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Requires lwIP loopback TCP/IP stack (test_case_uses_tcpip())"
+      ],
+      "c_api_symbols": [
+        "esp_transport_ssl_init",
+        "esp_tls_init_global_ca_store",
+        "esp_transport_ssl_enable_global_ca_store",
+        "esp_transport_keep_alive_t",
+        "esp_transport_ssl_set_keep_alive",
+        "esp_transport_ssl_set_interface_name",
+        "esp_transport_connect_async",
+        "esp_transport_get_socket",
+        "esp_transport_close",
+        "esp_transport_destroy"
+      ],
+      "summary": "Tests standalone SSL transport (without transport_list, for IDF <= 4.x compatibility) with global CA store, keep-alive (idle=4, interval=2, count=3, enable=true), and interface \"lo0\", verifying socket options on async connect.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(getsockopt(sock, level, optname, &value, &optlen), 0) for SO_KEEPALIVE, TCP_KEEPIDLE, TCP_KEEPINTVL, TCP_KEEPCNT (async=true)",
+        "TEST_ASSERT_EQUAL((bool)value, true) for SO_KEEPALIVE",
+        "TEST_ASSERT_EQUAL(value, 4) for TCP_KEEPIDLE",
+        "TEST_ASSERT_EQUAL(value, 2) for TCP_KEEPINTVL",
+        "TEST_ASSERT_EQUAL(value, 3) for TCP_KEEPCNT",
+        "TEST_ASSERT_EQUAL(false, t->tcp_listener_failed)"
+      ],
+      "mirror_notes": "Unity Fixture TEST(transport_connect, ...); standalone SSL transport socket-option compatibility test."
+    }
+  ]
+}

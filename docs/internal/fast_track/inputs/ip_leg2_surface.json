@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "ip",
+  "stage": "1B",
+  "wave": "1B.3",
+  "tier": "Tier 2",
+  "chunk_origin": "C12 (Seam #3 Micro-Slice)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "ip",
+    "component": "idf_cpp_ip",
+    "namespace": "idf_cpp::net",
+    "idf_requires": [
+      "idf_cpp_core",
+      "lwip"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "constexpr Ipv4Address, Ipv6Address, IpAddress (<charconv> parse/format, LwIP/esp_netif interop, zero <format>)",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 0,
+    "active_headers_loc": 0,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 5,
+    "layer_c_included_loc": 1375,
+    "total_in_scope_headers": 5,
+    "total_in_scope_loc": 1375
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [],
+    "api_guides": [
+      "docs/en/api-guides/lwip.rst"
+    ]
+  },
+  "active_headers": [],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": [
+    {
+      "path": "components/lwip/lwip/src/include/lwip/err.h",
+      "idf_component": "lwip",
+      "loc": 117,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "ip",
+      "target_component": "idf_cpp_ip",
+      "proposed_cpp_surface": "idf_cpp::net::lwip_err_to_status(err_t) / LwipErrorCode adapter (err_enum_t, err_t, err_to_errno bridge for tcpip.h & esp_sntp.h)",
+      "public_symbols_summary": [
+        "err_enum_t",
+        "err_t",
+        "lwip_strerr",
+        "err_to_errno"
+      ],
+      "rationale": "Core LwIP error vocabulary header (err_t, err_enum_t, err_to_errno) returned directly by lwip/tcpip.h APIs and included by esp_sntp.h and sockets.h (74 IDF consumers); bridges LwIP errors into idf_cpp::Error."
+    },
+    {
+      "path": "components/lwip/lwip/src/include/lwip/inet.h",
+      "idf_component": "lwip",
+      "loc": 188,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "ip",
+      "target_component": "idf_cpp_ip",
+      "proposed_cpp_surface": "idf_cpp::net::IpAddress / Ipv4Address / Ipv6Address interop with in_addr/in6_addr, inet_ntop/inet_pton safe span/zstring_view conversions",
+      "public_symbols_summary": [
+        "in_addr_t",
+        "in_addr",
+        "in6_addr",
+        "INADDR_NONE",
+        "INADDR_LOOPBACK",
+        "INADDR_ANY",
+        "INADDR_BROADCAST",
+        "IN6ADDR_ANY_INIT"
+      ],
+      "rationale": "Core POSIX/LwIP address-conversion boundary (in_addr, in6_addr, INADDR_*, inet_ntop/pton); 23 IDF consumers across esp_eth, esp_wifi, examples; approved inet helper in ADR-010 & Rubric \u00a72."
+    },
+    {
+      "path": "components/lwip/lwip/src/include/lwip/ip4_addr.h",
+      "idf_component": "lwip",
+      "loc": 225,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "ip",
+      "target_component": "idf_cpp_ip",
+      "proposed_cpp_surface": "idf_cpp::net::Ipv4Addr boundary conversions to/from ip4_addr_t (dual-stack ip_addr_t::u_addr.ip4 & esp_netif IPv4 interop)",
+      "public_symbols_summary": [
+        "ip4_addr_t",
+        "ip4_addr_isbroadcast_u32",
+        "ip4_addr_netmask_valid",
+        "ipaddr_addr",
+        "ip4addr_aton",
+        "ip4addr_ntoa",
+        "ip4addr_ntoa_r",
+        "ip4_addr"
+      ],
+      "rationale": "Essential IPv4 vocabulary-type header defining ip4_addr_t directly embedded in ip_addr_t (lwip/ip_addr.h) and referenced by esp_netif."
+    },
+    {
+      "path": "components/lwip/lwip/src/include/lwip/ip6_addr.h",
+      "idf_component": "lwip",
+      "loc": 372,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "ip",
+      "target_component": "idf_cpp_ip",
+      "proposed_cpp_surface": "idf_cpp::net::Ipv6Addr boundary conversions to/from ip6_addr_t (dual-stack ip_addr_t::u_addr.ip6, scope/zone helpers & esp_netif IPv6 interop)",
+      "public_symbols_summary": [
+        "ip6_addr_t",
+        "ip6addr_aton",
+        "ip6addr_ntoa",
+        "ip6addr_ntoa_r",
+        "ip6_addr",
+        "IP6_ADDR_PART",
+        "IP6_ADDR",
+        "IP6_ADDR_BLOCK1"
+      ],
+      "rationale": "Essential IPv6 vocabulary-type header defining ip6_addr_t directly embedded in ip_addr_t (lwip/ip_addr.h) and referenced by lwip/inet.h & esp_netif (36 IDF consumers)."
+    },
+    {
+      "path": "components/lwip/lwip/src/include/lwip/ip_addr.h",
+      "idf_component": "lwip",
+      "loc": 473,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "ip",
+      "target_component": "idf_cpp_ip",
+      "proposed_cpp_surface": "idf_cpp::net::IpAddr boundary conversions to/from ip_addr_t (esp_sntp_setserver/getserver, esp_ping_config_t::target_addr, esp_netif IP glue)",
+      "public_symbols_summary": [
+        "ip_addr_t",
+        "ipaddr_ntoa",
+        "ipaddr_ntoa_r",
+        "ipaddr_aton",
+        "lwip_ip_addr_type",
+        "ip_addr",
+        "IPADDR4_INIT",
+        "IPADDR4_INIT_BYTES"
+      ],
+      "rationale": "Essential vocabulary-type boundary header defining ip_addr_t referenced directly in Include-Opt1 public signatures (esp_sntp.h, ping_sock.h) and 70 IDF files across lwip, esp_wifi, esp_netif."
+    }
+  ]
+}

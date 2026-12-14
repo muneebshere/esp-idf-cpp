@@ -1,0 +1,960 @@
+{
+  "schema_version": "1.0",
+  "fast_track_key": "ota",
+  "stage": "1B",
+  "wave": "1B.2",
+  "chunk": "C09",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "app_update",
+    "esp_https_ota"
+  ],
+  "source_files": [
+    "components/app_update/test_apps/test_app_update/main/app_main.c",
+    "components/app_update/test_apps/test_app_update/main/test_bootloader_update.c",
+    "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+    "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+    "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+    "components/app_update/test_apps/test_app_update/main/utils_update.c"
+  ],
+  "pytest_files": [
+    "components/app_update/test_apps/test_app_update/pytest_app_update_ut.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 7,
+    "s1_only": 0,
+    "active_s0_s1_test_cases": 7,
+    "s2_s4_deferred": 0,
+    "other_unity_macros_in_scope": 18,
+    "other_unity_macros_by_kind": {
+      "TEST_CASE_MULTIPLE_STAGES": 18
+    },
+    "assigned_active_s1_s0_compatible": 7,
+    "layer_c_s0_compatible": 0,
+    "total_test_cases_in_scope": 7,
+    "excluded_non_s0_hw_crypto": 0,
+    "static_assert_candidates": 0
+  },
+  "notes": [
+    "components/esp_https_ota has 0 test_apps/ and 0 Unity TEST_CASE or TEST_CASE_MULTIPLE_STAGES macros in ESP-IDF v6.1; all 7 active TEST_CASEs and 18 TEST_CASE_MULTIPLE_STAGES macros reside in components/app_update/test_apps/test_app_update.",
+    "components/app_update/test_apps/test_app_update/main/app_main.c runs nvs_flash_init() before unity_run_menu() and nvs_flash_deinit() after, without custom Unity setUp()/tearDown() leak checks.",
+    "subapp sdkconfig.defaults sets CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y, CONFIG_PARTITION_TABLE_CUSTOM=y with partition_table_unit_test_two_ota.csv (nvs, otadata, phy_init, factory, ota_0, ota_1, test) at offset 0x18000, CONFIG_BOOTLOADER_FACTORY_RESET=y, CONFIG_BOOTLOADER_APP_TEST=y, CONFIG_BOOTLOADER_HOLD_TIME_GPIO=2, and CONFIG_BOOTLOADER_OTA_DATA_ERASE=y.",
+    "sdkconfig.ci.rollback enables CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y; sdkconfig.ci.recovery_bootloader enables CONFIG_BOOTLOADER_RECOVERY_ENABLE=y, CONFIG_BOOTLOADER_RECOVERY_OFFSET=0x3F0000, and CONFIG_PARTITION_TABLE_OFFSET=0x9000.",
+    "components/app_update/test_apps/test_app_update/.build-test-rules.yml enables defaults on esp32/esp32s2/esp32s3 (plus RISC-V targets), rollback on esp32/esp32s3/esp32c3/esp32p4, xip_psram on SOC_SPIRAM_XIP_SUPPORTED == 1, xip_psram_with_rom_impl on (SOC_SPIRAM_XIP_SUPPORTED == 1 and IDF_TARGET != esp32s2), and recovery_bootloader on SOC_RECOVERY_BOOTLOADER_SUPPORTED == 1 (esp32c5/esp32c61/esp32p4/esp32s31; not supported on S0 esp32 or S1 esp32s2/esp32s3).",
+    "All 18 TEST_CASE_MULTIPLE_STAGES tests require device reboots (DEEPSLEEP_RESET or SW_CPU_RESET) orchestrated by pytest_embedded dut.run_all_single_board_cases() and are cataloged in other_unity_tests."
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "source_file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "line": 22,
+      "name": "esp_ota_begin() verifies arguments",
+      "tags": "[ota]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_partition_t",
+        "esp_ota_handle_t",
+        "esp_ota_get_running_partition",
+        "esp_ota_begin",
+        "esp_ota_end",
+        "OTA_SIZE_UNKNOWN"
+      ],
+      "summary": "Verifies esp_ota_begin() rejects starting an OTA update on the currently running partition and returns ESP_ERR_NOT_FOUND when passed a non-existent partition (running partition struct copy with address decremented by 1), leaving handle == 0 in both failure cases.",
+      "assertions_summary": "Asserts running != NULL, esp_ota_begin(running, OTA_SIZE_UNKNOWN, &handle) != ESP_OK with handle == 0, and esp_ota_begin(&partition, OTA_SIZE_UNKNOWN, &handle) == ESP_ERR_NOT_FOUND with handle == 0.",
+      "preconditions": [
+        "Valid running app partition returned by esp_ota_get_running_partition()",
+        "Static esp_ota_handle_t handle cleaned up via esp_ota_end(handle) if non-zero from a prior run",
+        "Local esp_partition_t copy of running with partition.address-- to simulate a non-existent partition"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(running)",
+        "TEST_ASSERT_NOT_EQUAL(ESP_OK, esp_ota_begin(running, OTA_SIZE_UNKNOWN, &handle))",
+        "TEST_ASSERT_EQUAL(0, handle)",
+        "TEST_ASSERT_EQUAL_HEX(ESP_ERR_NOT_FOUND, esp_ota_begin(&partition, OTA_SIZE_UNKNOWN, &handle))",
+        "TEST_ASSERT_EQUAL(0, handle)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Runtime partition validation test for esp_ota_begin() rejecting active running partition and non-existent partition; qemu_compatible on esp32 (S0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-002",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "source_file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "line": 48,
+      "name": "esp_ota_get_next_update_partition logic",
+      "tags": "[ota]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table with factory, ota_0, ota_1, and no ota_2 (partition_table_unit_test_two_ota.csv)",
+        "Device currently running from factory partition"
+      ],
+      "c_api_symbols": [
+        "esp_partition_t",
+        "esp_ota_get_running_partition",
+        "esp_partition_find_first",
+        "ESP_PARTITION_TYPE_APP",
+        "ESP_PARTITION_SUBTYPE_APP_FACTORY",
+        "ESP_PARTITION_SUBTYPE_APP_OTA_0",
+        "ESP_PARTITION_SUBTYPE_APP_OTA_1",
+        "ESP_PARTITION_SUBTYPE_APP_OTA_2",
+        "esp_ota_get_next_update_partition"
+      ],
+      "summary": "Verifies round-robin OTA update partition selection in a two-OTA partition table: starting from NULL or factory selects ota_0, from ota_0 selects ota_1, and from ota_1 wraps back to ota_0.",
+      "assertions_summary": "Asserts running, factory, ota_0, ota_1 are non-NULL, ota_2 is NULL, running == factory, and esp_ota_get_next_update_partition() maps NULL->ota_0, factory->ota_0, ota_0->ota_1, and ota_1->ota_0.",
+      "preconditions": [
+        "Partition table includes factory, ota_0, ota_1 and excludes ota_2",
+        "Currently running partition is factory"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(running)",
+        "TEST_ASSERT_NOT_NULL(factory)",
+        "TEST_ASSERT_NOT_NULL(ota_0)",
+        "TEST_ASSERT_NOT_NULL(ota_1)",
+        "TEST_ASSERT_NULL(ota_2)",
+        "TEST_ASSERT_EQUAL_PTR(factory, running)",
+        "TEST_ASSERT_EQUAL_HEX8(ESP_PARTITION_SUBTYPE_APP_OTA_0, p->subtype) and TEST_ASSERT_EQUAL_PTR(ota_0, p) for esp_ota_get_next_update_partition(NULL)",
+        "TEST_ASSERT_EQUAL_HEX8(ESP_PARTITION_SUBTYPE_APP_OTA_0, p->subtype) and TEST_ASSERT_EQUAL_PTR(ota_0, p) for esp_ota_get_next_update_partition(factory)",
+        "TEST_ASSERT_EQUAL_HEX8(ESP_PARTITION_SUBTYPE_APP_OTA_1, p->subtype) and TEST_ASSERT_EQUAL_PTR(ota_1, p) for esp_ota_get_next_update_partition(ota_0)",
+        "TEST_ASSERT_EQUAL_HEX8(ESP_PARTITION_SUBTYPE_APP_OTA_0, p->subtype) and TEST_ASSERT_EQUAL_PTR(ota_0, p) for esp_ota_get_next_update_partition(ota_1)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies OTA slot selection logic across factory, ota_0, and ota_1; qemu_compatible on esp32 (S0) with two-OTA partition table.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-003",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "source_file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "line": 92,
+      "name": "esp_ota_get_partition_description",
+      "tags": "[ota]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Partition table with otadata data partition (ESP_PARTITION_TYPE_DATA / ESP_PARTITION_SUBTYPE_DATA_OTA)"
+      ],
+      "c_api_symbols": [
+        "esp_partition_t",
+        "esp_partition_pos_t",
+        "esp_app_desc_t",
+        "esp_ota_get_running_partition",
+        "esp_ota_get_partition_description",
+        "bootloader_common_get_partition_description",
+        "esp_partition_find_first",
+        "ESP_PARTITION_TYPE_DATA",
+        "ESP_PARTITION_SUBTYPE_DATA_OTA"
+      ],
+      "summary": "Reads esp_app_desc_t from the running app partition using both esp_ota_get_partition_description() and bootloader_common_get_partition_description() and verifies identical bytes, then tests both functions against the otadata data partition expecting ESP_ERR_NOT_SUPPORTED and ESP_ERR_NOT_FOUND respectively.",
+      "assertions_summary": "Asserts running != NULL, both getters return ESP_OK with identical esp_app_desc_t memory, not_app != NULL, esp_ota_get_partition_description(not_app, ...) == ESP_ERR_NOT_SUPPORTED, and bootloader_common_get_partition_description(&not_app_pos, ...) == ESP_ERR_NOT_FOUND.",
+      "preconditions": [
+        "Valid running app partition containing esp_app_desc_t",
+        "otadata data partition present in partition table"
+      ],
+      "assertions": [
+        "TEST_ASSERT_NOT_NULL(running)",
+        "TEST_ESP_OK(esp_ota_get_partition_description(running, &app_desc1))",
+        "TEST_ESP_OK(bootloader_common_get_partition_description(&running_pos, &app_desc2))",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE((uint8_t *)&app_desc1, (uint8_t *)&app_desc2, sizeof(app_desc1), \"must be the same\")",
+        "TEST_ASSERT_NOT_NULL(not_app)",
+        "TEST_ESP_ERR(ESP_ERR_NOT_SUPPORTED, esp_ota_get_partition_description(not_app, &app_desc1))",
+        "TEST_ESP_ERR(ESP_ERR_NOT_FOUND, bootloader_common_get_partition_description(&not_app_pos, &app_desc1))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "App description retrieval and non-app partition error verification; qemu_compatible on esp32 (S0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-004",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "source_file": "components/app_update/test_apps/test_app_update/main/test_ota_ops.c",
+      "line": 118,
+      "name": "esp_ota_get_running_partition points to correct address",
+      "tags": "[spi_flash]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Partition table containing 'factory' app partition and device booted from factory"
+      ],
+      "c_api_symbols": [
+        "esp_partition_t",
+        "esp_partition_find_first",
+        "ESP_PARTITION_TYPE_APP",
+        "ESP_PARTITION_SUBTYPE_ANY",
+        "esp_ota_get_running_partition"
+      ],
+      "summary": "Looks up the 'factory' app partition and verifies esp_ota_get_running_partition()->address matches factory->address.",
+      "assertions_summary": "Asserts part->address == factory->address.",
+      "preconditions": [
+        "App partition labeled 'factory' exists and is currently booted"
+      ],
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX32(factory->address, part->address)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies running partition address matches 'factory' partition; qemu_compatible on esp32 (S0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-005",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "source_file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 137,
+      "name": "OTA update of NVS partition",
+      "tags": "[nvs_ota]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y (unused flash space >= nvs partition size after last partition)",
+        "NVS partition labeled 'nvs' in partition table"
+      ],
+      "c_api_symbols": [
+        "nvs_flash_erase",
+        "nvs_flash_init",
+        "nvs_open",
+        "nvs_set_u32",
+        "nvs_commit",
+        "nvs_get_u32",
+        "nvs_close",
+        "nvs_flash_deinit",
+        "esp_partition_find_first",
+        "esp_partition_register_external",
+        "esp_partition_deregister_external",
+        "esp_partition_read",
+        "nvs_flash_erase_partition",
+        "nvs_flash_init_partition",
+        "nvs_open_from_partition",
+        "nvs_flash_deinit_partition",
+        "esp_ota_begin",
+        "OTA_WITH_SEQUENTIAL_WRITES",
+        "esp_ota_write",
+        "esp_ota_end"
+      ],
+      "summary": "Writes magic_value 0x0729FEED into 'nvs', registers an external 'nvs2' NVS partition in unused flash space, copies raw 'nvs' partition data into 'nvs2' using esp_ota_begin(nvs2_part, OTA_WITH_SEQUENTIAL_WRITES, ...) / esp_ota_write() / esp_ota_end(), initializes 'nvs2' and verifies magic_value == 0x0729FEED, then deregisters 'nvs2' and erases 'nvs'.",
+      "assertions_summary": "Asserts all NVS, external partition, flash size, and OTA sequential-write operations return ESP_OK, and magic_value == 0x0729FEED in both 'nvs' and OTA-updated 'nvs2'.",
+      "preconditions": [
+        "Flash chip has unused space after the last partition >= nvs_part->size",
+        "NVS partition 'nvs' exists in partition table"
+      ],
+      "assertions": [
+        "TEST_ESP_OK(nvs_flash_erase() / nvs_flash_init() / nvs_open() / nvs_set_u32() / nvs_commit() / nvs_get_u32() / nvs_flash_deinit())",
+        "TEST_ASSERT_EQUAL_HEX(0x0729FEED, magic_value) on 'nvs'",
+        "TEST_ASSERT_GREATER_OR_EQUAL_UINT32(required_size, flash_chip_size - unused_offset)",
+        "TEST_ESP_OK(esp_partition_register_external(NULL, ..., nvs_part->size, \"nvs2\", ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_DATA_NVS, &nvs2_part))",
+        "TEST_ESP_OK(nvs_flash_erase_partition(\"nvs2\"))",
+        "TEST_ESP_OK(esp_ota_begin(nvs2_part, OTA_WITH_SEQUENTIAL_WRITES, &update_handle))",
+        "TEST_ESP_OK(esp_partition_read(...)) and TEST_ESP_OK(esp_ota_write(...)) across nvs_part->size",
+        "TEST_ESP_OK(esp_ota_end(update_handle))",
+        "TEST_ESP_OK(nvs_flash_init_partition(\"nvs2\") / nvs_open_from_partition(\"nvs2\", ...) / nvs_get_u32(...))",
+        "TEST_ASSERT_EQUAL_HEX(0x0729FEED, magic_value) on 'nvs2'",
+        "TEST_ESP_OK(nvs_flash_deinit_partition(\"nvs2\") / esp_partition_deregister_external(nvs2_part) / nvs_flash_erase())"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies non-app partition OTA write via OTA_WITH_SEQUENTIAL_WRITES into an external NVS partition; qemu_compatible on esp32 (S0) with 4MB flash image.",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-006",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "source_file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 218,
+      "name": "OTA update of NVS partition via a free ota partition",
+      "tags": "[nvs_ota]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table with free OTA app slot >= nvs partition size",
+        "NVS partition labeled 'nvs' in partition table"
+      ],
+      "c_api_symbols": [
+        "nvs_flash_erase",
+        "nvs_flash_init",
+        "nvs_open",
+        "nvs_set_u32",
+        "nvs_commit",
+        "nvs_get_u32",
+        "nvs_close",
+        "nvs_flash_deinit",
+        "esp_partition_find_first",
+        "esp_ota_get_next_update_partition",
+        "esp_ota_begin",
+        "OTA_WITH_SEQUENTIAL_WRITES",
+        "esp_ota_set_final_partition",
+        "esp_ota_write",
+        "esp_ota_end"
+      ],
+      "summary": "Writes magic_value 0x0729FEED into 'nvs', begins an OTA update on a free app OTA partition, sets final partition to 'nvs' with esp_ota_set_final_partition(update_handle, nvs_part, true), writes the raw 'nvs' image, calls esp_ota_end() to finalize and copy back to 'nvs', then re-initializes 'nvs' and verifies magic_value == 0x0729FEED before erasing 'nvs'.",
+      "assertions_summary": "Asserts NVS write/read and OTA staged-finalization operations (esp_ota_begin, esp_ota_set_final_partition, esp_ota_write, esp_ota_end) all return ESP_OK, and magic_value == 0x0729FEED after finalization into 'nvs'.",
+      "preconditions": [
+        "NVS partition 'nvs' and a free OTA app partition exist in partition table"
+      ],
+      "assertions": [
+        "TEST_ESP_OK(nvs_flash_erase() / nvs_flash_init() / nvs_open() / nvs_set_u32() / nvs_commit() / nvs_get_u32() / nvs_flash_deinit())",
+        "TEST_ASSERT_EQUAL_HEX(0x0729FEED, magic_value) before OTA copy",
+        "TEST_ESP_OK(esp_ota_begin(free_app_ota_partition, OTA_WITH_SEQUENTIAL_WRITES, &update_handle))",
+        "TEST_ESP_OK(esp_ota_set_final_partition(update_handle, nvs_part, true))",
+        "TEST_ESP_OK(esp_partition_read(...)) and TEST_ESP_OK(esp_ota_write(...)) across nvs_part->size",
+        "TEST_ESP_OK(esp_ota_end(update_handle))",
+        "TEST_ESP_OK(nvs_flash_init() / nvs_open(\"namespace\", NVS_READONLY, &my_handle) / nvs_get_u32(...))",
+        "TEST_ASSERT_EQUAL_HEX(0x0729FEED, magic_value) after esp_ota_end() finalization",
+        "TEST_ESP_OK(nvs_flash_deinit() / nvs_flash_erase())"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Verifies staged OTA update using esp_ota_set_final_partition(..., true) targeting NVS partition via free OTA slot; qemu_compatible on esp32 (S0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    },
+    {
+      "id": "TC-007",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "source_file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 519,
+      "name": "Test bootloader_common_get_sha256_of_partition returns ESP_ERR_IMAGE_INVALID when image is invalid",
+      "tags": "[partitions]",
+      "compatibility": "S0-compatible",
+      "applicability": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table with running app partition and next OTA update partition",
+        "Private header ../bootloader_flash/include/bootloader_flash_priv.h (bootloader_flash_write) used in C test to corrupt flash at offset +0x50"
+      ],
+      "c_api_symbols": [
+        "esp_ota_get_running_partition",
+        "bootloader_common_get_sha256_of_partition",
+        "bootloader_flash_write",
+        "ESP_ERR_IMAGE_INVALID"
+      ],
+      "summary": "Copies the running app partition into the next OTA partition and erases otadata, verifies bootloader_common_get_sha256_of_partition() succeeds for both partitions with identical 32-byte SHA-256 digests, then overwrites 4 bytes at other_app->address + 0x50 with zeros and verifies bootloader_common_get_sha256_of_partition() returns ESP_ERR_IMAGE_INVALID while leaving sha_256_other_app unchanged.",
+      "assertions_summary": "Asserts ESP_OK and identical 32-byte SHA-256 hashes before corruption, ESP_ERR_IMAGE_INVALID after corrupting offset +0x50, and sha_256_other_app unchanged.",
+      "preconditions": [
+        "Running app partition and next update OTA partition exist",
+        "Running app image copied to next OTA partition and otadata erased"
+      ],
+      "assertions": [
+        "TEST_ESP_OK(bootloader_common_get_sha256_of_partition(cur_app->address, cur_app->size, cur_app->type, sha_256_cur_app))",
+        "TEST_ESP_OK(bootloader_common_get_sha256_of_partition(other_app->address, other_app->size, other_app->type, sha_256_other_app))",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha_256_cur_app, sha_256_other_app, sizeof(sha_256_cur_app), \"must be the same\")",
+        "TEST_ESP_ERR(ESP_ERR_IMAGE_INVALID, bootloader_common_get_sha256_of_partition(other_app->address, other_app->size, other_app->type, sha_256_other_app))",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha_256_cur_app, sha_256_other_app, sizeof(sha_256_cur_app), \"must be the same\")"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "mirror_notes": "Copies running app to OTA0, checks matching SHA-256, corrupts 4 bytes at +0x50, and verifies ESP_ERR_IMAGE_INVALID; qemu_compatible on esp32 (S0).",
+      "static_assert_candidate": false,
+      "static_assert_reason": null
+    }
+  ],
+  "deferred_test_cases": [],
+  "other_unity_tests": [
+    {
+      "id": "UM-001",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_bootloader_update.c",
+      "line": 85,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Recovery bootloader feature",
+      "tags": "[recovery_bootloader][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "compatibility": "S2-S4-deferred (SOC_RECOVERY_BOOTLOADER_SUPPORTED)",
+      "guards": [
+        "#if CONFIG_BOOTLOADER_RECOVERY_ENABLE"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BOOTLOADER_RECOVERY_ENABLE",
+        "CONFIG_BOOTLOADER_RECOVERY_OFFSET",
+        "SOC_RECOVERY_BOOTLOADER_SUPPORTED == 1 (pytest targets: esp32c5, esp32c61, esp32p4, esp32s31; not supported on S0/S1)"
+      ],
+      "c_api_symbols": [
+        "esp_rom_get_bootloader_offset",
+        "esp_partition_register_external",
+        "esp_flash_set_dangerous_write_protection",
+        "esp_partition_erase_range",
+        "esp_efuse_set_recovery_bootloader_offset",
+        "esp_partition_copy"
+      ],
+      "stages": [
+        "start_test",
+        "test_flow1",
+        "test_flow1"
+      ],
+      "summary": "Multi-boot deep-sleep test verifying recovery bootloader fallback when primary bootloader is erased: backs up primary bootloader to recovery offset, sets efuse recovery offset, erases primary bootloader, verifies boot from CONFIG_BOOTLOADER_RECOVERY_OFFSET, then restores primary and erases recovery.",
+      "assertions_summary": "Asserts esp_rom_get_bootloader_offset() == ESP_PRIMARY_BOOTLOADER_OFFSET in stage 2 and == CONFIG_BOOTLOADER_RECOVERY_OFFSET in stage 3, with ESP_OK on flash/efuse/partition operations."
+    },
+    {
+      "id": "UM-002",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 81,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "OTA update of bootloader via temp partition",
+      "tags": "[bootloader_ota][reset=SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y (unused flash space >= ESP_BOOTLOADER_SIZE)"
+      ],
+      "c_api_symbols": [
+        "esp_partition_register_external",
+        "esp_partition_deregister_external",
+        "esp_ota_begin",
+        "OTA_WITH_SEQUENTIAL_WRITES",
+        "esp_ota_set_final_partition",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_restart"
+      ],
+      "stages": [
+        "start_bootloader_ota_update_via_ota_bootloader_part",
+        "check_after_reboot"
+      ],
+      "summary": "Registers primary bootloader and a temporary OtaBTLDR external partition in unused flash, stages primary bootloader image via esp_ota_set_final_partition(..., primary_bootloader, true), reboots via esp_restart(), and confirms app boots cleanly.",
+      "assertions_summary": "Asserts all partition registration, OTA begin/set_final_partition/write/end, and deregistration calls return ESP_OK and stage 2 boots cleanly."
+    },
+    {
+      "id": "UM-003",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 97,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "OTA update of bootloader via primary partition",
+      "tags": "[bootloader_ota][reset=SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_partition_register_external",
+        "esp_partition_deregister_external",
+        "esp_ota_begin",
+        "OTA_WITH_SEQUENTIAL_WRITES",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_restart"
+      ],
+      "stages": [
+        "start_bootloader_ota_update_via_primary_bootloader_part",
+        "check_after_reboot"
+      ],
+      "summary": "Registers primary bootloader external partition, updates it directly via esp_ota_begin(primary_bootloader, OTA_WITH_SEQUENTIAL_WRITES, ...), esp_ota_write(), esp_ota_end(), reboots via esp_restart(), and confirms app boots cleanly.",
+      "assertions_summary": "Asserts ESP_OK on all partition/OTA operations and successful reboot."
+    },
+    {
+      "id": "UM-004",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 119,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "OTA update of partition_table via temp partition",
+      "tags": "[partition_table_ota][reset=SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y (unused flash space >= ESP_PARTITION_TABLE_SIZE)"
+      ],
+      "c_api_symbols": [
+        "esp_partition_register_external",
+        "esp_partition_deregister_external",
+        "esp_ota_begin",
+        "OTA_WITH_SEQUENTIAL_WRITES",
+        "esp_ota_set_final_partition",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_restart"
+      ],
+      "stages": [
+        "start_partition_table_ota_update_via_ota_part_table",
+        "check_after_reboot"
+      ],
+      "summary": "Registers primary partition table and temporary OtaPrtTable external partition in unused flash, updates partition table via esp_ota_set_final_partition(..., primary_partition_table, true), reboots via esp_restart(), and confirms app boots cleanly.",
+      "assertions_summary": "Asserts ESP_OK on all partition/OTA operations and successful reboot."
+    },
+    {
+      "id": "UM-005",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 135,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "OTA update of partition_table via primary partition",
+      "tags": "[partition_table_ota][reset=SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [],
+      "c_api_symbols": [
+        "esp_partition_register_external",
+        "esp_partition_deregister_external",
+        "esp_ota_begin",
+        "OTA_WITH_SEQUENTIAL_WRITES",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_restart"
+      ],
+      "stages": [
+        "start_partition_table_ota_update_via_primary_part_table",
+        "check_after_reboot"
+      ],
+      "summary": "Registers primary partition table external partition, updates it directly via esp_ota_begin(primary_partition_table, OTA_WITH_SEQUENTIAL_WRITES, ...), reboots via esp_restart(), and confirms app boots cleanly.",
+      "assertions_summary": "Asserts ESP_OK on all partition/OTA operations and successful reboot."
+    },
+    {
+      "id": "UM-006",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 198,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "OTA update of bootloader via a free ota partition",
+      "tags": "[bootloader_ota][reset=SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table with free OTA app slot"
+      ],
+      "c_api_symbols": [
+        "esp_partition_register_external",
+        "esp_partition_deregister_external",
+        "esp_ota_get_next_update_partition",
+        "esp_ota_begin",
+        "OTA_WITH_SEQUENTIAL_WRITES",
+        "esp_ota_set_final_partition",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_restart"
+      ],
+      "stages": [
+        "start_bootloader_ota_update_via_app_part",
+        "check_after_reboot"
+      ],
+      "summary": "Stages primary bootloader update into a free OTA app partition with esp_ota_set_final_partition(update_handle, primary_bootloader, true), reboots via esp_restart(), and confirms app boots cleanly.",
+      "assertions_summary": "Asserts ESP_OK on all partition/OTA operations and successful reboot."
+    },
+    {
+      "id": "UM-007",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_ota_partitions.c",
+      "line": 216,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "OTA update of partition_table via a free ota partition",
+      "tags": "[partition_table_ota][reset=SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table with free OTA app slot"
+      ],
+      "c_api_symbols": [
+        "esp_partition_register_external",
+        "esp_partition_deregister_external",
+        "esp_ota_get_next_update_partition",
+        "esp_ota_begin",
+        "OTA_WITH_SEQUENTIAL_WRITES",
+        "esp_ota_set_final_partition",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_restart"
+      ],
+      "stages": [
+        "start_partition_table_ota_update_via_app_part",
+        "check_after_reboot"
+      ],
+      "summary": "Stages primary partition table update into a free OTA app partition with esp_ota_set_final_partition(update_handle, primary_partition_table, true), reboots via esp_restart(), and confirms app boots cleanly.",
+      "assertions_summary": "Asserts ESP_OK on all partition/OTA operations and successful reboot."
+    },
+    {
+      "id": "UM-008",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 75,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Switching between factory, OTA0, OTA1, OTA0",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)",
+        "Optional CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE handled via mark_app_valid()"
+      ],
+      "c_api_symbols": [
+        "esp_ota_begin",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_ota_set_boot_partition",
+        "esp_ota_get_running_partition",
+        "esp_ota_get_boot_partition",
+        "esp_ota_get_next_update_partition",
+        "esp_ota_mark_app_valid_cancel_rollback",
+        "esp_deep_sleep"
+      ],
+      "stages": [
+        "start_test",
+        "test_flow1",
+        "test_flow1",
+        "test_flow1",
+        "test_flow1"
+      ],
+      "summary": "5-stage deep-sleep reboot cycle verifying full app switching across factory -> OTA0 -> OTA1 -> OTA0, marking each OTA slot valid if rollback is enabled and erasing otadata at completion.",
+      "assertions_summary": "Asserts running partition subtype in each stage (FACTORY, OTA_0, OTA_1, OTA_0) and ESP_OK on OTA copy/boot-set/mark-valid operations."
+    },
+    {
+      "id": "UM-009",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 114,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Switching between factory, OTA0, corrupt ota_sec1, factory",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)"
+      ],
+      "c_api_symbols": [
+        "esp_ota_begin",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_ota_set_boot_partition",
+        "esp_ota_get_running_partition",
+        "esp_ota_mark_app_valid_cancel_rollback",
+        "esp_ota_select_entry_t"
+      ],
+      "stages": [
+        "start_test",
+        "test_flow2",
+        "test_flow2",
+        "test_flow2"
+      ],
+      "summary": "4-stage deep-sleep reboot test: boots factory -> OTA0, sets boot to OTA1, corrupts sector 0 CRC of otadata (CORR_CRC_1_SECTOR_OTA_DATA), reboots, and verifies bootloader falls back to factory.",
+      "assertions_summary": "Asserts running subtype transitions FACTORY -> OTA_0 -> FACTORY after corrupting otadata sector 0 CRC."
+    },
+    {
+      "id": "UM-010",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 160,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Switching between factory, OTA0, OTA1, corrupt ota_sec2, OTA0",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)"
+      ],
+      "c_api_symbols": [
+        "esp_ota_begin",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_ota_set_boot_partition",
+        "esp_ota_get_running_partition",
+        "esp_ota_mark_app_valid_cancel_rollback",
+        "esp_ota_select_entry_t"
+      ],
+      "stages": [
+        "start_test",
+        "test_flow3",
+        "test_flow3",
+        "test_flow3",
+        "test_flow3"
+      ],
+      "summary": "5-stage deep-sleep reboot test: boots factory -> OTA0 -> OTA1, sets boot to OTA0, corrupts sector 1 CRC of otadata (CORR_CRC_2_SECTOR_OTA_DATA), reboots, and verifies bootloader selects the intact otadata sector (OTA0).",
+      "assertions_summary": "Asserts running subtype transitions FACTORY -> OTA_0 -> OTA_1 -> OTA_0 after corrupting otadata sector 1 CRC."
+    },
+    {
+      "id": "UM-011",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 206,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Switching between factory, OTA0, sets pin_factory_reset, factory",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, SW_CPU_RESET, DEEPSLEEP_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [
+        "#ifdef CONFIG_BOOTLOADER_FACTORY_RESET"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BOOTLOADER_FACTORY_RESET=y",
+        "CONFIG_BOOTLOADER_NUM_PIN_FACTORY_RESET",
+        "CONFIG_BOOTLOADER_HOLD_TIME_GPIO",
+        "BOOTLOADER_RESERVE_RTC_MEM (gates bootloader_common_get_rtc_retain_mem_factory_reset_state check)"
+      ],
+      "c_api_symbols": [
+        "esp_ota_get_running_partition",
+        "esp_ota_mark_app_valid_cancel_rollback",
+        "bootloader_common_get_rtc_retain_mem_factory_reset_state",
+        "esp_restart"
+      ],
+      "stages": [
+        "start_test",
+        "test_flow4",
+        "test_flow4",
+        "test_flow4"
+      ],
+      "summary": "4-stage reboot test: boots factory -> OTA0, asserts RTC factory-reset flag is false, holds CONFIG_BOOTLOADER_NUM_PIN_FACTORY_RESET low, triggers esp_restart(), and verifies bootloader performs factory reset back to factory partition and sets/clears RTC retain mem factory-reset state.",
+      "assertions_summary": "Asserts subtype FACTORY -> OTA_0 -> FACTORY and bootloader_common_get_rtc_retain_mem_factory_reset_state() false in OTA0, true then false on read-and-clear in factory."
+    },
+    {
+      "id": "UM-012",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 248,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Switching between factory, test, factory",
+      "tags": "[app_update][timeout=90][reset=SW_CPU_RESET, SW_CPU_RESET, DEEPSLEEP_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [
+        "#ifdef CONFIG_BOOTLOADER_APP_TEST"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_BOOTLOADER_APP_TEST=y",
+        "CONFIG_BOOTLOADER_NUM_PIN_APP_TEST",
+        "Partition table with ESP_PARTITION_SUBTYPE_APP_TEST ('test') partition"
+      ],
+      "c_api_symbols": [
+        "esp_partition_find_first",
+        "esp_partition_copy",
+        "ESP_PARTITION_SUBTYPE_APP_TEST",
+        "esp_restart"
+      ],
+      "stages": [
+        "start_test",
+        "test_flow5",
+        "test_flow5",
+        "test_flow5"
+      ],
+      "summary": "4-stage reboot test: boots factory, copies factory app into 'test' partition, holds CONFIG_BOOTLOADER_NUM_PIN_APP_TEST low, restarts into 'test' app partition, releases pin and restarts back into factory.",
+      "assertions_summary": "Asserts running partition subtype transitions FACTORY -> TEST -> FACTORY."
+    },
+    {
+      "id": "UM-013",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 331,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test rollback. factory, OTA0, OTA0, rollback -> factory",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)",
+        "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE (changes expected states between UNDEFINED vs NEW/PENDING_VERIFY)"
+      ],
+      "c_api_symbols": [
+        "esp_ota_get_last_invalid_partition",
+        "esp_ota_get_state_partition",
+        "esp_ota_mark_app_valid_cancel_rollback",
+        "esp_ota_mark_app_invalid_rollback_and_reboot",
+        "esp_ota_get_next_update_partition",
+        "esp_ota_img_states_t",
+        "ESP_OTA_IMG_NEW",
+        "ESP_OTA_IMG_UNDEFINED",
+        "ESP_OTA_IMG_PENDING_VERIFY",
+        "ESP_OTA_IMG_VALID",
+        "ESP_OTA_IMG_INVALID"
+      ],
+      "stages": [
+        "start_test",
+        "test_rollback1",
+        "test_rollback1",
+        "test_rollback1",
+        "test_rollback1_1"
+      ],
+      "summary": "5-stage rollback test: factory updates OTA0 -> OTA0 marks valid and deep-sleep reboots -> OTA0 stays valid and calls esp_ota_mark_app_invalid_rollback_and_reboot() -> factory verifies last invalid partition is OTA0 with state ESP_OTA_IMG_INVALID.",
+      "assertions_summary": "Asserts factory get_state_partition returns ESP_ERR_NOT_SUPPORTED, OTA0 transitions NEW/UNDEFINED -> PENDING_VERIFY/UNDEFINED -> VALID -> INVALID after explicit rollback, and get_last_invalid_partition() == next_update_partition."
+    },
+    {
+      "id": "UM-014",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 432,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test rollback. factory, OTA0, OTA1, rollback -> OTA0",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)",
+        "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE (auto-aborts PENDING_VERIFY on reboot -> ESP_OTA_IMG_ABORTED; else explicit rollback -> ESP_OTA_IMG_INVALID)"
+      ],
+      "c_api_symbols": [
+        "esp_ota_get_last_invalid_partition",
+        "esp_ota_get_state_partition",
+        "esp_ota_mark_app_valid_cancel_rollback",
+        "esp_ota_mark_app_invalid_rollback_and_reboot",
+        "esp_ota_get_next_update_partition",
+        "ESP_OTA_IMG_VALID",
+        "ESP_OTA_IMG_PENDING_VERIFY",
+        "ESP_OTA_IMG_ABORTED",
+        "ESP_OTA_IMG_INVALID"
+      ],
+      "stages": [
+        "start_test",
+        "test_rollback2",
+        "test_rollback2",
+        "test_rollback2",
+        "test_rollback2_1"
+      ],
+      "summary": "5-stage rollback test: factory updates OTA0 -> OTA0 marks valid and updates OTA1 -> OTA1 either reboots in PENDING_VERIFY (rollback enabled) or calls esp_ota_mark_app_invalid_rollback_and_reboot() -> OTA0 verifies rollback to OTA0 (VALID) with last invalid partition == OTA1 (ABORTED or INVALID).",
+      "assertions_summary": "Asserts rollback target is OTA0 (ESP_OTA_IMG_VALID) and last_invalid_partition is OTA1 with ESP_OTA_IMG_ABORTED (rollback enabled) or ESP_OTA_IMG_INVALID (rollback disabled)."
+    },
+    {
+      "id": "UM-015",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 486,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test erase_last_boot_app_partition. factory, OTA1, OTA0, factory",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)"
+      ],
+      "c_api_symbols": [
+        "esp_ota_erase_last_boot_app_partition",
+        "esp_ota_mark_app_invalid_rollback_and_reboot"
+      ],
+      "stages": [
+        "start_test",
+        "test_erase_last_app_flow",
+        "test_erase_last_app_flow",
+        "test_erase_last_app_flow",
+        "test_erase_last_app_rollback"
+      ],
+      "summary": "5-stage test: factory -> OTA0 -> OTA1, where OTA1 calls esp_ota_erase_last_boot_app_partition() (erasing OTA0) and then esp_ota_mark_app_invalid_rollback_and_reboot(), causing bootloader to fall back to factory, where esp_ota_erase_last_boot_app_partition() returns ESP_FAIL.",
+      "assertions_summary": "Asserts esp_ota_erase_last_boot_app_partition() returns ESP_OK on OTA1 and ESP_FAIL after falling back to factory."
+    },
+    {
+      "id": "UM-016",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 517,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Switching between factory, OTA0 using esp_ota_write_with_offset",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)"
+      ],
+      "c_api_symbols": [
+        "esp_ota_begin",
+        "esp_ota_write_with_offset",
+        "esp_ota_end",
+        "esp_ota_set_boot_partition",
+        "esp_ota_get_running_partition",
+        "esp_ota_mark_app_valid_cancel_rollback"
+      ],
+      "stages": [
+        "start_test",
+        "test_flow6",
+        "test_flow6"
+      ],
+      "summary": "3-stage deep-sleep reboot test: factory writes running app image to OTA0 in 4KB chunks using esp_ota_write_with_offset(), sets boot partition to OTA0, reboots, and verifies OTA0 runs cleanly.",
+      "assertions_summary": "Asserts running partition transitions from FACTORY to OTA_0 with ESP_OK on esp_ota_write_with_offset()."
+    },
+    {
+      "id": "UM-017",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 620,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test rollback. Updated partition invalidated after esp_ota_begin",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)",
+        "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE (gates ota_state == ESP_OTA_IMG_VALID / ESP_ERR_NOT_FOUND checks)"
+      ],
+      "c_api_symbols": [
+        "esp_ota_begin",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_ota_get_state_partition",
+        "esp_ota_get_last_invalid_partition",
+        "esp_ota_mark_app_valid_cancel_rollback"
+      ],
+      "stages": [
+        "start_test",
+        "test_rollback3",
+        "test_rollback3",
+        "test_rollback3",
+        "test_rollback3_1"
+      ],
+      "summary": "5-stage rollback test: factory -> OTA0 (valid) -> OTA1 (valid), then OTA1 calls esp_ota_begin() on OTA0 (invalidating OTA0's otadata entry to ESP_ERR_NOT_FOUND when rollback enabled), writes and ends OTA without calling esp_ota_set_boot_partition(), reboots, and verifies device remains on OTA1 (VALID) with OTA0 invalidated.",
+      "assertions_summary": "Asserts esp_ota_get_state_partition(OTA0) transitions from ESP_OTA_IMG_VALID to ESP_ERR_NOT_FOUND immediately after esp_ota_begin() and remains ESP_ERR_NOT_FOUND after reboot while OTA1 stays ESP_OTA_IMG_VALID."
+    },
+    {
+      "id": "UM-018",
+      "component": "app_update",
+      "subapp": "components/app_update/test_apps/test_app_update",
+      "file": "components/app_update/test_apps/test_app_update/main/test_switch_ota.c",
+      "line": 668,
+      "macro": "TEST_CASE_MULTIPLE_STAGES",
+      "name": "Test esp_rewrite_otadata. Updated sequence number for non-running partition always",
+      "tags": "[app_update][timeout=90][reset=DEEPSLEEP_RESET, DEEPSLEEP_RESET, DEEPSLEEP_RESET, SW_CPU_RESET]",
+      "compatibility": "S0-compatible (multi-stage reboot)",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "Two-OTA partition table (factory, ota_0, ota_1, otadata)",
+        "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE (gates running_partition state check after double app_update())"
+      ],
+      "c_api_symbols": [
+        "esp_ota_begin",
+        "esp_ota_write",
+        "esp_ota_end",
+        "esp_ota_set_boot_partition",
+        "esp_ota_get_running_partition",
+        "esp_ota_get_state_partition",
+        "esp_ota_mark_app_valid_cancel_rollback"
+      ],
+      "stages": [
+        "start_test",
+        "test_rollback4",
+        "test_rollback4",
+        "test_rollback4"
+      ],
+      "summary": "4-stage test: factory -> OTA0, where OTA0 marks valid and calls app_update() twice before rebooting; verifies esp_rewrite_otadata() only updates the non-running partition slot so esp_ota_get_state_partition(running_partition) still succeeds (ESP_OK) under rollback, then reboots into OTA1 and marks valid.",
+      "assertions_summary": "Asserts esp_ota_get_state_partition(running_partition, &ota_state) == ESP_OK after two consecutive app_update() calls without reboot, and stage 4 boots into OTA_1."
+    }
+  ]
+}

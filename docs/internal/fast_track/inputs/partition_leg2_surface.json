@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "partition",
+  "stage": "1B",
+  "wave": "1B.2",
+  "tier": "Tier 2",
+  "chunk_origin": "C09 (Seam #4 Micro-Slice)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "partition",
+    "component": "idf_cpp_partition",
+    "namespace": "idf_cpp::storage",
+    "idf_requires": [
+      "idf_cpp_core",
+      "esp_partition"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "Partition view, PartitionIterator, find_first/find, RAII PartitionMmapGuard",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 1,
+    "active_headers_loc": 682,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 0,
+    "layer_c_included_loc": 0,
+    "total_in_scope_headers": 1,
+    "total_in_scope_loc": 682
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/storage/partition.rst"
+    ],
+    "api_guides": [
+      "docs/en/api-guides/partition-tables.rst"
+    ]
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_partition/include/esp_partition.h",
+      "idf_component": "esp_partition",
+      "loc": 682,
+      "size_bytes": 36662,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "partition",
+      "target_component": "idf_cpp_partition",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": []
+}

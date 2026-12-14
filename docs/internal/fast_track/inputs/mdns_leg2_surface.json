@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "mdns",
+  "stage": "1B",
+  "wave": "1B.3",
+  "tier": "Tier 2",
+  "chunk_origin": "C13 + Registry (espressif/mdns)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "mdns",
+    "component": "idf_cpp_mdns",
+    "namespace": "idf_cpp::mdns",
+    "idf_requires": [
+      "idf_cpp_core",
+      "idf_cpp_ip",
+      "espressif__mdns"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "RAII ServiceDaemon, ScopedService, TxtItem span (NULL vs empty), RAII QueryResults/BrowseHandle",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 0,
+    "active_headers_loc": 0,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 0,
+    "layer_c_included_loc": 0,
+    "total_in_scope_headers": 0,
+    "total_in_scope_loc": 0
+  },
+  "external_registry_dependencies": [
+    {
+      "slug": "espressif/mdns",
+      "version_constraint": "^1.15.1",
+      "verified_latest": "1.15.1",
+      "transitive_deps": [],
+      "seam_contract": "Component-local idf_component.yml wrapping mdns.h (ServiceDaemon, ScopedService, TxtItem span, QueryResults/BrowseHandle)",
+      "reference_annex": "docs/phase0/03_C13_REGISTRY_SEAM_ANNEX.md"
+    }
+  ],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/protocols/mdns.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": []
+}

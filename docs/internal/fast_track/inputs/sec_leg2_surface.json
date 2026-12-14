@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "sec",
+  "stage": "1B",
+  "wave": "1B.1",
+  "tier": "Tier 1",
+  "chunk_origin": "C10A (Seam #5)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "sec",
+    "component": "idf_cpp_sec",
+    "namespace": "idf_cpp::sec",
+    "idf_requires": [
+      "idf_cpp_core",
+      "mbedtls",
+      "esp_security",
+      "nvs_flash",
+      "bootloader_support"
+    ],
+    "target_conditional_requires": [
+      "nvs_sec_provider / SOC_HMAC_SUPPORTED / SOC_DIG_SIGN_SUPPORTED (S1 esp32s2/esp32s3)"
+    ],
+    "key_abstractions": "Idempotent ensure_psa_initialized() (0 mbedtls_psa_crypto_free per AUD-L3L4-002), PsaKeyHandle, KeyAttributes, multi-part Hash/MAC/Cipher/AEAD/KDF (abort on drop), sign/verify_hash, ZeroizedArray/ZeroizedVector, constant_time_equal, Polyfill #6 MacEngine/Signer",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 7,
+    "active_headers_loc": 785,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 11,
+    "layer_c_included_loc": 11980,
+    "total_in_scope_headers": 18,
+    "total_in_scope_loc": 12765
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/protocols/mbedtls.rst",
+      "docs/en/api-reference/peripherals/hmac.rst",
+      "docs/en/api-reference/peripherals/ds.rst",
+      "docs/en/api-reference/storage/nvs_encryption.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/bootloader_support/include/bootloader_random.h",
+      "idf_component": "bootloader_support",
+      "loc": 60,
+      "size_bytes": 1854,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_security/include/esp_crypto_lock.h",
+      "idf_component": "esp_security",
+      "loc": 141,
+      "size_bytes": 3701,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_security/include/esp_crypto_periph_clk.h",
+      "idf_component": "esp_security",
+      "loc": 72,
+      "size_bytes": 1541,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_security/include/esp_ds.h",
+      "idf_component": "esp_security",
+      "loc": 289,
+      "size_bytes": 13474,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_security/include/esp_ds_err.h",
+      "idf_component": "esp_security",
+      "loc": 23,
+      "size_bytes": 993,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_security/include/esp_hmac.h",
+      "idf_component": "esp_security",
+      "loc": 82,
+      "size_bytes": 3403,
+      "soc_tier": "S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/nvs_sec_provider/include/nvs_sec_provider.h",
+      "idf_component": "nvs_sec_provider",
+      "loc": 118,
+      "size_bytes": 4561,
+      "soc_tier": "S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": [
+    {
+      "path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/constant_time.h",
+      "idf_component": "mbedtls",
+      "loc": 36,
+      "classification": "Include-Micro",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::constant_time_equal(std::span<const std::byte>, std::span<const std::byte>) (timing-safe comparison wrapping mbedtls_ct_memcmp)",
+      "public_symbols_summary": [
+        "mbedtls_ct_memcmp"
+      ],
+      "rationale": "Confirmed Include-Micro (C10) per Stage E ruling AUD-L3L4-008: 36-LOC single-function header (mbedtls_ct_memcmp) with zero transitive bloat, eliminating timing side-channels vs std::memcmp/std::ranges::equal and directly consumed by protocomm/security1.c."
+    },
+    {
+      "path": "components/mbedtls/mbedtls/tf-psa-crypto/include/mbedtls/platform_util.h",
+      "idf_component": "mbedtls",
+      "loc": 197,
+      "classification": "Include-Bounded-PSA",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::zeroize(std::span<std::byte>), idf_cpp::sec::ZeroizedArray<N>, idf_cpp::sec::ZeroizedVector<T> (RAII wipe-on-drop eliminating ProvisioningSecurity manual zeroize boilerplate)",
+      "public_symbols_summary": [
+        "mbedtls_platform_zeroize",
+        "mbedtls_platform_gmtime_r",
+        "MBEDTLS_CHECK_RETURN_CRITICAL",
+        "MBEDTLS_CHECK_RETURN_TYPICAL",
+        "MBEDTLS_CHECK_RETURN_OPTIONAL",
+        "MBEDTLS_IGNORE_RETURN"
+      ],
+      "rationale": "Provides compiler-barriered mbedtls_platform_zeroize() used 5x in motivating-firmware-project ProvisioningSecurity to scrub sensitive key/DH/PSK/IV buffers on destruction/move; classified Include-Bounded-PSA verbatim per LAYER_C_AUDIT_RUBRIC.md \u00a72 and Stage E ruling AUD-L3L4-007."
+    },
+    {
+      "path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto.h",
+      "idf_component": "mbedtls",
+      "loc": 5999,
+      "classification": "Include-Bounded-PSA",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::ensure_psa_initialized() (non-destroying idempotent check over psa_crypto_init(); NO global mbedtls_psa_crypto_free() teardown), idf_cpp::sec::PsaKeyHandle (RAII psa_destroy_key), HashOperation, MacOperation, CipherOperation, AeadOperation, KeyDerivation, key_agreement(), sign_hash()/verify_hash(), random_bytes() (bounded on-demand subset; explicit abort() on drop; excludes PAKE/interruptible ops)",
+      "public_symbols_summary": [
+        "psa_crypto_init",
+        "psa_generate_key",
+        "psa_import_key",
+        "psa_destroy_key",
+        "psa_export_public_key",
+        "psa_hash_compute",
+        "psa_mac_compute",
+        "psa_cipher_encrypt_setup",
+        "psa_aead_encrypt",
+        "psa_raw_key_agreement",
+        "psa_sign_hash",
+        "psa_verify_hash",
+        "psa_generate_random"
+      ],
+      "rationale": "Primary MbedTLS 4 / TF-PSA-Crypto API (ADR-010). Directly replaces raw psa_key_id_t lifecycle and repeated psa_cipher_abort() cleanup paths observed in motivating-firmware-project ProvisioningSecurity/NvsWifiStore and enables S0 fallback for ADR-009 MacEngine/Signer."
+    },
+    {
+      "path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_sizes.h",
+      "idf_component": "mbedtls",
+      "loc": 1301,
+      "classification": "Include-Bounded-PSA",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::sizes constexpr sizing utilities (hash_length, mac_length, aead_encrypt_output_size, export_key_max_size, signature_max_size) for fixed-capacity std::array buffers",
+      "public_symbols_summary": [
+        "PSA_BITS_TO_BYTES",
+        "PSA_HASH_LENGTH",
+        "PSA_HASH_MAX_SIZE",
+        "PSA_MAC_LENGTH",
+        "PSA_AEAD_ENCRYPT_OUTPUT_SIZE",
+        "PSA_KEY_EXPORT_ECC_PUBLIC_KEY_MAX_SIZE",
+        "PSA_SIGNATURE_MAX_SIZE"
+      ],
+      "rationale": "Provides compile-time buffer-sizing macros essential for heap-free std::array crypto output buffers in embedded C++26 wrappers (hash, AEAD, signatures, key export)."
+    },
+    {
+      "path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_struct.h",
+      "idf_component": "mbedtls",
+      "loc": 638,
+      "classification": "Include-Bounded-PSA",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::KeyAttributes (fluent builder with RAII psa_reset_key_attributes) and value-stored operation state members in HashOperation / MacOperation / CipherOperation / AeadOperation / KeyDerivation",
+      "public_symbols_summary": [
+        "psa_key_attributes_t",
+        "psa_hash_operation_s",
+        "psa_cipher_operation_s",
+        "psa_mac_operation_s",
+        "psa_aead_operation_s",
+        "psa_key_derivation_s",
+        "psa_key_attributes_init",
+        "psa_cipher_operation_init"
+      ],
+      "rationale": "Required transitive backing for psa_key_attributes_t and multipart operation structs wrapped by C++26 stack-allocated RAII crypto operations."
+    },
+    {
+      "path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_types.h",
+      "idf_component": "mbedtls",
+      "loc": 466,
+      "classification": "Include-Bounded-PSA",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::KeyType, idf_cpp::sec::Algorithm, idf_cpp::sec::KeyLifetime, idf_cpp::sec::EccFamily, idf_cpp::sec::DhFamily, idf_cpp::sec::PsaStatus -> idf_cpp::Error category adapter",
+      "public_symbols_summary": [
+        "psa_status_t",
+        "psa_key_type_t",
+        "psa_ecc_family_t",
+        "psa_dh_family_t",
+        "psa_algorithm_t",
+        "psa_key_lifetime_t",
+        "psa_key_usage_t",
+        "psa_key_id_t",
+        "psa_key_attributes_t"
+      ],
+      "rationale": "Defines all fundamental PSA Crypto scalar/handle type aliases directly referenced alongside psa/crypto.h in motivating-firmware-project and required for strongly typed C++26 wrappers."
+    },
+    {
+      "path": "components/mbedtls/mbedtls/tf-psa-crypto/include/psa/crypto_values.h",
+      "idf_component": "mbedtls",
+      "loc": 2827,
+      "classification": "Include-Bounded-PSA",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::KeyUsage (typed Flags enum), idf_cpp::sec::HashAlg, idf_cpp::sec::CipherAlg, idf_cpp::sec::AeadAlg, idf_cpp::sec::MacAlg, idf_cpp::sec::KeyAgreementAlg, idf_cpp::sec::PsaError mapping",
+      "public_symbols_summary": [
+        "PSA_SUCCESS",
+        "PSA_ERROR_GENERIC_ERROR",
+        "PSA_ERROR_NOT_SUPPORTED",
+        "PSA_ERROR_BAD_STATE",
+        "PSA_ALG_SHA_256",
+        "PSA_ALG_CFB",
+        "PSA_ALG_FFDH",
+        "PSA_KEY_TYPE_AES",
+        "PSA_KEY_TYPE_DH_KEY_PAIR",
+        "PSA_KEY_USAGE_ENCRYPT",
+        "PSA_KEY_ID_NULL"
+      ],
+      "rationale": "Defines all PSA status codes, algorithm identifiers, key types, and usage flags directly consumed in motivating-firmware-project and needed for type-safe C++26 enum/flag surfaces."
+    },
+    {
+      "path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_opaque.h",
+      "idf_component": "mbedtls",
+      "loc": 106,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::HmacOpaqueLocation / idf_cpp::sec::EfuseHmacKeyLifetime (persistent & volatile) integrated into idf_cpp::sec::MacEngine (ADR-009 S1 HW backend)",
+      "public_symbols_summary": [
+        "PSA_KEY_LOCATION_ESP_HMAC",
+        "PSA_KEY_LIFETIME_ESP_HMAC",
+        "PSA_KEY_LIFETIME_ESP_HMAC_VOLATILE",
+        "esp_hmac_import_key_opaque",
+        "esp_hmac_compute_opaque",
+        "esp_hmac_setup_opaque"
+      ],
+      "rationale": "Documented user-facing PSA opaque lifetime macros for S1 eFuse HMAC hardware peripheral (SOC_HMAC_SUPPORTED on esp32s2/esp32s3; hmac.rst explicitly instructs users to include this header). Driver entrypoints themselves are internal to PSA dispatch."
+    },
+    {
+      "path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_hmac_opaque_contexts.h",
+      "idf_component": "mbedtls",
+      "loc": 50,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::EfuseHmacKeyRef (type-safe wrapper over esp_hmac_opaque_key_t eFuse key block ID for PsaKeyHandle::import_opaque)",
+      "public_symbols_summary": [
+        "esp_hmac_opaque_key_t",
+        "esp_hmac_opaque_operation_t",
+        "ESP_HMAC_RESULT_SIZE"
+      ],
+      "rationale": "In Doxyfile & hmac.rst API Reference; defines esp_hmac_opaque_key_t required by user code when importing S1 hardware eFuse HMAC keys into PSA Crypto (SOC_HMAC_SUPPORTED on esp32s2/esp32s3)."
+    },
+    {
+      "path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_rsa_ds.h",
+      "idf_component": "mbedtls",
+      "loc": 281,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::RsaDsOpaqueLocation / idf_cpp::sec::RsaDsSignerOptions (v1.0 scoped strictly to PSA_KEY_LIFETIME_ESP_RSA_DS* persistent/volatile lifetimes + esp_rsa_ds_opaque_set_session_timeout; defers custom ITS esp_rsa_ds_{format,parse}_persistent_key_buffer helpers until PSA ITS is promoted) integrated into idf_cpp::sec::Signer (ADR-009 S1 HW backend)",
+      "public_symbols_summary": [
+        "PSA_KEY_LOCATION_ESP_RSA_DS",
+        "PSA_KEY_LIFETIME_ESP_RSA_DS",
+        "PSA_KEY_LIFETIME_ESP_RSA_DS_VOLATILE",
+        "esp_rsa_ds_persistent_key_buffer_size",
+        "esp_rsa_ds_format_persistent_key_buffer",
+        "esp_rsa_ds_parse_persistent_key_buffer",
+        "esp_rsa_ds_opaque_set_session_timeout"
+      ],
+      "rationale": "Documented user-facing PSA opaque RSA Digital Signature peripheral API (SOC_DIG_SIGN_SUPPORTED on esp32s2/esp32s3; ds.rst directs users to include this header alongside psa/crypto.h). Bounded per AUD-L3L4-008 to exclude custom ITS serialization helpers (esp_rsa_ds_{format,parse}_persistent_key_buffer) while PSA ITS remains deferred."
+    },
+    {
+      "path": "components/mbedtls/port/psa_driver/include/psa_crypto_driver_esp_rsa_ds_contexts.h",
+      "idf_component": "mbedtls",
+      "loc": 79,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S1",
+      "target_domain": "sec",
+      "target_component": "idf_cpp_sec",
+      "proposed_cpp_surface": "idf_cpp::sec::RsaDsDataContext / idf_cpp::sec::RsaDsOpaqueKeyRef (lifetime-pinned RAII wrapper around esp_ds_data_ctx_t and esp_rsa_ds_opaque_key_t)",
+      "public_symbols_summary": [
+        "esp_rsa_ds_padding_t",
+        "esp_ds_data_ctx_t",
+        "esp_rsa_ds_opaque_key_t",
+        "esp_rsa_ds_opaque_sign_hash_operation_t"
+      ],
+      "rationale": "In Doxyfile & ds.rst API Reference and directly included by mutual_auth_example.c; defines esp_ds_data_ctx_t and esp_rsa_ds_opaque_key_t required to import S1 RSA-DS keys into PSA Crypto (SOC_DIG_SIGN_SUPPORTED)."
+    }
+  ]
+}

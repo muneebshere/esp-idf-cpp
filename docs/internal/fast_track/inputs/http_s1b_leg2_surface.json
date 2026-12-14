@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "http_s1b",
+  "stage": "1B",
+  "wave": "1B.2",
+  "tier": "Tier 2",
+  "chunk_origin": "C13 (Stage 1B Complete)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "http",
+    "component": "idf_cpp_http",
+    "namespace": "idf_cpp::http",
+    "idf_requires": [
+      "idf_cpp_core",
+      "idf_cpp_tls",
+      "esp_http_server",
+      "esp_https_server",
+      "esp_http_client",
+      "tcp_transport"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "HttpsServer, HttpClient (std::chrono timeouts, streaming/events), TransportTcp/TransportSsl/TransportWs",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 7,
+    "active_headers_loc": 2341,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 0,
+    "layer_c_included_loc": 0,
+    "total_in_scope_headers": 7,
+    "total_in_scope_loc": 2341
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/protocols/esp_https_server.rst",
+      "docs/en/api-reference/protocols/esp_http_client.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/esp_http_client/include/esp_http_client.h",
+      "idf_component": "esp_http_client",
+      "loc": 1019,
+      "size_bytes": 45332,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "http",
+      "target_component": "idf_cpp_http",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp_https_server/include/esp_https_server.h",
+      "idf_component": "esp_https_server",
+      "loc": 271,
+      "size_bytes": 10345,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "http",
+      "target_component": "idf_cpp_http",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/tcp_transport/include/esp_transport.h",
+      "idf_component": "tcp_transport",
+      "loc": 378,
+      "size_bytes": 12252,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "http",
+      "target_component": "idf_cpp_http",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/tcp_transport/include/esp_transport_socks_proxy.h",
+      "idf_component": "tcp_transport",
+      "loc": 61,
+      "size_bytes": 1816,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "http",
+      "target_component": "idf_cpp_http",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/tcp_transport/include/esp_transport_ssl.h",
+      "idf_component": "tcp_transport",
+      "loc": 313,
+      "size_bytes": 12755,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "http",
+      "target_component": "idf_cpp_http",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/tcp_transport/include/esp_transport_tcp.h",
+      "idf_component": "tcp_transport",
+      "loc": 48,
+      "size_bytes": 1218,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "http",
+      "target_component": "idf_cpp_http",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/tcp_transport/include/esp_transport_ws.h",
+      "idf_component": "tcp_transport",
+      "loc": 251,
+      "size_bytes": 8311,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "http",
+      "target_component": "idf_cpp_http",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": []
+}

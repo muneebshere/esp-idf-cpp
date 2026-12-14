@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0.0",
+  "fast_track_key": "tls",
+  "stage": "1B",
+  "wave": "1B.1",
+  "tier": "Tier 1",
+  "chunk_origin": "C10B (Seam #5)",
+  "esp_idf_root": "${IDF_PATH}",
+  "clean_room_boundary": "Leg-2 architect/completeness surface ONLY; blind test extraction paths are strictly excluded.",
+  "component_spec": {
+    "domain": "tls",
+    "component": "idf_cpp_tls",
+    "namespace": "idf_cpp::tls",
+    "idf_requires": [
+      "idf_cpp_core",
+      "idf_cpp_sec",
+      "esp-tls",
+      "mbedtls",
+      "bootloader_support"
+    ],
+    "target_conditional_requires": [],
+    "key_abstractions": "TlsSession, TlsConfig, CrtBundle (zero raw mbedtls_ssl_config* / mbedtls_x509_crt* in public .hpp per AUD-L3L4-003), app-runtime bootloader_support image/flash-encrypt/secure-boot metadata",
+    "pre_arbitrated_doc": null
+  },
+  "header_accounting": {
+    "active_headers_count": 15,
+    "active_headers_loc": 3484,
+    "deprecated_skipped_count": 0,
+    "deprecated_skipped_loc": 0,
+    "layer_c_included_count": 1,
+    "layer_c_included_loc": 76,
+    "total_in_scope_headers": 16,
+    "total_in_scope_loc": 3560
+  },
+  "external_registry_dependencies": [],
+  "esp_idf_rst_docs": {
+    "api_reference": [
+      "docs/en/api-reference/protocols/esp_tls.rst",
+      "docs/en/api-reference/system/bootloader_image_format.rst"
+    ],
+    "api_guides": []
+  },
+  "active_headers": [
+    {
+      "path": "components/bootloader_support/include/bootloader_clock.h",
+      "idf_component": "bootloader_support",
+      "loc": 25,
+      "size_bytes": 490,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/bootloader_common.h",
+      "idf_component": "bootloader_support",
+      "loc": 297,
+      "size_bytes": 11579,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/bootloader_mem.h",
+      "idf_component": "bootloader_support",
+      "loc": 16,
+      "size_bytes": 237,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/bootloader_memory_utils.h",
+      "idf_component": "bootloader_support",
+      "loc": 256,
+      "size_bytes": 7119,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/bootloader_util.h",
+      "idf_component": "bootloader_support",
+      "loc": 37,
+      "size_bytes": 772,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/esp_app_format.h",
+      "idf_component": "bootloader_support",
+      "loc": 127,
+      "size_bytes": 5923,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/esp_flash_data_types.h",
+      "idf_component": "bootloader_support",
+      "loc": 7,
+      "size_bytes": 274,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/esp_flash_encrypt.h",
+      "idf_component": "bootloader_support",
+      "loc": 229,
+      "size_bytes": 8041,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/esp_flash_partitions.h",
+      "idf_component": "bootloader_support",
+      "loc": 135,
+      "size_bytes": 5327,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/esp_image_format.h",
+      "idf_component": "bootloader_support",
+      "loc": 232,
+      "size_bytes": 9281,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/bootloader_support/include/esp_secure_boot.h",
+      "idf_component": "bootloader_support",
+      "loc": 387,
+      "size_bytes": 15586,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp-tls/esp-tls-crypto/esp_tls_crypto.h",
+      "idf_component": "esp-tls",
+      "loc": 53,
+      "size_bytes": 1517,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": false,
+      "doxyfile_targets": [],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp-tls/esp_tls.h",
+      "idf_component": "esp-tls",
+      "loc": 854,
+      "size_bytes": 40713,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp-tls/esp_tls_custom_stack.h",
+      "idf_component": "esp-tls",
+      "loc": 734,
+      "size_bytes": 33565,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    },
+    {
+      "path": "components/esp-tls/esp_tls_errors.h",
+      "idf_component": "esp-tls",
+      "loc": 95,
+      "size_bytes": 5739,
+      "soc_tier": "S0+S1",
+      "in_doxyfile": true,
+      "doxyfile_targets": [
+        "ALL"
+      ],
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "rationale": "component_map"
+    }
+  ],
+  "deprecated_skipped_headers": [],
+  "layer_c_headers": [
+    {
+      "path": "components/mbedtls/esp_crt_bundle/include/esp_crt_bundle.h",
+      "idf_component": "mbedtls",
+      "loc": 76,
+      "classification": "Include-Opt1",
+      "s0_s1_relevance": "S0+S1",
+      "target_domain": "tls",
+      "target_component": "idf_cpp_tls",
+      "proposed_cpp_surface": "idf_cpp::tls::CrtBundle (set_custom(std::span<const std::byte>) + esp-tls config use_crt_bundle() binding; excludes raw mbedtls_ssl_config* / mbedtls_x509_crt* vocabulary types from public .hpp)",
+      "public_symbols_summary": [
+        "esp_crt_bundle_attach",
+        "esp_crt_bundle_detach",
+        "esp_crt_bundle_set",
+        "esp_crt_bundle_in_use"
+      ],
+      "rationale": "First-party documented ESP-IDF X.509 certificate bundle API (Doxyfile + esp_crt_bundle.rst); active across S0+S1 and central to esp-tls/OTA/MQTT TLS verification. Bounded per AUD-L3L4-003 so raw mbedtls_ssl_config* (esp_crt_bundle_detach) and const mbedtls_x509_crt* (esp_crt_bundle_in_use) never leak into public C++26 .hpp signatures."
+    }
+  ]
+}

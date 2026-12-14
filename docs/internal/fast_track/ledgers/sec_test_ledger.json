@@ -1,0 +1,3361 @@
+{
+  "schema_version": "1.0",
+  "fast_track_key": "sec",
+  "stage": "1B",
+  "wave": "1B.1",
+  "chunk": "C10A",
+  "esp_idf_version": "v6.1",
+  "components_covered": [
+    "esp_security",
+    "mbedtls"
+  ],
+  "source_files": [
+    "components/esp_security/test_apps/crypto_drivers/main/test_app_main.c",
+    "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+    "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+    "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+    "components/esp_security/test_apps/fault_assert_opt_check/main/test_fault_assert.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/app_main.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_apb_dport_access.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_ds_sign_and_decrypt.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls_mpi.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls_utils.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_perf.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_parallel.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cipher.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_ecdsa.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_gcm.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_rsa.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_sha.c",
+    "components/mbedtls/test_apps/mbedtls_ut/main/test_sha_perf.c",
+    "components/mbedtls/test_apps/persistent_storage_format/main/app_main.c",
+    "components/mbedtls/test_apps/persistent_storage_format/main/test_persistent_format.c"
+  ],
+  "pytest_files": [
+    "components/esp_security/test_apps/crypto_drivers/pytest_crypto_drivers.py",
+    "components/mbedtls/test_apps/mbedtls_ut/pytest_mbedtls_ut.py",
+    "components/mbedtls/test_apps/persistent_storage_format/pytest_persistent_storage_format.py"
+  ],
+  "test_case_counts": {
+    "s0_compatible": 83,
+    "s1_only": 30,
+    "active_s0_s1_test_cases": 113,
+    "s2_s4_deferred": 13,
+    "excluded_non_s0_hw_crypto": 45,
+    "other_unity_macros_in_scope": 0,
+    "other_unity_macros_by_kind": {},
+    "total_test_cases_in_scope": 126,
+    "static_assert_candidates": 20
+  },
+  "notes": [
+    "Non-test harness/helper files: esp_security crypto_drivers/main/test_app_main.c (Unity setUp/tearDown with heap leak check and crypto lock warmup), fault_assert_opt_check/main/test_fault_assert.c (no Unity TEST_CASEs; ELF disassembly check for ESP_FAULT_ASSERT), mbedtls_ut/main/app_main.c (setUp AES warmup + heap integrity/leak tearDown), test_apb_dport_access.c, test_mbedtls_utils.c, persistent_storage_format/main/app_main.c.",
+    "s2_s4_deferred (13 tests, all in components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c under #if SOC_KEY_MANAGER_SUPPORTED && !CONFIG_IDF_TARGET_ESP32S31): XTS-AES-128 key deploy (AES/ECDH0/Random/ECDH1 at lines 160, 186, 213, 235), ECDSA key deploy (random at line 267), HMAC key deploy (AES/ECDH0/random/ECDH1 at lines 300, 325, 351, 372), DS key deploy (AES/ECDH0/random/ECDH1 at lines 426, 451, 477, 498).",
+    "excluded_non_s0_hw_crypto (45 tests per sec_leg1_tests.json): test_ds_sign_and_decrypt.c (5: DS RSA PSA sign/decrypt S1-only at L54, L100, L169, L232, L295); test_ecp.c (4: HW ECC SECP256R1/SECP384R1 multiply/verify S2-S4 at L328, L338, L390, L396); HW crypto perf benchmarks (6: test_md5.c:228, test_psa_aes_gcm.c:476/564, test_psa_aes_perf.c:22, test_psa_rsa.c:218, test_sha_perf.c:24); disabled #if 0 (3: test_psa_aes.c:956/1383 CFB-8, test_psa_sha.c:579 SHA512/t); ARIA ESP32-S3 only (3: test_psa_cipher.c:38, test_psa_gcm.c:24/134); test_psa_ecdsa.c (17: HW ECC/ECDSA verify/sign/deterministic/export/error-codes S2-S4 at L294, L305, L350, L371, L496, L505, L540, L558, L580, L593, L604, L627, L717, L726, L738, L756, L914); test_psa_hmac.c (2: opaque eFuse HMAC S1-only at L254, L290); test_psa_sha.c:653 (1: SHA256 PSRAM DMA large buffer S1-only); test_persistent_format.c (4: persistent NVS fixture capture/consume S2-S3 at L112, L218, L253, L301).",
+    "TC-051 (Test PSA MD5 error cases) mixes NULL-pointer arg checks (preventable via std::span) with runtime buffer-too-small and double-abort checks; marked runtime_unity with static_assert_candidate=false."
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 76,
+      "name": "Digital Signature Parameter Encryption data NULL",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_encrypt_params_using_key_type"
+      ],
+      "summary": "Verifies esp_ds_encrypt_params_using_key_type rejects a NULL data output pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_encrypt_params_using_key_type(NULL, iv, &p_data, key, ESP_DS_KEY_HMAC))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-002",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 85,
+      "name": "Digital Signature Parameter Encryption iv NULL",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_encrypt_params_using_key_type"
+      ],
+      "summary": "Verifies esp_ds_encrypt_params_using_key_type rejects a NULL IV pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_encrypt_params_using_key_type(&data, NULL, &p_data, key, ESP_DS_KEY_HMAC))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-003",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 94,
+      "name": "Digital Signature Parameter Encryption p_data NULL",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_encrypt_params_using_key_type"
+      ],
+      "summary": "Verifies esp_ds_encrypt_params_using_key_type rejects a NULL plaintext p_data pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_encrypt_params_using_key_type(&data, iv, NULL, key, ESP_DS_KEY_HMAC))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-004",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 103,
+      "name": "Digital Signature Parameter Encryption key NULL",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_encrypt_params_using_key_type"
+      ],
+      "summary": "Verifies esp_ds_encrypt_params_using_key_type rejects a NULL key pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_encrypt_params_using_key_type(&data, iv, &p_data, NULL, ESP_DS_KEY_HMAC))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-005",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 112,
+      "name": "Digital Signature Parameter Encryption",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED",
+        "CONFIG_IDF_TARGET_ESP32S2 || CONFIG_IDF_TARGET_ESP32S3"
+      ],
+      "c_api_symbols": [
+        "esp_ds_encrypt_params_using_key_type"
+      ],
+      "summary": "Encrypts DS parameters for all generated test vectors and checks rsa_length, IV, and ciphertext C.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, r)",
+        "TEST_ASSERT_EQUAL(t->p_data.length, result.rsa_length)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(t->iv, result.iv, ETS_DS_IV_LEN)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(t->expected_c, result.c, ETS_DS_C_LEN)"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-006",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 136,
+      "name": "Digital Signature start Invalid message",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign"
+      ],
+      "summary": "Verifies esp_ds_start_sign rejects a NULL message pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_start_sign(NULL, &ds_data, HMAC_KEY1, &ctx))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-007",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 145,
+      "name": "Digital Signature start Invalid data",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign"
+      ],
+      "summary": "Verifies esp_ds_start_sign rejects a NULL ds_data pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_start_sign(message, NULL, HMAC_KEY1, &ctx))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-008",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 153,
+      "name": "Digital Signature start Invalid context",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign"
+      ],
+      "summary": "Verifies esp_ds_start_sign rejects a NULL context output pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_start_sign(message, &ds_data, HMAC_KEY1, NULL))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-009",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 162,
+      "name": "Digital Signature RSA length 0",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign"
+      ],
+      "summary": "Verifies esp_ds_start_sign rejects rsa_length == 0 (raw invalid enum value).",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_start_sign(message, &ds_data, HMAC_KEY1, NULL))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-010",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 171,
+      "name": "Digital Signature RSA length too long",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign"
+      ],
+      "summary": "Verifies esp_ds_start_sign rejects out-of-range rsa_length == 128.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_start_sign(message, &ds_data, HMAC_KEY1, NULL))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-011",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 180,
+      "name": "Digital Signature start HMAC key out of range",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED",
+        "SOC_HMAC_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign",
+        "hmac_key_id_t"
+      ],
+      "summary": "Verifies esp_ds_start_sign rejects out-of-range HMAC key IDs (HMAC_KEY_MAX and HMAC_KEY0 - 1).",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_start_sign(message, &ds_data, HMAC_KEY_MAX, &ctx))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_start_sign(message, &ds_data, HMAC_KEY0 - 1, &ctx))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-012",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 191,
+      "name": "Digital Signature finish Invalid signature ptr",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_finish_sign"
+      ],
+      "summary": "Verifies esp_ds_finish_sign rejects a NULL signature output pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_finish_sign(NULL, ctx))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-013",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 198,
+      "name": "Digital Signature finish Invalid context",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_finish_sign"
+      ],
+      "summary": "Verifies esp_ds_finish_sign rejects a NULL context pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_finish_sign(signature_data, NULL))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-014",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 205,
+      "name": "Digital Signature Blocking Invalid message",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_sign"
+      ],
+      "summary": "Verifies blocking esp_ds_sign rejects a NULL message pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_sign(NULL, &ds_data, HMAC_KEY1, signature_data))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-015",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 214,
+      "name": "Digital Signature Blocking Invalid data",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_sign"
+      ],
+      "summary": "Verifies blocking esp_ds_sign rejects a NULL ds_data pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_sign(message, NULL, HMAC_KEY1, signature_data))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-016",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 222,
+      "name": "Digital Signature Blocking Invalid signature ptr",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_sign"
+      ],
+      "summary": "Verifies blocking esp_ds_sign rejects a NULL signature output pointer.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_sign(message, &ds_data, HMAC_KEY1, NULL))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-017",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 231,
+      "name": "Digital Signature Blocking RSA length 0",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_sign"
+      ],
+      "summary": "Verifies blocking esp_ds_sign rejects rsa_length == 0.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_sign(message, &ds_data, HMAC_KEY1, signature_data))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-018",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 241,
+      "name": "Digital Signature Blocking RSA length too long",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_sign"
+      ],
+      "summary": "Verifies blocking esp_ds_sign rejects out-of-range rsa_length == 128.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_sign(message, &ds_data, HMAC_KEY1, signature_data))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-019",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 251,
+      "name": "Digital Signature Blocking HMAC key out of range",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_DIG_SIGN_SUPPORTED",
+        "SOC_HMAC_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_sign",
+        "hmac_key_id_t"
+      ],
+      "summary": "Verifies blocking esp_ds_sign rejects out-of-range HMAC key IDs (HMAC_KEY_MAX and HMAC_KEY0 - 1).",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_sign(message, &ds_data, HMAC_KEY_MAX, signature_data))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_ds_sign(message, &ds_data, HMAC_KEY0 - 1, signature_data))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-020",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 297,
+      "name": "Digital Signature wrong HMAC key purpose (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign"
+      ],
+      "summary": "Verifies esp_ds_start_sign fails with ESP_ERR_HW_CRYPTO_DS_HMAC_FAIL when eFuse key lacks DS purpose.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_HW_CRYPTO_DS_HMAC_FAIL, esp_ds_start_sign(message, &ds_data, HMAC_KEY0, &ctx))"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-021",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 310,
+      "name": "Digital Signature Blocking wrong HMAC key purpose (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_sign"
+      ],
+      "summary": "Verifies blocking esp_ds_sign fails with ESP_ERR_HW_CRYPTO_DS_HMAC_FAIL for wrong eFuse key purpose.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_HW_CRYPTO_DS_HMAC_FAIL, esp_ds_sign(message, &ds_data, HMAC_KEY0, signature_data))"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-022",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 321,
+      "name": "Digital Signature Operation (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign",
+        "esp_ds_finish_sign",
+        "ets_efuse_write_key"
+      ],
+      "summary": "Burns DS HMAC keys to eFuse and verifies async start/finish signing across all test cases and messages.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, ds_r)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(t->expected_results[j], signature, sizeof(signature))"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-023",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 358,
+      "name": "Digital Signature Blocking Operation (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign",
+        "esp_ds_finish_sign",
+        "esp_ds_sign"
+      ],
+      "summary": "Exercises DS signing per test case and checks signature output matches expected_results[0].",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, ds_r)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(t->expected_results[0], signature, sizeof(signature))"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-024",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_ds.c",
+      "line": 396,
+      "name": "Digital Signature Invalid Data (FPGA only)",
+      "tags": "[hw_crypto] [ds]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_DIG_SIGN_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_ds_start_sign",
+        "esp_ds_finish_sign"
+      ],
+      "summary": "Flips each bit in IV and encrypted ciphertext C, asserting finish fails with ESP_ERR_HW_CRYPTO_DS_INVALID_DIGEST and zeroed signature.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, ds_r) on start",
+        "TEST_ASSERT_EQUAL(ESP_ERR_HW_CRYPTO_DS_INVALID_DIGEST, ds_r) on finish",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(zero, signature, DS_MAX_BITS / 8)"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-025",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 29,
+      "name": "HMAC 'downstream' JTAG Enable mode",
+      "tags": "[hw_crypto]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_HMAC_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_key",
+        "esp_efuse_batch_write_begin",
+        "esp_efuse_write_field_cnt",
+        "esp_efuse_batch_write_commit",
+        "esp_hmac_jtag_enable"
+      ],
+      "summary": "Programs HMAC_DOWN_JTAG eFuse key and SOFT_DIS_JTAG, then enables JTAG via esp_hmac_jtag_enable.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX32_MESSAGE(ESP_OK, esp_hmac_jtag_enable(HMAC_KEY4, token_data), ...)"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-026",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 50,
+      "name": "HMAC 'downstream' JTAG Disable",
+      "tags": "[hw_crypto]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_HMAC_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_hmac_jtag_disable"
+      ],
+      "summary": "Calls esp_hmac_jtag_disable and verifies ESP_OK.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX32_MESSAGE(ESP_OK, esp_hmac_jtag_disable(), ...)"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-027",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 56,
+      "name": "HMAC 'upstream' MAC generation with zeroes",
+      "tags": "[hw_crypto]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_HMAC_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_key",
+        "esp_hmac_calculate"
+      ],
+      "summary": "Calculates upstream HMAC-SHA256 on zero buffers of varying lengths and matches known vectors.",
+      "assertions": [
+        "TEST_ESP_OK(esp_hmac_calculate(HMAC_KEY5, zeroes, zero_results[i].msglen, hmac))",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(zero_results[i].result, hmac, sizeof(hmac))"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-028",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 72,
+      "name": "HMAC 'upstream' MAC generation from data",
+      "tags": "[hw_crypto]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_HMAC_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_key",
+        "esp_hmac_calculate"
+      ],
+      "summary": "Calculates upstream HMAC-SHA256 on test message slices and matches expected MAC vectors.",
+      "assertions": [
+        "TEST_ESP_OK(esp_hmac_calculate(HMAC_KEY5, message, results[i].msglen, hmac))",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(results[i].result, hmac, sizeof(hmac))"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-029",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 84,
+      "name": "HMAC 'upstream' wait lock",
+      "tags": "[hw_crypto]",
+      "compatibility": "S1-only",
+      "guards": [
+        "#if CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SECURITY_ENABLE_FPGA_TESTS",
+        "SOC_HMAC_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_efuse_write_key",
+        "esp_hmac_calculate"
+      ],
+      "summary": "Repeats upstream HMAC-SHA256 calculations to verify peripheral lock acquisition/release.",
+      "assertions": [
+        "TEST_ESP_OK(esp_hmac_calculate(HMAC_KEY5, message, results[i].msglen, hmac))",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(results[i].result, hmac, sizeof(hmac))"
+      ],
+      "mirror_strategy": "hardware_s1_compile_only",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-030",
+      "component": "esp_security",
+      "subapp": "components/esp_security/test_apps/crypto_drivers",
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_hmac.c",
+      "line": 102,
+      "name": "HMAC key out of range",
+      "tags": "[hw_crypto]",
+      "compatibility": "S1-only",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "SOC_HMAC_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "esp_hmac_calculate",
+        "hmac_key_id_t"
+      ],
+      "summary": "Verifies esp_hmac_calculate rejects out-of-range key IDs HMAC_KEY0 - 1 and HMAC_KEY_MAX.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_hmac_calculate(HMAC_KEY0 - 1, message, 47, hmac))",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_hmac_calculate(HMAC_KEY_MAX, message, 47, hmac))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-031",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 56,
+      "name": "mbedtls ECDH Generate Key",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_ECDH_C"
+      ],
+      "c_api_symbols": [
+        "psa_set_key_type",
+        "psa_set_key_usage_flags",
+        "psa_set_key_bits",
+        "psa_set_key_lifetime",
+        "psa_set_key_algorithm",
+        "psa_generate_key",
+        "psa_reset_key_attributes",
+        "psa_destroy_key"
+      ],
+      "summary": "Generates a volatile 255-bit Montgomery Curve25519 ECDH key pair via PSA Crypto and destroys it.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, psa_generate_key(&key_attributes, &key_id))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-032",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 74,
+      "name": "mbedtls ECP self-tests",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_ECP_C",
+        "CONFIG_MBEDTLS_SELF_TEST"
+      ],
+      "c_api_symbols": [
+        "mbedtls_ecp_self_test"
+      ],
+      "summary": "Runs mbedtls built-in ECP self-tests with verbose output.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(0, mbedtls_ecp_self_test(1))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-033",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_ecp.c",
+      "line": 79,
+      "name": "mbedtls ECP mul w/ koblitz",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_ECP_DP_SECP256K1_ENABLED",
+        "CONFIG_MBEDTLS_ECDSA_C"
+      ],
+      "c_api_symbols": [
+        "mbedtls_ecdsa_init",
+        "mbedtls_ecdsa_genkey",
+        "mbedtls_ecp_mul",
+        "mbedtls_ecdsa_free",
+        "mbedtls_psa_get_random"
+      ],
+      "summary": "Generates a SECP256K1 keypair and performs base-point scalar multiplication mbedtls_ecp_mul.",
+      "assertions": [
+        "TEST_ASSERT_MBEDTLS_OK(mbedtls_ecdsa_genkey(...))",
+        "TEST_ASSERT_MBEDTLS_OK(mbedtls_ecp_mul(...))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-034",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 380,
+      "name": "custom certificate bundle",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE",
+        "CONFIG_LWIP_IPV4 || CONFIG_LWIP_IPV6"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_attach",
+        "esp_crt_bundle_set",
+        "esp_crt_bundle_detach",
+        "mbedtls_ssl_handshake",
+        "mbedtls_ssl_get_verify_result"
+      ],
+      "summary": "Runs loopback TLS server/client tasks: verifies cert verification fails with default bundle and passes after esp_crt_bundle_set.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_CRT_VALIDATE_FAIL, res) before custom bundle",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_crt_bundle_attach(&client->conf))",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_crt_bundle_set(...))",
+        "TEST_ASSERT_EQUAL(ESP_CRT_VALIDATE_OK, res) with custom bundle"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-035",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 421,
+      "name": "custom certificate bundle - weak hash",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_attach",
+        "esp_crt_verify_callback",
+        "esp_crt_bundle_detach",
+        "mbedtls_x509_crt_verify"
+      ],
+      "summary": "Verifies trusted root cert with weak signature hash still verifies via esp_crt_verify_callback.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(0, mbedtls_x509_crt_verify(&crt, NULL, NULL, NULL, &flags, esp_crt_verify_callback, NULL))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-036",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 441,
+      "name": "custom certificate bundle - wrong signature",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_attach",
+        "esp_crt_verify_callback",
+        "esp_crt_bundle_detach",
+        "mbedtls_x509_crt_verify"
+      ],
+      "summary": "Verifies a tampered-signature cert fails verification against the bundle while the untampered cert passes.",
+      "assertions": [
+        "TEST_ASSERT_NOT_EQUAL(0, mbedtls_x509_crt_verify(...)) for wrong_sig_crt",
+        "TEST_ASSERT_EQUAL(0, mbedtls_x509_crt_verify(...)) for correct_sig_crt"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-037",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 467,
+      "name": "custom certificate bundle - ECDSA signature verification",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE",
+        "CONFIG_MBEDTLS_ECDSA_C"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_attach",
+        "esp_crt_bundle_set",
+        "esp_crt_verify_callback",
+        "esp_crt_bundle_detach"
+      ],
+      "summary": "Verifies ECDSA SHA-512 certificate verification against an ECDSA cert bundle rejects wrong signature and accepts valid signature.",
+      "assertions": [
+        "TEST_ASSERT_NOT_EQUAL(0, verify_result) for ecdsa_wrong_sig_crt",
+        "TEST_ASSERT_EQUAL(0, verify_result) for ecdsa_correct_sig_crt"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-038",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 509,
+      "name": "custom certificate bundle init API - bound checking - NULL certificate bundle",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_set"
+      ],
+      "summary": "Verifies esp_crt_bundle_set rejects a NULL bundle pointer with size 0.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_crt_bundle_set(NULL, 0))"
+      ],
+      "mirror_strategy": "static_assert_negative",
+      "static_assert_candidate": true
+    },
+    {
+      "id": "TC-039",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 518,
+      "name": "custom certificate bundle init API - bound checking - Invalid size of certificate bundle",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_set"
+      ],
+      "summary": "Verifies esp_crt_bundle_set rejects a bundle whose byte size (1) is too small.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_crt_bundle_set(test_bundle, 1))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-040",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 528,
+      "name": "custom certificate bundle init API - bound checking - Invalid first certificate offset",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_set"
+      ],
+      "summary": "Verifies esp_crt_bundle_set rejects bundles with 0, unaligned, or out-of-bounds first cert offset.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_crt_bundle_set(test_bundle, sizeof(test_bundle))) for offset 0 and 1",
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_crt_bundle_set(dummy_test_bundle, sizeof(test_bundle)))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-041",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 556,
+      "name": "custom certificate bundle init API - bound checking - Certificates count overflow",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE",
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_MAX_CERTS"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_set",
+        "esp_crt_bundle_detach"
+      ],
+      "summary": "Verifies esp_crt_bundle_set rejects bundles exceeding CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_MAX_CERTS.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_crt_bundle_set(test_bundle, sizeof(test_bundle)))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-042",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 574,
+      "name": "custom certificate bundle init API - bound checking - Incorrect certificate offset",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_set"
+      ],
+      "summary": "Verifies esp_crt_bundle_set rejects inconsistent or out-of-bounds subsequent certificate offsets.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, esp_crt_bundle_set(test_bundle, sizeof(test_bundle))) for mismatched and overflowing offset"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-043",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 614,
+      "name": "certificate bundle - expired cert rejected with time-date check",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA",
+        "#if defined(CONFIG_MBEDTLS_HAVE_TIME_DATE)"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE",
+        "CONFIG_MBEDTLS_HAVE_TIME_DATE"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_attach",
+        "esp_crt_verify_callback",
+        "esp_crt_bundle_detach",
+        "mbedtls_x509_crt_verify"
+      ],
+      "summary": "Sets system time to compile time and verifies an expired cert is rejected with MBEDTLS_X509_BADCERT_EXPIRED.",
+      "assertions": [
+        "TEST_ASSERT_NOT_EQUAL(0, ret)",
+        "TEST_ASSERT_BITS_HIGH(MBEDTLS_X509_BADCERT_EXPIRED, flags)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-044",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_esp_crt_bundle.c",
+      "line": 714,
+      "name": "cross-signed certificate bundle with time-date check",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if !CONFIG_IDF_ENV_FPGA",
+        "#if defined(CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY) && defined(CONFIG_MBEDTLS_HAVE_TIME_DATE)"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE",
+        "CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY",
+        "CONFIG_MBEDTLS_HAVE_TIME_DATE"
+      ],
+      "c_api_symbols": [
+        "esp_crt_bundle_attach",
+        "esp_crt_bundle_set",
+        "esp_crt_bundle_detach",
+        "mbedtls_ssl_handshake",
+        "mbedtls_ssl_get_verify_result"
+      ],
+      "summary": "Exercises cross-signed bundle CA callback path with HAVE_TIME_DATE enabled over loopback TLS handshake.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_crt_bundle_attach(&client->conf))",
+        "TEST_ASSERT_EQUAL(ESP_OK, esp_crt_bundle_set(...))",
+        "TEST_ASSERT_EQUAL(ESP_CRT_VALIDATE_OK, res)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-045",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls.c",
+      "line": 28,
+      "name": "mbedtls AES self-tests",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_SELF_TEST"
+      ],
+      "c_api_symbols": [
+        "mbedtls_aes_self_test",
+        "start_apb_access_loop",
+        "verify_apb_access_loop"
+      ],
+      "summary": "Runs mbedtls_aes_self_test(1) concurrently with APB/DPORT access stress loop.",
+      "assertions": [
+        "TEST_ASSERT_FALSE_MESSAGE(mbedtls_aes_self_test(1), \"AES self-tests should pass.\")"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-046",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls.c",
+      "line": 35,
+      "name": "mbedtls MPI self-tests",
+      "tags": "[bignum]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_BIGNUM_C",
+        "CONFIG_MBEDTLS_SELF_TEST"
+      ],
+      "c_api_symbols": [
+        "mbedtls_mpi_self_test",
+        "start_apb_access_loop",
+        "verify_apb_access_loop"
+      ],
+      "summary": "Runs mbedtls_mpi_self_test(1) concurrently with APB/DPORT access stress loop.",
+      "assertions": [
+        "TEST_ASSERT_FALSE_MESSAGE(mbedtls_mpi_self_test(1), \"MPI self-tests should pass.\")"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-047",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls.c",
+      "line": 42,
+      "name": "mbedtls RSA self-tests",
+      "tags": "[bignum]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_RSA_C",
+        "CONFIG_MBEDTLS_SELF_TEST"
+      ],
+      "c_api_symbols": [
+        "mbedtls_rsa_self_test",
+        "start_apb_access_loop",
+        "verify_apb_access_loop"
+      ],
+      "summary": "Runs mbedtls_rsa_self_test(1) concurrently with APB/DPORT access stress loop.",
+      "assertions": [
+        "TEST_ASSERT_FALSE_MESSAGE(mbedtls_rsa_self_test(1), \"RSA self-tests should pass.\")"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-048",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls_mpi.c",
+      "line": 111,
+      "name": "test MPI multiplication",
+      "tags": "[bignum]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_BIGNUM_C",
+        "CONFIG_MBEDTLS_HARDWARE_MPI"
+      ],
+      "c_api_symbols": [
+        "mbedtls_mpi_mul_mpi",
+        "esp_mpi_mul_mpi_mod",
+        "mbedtls_mpi_read_string",
+        "mbedtls_mpi_write_string"
+      ],
+      "summary": "Tests mbedtls_mpi_mul_mpi and esp_mpi_mul_mpi_mod across distinct and overlapping operands up to 4096 bits.",
+      "assertions": [
+        "TEST_ASSERT_FALSE(mbedtls_mpi_mul_mpi(...))",
+        "TEST_ASSERT_EQUAL_STRING_MESSAGE(e_str, x_buf, ...)",
+        "TEST_ASSERT_FALSE(esp_mpi_mul_mpi_mod(...)) when HW MPI enabled"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-049",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_mbedtls_mpi.c",
+      "line": 221,
+      "name": "test MPI modexp",
+      "tags": "[bignum]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_BIGNUM_C",
+        "CONFIG_MBEDTLS_HARDWARE_MPI"
+      ],
+      "c_api_symbols": [
+        "mbedtls_mpi_exp_mod",
+        "mbedtls_mpi_read_string",
+        "mbedtls_mpi_write_string"
+      ],
+      "summary": "Tests mbedtls_mpi_exp_mod with small, negative, zero-modulus, and 1024-bit operands, checking MBEDTLS_OK and MBEDTLS_ERR_MPI_BAD_INPUT_DATA.",
+      "assertions": [
+        "TEST_ASSERT_FALSE_MESSAGE(test_error, \"mbedtls_mpi_exp_mod incorrect for some tests\\n\")"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-050",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 19,
+      "name": "Test PSA MD5 with known test vectors",
+      "tags": "[hw_crypto][psa]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_MD5_C || CONFIG_MBEDTLS_ROM_MD5"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Computes MD5 of 0..127 byte sequence using PSA multipart hash and verifies against expected digest.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_hash, hash_output, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-051",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 49,
+      "name": "Test PSA MD5 error cases",
+      "tags": "[hw_crypto][psa]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_MD5_C || CONFIG_MBEDTLS_ROM_MD5"
+      ],
+      "c_api_symbols": [
+        "psa_hash_compute",
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish",
+        "psa_hash_abort"
+      ],
+      "summary": "Tests PSA MD5 error returns for NULL buffers, too-small output buffers, and idempotent repeated psa_hash_abort.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_ERROR_INVALID_ARGUMENT, status) for NULL output/input",
+        "TEST_ASSERT_EQUAL(PSA_ERROR_BUFFER_TOO_SMALL, status) for short output",
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status) on double psa_hash_abort"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-052",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 109,
+      "name": "Test PSA MD5 clone operation",
+      "tags": "[hw_crypto][psa]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_MD5_C || CONFIG_MBEDTLS_ROM_MD5"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_clone",
+        "psa_hash_finish"
+      ],
+      "summary": "Clones an in-progress PSA MD5 operation mid-stream and verifies both branches yield identical digests.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(hash_output1, hash_output2, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-053",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 155,
+      "name": "Test PSA MD5 with zero-length input",
+      "tags": "[hw_crypto][psa]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_MD5_C || CONFIG_MBEDTLS_ROM_MD5"
+      ],
+      "c_api_symbols": [
+        "psa_hash_compute",
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Verifies both one-shot and multipart PSA MD5 with empty (NULL, 0) input match standard empty MD5 digest.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(16, hash_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_hash, hash_output, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-054",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_md5.c",
+      "line": 191,
+      "name": "Test PSA MD5 incremental updates",
+      "tags": "[hw_crypto][psa]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_MD5_C || CONFIG_MBEDTLS_ROM_MD5"
+      ],
+      "c_api_symbols": [
+        "psa_hash_compute",
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Verifies 16-byte chunked PSA MD5 produces the same digest as one-shot psa_hash_compute.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(hash_full, hash_incremental, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-055",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 51,
+      "name": "PSA AES-ECB multipart",
+      "tags": "[psa-aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_decrypt_setup",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_abort",
+        "psa_destroy_key"
+      ],
+      "summary": "Performs 16-byte chunked AES-256-ECB multipart encrypt and decrypt round-trip.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, ...)",
+        "TEST_ASSERT_EQUAL_size_t(112, total_out_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, 112)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-056",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 215,
+      "name": "mbedtls CBC AES-256 test",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CBC"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Encrypts and decrypts 1600 bytes with AES-256-CBC in DMA-capable internal RAM and checks ciphertext tail.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_cbc_end, ciphertext + SZ - 32, 32)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-057",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 220,
+      "name": "PSA AES-CBC multipart",
+      "tags": "[psa-aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CBC"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Performs 16-byte chunked AES-256-CBC multipart encrypt and decrypt round-trip.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, ...)",
+        "TEST_ASSERT_EQUAL_size_t(112, total_out_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, 112)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-058",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 302,
+      "name": "PSA AES-CBC-PKCS7 multipart",
+      "tags": "[psa-aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CBC",
+        "CONFIG_MBEDTLS_CIPHER_PADDING_PKCS7"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Tests AES-256-CBC with PKCS7 padding across block-aligned (112B -> 128B) and unaligned (123B) multipart inputs.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_size_t(128, total_out_len) on aligned encrypt",
+        "TEST_ASSERT_EQUAL_size_t(SZ1, dec_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext1, decryptedtext1, SZ1)",
+        "TEST_ASSERT_EQUAL_size_t(SZ2, dec_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext2, decryptedtext2, SZ2)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-059",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 448,
+      "name": "mbedtls CBC AES-256 DMA buffer align test",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CBC"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Exercises AES-256-CBC across a buffer sized to 2 * LLDESC_MAX_NUM_PER_DESC aligned down to 16 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(SZ, total_output_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_cbc_align_end, ciphertext + SZ - 32, 32)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-060",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 619,
+      "name": "mbedtls CTR AES-256 test",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CTR"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Encrypts and decrypts 1000 bytes with AES-256-CTR in internal DMA memory and checks ciphertext tail.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(SZ, total_output_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ctr_end, ciphertext + SZ - 32, 32)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-061",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 624,
+      "name": "PSA AES-CTR multipart",
+      "tags": "[psa-aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CTR"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Performs 8-byte chunked AES-256-CTR multipart encrypt and decrypt round-trip over 100 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_size_t(100, total_out_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, 100)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-062",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 789,
+      "name": "mbedtls OFB AES-256 test",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_OFB"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Encrypts and decrypts 1000 bytes with AES-256-OFB and verifies expected ciphertext tail.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(SZ, total_output_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ofb_end, ciphertext + SZ - 32, 32)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-063",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 794,
+      "name": "PSA AES-OFB multipart",
+      "tags": "[psa-aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_OFB"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Performs 8-byte chunked AES-256-OFB multipart encrypt and decrypt round-trip over 100 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_size_t(100, total_out_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, 100)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-064",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1046,
+      "name": "mbedtls CFB-128 AES-256 test",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CFB"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Encrypts and decrypts 1000 bytes with AES-256-CFB128 and verifies expected ciphertext tail.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(SZ, total_output_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_cfb128_end, ciphertext + SZ - 32, 32)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-065",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1164,
+      "name": "mbedtls CTR stream test",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CTR"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Tests AES-128-CTR streaming across every chunk size from 1 to 999 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ctr_stream, ciphertext, SZ)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-066",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1275,
+      "name": "mbedtls OFB stream test",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_OFB"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Tests AES-128-OFB streaming across every chunk size from 1 to 999 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ofb_stream, ciphertext, SZ)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-067",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1389,
+      "name": "PSA AES-CFB multipart",
+      "tags": "[psa-aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CFB"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Performs 8-byte chunked AES-256-CFB multipart encrypt and decrypt round-trip over 100 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_size_t(100, total_out_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, 100)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-068",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1568,
+      "name": "mbedtls CFB128 stream test",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CFB"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Tests AES-128-CFB128 streaming in 17-byte chunks over 1000 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_cfb128_stream, ciphertext, SZ)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-069",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1577,
+      "name": "mbedtls CTR, input buf = output buf",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_AES",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CTR"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Tests in-place AES-256-CTR encryption and decryption where input and output buffers alias.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(SZ, total_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ctr_inplace_end, buf + SZ - 32, 32)",
+        "TEST_ASSERT_EQUAL_HEX8(0x3A, buf[i]) for all i"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-070",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1660,
+      "name": "mbedtls OFB, chained DMA descriptors",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_OFB"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Tests AES-256-OFB over 6000 bytes spanning multiple chained DMA descriptors.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(6000, total_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ofb_chained_end, ciphertext + SZ - 32, 32)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, 6000)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-071",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 1841,
+      "name": "mbedtls AES internal mem alignment tests",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CTR"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Tests AES-128-CTR across 0..63 byte buffer offset misalignments in internal DMA memory.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ctr, ciphertext + i, SZ)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-072",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2021,
+      "name": "mbedtls AES PSRAM tests",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_SPIRAM_USE_MALLOC"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_SPIRAM_USE_MALLOC",
+        "SOC_SPIRAM_SUPPORTED",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CTR"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Exercises AES-128-CTR alignment, in-place, and streaming across internal RAM and PSRAM buffers.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ctr, ...)",
+        "TEST_ASSERT_EACH_EQUAL_HEX8(0x26, buf + i, SZ - i)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_ctr_stream, ...)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-073",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2033,
+      "name": "mbedtls AES external flash tests",
+      "tags": "[aes]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#ifdef CONFIG_SPIRAM_USE_MALLOC"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_SPIRAM_USE_MALLOC",
+        "SOC_SPIRAM_SUPPORTED",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CTR"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Encrypts AES-128-CTR directly from rodata external flash input into PSRAM and internal DMA buffers.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_long_input_end, ciphertext + SZ - 32, 32)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(long_input, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-074",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2052,
+      "name": "mbedtls AES stack in RTC RAM",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_ESP_SYSTEM_RTC_FAST_MEM_AS_HEAP_DEPCHECK && !CONFIG_IDF_TARGET_ESP32H2"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_ESP_SYSTEM_RTC_FAST_MEM_AS_HEAP_DEPCHECK",
+        "CONFIG_MBEDTLS_AES_C"
+      ],
+      "c_api_symbols": [
+        "xTaskCreateStatic",
+        "esp_ptr_in_rtc_dram_fast",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_update",
+        "psa_cipher_finish"
+      ],
+      "summary": "Runs AES-128-CTR stream test from a static FreeRTOS task whose stack resides in RTC FAST RAM.",
+      "assertions": [
+        "TEST_ASSERT(esp_ptr_in_rtc_dram_fast(rtc_stack))",
+        "TEST_ASSERT_TRUE(xSemaphoreTake(done_sem, ...))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-075",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2075,
+      "name": "mbedtls AES stack in PSRAM",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM && CONFIG_SPIRAM_USE_MALLOC"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM",
+        "CONFIG_SPIRAM_USE_MALLOC",
+        "SOC_SPIRAM_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "xTaskCreateStatic",
+        "esp_ptr_external_ram",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_update",
+        "psa_cipher_finish"
+      ],
+      "summary": "Runs AES-128-CTR stream test from a static FreeRTOS task whose stack resides in external PSRAM.",
+      "assertions": [
+        "TEST_ASSERT(esp_ptr_external_ram(psram_stack))",
+        "TEST_ASSERT_TRUE(xSemaphoreTake(done_sem, ...))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-076",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes.c",
+      "line": 2103,
+      "name": "PSA AES-CBC-192",
+      "tags": "[psa-aes]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_AES_C",
+        "CONFIG_MBEDTLS_CIPHER_MODE_CBC"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_set_iv",
+        "psa_cipher_update",
+        "psa_cipher_finish",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Encrypts and decrypts 1008 bytes with 192-bit AES-CBC key and verifies ciphertext tail and plaintext recovery.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_size_t(1008, total_out)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher_cbc192_end, ...)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, 1008)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-077",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 48,
+      "name": "mbedtls GCM stream test",
+      "tags": "[aes-gcm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_AES",
+        "CONFIG_MBEDTLS_GCM_C"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_aead_encrypt_setup",
+        "psa_aead_set_nonce",
+        "psa_aead_update_ad",
+        "psa_aead_update",
+        "psa_aead_finish",
+        "psa_aead_decrypt_setup",
+        "psa_aead_verify"
+      ],
+      "summary": "Tests AES-128-GCM streaming across chunk sizes 16, 32, 48, 64, 80, 96 and verifies ciphertext, tag, and decryption.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cipher, ciphertext, 100)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_tag, tag, 16)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, 100)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-078",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 299,
+      "name": "mbedtls AES GCM",
+      "tags": "[aes-gcm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_AES",
+        "CONFIG_MBEDTLS_GCM_C"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_import_key",
+        "psa_aead_encrypt_setup",
+        "psa_aead_set_nonce",
+        "psa_aead_update_ad",
+        "psa_aead_update",
+        "psa_aead_finish",
+        "psa_aead_decrypt_setup",
+        "psa_aead_verify"
+      ],
+      "summary": "Tests AES-128-GCM encrypt/decrypt/verify across plaintext lengths 10, 16, 500, 5000, and 12345.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(res->ciphertext_last_block, ...)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(res->expected_tag, tag_buf_encrypt, cfg->tag_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(cfg->plaintext, output, cfg->plaintext_length)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-079",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 398,
+      "name": "mbedtls AES GCM - Different add messages",
+      "tags": "[aes-gcm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_AES",
+        "CONFIG_MBEDTLS_GCM_C"
+      ],
+      "c_api_symbols": [
+        "psa_aead_encrypt_setup",
+        "psa_aead_update_ad",
+        "psa_aead_update",
+        "psa_aead_finish",
+        "psa_aead_decrypt_setup",
+        "psa_aead_verify"
+      ],
+      "summary": "Tests AES-128-GCM with AAD lengths 0, 10, 16, 500, and 5000 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(res->expected_tag, tag_buf_encrypt, 16)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(cfg->plaintext, output, 160)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-080",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 637,
+      "name": "mbedtls AES GCM - Combine different IV/Key/Plaintext/AAD lengths",
+      "tags": "[aes-gcm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_AES",
+        "CONFIG_MBEDTLS_GCM_C"
+      ],
+      "c_api_symbols": [
+        "psa_aead_encrypt_setup",
+        "psa_aead_set_nonce",
+        "psa_aead_update_ad",
+        "psa_aead_update",
+        "psa_aead_finish",
+        "psa_aead_decrypt_setup",
+        "psa_aead_verify"
+      ],
+      "summary": "Exercises full 24-case matrix of key (16/32B), IV (12/16B), plaintext (160/321B), and AAD (0/160/321B) lengths.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(res->ciphertext_last_block, ...)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(res->expected_tag, tag_buf_encrypt, 16)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(cfg->plaintext, output, cfg->plaintext_length)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-081",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_gcm.c",
+      "line": 939,
+      "name": "mbedtls AES GCM - Different Authentication Tag lengths",
+      "tags": "[aes-gcm]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_AES",
+        "CONFIG_MBEDTLS_GCM_C"
+      ],
+      "c_api_symbols": [
+        "PSA_ALG_AEAD_WITH_SHORTENED_TAG",
+        "psa_aead_encrypt_setup",
+        "psa_aead_finish",
+        "psa_aead_verify"
+      ],
+      "summary": "Tests AES-128-GCM with shortened authentication tag lengths 4, 8, 12, and 16 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(cfg->tag_len, tag_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(res->expected_tag, tag_buf_encrypt, cfg->tag_len)",
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, psa_aead_verify(...))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-082",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_parallel.c",
+      "line": 133,
+      "name": "mbedtls AES/SHA multithreading",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_AES || CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_AES || CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish",
+        "psa_cipher_encrypt_setup",
+        "psa_cipher_decrypt_setup"
+      ],
+      "summary": "Concurrently runs 1000 iterations of SHA-256 and AES-256-CBC tasks to verify crypto locking.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha256_thousand_bs, sha256, 32, ...)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(plaintext, decryptedtext, SZ)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-083",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 110,
+      "name": "Test shared using AES SHA512 SHA256",
+      "tags": "[hw_crypto]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "esp_internal_aes_encrypt",
+        "esp_internal_aes_decrypt",
+        "esp_sha",
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Runs concurrent AES, SHA-512, and PSA SHA-256 tasks on ESP32 for 10s to verify shared DPORT/HW crypto safety.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(input, output2, 16, ...)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(output, output_origin, 64, ...)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(output, output_origin, 32, ...)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-084",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 159,
+      "name": "Test shared using AES RSA",
+      "tags": "[hw_crypto]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "esp_internal_aes_encrypt",
+        "esp_internal_aes_decrypt"
+      ],
+      "summary": "Runs AES task concurrently with busy-loop task pinned across cores on ESP32 for 10s.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(input, output2, 16, ...)",
+        "exit_sema released within 2000ms"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-085",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 193,
+      "name": "Test shared using SHA512 RSA",
+      "tags": "[hw_crypto]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "esp_sha"
+      ],
+      "summary": "Runs SHA-512 task concurrently with busy-loop task on ESP32 for 10s.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(output, output_origin, 64, ...)",
+        "exit_sema released within 2000ms"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-086",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 227,
+      "name": "Test shared using SHA256 RSA",
+      "tags": "[hw_crypto]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Runs PSA SHA-256 task concurrently with busy-loop task on ESP32 for 10s.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(output, output_origin, 32, ...)",
+        "exit_sema released within 2000ms"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-087",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_aes_sha_rsa.c",
+      "line": 261,
+      "name": "Test shared using AES SHA RSA",
+      "tags": "[hw_crypto]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_IDF_TARGET_ESP32"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_IDF_TARGET_ESP32"
+      ],
+      "c_api_symbols": [
+        "esp_internal_aes_encrypt",
+        "esp_internal_aes_decrypt",
+        "esp_sha"
+      ],
+      "summary": "Runs AES, SHA-512, and busy-loop tasks concurrently across cores on ESP32 for 10s.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(input, output2, 16, ...)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(output, output_origin, 64, ...)",
+        "exit_sema released within 2000ms"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-088",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 60,
+      "name": "PSA CMAC AES-128 test",
+      "tags": "[psa_cmac]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_mac_compute",
+        "psa_mac_verify",
+        "psa_destroy_key"
+      ],
+      "summary": "Computes and verifies one-shot AES-128-CMAC using PSA MAC APIs.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(16, cmac_length)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cmac_128, cmac, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-089",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 104,
+      "name": "PSA CMAC AES-256 test",
+      "tags": "[psa_cmac]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_mac_compute",
+        "psa_mac_verify",
+        "psa_destroy_key"
+      ],
+      "summary": "Computes and verifies one-shot AES-256-CMAC using PSA MAC APIs.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(16, cmac_length)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cmac_256, cmac, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-090",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 147,
+      "name": "PSA CMAC AES-128 multipart test",
+      "tags": "[psa_cmac]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "c_api_symbols": [
+        "psa_mac_sign_setup",
+        "psa_mac_update",
+        "psa_mac_sign_finish"
+      ],
+      "summary": "Tests multipart AES-128-CMAC signing across all chunk sizes from 1 to 31 bytes.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(16, cmac_length)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cmac_128, cmac, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-091",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 199,
+      "name": "PSA CMAC AES-128 multipart verify test",
+      "tags": "[psa_cmac]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "c_api_symbols": [
+        "psa_mac_compute",
+        "psa_mac_verify_setup",
+        "psa_mac_update",
+        "psa_mac_verify_finish"
+      ],
+      "summary": "Tests multipart AES-128-CMAC verification for matching MAC and tampered MAC (expecting PSA_ERROR_INVALID_SIGNATURE).",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, psa_mac_verify_finish(...)) for valid MAC",
+        "TEST_ASSERT_EQUAL(PSA_ERROR_INVALID_SIGNATURE, psa_mac_verify_finish(...)) for tampered MAC"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-092",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 258,
+      "name": "PSA CMAC zero-length test",
+      "tags": "[psa_cmac]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "c_api_symbols": [
+        "psa_mac_compute",
+        "psa_mac_verify"
+      ],
+      "summary": "Computes and verifies AES-128-CMAC on zero-length (NULL, 0) input.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(16, cmac_length)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cmac_zero_length, cmac, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-093",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 301,
+      "name": "PSA CMAC memory alignment test",
+      "tags": "[psa_cmac]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "c_api_symbols": [
+        "psa_mac_compute"
+      ],
+      "summary": "Verifies AES-128-CMAC produces identical output in MALLOC_CAP_INTERNAL and MALLOC_CAP_DMA buffers.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cmac_128, cmac_internal, 16)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(expected_cmac_128, cmac_dma, 16)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-094",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_cmac.c",
+      "line": 354,
+      "name": "PSA CMAC verify failure test",
+      "tags": "[psa_cmac]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_CMAC_C"
+      ],
+      "c_api_symbols": [
+        "psa_mac_verify"
+      ],
+      "summary": "Verifies single-shot psa_mac_verify returns PSA_ERROR_INVALID_SIGNATURE on single-bit-flipped CMAC.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_ERROR_INVALID_SIGNATURE, psa_mac_verify(...)) for invalid MAC",
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, psa_mac_verify(...)) for valid MAC"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-095",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 133,
+      "name": "PSA HMAC SHA-1 test",
+      "tags": "[psa_hmac]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_SHA1_C"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_mac_compute",
+        "psa_mac_verify",
+        "psa_destroy_key"
+      ],
+      "summary": "Computes and verifies volatile-key PSA HMAC-SHA-1.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(20, mac_length)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-096",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 152,
+      "name": "PSA HMAC SHA-256 test",
+      "tags": "[psa_hmac]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_SHA256_C"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_mac_compute",
+        "psa_mac_verify",
+        "psa_destroy_key"
+      ],
+      "summary": "Computes and verifies volatile-key PSA HMAC-SHA-256.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(32, mac_length)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-097",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 171,
+      "name": "PSA HMAC SHA-256 empty input test",
+      "tags": "[psa_hmac]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_SHA256_C"
+      ],
+      "c_api_symbols": [
+        "psa_import_key",
+        "psa_mac_compute",
+        "psa_mac_verify",
+        "psa_destroy_key"
+      ],
+      "summary": "Verifies zero-length input produces valid HMAC-SHA-256 MAC rather than an error.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(32, mac_length)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-098",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 192,
+      "name": "PSA HMAC SHA-256 multipart test",
+      "tags": "[psa_hmac]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_SHA256_C"
+      ],
+      "c_api_symbols": [
+        "psa_mac_sign_setup",
+        "psa_mac_verify_setup",
+        "psa_mac_update",
+        "psa_mac_sign_finish",
+        "psa_mac_verify_finish",
+        "psa_mac_abort"
+      ],
+      "summary": "Performs multipart PSA HMAC-SHA-256 sign and verify.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status) across sign and verify multipart stages"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-099",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_hmac.c",
+      "line": 223,
+      "name": "PSA HMAC SHA-256 truncated test",
+      "tags": "[psa_hmac]",
+      "compatibility": "S0-compatible",
+      "guards": [],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_SHA256_C"
+      ],
+      "c_api_symbols": [
+        "PSA_ALG_TRUNCATED_MAC",
+        "psa_mac_compute",
+        "psa_mac_verify"
+      ],
+      "summary": "Computes and verifies 16-byte truncated PSA HMAC-SHA-256.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL(16, mac_length)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-100",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 52,
+      "name": "mbedtls SHA interleaving",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Interleaves SHA-1, SHA-256, and SHA-512 multipart updates on one task and checks final digests.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha512_thousand_bs, sha512, 64, ...)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha256_thousand_as, sha256, 32, ...)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha1_thousand_as, sha1, 20, ...)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-101",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 157,
+      "name": "mbedtls SHA multithreading",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Runs two SHA-1 and two SHA-256 worker tasks concurrently for 1000 iterations each.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha1_thousand_as, sha1, 20, ...)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha256_thousand_bs, sha256, 32, ...)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-102",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 245,
+      "name": "mbedtls SHA self-tests multithreaded",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Runs two concurrent tasks validating SHA-1, SHA-256, and SHA-512 operations.",
+      "assertions": [
+        "xSemaphoreTake(done_sem, 40000 / portTICK_PERIOD_MS) succeeds for both tasks"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-103",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 261,
+      "name": "mbedtls SHA512 clone",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_MBEDTLS_SHA512_C"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_clone",
+        "psa_hash_finish"
+      ],
+      "summary": "Clones a mid-stream PSA SHA-512 operation and verifies both original and clone produce matching digests.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha512_thousand_bs, sha512, 64, ...) for original and clone"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-104",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 303,
+      "name": "mbedtls SHA384 clone",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_MBEDTLS_SHA512_C"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_clone",
+        "psa_hash_finish"
+      ],
+      "summary": "Clones a mid-stream PSA SHA-384 operation and verifies both original and clone produce matching digests.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha384_thousand_bs, sha384, 48, ...) for original and clone"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-105",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 346,
+      "name": "mbedtls SHA256 clone",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_MBEDTLS_SHA256_C"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_clone",
+        "psa_hash_finish"
+      ],
+      "summary": "Clones a mid-stream PSA SHA-256 operation and verifies both original and clone produce matching digests.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha256_thousand_as, sha256, 32, ...) for original and clone"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-106",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 413,
+      "name": "mbedtls SHA session passed between tasks",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_MBEDTLS_SHA256_C"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Starts a PSA SHA-256 operation in one FreeRTOS task and finishes it in a second task.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, param.ret)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha256_thousand_as, param.result, 32, ...)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-107",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 491,
+      "name": "mbedtls SHA, input in flash",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_MBEDTLS_SHA256_C"
+      ],
+      "c_api_symbols": [
+        "psa_crypto_init",
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Hashes a 150-byte const flash rodata vector with PSA SHA-256.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(PSA_SUCCESS, status)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(test_vector_digest, sha256, 32, ...)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-108",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 614,
+      "name": "mbedtls SHA256 PSRAM DMA",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#ifdef CONFIG_SPIRAM_USE_MALLOC"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_SPIRAM_USE_MALLOC",
+        "SOC_SPIRAM_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish",
+        "esp_ptr_external_ram"
+      ],
+      "summary": "Hashes 4 MB (256 x 16 KB) of PSRAM buffer using PSA SHA-256 and checks hex digest.",
+      "assertions": [
+        "TEST_ASSERT(esp_ptr_external_ram(buf))",
+        "TEST_ASSERT_EQUAL_STRING(expected_hash, hash_str)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-109",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 697,
+      "name": "mbedtls SHA stack in RTC RAM",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#if CONFIG_ESP_SYSTEM_RTC_FAST_MEM_AS_HEAP_DEPCHECK && !CONFIG_IDF_TARGET_ESP32H2"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_ESP_SYSTEM_RTC_FAST_MEM_AS_HEAP_DEPCHECK"
+      ],
+      "c_api_symbols": [
+        "xTaskCreateStatic",
+        "esp_ptr_in_rtc_dram_fast",
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Runs 1000-iteration PSA SHA-256 task with stack allocated in RTC FAST RAM.",
+      "assertions": [
+        "TEST_ASSERT(esp_ptr_in_rtc_dram_fast(rtc_stack))",
+        "TEST_ASSERT_TRUE(xSemaphoreTake(done_sem, ...))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-110",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 721,
+      "name": "mbedtls SHA stack in PSRAM",
+      "tags": "[mbedtls]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#if CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM && CONFIG_SPIRAM_USE_MALLOC"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM",
+        "CONFIG_SPIRAM_USE_MALLOC",
+        "SOC_SPIRAM_SUPPORTED"
+      ],
+      "c_api_symbols": [
+        "xTaskCreateStatic",
+        "esp_ptr_external_ram",
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_finish"
+      ],
+      "summary": "Runs 1000-iteration PSA SHA-256 task with stack allocated in external PSRAM.",
+      "assertions": [
+        "TEST_ASSERT(esp_ptr_external_ram(psram_stack))",
+        "TEST_ASSERT_TRUE(xSemaphoreTake(done_sem, ...))"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-111",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_psa_sha.c",
+      "line": 743,
+      "name": "Test PSA SHA-384 with clone",
+      "tags": "[hw_crypto][psa]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "CONFIG_MBEDTLS_SHA512_C"
+      ],
+      "c_api_symbols": [
+        "psa_hash_setup",
+        "psa_hash_update",
+        "psa_hash_clone",
+        "psa_hash_finish"
+      ],
+      "summary": "Hashes \"hello\", clones operation, updates clone with \" world\", and verifies SHA-384(\"hello world\").",
+      "assertions": [
+        "TEST_ASSERT_EQUAL(48, psa_output_len)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(test3_expected, psa_output, 48)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-112",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_sha.c",
+      "line": 33,
+      "name": "Test esp_sha()",
+      "tags": "[hw_crypto]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_SHA_SUPPORTED && CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "kconfig_soc_dependencies": [
+        "SOC_SHA_SUPPORTED",
+        "CONFIG_MBEDTLS_HARDWARE_SHA"
+      ],
+      "c_api_symbols": [
+        "esp_sha"
+      ],
+      "summary": "Tests esp_sha() on 32KB+6B buffer for SHA-1 and supported SHA-2 variants (224/384/512) against reference digests.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(sha1_expected, sha1_result, 20)",
+        "TEST_ASSERT_EQUAL_HEX8_ARRAY(sha512_expected / sha224_expected / sha384_expected, ...) when supported"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    },
+    {
+      "id": "TC-113",
+      "component": "mbedtls",
+      "subapp": "components/mbedtls/test_apps/mbedtls_ut",
+      "file": "components/mbedtls/test_apps/mbedtls_ut/main/test_sha.c",
+      "line": 121,
+      "name": "Test esp_sha() function with long input",
+      "tags": "[hw_crypto]",
+      "compatibility": "S0-compatible",
+      "guards": [
+        "#if SOC_SHA_SUPPORTED && CONFIG_MBEDTLS_HARDWARE_SHA",
+        "#if !CONFIG_SECURE_ENABLE_TEE"
+      ],
+      "kconfig_soc_dependencies": [
+        "SOC_SHA_SUPPORTED",
+        "CONFIG_MBEDTLS_HARDWARE_SHA",
+        "!CONFIG_SECURE_ENABLE_TEE"
+      ],
+      "c_api_symbols": [
+        "spi_flash_mmap",
+        "spi_flash_munmap",
+        "esp_sha",
+        "psa_hash_compute"
+      ],
+      "summary": "Mmaps 1 MB of flash and verifies esp_sha() matches psa_hash_compute() for SHA-1, SHA-256, and SHA-512.",
+      "assertions": [
+        "TEST_ASSERT_EQUAL_HEX32(ESP_OK, err)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha1_espsha, sha1_mbedtls, ...)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha256_espsha, sha256_mbedtls, ...)",
+        "TEST_ASSERT_EQUAL_MEMORY_MESSAGE(sha512_espsha, sha512_mbedtls, ...)"
+      ],
+      "mirror_strategy": "runtime_unity",
+      "static_assert_candidate": false
+    }
+  ],
+  "deferred_test_cases": [
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 160,
+      "name": "Key Manager AES mode: XTS-AES-128 key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 186,
+      "name": "Key Manager ECDH0 mode: XTS-AES-128 key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 213,
+      "name": "Key Manager Random mode: XTS-AES-128 key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 235,
+      "name": "Key Manager ECDH1 mode: XTS-AES-128 key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 267,
+      "name": "Key Manager random mode: ECDSA key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 300,
+      "name": "Key Manager AES mode: HMAC key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 325,
+      "name": "Key Manager ECDH0 mode: HMAC key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 351,
+      "name": "Key Manager random mode: HMAC key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 372,
+      "name": "Key Manager ECDH1 mode: HMAC key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 426,
+      "name": "Key Manager AES mode: DS key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 451,
+      "name": "Key Manager ECDH0 mode: DS key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 477,
+      "name": "Key Manager random mode: DS key deployment",
+      "compatibility": "S2-S4-deferred"
+    },
+    {
+      "file": "components/esp_security/test_apps/crypto_drivers/main/test_key_mgr.c",
+      "line": 498,
+      "name": "Key Manager ECDH1 mode: DS key deployment",
+      "compatibility": "S2-S4-deferred"
+    }
+  ],
+  "excluded_non_s0_hw_crypto_count": 45,
+  "other_unity_tests": []
+}
