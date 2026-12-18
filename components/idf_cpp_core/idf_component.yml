@@ -1,0 +1,18 @@
+version: "0.3.0"
+description: "Zero-overhead, -fno-exceptions -fno-rtti C++26 core primitives (Result, UniqueHandle, TypestateHandle, IsrCallback, zstring_view, Log)"
+url: "https://github.com/idf-cpp/idf-cpp"
+repository: "https://github.com/idf-cpp/idf-cpp.git"
+documentation: "https://github.com/idf-cpp/idf-cpp/blob/main/docs/api/core.md"
+issues: "https://github.com/idf-cpp/idf-cpp/issues"
+license: "MIT"
+targets:
+  - esp32
+  - esp32s2
+  - esp32s3
+tags:
+  - modern-cpp
+  - core
+  - expected
+  - raii
+dependencies:
+  idf: ">=6.1"

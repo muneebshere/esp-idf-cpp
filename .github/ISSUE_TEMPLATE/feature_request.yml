@@ -1,0 +1,33 @@
+name: Feature / Component Request
+description: Request support for an ESP-IDF component, API, or SoC target
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check `docs/ROADMAP.md` first to see if this ESP-IDF domain is already planned.
+  - type: input
+    id: esp_idf_component
+    attributes:
+      label: ESP-IDF C Component / Header
+      placeholder: "e.g. driver/gpio, esp_wifi, nvs_flash"
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Firmware Use Case & API Expectations
+      description: Describe the problem you are solving and any safety/ergonomic requirements.
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target SoC(s)
+      multiple: true
+      options:
+        - esp32
+        - esp32s2
+        - esp32s3
+        - esp32c3 / RISC-V (deferred S2+)

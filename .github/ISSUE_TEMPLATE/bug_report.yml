@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a bug, compile issue, or verification mismatch in idf-cpp
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please check existing issues and `docs/api/<domain>.md` before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: idf-cpp Version / Commit
+      placeholder: "e.g. 0.3.0 or commit SHA"
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target SoC
+      options:
+        - esp32 (S0)
+        - esp32s2 (S1)
+        - esp32s3 (S1)
+        - Other / Host
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: ESP-IDF version, compiler version, and OS
+      placeholder: "ESP-IDF v6.1, xtensa-esp32-elf-g++ 15.2.0, Linux/Windows/macOS"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug, unexpected behavior, or compiler error.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction & sdkconfig
+      description: Minimal C++ snippet, relevant `sdkconfig` flags, and serial/build logs.
+    validations:
+      required: true

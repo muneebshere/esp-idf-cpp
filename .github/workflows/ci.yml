@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  hygiene:
+    name: Hygiene & Static Charter Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run static charter & CMake checks
+        run: python3 tools/lint_charter.py --profile repo --skip-clang-tidy
+      - name: Check for forbidden local paths or leaked identifiers
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          patterns = [
+              ("local-E-drive", re.compile(r"(?<![A-Za-z0-9_])[Ee]:[/\\]")),
+              ("local-user-dir", re.compile(r"(?<![A-Za-z0-9_])[Cc]:[/\\]Users[/\\]", re.IGNORECASE)),
+              ("old-namespace-idf", re.compile(r"\bnamespace\s+idf(?=\s*(?:\{|::|;))")),
+              ("old-include-idf", re.compile(r'["<]idf/')),
+          ]
+          hits = []
+          for p in sorted(Path(".").rglob("*")):
+              if not p.is_file():
+                  continue
+              rel = p.as_posix()
+              if rel.startswith((".git/", "build/", "managed_components/", ".github/workflows/", "dist/")) or "/build/" in rel:
+                  continue
+              data = p.read_bytes()
+              if b"\x00" in data:
+                  continue
+              txt = data.decode("utf-8", errors="replace")
+              for i, ln in enumerate(txt.splitlines(), 1):
+                  for tag, pat in patterns:
+                      if pat.search(ln):
+                          hits.append(f"[{tag}] {rel}:{i}: {ln.strip()[:100]}")
+          if hits:
+              print("\n".join(hits[:40]), file=sys.stderr)
+              sys.exit(1)
+          print("Hygiene check passed (0 hits).")
+          PY
+
+  build-and-lint:
+    name: Build Harness, Examples & S0/S1 Syntax Gate
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:v6.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unified verification harness (esp32)
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py set-target esp32
+          idf.py build
+      - name: Run Charter lint + ELF/IRAM symbol checks
+        run: |
+          . /opt/esp/idf/export.sh
+          python tools/lint_charter.py --profile repo --skip-clang-tidy --check-elf
+      - name: Pack all components with compote
+        run: |
+          . /opt/esp/idf/export.sh
+          mkdir -p "${{ github.workspace }}/dist"
+          for dir in components/idf_cpp*; do
+            python -m idf_component_manager component pack --name "$(basename "$dir")" --project-dir "$dir" --dest-dir "${{ github.workspace }}/dist"
+          done
+      - name: Build example (core_timer_events)
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py -C examples/core_timer_events set-target esp32
+          idf.py -C examples/core_timer_events build
+      - name: Build example (ota_mdns_check)
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py -C examples/ota_mdns_check set-target esp32
+          idf.py -C examples/ota_mdns_check build
+      - name: Strict S0/S1 header syntax gate (esp32, esp32s2, esp32s3)
+        run: |
+          . /opt/esp/idf/export.sh
+          for target in esp32 esp32s2 esp32s3; do
+            echo "=== Syntax Gate: $target ==="
+            idf.py -B "build_$target" -D IDF_TARGET="$target" -D SDKCONFIG="build_$target/sdkconfig" reconfigure
+            python - <<PY
+          import json, shlex, subprocess, sys
+          from pathlib import Path
+
+          build_dir = Path("build_$target")
+          cc = json.loads((build_dir / "compile_commands.json").read_text())
+          entry = next((e for e in cc if e["file"].endswith("/main/main.cpp")), cc[0])
+          toks = shlex.split(entry["command"])
+          gxx = toks[0]
+          inc_flags = []
+          idf_root = str(Path.cwd().resolve())
+          for t in toks[1:]:
+              if t.startswith("-I"):
+                  inc_dir = t[2:]
+                  if inc_dir.startswith(idf_root + "/components/idf_cpp"):
+                      inc_flags.append(t)
+                  else:
+                      inc_flags.extend(["-isystem", inc_dir])
+              elif t.startswith(("-isystem", "-specs=")):
+                  inc_flags.append(t)
+              elif t.startswith("-D"):
+                  inc_flags.append(t.replace('\\"', '"'))
+          specs = build_dir / "specs" / "picolibc.specs"
+          if specs.is_file() and not any(f.startswith("-specs=") for f in inc_flags):
+              inc_flags.append(f"-specs={specs.resolve()}")
+          for d in sorted(Path("components").glob("idf_cpp*/include")):
+              inc = f"-I{d.resolve()}"
+              if inc not in inc_flags:
+                  inc_flags.append(inc)
+          hdrs = sorted(Path("components").glob("idf_cpp*/include/idf_cpp/**/*.hpp"))
+          cmd = [gxx, "-std=gnu++26", "-fno-exceptions", "-fno-rtti", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", *inc_flags, "-x", "c++", "-"]
+          for h in hdrs:
+              r = subprocess.run(cmd, input=f'#include "{h.resolve().as_posix()}"\n', capture_output=True, text=True)
+              if r.returncode != 0:
+                  print(f"FAIL [$target] {h}:\n{r.stderr}", file=sys.stderr)
+                  sys.exit(1)
+          print(f"PASS [$target]: {len(hdrs)} headers clean.")
+          PY
+          done

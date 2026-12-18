@@ -1,0 +1,32 @@
+name: Publish Components to ESP Component Registry
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  upload:
+    name: Upload Components (Topological Order)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload idf-cpp components
+        uses: espressif/upload-components-ci-action@v1
+        with:
+          namespace: "idf-cpp"
+          api_token: "${{ secrets.ESP_COMPONENT_API_TOKEN }}"
+          directories: >-
+            components/idf_cpp_core;
+            components/idf_cpp_event;
+            components/idf_cpp_timer;
+            components/idf_cpp_ip;
+            components/idf_cpp_partition;
+            components/idf_cpp_sec;
+            components/idf_cpp_nimble;
+            components/idf_cpp_tls;
+            components/idf_cpp_http;
+            components/idf_cpp_ota;
+            components/idf_cpp_mdns;
+            components/idf_cpp_prov;
+            components/idf_cpp

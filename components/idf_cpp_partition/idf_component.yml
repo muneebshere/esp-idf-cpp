@@ -1,0 +1,19 @@
+version: "0.3.0"
+description: "Type-safe flash partition discovery, bounds-checked read/write/erase, and mmap guards"
+url: "https://github.com/idf-cpp/idf-cpp"
+repository: "https://github.com/idf-cpp/idf-cpp.git"
+documentation: "https://github.com/idf-cpp/idf-cpp/blob/main/docs/api/partition.md"
+issues: "https://github.com/idf-cpp/idf-cpp/issues"
+license: "MIT"
+targets:
+  - esp32
+  - esp32s2
+  - esp32s3
+tags:
+  - modern-cpp
+  - flash
+  - partition
+  - storage
+dependencies:
+  idf: ">=6.1"
+  idf-cpp/idf_cpp_core: "^0.3.0"

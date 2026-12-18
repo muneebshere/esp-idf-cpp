@@ -24,7 +24,7 @@
 #endif
 
 #define IDF_CPP_VERSION_MAJOR 0
-#define IDF_CPP_VERSION_MINOR 1
+#define IDF_CPP_VERSION_MINOR 3
 #define IDF_CPP_VERSION_PATCH 0
 
 /**

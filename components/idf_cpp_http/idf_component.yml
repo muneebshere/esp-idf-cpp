@@ -1,0 +1,21 @@
+version: "0.3.0"
+description: "RAII HTTP/HTTPS server, HTTP client, and TCP/SSL/WebSocket/SOCKS transports for ESP-IDF v6.1+"
+url: "https://github.com/idf-cpp/idf-cpp"
+repository: "https://github.com/idf-cpp/idf-cpp.git"
+documentation: "https://github.com/idf-cpp/idf-cpp/blob/main/docs/api/http.md"
+issues: "https://github.com/idf-cpp/idf-cpp/issues"
+license: "MIT"
+targets:
+  - esp32
+  - esp32s2
+  - esp32s3
+tags:
+  - modern-cpp
+  - http
+  - https
+  - websocket
+dependencies:
+  idf: ">=6.1"
+  idf-cpp/idf_cpp_core: "^0.3.0"
+  idf-cpp/idf_cpp_sec: "^0.3.0"
+  idf-cpp/idf_cpp_tls: "^0.3.0"

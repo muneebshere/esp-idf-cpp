@@ -296,7 +296,7 @@ struct StringLikeDummy {
 
 constexpr idf_cpp::zstring_view kLitView{"esp32_cpp"};
 constexpr idf_cpp::zstring_view kFixedView{kFixedTag};
-static_assert(kLitView.size() == 11U);
+static_assert(kLitView.size() == 9U);
 static_assert(kFixedView == std::string_view{"WIFI"});
 static_assert(std::same_as<decltype(kLitView.remove_prefix(6U)), idf_cpp::zstring_view>);
 static_assert(kLitView.remove_prefix(6U) == std::string_view{"cpp"});

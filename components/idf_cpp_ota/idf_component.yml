@@ -1,0 +1,22 @@
+version: "0.3.0"
+description: "Pull HTTPS OTA, zero-pre-erase push OTA, dual-slot rollback, and image metadata wrappers"
+url: "https://github.com/idf-cpp/idf-cpp"
+repository: "https://github.com/idf-cpp/idf-cpp.git"
+documentation: "https://github.com/idf-cpp/idf-cpp/blob/main/docs/api/ota.md"
+issues: "https://github.com/idf-cpp/idf-cpp/issues"
+license: "MIT"
+targets:
+  - esp32
+  - esp32s2
+  - esp32s3
+tags:
+  - modern-cpp
+  - ota
+  - firmware-update
+  - rollback
+dependencies:
+  idf: ">=6.1"
+  idf-cpp/idf_cpp_core: "^0.3.0"
+  idf-cpp/idf_cpp_partition: "^0.3.0"
+  idf-cpp/idf_cpp_tls: "^0.3.0"
+  idf-cpp/idf_cpp_http: "^0.3.0"

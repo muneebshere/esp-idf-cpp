@@ -75,5 +75,8 @@ Desktop.ini
 .sync
 /.vscode
 
+# Example build lockfiles
+examples/**/dependencies.lock
+
 # Local publication replay script
 tools/publish/

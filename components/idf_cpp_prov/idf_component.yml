@@ -1,2 +1,22 @@
+version: "0.3.0"
+description: "Modular protocomm & Wi-Fi provisioning endpoints (BLE/SoftAP/HTTP/Console) without shadow manager tasks"
+url: "https://github.com/idf-cpp/idf-cpp"
+repository: "https://github.com/idf-cpp/idf-cpp.git"
+documentation: "https://github.com/idf-cpp/idf-cpp/blob/main/docs/api/prov.md"
+issues: "https://github.com/idf-cpp/idf-cpp/issues"
+license: "MIT"
+targets:
+  - esp32
+  - esp32s2
+  - esp32s3
+tags:
+  - modern-cpp
+  - provisioning
+  - protocomm
+  - ble
 dependencies:
+  idf: ">=6.1"
+  idf-cpp/idf_cpp_core: "^0.3.0"
+  idf-cpp/idf_cpp_event: "^0.3.0"
+  idf-cpp/idf_cpp_http: "^0.3.0"
   espressif/network_provisioning: "^1.4.0"
