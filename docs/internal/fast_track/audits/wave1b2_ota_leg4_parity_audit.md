@@ -13,7 +13,7 @@
 **Step 1 — Authoritative Rules & Raw ESP-IDF v6.1 Sources Inspected BEFORE Opening Author Artifacts:**
 1. Governance rules read: `AGENTS.md`, `docs/playbooks/INDEPENDENT_AUDIT_PLAYBOOK.md`, `docs/playbooks/MCP_TOOLING_PLAYBOOK.md`, `docs/DECISIONS.md`, `docs/phase1/01_CPP_CORE_CHARTER.md`.
 2. `codebase-memory-mcp` queries against `esp-idf-v61` (`${IDF_PATH}`):
-   - `list_projects` confirmed `esp-idf-v61`, `idf-cpp`, `motivating-firmware-project`.
+   - `list_projects` confirmed `esp-idf-v61`, `esp-idf-cpp`, `motivating-firmware-project`.
    - `search_code(project="esp-idf-v61", path_filter="components/app_update/test_apps", pattern="TEST_CASE")` → exactly **25 matches across 4 files** (`test_ota_ops.c`: 4, `test_ota_partitions.c`: 8, `test_switch_ota.c`: 12, `test_bootloader_update.c`: 1).
    - `search_code(project="esp-idf-v61", path_filter="components/esp_https_ota/test_apps", pattern="TEST_CASE")` → **0 matches** (`esp_https_ota` has no `test_apps/` in v6.1).
    - `search_code(project="esp-idf-v61", path_filter="components/esp_partition", pattern="esp_partition_check_identity")` → located definition in `components/esp_partition/partition_target.c:195-208`.

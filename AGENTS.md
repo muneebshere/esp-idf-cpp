@@ -1,4 +1,4 @@
-# `idf-cpp` — Agent Constitution & Development Guidelines
+# `esp-idf-cpp` — Agent Constitution & Development Guidelines
 
 This document is the authoritative ruleset for all human developers, AI agents, subagents, auditors, and `/swarm` workers operating inside this repository. Every design, implementation, and test decision must comply with the rules below and the Architecture Decision Records in [docs/DECISIONS.md](docs/DECISIONS.md).
 

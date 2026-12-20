@@ -38,13 +38,13 @@ Structured telemetry archived in `docs/fast_track/stage1a_gate_telemetry.json`.
 
 ## 3. Flash & IRAM Size Breakdown (`esp32` Default Stage 1A Verification Harness)
 
-- **Linked Test Image (`build/idf-cpp.bin`):** `974,118 B` (`0xeddc0`, 7% free in 1 MB factory partition)
+- **Linked Test Image (`build/esp-idf-cpp.bin`):** `974,118 B` (`0xeddc0`, 7% free in 1 MB factory partition)
 - **Delta vs Phase 1 Core-Only Harness Baseline (`esp32`):**
   - `total_image_bytes`: `+482,100 B` (includes `libmain.a` test suite `165,375 B`, `lwip`, `mbedtls`, `esp_http_server`, `protocomm`, `network_provisioning`)
   - `used_iram_bytes`: `+6,576 B` (`45,627 B` total used)
   - `used_dram_bytes`: `+7,260 B` (`27,441 B` total used)
 
-### Per-Archive Contributions (`esp_idf_size --archives --format csv build/idf-cpp.map`)
+### Per-Archive Contributions (`esp_idf_size --archives --format csv build/esp-idf-cpp.map`)
 
 | Archive | Total (B) | Flash Code (B) | Flash Data (B) | IRAM (B) | DRAM (B) |
 | :--- | ---: | ---: | ---: | ---: | ---: |

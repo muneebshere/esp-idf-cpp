@@ -1,25 +1,25 @@
-# `idf-cpp`
+# `esp-idf-cpp`
 
 **Zero-overhead, memory-safe C++26 components for ESP-IDF v6.1+.**
 
-[![CI](https://github.com/idf-cpp/idf-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/idf-cpp/idf-cpp/actions/workflows/ci.yml)
+[![CI](https://github.com/muneebshere/esp-idf-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/muneebshere/esp-idf-cpp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v6.1%2B-E7352C.svg)](https://docs.espressif.com/projects/esp-idf/en/v6.1/)
 [![C++26](https://img.shields.io/badge/C%2B%2B-gnu%2B%2B26-00599C.svg)](docs/DECISIONS.md#adr-003-c26-runtime-baseline--fno-exceptions--fno-rtti--optional-layer-2-idf_cppasync)
-[![Status](https://img.shields.io/badge/Status-Experimental%200.3.0-orange.svg)](docs/ROADMAP.md)
+[![Status](https://img.shields.io/badge/Status-Experimental%200.3.1-orange.svg)](docs/ROADMAP.md)
 
 > [!NOTE]
-> **Pre-1.0 Experimental (`0.x`):** APIs may change across `0.x` releases. The 12 domain components shipped in `0.3.0` (plus the `idf_cpp` umbrella) are implemented, documented, and tested today; the remaining ESP-IDF surface is actively tracked on the [Roadmap](docs/ROADMAP.md).
+> **Pre-1.0 Experimental (`0.x`):** APIs may change across `0.x` releases. The 12 domain components shipped in `0.3.1` (plus the `idf_cpp` umbrella) are implemented, documented, and tested today; the remaining ESP-IDF surface is actively tracked on the [Roadmap](docs/ROADMAP.md).
 >
-> **Distinct from `espressif/esp-idf-cxx`:** `idf-cpp` uses `namespace idf_cpp` (`#include "idf_cpp/..."`) rather than `namespace idf`, so both libraries can coexist in the same project without symbol or ODR collisions.
+> **Distinct from `espressif/esp-idf-cxx`:** `esp-idf-cpp` uses `namespace idf_cpp` (`#include "idf_cpp/..."`) rather than `namespace idf`, so both libraries can coexist in the same project without symbol or ODR collisions.
 
 ---
 
-## Why `idf-cpp`?
+## Why `esp-idf-cpp`?
 
 - **Zero-Overhead `-fno-exceptions -fno-rtti`:** Built around `std::expected<T, idf_cpp::Error>` (`Result<T>` / `Status`), move-only RAII handles, `std::span`, `std::chrono`, and `zstring_view` — no exceptions, RTTI, or `<iostream>`/`<format>` bloat (`idf_cpp_core` adds ~800 B linked; all 12 libraries combined total ~87.4 KiB Flash and +201 B IRAM).
 - **Hardware & Lifetime Safety by Construction:** Eliminates Flash-vtable crashes in `IRAM_ATTR` ISRs (non-virtual `IsrCallback` vs. `TaskCallback`), null-termination bugs (`zstring_view`), parent–child teardown races (`ParentAnchor` / `ChildHandle`), and out-of-order C++26 designated initializers.
-- **Modular Registry Components:** Install only the domains you need (`idf-cpp/idf_cpp_ota`, `idf-cpp/idf_cpp_prov`, …) or pull the core/networking umbrella (`idf-cpp/idf_cpp`).
+- **Modular Registry Components:** Install only the domains you need (`muneebshere/idf_cpp_ota`, `muneebshere/idf_cpp_prov`, …) or pull the core/networking umbrella (`muneebshere/idf_cpp`).
 - **Self-Contained Docs & Mirrored Tests:** Every shipped component includes a standalone [API guide](docs/api/core.md) and a Unity C++26 test suite mirrored from ESP-IDF's own `test_apps/`.
 
 ## Quick Taste
@@ -57,10 +57,10 @@ idf_cpp::Result<idf_cpp::timer::HighResTimer> start_heartbeat() noexcept {
 
 ### ESP Component Registry (Recommended)
 
-Add the umbrella component (or individual domain components like `idf-cpp/idf_cpp_ota`):
+Add the umbrella component (or individual domain components like `muneebshere/idf_cpp_ota`):
 
 ```bash
-idf.py add-dependency "idf-cpp/idf_cpp^0.3.0"
+idf.py add-dependency "muneebshere/idf_cpp^0.3.1"
 ```
 
 ### Git Dependency
@@ -69,15 +69,15 @@ In your component's `idf_component.yml`:
 
 ```yaml
 dependencies:
-  idf-cpp/idf_cpp_core:
-    version: "^0.3.0"
-    git: https://github.com/idf-cpp/idf-cpp.git
+  muneebshere/idf_cpp_core:
+    version: "^0.3.1"
+    git: https://github.com/muneebshere/esp-idf-cpp.git
     path: components/idf_cpp_core
 ```
 
 And in your root `CMakeLists.txt`, ensure C++26 is enabled (`set(CMAKE_CXX_STANDARD 26)`). See [`examples/`](examples/) for runnable minimal projects.
 
-## Available Today (`0.3.0`)
+## Available Today (`0.3.1`)
 
 Every shipped component follows our 3-tier verification reporting — **we never claim hardware parity for compile-only targets**:
 

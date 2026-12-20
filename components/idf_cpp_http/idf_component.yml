@@ -1,9 +1,9 @@
-version: "0.3.0"
+version: "0.3.1"
 description: "RAII HTTP/HTTPS server, HTTP client, and TCP/SSL/WebSocket/SOCKS transports for ESP-IDF v6.1+"
-url: "https://github.com/idf-cpp/idf-cpp"
-repository: "https://github.com/idf-cpp/idf-cpp.git"
-documentation: "https://github.com/idf-cpp/idf-cpp/blob/main/docs/api/http.md"
-issues: "https://github.com/idf-cpp/idf-cpp/issues"
+url: "https://github.com/muneebshere/esp-idf-cpp"
+repository: "https://github.com/muneebshere/esp-idf-cpp.git"
+documentation: "https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/http.md"
+issues: "https://github.com/muneebshere/esp-idf-cpp/issues"
 license: "MIT"
 targets:
   - esp32
@@ -16,6 +16,6 @@ tags:
   - websocket
 dependencies:
   idf: ">=6.1"
-  idf-cpp/idf_cpp_core: "^0.3.0"
-  idf-cpp/idf_cpp_sec: "^0.3.0"
-  idf-cpp/idf_cpp_tls: "^0.3.0"
+  muneebshere/idf_cpp_core: "^0.3.1"
+  muneebshere/idf_cpp_sec: "^0.3.1"
+  muneebshere/idf_cpp_tls: "^0.3.1"

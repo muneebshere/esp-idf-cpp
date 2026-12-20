@@ -78,7 +78,7 @@ To maintain `ADR-006` rework immunity while shipping Stage 1A → 1B vertically,
 
 ## 3. Clean-Room 3-Leg Workflow & Custom Subagent Roles
 
-Verify `codebase-memory-mcp` (`list_projects` confirms `esp-idf-v61`, `idf-cpp`, `motivating-firmware-project`), then register 6 runtime roles via `define_subagent` *(never create `.agents/agents/*.md` files, and keep neutral `ft-*` names per `DELEGATION_STRATEGY_AND_GUIDELINES.md` §1)*:
+Verify `codebase-memory-mcp` (`list_projects` confirms `esp-idf-v61`, `esp-idf-cpp`, `motivating-firmware-project`), then register 6 runtime roles via `define_subagent` *(never create `.agents/agents/*.md` files, and keep neutral `ft-*` names per `DELEGATION_STRATEGY_AND_GUIDELINES.md` §1)*:
 
 | Role `Name` | Default `Model` *(Selective Step-Up)* | Permissions | Clean-Room Boundary & Deliverable |
 | :--- | :---: | :--- | :--- |

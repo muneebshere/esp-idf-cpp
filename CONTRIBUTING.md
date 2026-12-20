@@ -1,6 +1,6 @@
-# Contributing to `idf-cpp`
+# Contributing to `esp-idf-cpp`
 
-Thank you for your interest in contributing to `idf-cpp`! This guide covers environment setup, coding rules, static checks, testing, and how pull requests are reviewed.
+Thank you for your interest in contributing to `esp-idf-cpp`! This guide covers environment setup, coding rules, static checks, testing, and how pull requests are reviewed.
 
 ---
 
@@ -14,8 +14,8 @@ Thank you for your interest in contributing to `idf-cpp`! This guide covers envi
 Clone the repository and build the unified verification harness:
 
 ```bash
-git clone https://github.com/idf-cpp/idf-cpp.git
-cd idf-cpp
+git clone https://github.com/muneebshere/esp-idf-cpp.git
+cd esp-idf-cpp
 idf.py set-target esp32
 idf.py build
 ```
@@ -72,7 +72,7 @@ All library code must uphold the guarantees documented in [`AGENTS.md`](AGENTS.m
 
 ## 5. How This Project Is Built
 
-`idf-cpp` was built using a specification-driven, multi-perspective audit workflow (combining deterministic ESP-IDF API surface manifests, clean-room test-spec extraction, independent architectural/red-team reviews, and strict compiler/ELF gates).
+`esp-idf-cpp` was built using a specification-driven, multi-perspective audit workflow (combining deterministic ESP-IDF API surface manifests, clean-room test-spec extraction, independent architectural/red-team reviews, and strict compiler/ELF gates).
 
 If you are using AI coding agents, follow [`AGENTS.md`](AGENTS.md) for the exact C++26 constraints and tooling rules. Historical design records and audit reports are archived under `docs/internal/` for reference.
 

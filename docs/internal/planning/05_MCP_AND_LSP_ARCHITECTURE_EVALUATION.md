@@ -1,6 +1,6 @@
 # 05 — Code Intelligence (`codebase-memory-mcp`) & LSP MCP Architecture Evaluation
 
-> **Part of the [`idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
+> **Part of the [`esp-idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
 > Captures the evaluation of `codebase-memory-mcp`, comparison of 6 LSP-to-MCP servers (`mpsm/mcp-cpp` included, `oraios/serena` dropped), coordinate-derivation rules, Go vs. Node performance analysis, host RAM constraints (7.7 GB), and the upfront `lspmux` multiplexing trial plan.
 
 ---
@@ -26,7 +26,7 @@ Because ESP-IDF v6.1 spans 146 components, 13 SoC targets, and ~130K–165K LOC 
 
 *(Note: `oraios/serena` was explicitly dropped as overly heavy/redundant with `codebase-memory-mcp`; `mpsm/mcp-cpp` and generic multi-LSP wrappers were evaluated on actual useful tools rather than raw tool count.)*
 
-| Useful Tool / Property | Value for `idf-cpp` | `mpsm/mcp-cpp` *(Rust, clangd)* | `isaacphi/mcp-language-server` *(Go, generic)* | `ktnyt/cclsp` *(Node, generic)* | `felipeerias/clangd-mcp-server` *(Node, clangd)* | `axivo/mcp-lsp` *(Generic multi-LSP)* | `Tritlo/lsp-mcp` *(Node, generic)* |
+| Useful Tool / Property | Value for `esp-idf-cpp` | `mpsm/mcp-cpp` *(Rust, clangd)* | `isaacphi/mcp-language-server` *(Go, generic)* | `ktnyt/cclsp` *(Node, generic)* | `felipeerias/clangd-mcp-server` *(Node, clangd)* | `axivo/mcp-lsp` *(Generic multi-LSP)* | `Tritlo/lsp-mcp` *(Node, generic)* |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`diagnostics`** | **Critical:** fast C++26 concept, designator & IWYU checks | ❌ *(not exposed)* | ✅ `diagnostics` | ✅ `get_diagnostics` | ✅ `get_diagnostics` | ✅ `get_diagnostics` | ✅ `get_diagnostics` |
 | **`hover`** | **Critical:** expands `SOC_*`/`ESP_*` macros, deduced `auto`, `sizeof` | ❌ *(aggregated only)* | ✅ `hover` | ❌ *(missing)* | ✅ `get_hover` | ✅ `get_hover` | ✅ `get_info_on_location` |
@@ -73,7 +73,7 @@ Antigravity's MCP documentation (`https://antigravity.google/docs/mcp.md`) docum
 ### Approved Two-Step Mitigation & Upfront Trial
 1. **Trial Option B (`lspmux`) Upfront (Immediately Following Stage 0 Bootstrap):**
    - `lspmux` (formerly `ra-multiplex`, installable via local `cargo install lspmux`) runs a single `lspmux server` daemon managing **one shared `esp-clangd` process** per workspace while exposing stdio shims (`lspmux client --server-path ...`) to both `isaacphi` and `axivo` (and to any subagent-spawned wrapper processes, solving both duplicate-MCP RAM and per-agent spawning simultaneously).
-   - **Trial Criteria:** Verify `lspmux` compiles/runs natively on Windows, launches `esp-clangd` with `--query-driver`, measure steady-state `clangd` working-set RAM on `idf-cpp`, and test two concurrent clients reading/editing the same `.hpp`/`.cpp` file cleanly.
+   - **Trial Criteria:** Verify `lspmux` compiles/runs natively on Windows, launches `esp-clangd` with `--query-driver`, measure steady-state `clangd` working-set RAM on `esp-idf-cpp`, and test two concurrent clients reading/editing the same `.hpp`/`.cpp` file cleanly.
 2. **Fallback Option A (If `lspmux` Fails on Windows / `esp-clangd`):**
    - Run `isaacphi` with `--background-index` and `axivo` with `--background-index=false`.
 3. **Deferred Phase-0 Spawn-Count Check:**

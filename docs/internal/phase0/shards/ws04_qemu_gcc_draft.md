@@ -123,8 +123,8 @@ Binary: `${IDF_TOOLS_PATH}\qemu-xtensa\esp_develop_9.2.2_20260417\qemu\bin\qemu-
    & "${IDF_TOOLS_PATH}\python\v6.1\venv\Scripts\python.exe" -m esptool `
      --chip=<esp32|esp32s3> merge-bin --output=<output_flash.bin> --pad-to-size=4MB "@flash_args"
    ```
-   - `esp32` offsets (`esptool v5.6.0`, `327.9 ms`): `0x1000 bootloader/bootloader.bin`, `0x8000 partition_table/partition-table.bin`, `0x10000 idf-cpp.bin` (`dio`, `40m`, `4,194,304` bytes).
-   - `esp32s3` offsets (`esptool v5.6.0`, `501.5 ms`): `0x0 bootloader/bootloader.bin`, `0x8000 partition_table/partition-table.bin`, `0x10000 idf-cpp.bin` (`dio`, `80m`, `4,194,304` bytes).
+   - `esp32` offsets (`esptool v5.6.0`, `327.9 ms`): `0x1000 bootloader/bootloader.bin`, `0x8000 partition_table/partition-table.bin`, `0x10000 esp-idf-cpp.bin` (`dio`, `40m`, `4,194,304` bytes).
+   - `esp32s3` offsets (`esptool v5.6.0`, `501.5 ms`): `0x0 bootloader/bootloader.bin`, `0x8000 partition_table/partition-table.bin`, `0x10000 esp-idf-cpp.bin` (`dio`, `80m`, `4,194,304` bytes).
 2. **Default eFuse Binary Image (Required for Chip Revision / `efuse_init`):**
    - `esp32`: `124`-byte raw file encoding chip revision `v3.0` (matches `qemu_ext.py` `QEMU_TARGETS['esp32'].default_efuse`).
    - `esp32s3`: `1,024`-byte raw file encoding chip revision `v0.3` (matches `qemu_ext.py` `QEMU_TARGETS['esp32s3'].default_efuse`).
@@ -153,7 +153,7 @@ Binary: `${IDF_TOOLS_PATH}\qemu-xtensa\esp_develop_9.2.2_20260417\qemu\bin\qemu-
   I (1006) boot: chip revision: v3.0
   ...
   I (2098) cpu_start: Multicore app
-  I (3830) app_init: Project name:     idf-cpp
+  I (3830) app_init: Project name:     esp-idf-cpp
   I (3833) app_init: ESP-IDF:          v6.1
   I (3835) efuse_init: Chip rev:         v3.0
   I (3942) spi_flash: detected chip: gd
@@ -174,7 +174,7 @@ Binary: `${IDF_TOOLS_PATH}\qemu-xtensa\esp_develop_9.2.2_20260417\qemu\bin\qemu-
   ...
   W (242) rtcinit: o_code calibration fail
   I (129) cpu_start: Multicore app
-  I (150) app_init: Project name:     idf-cpp
+  I (150) app_init: Project name:     esp-idf-cpp
   I (150) app_init: ESP-IDF:          v6.1
   I (150) efuse_init: Chip rev:         v0.3
   I (159) spi_flash: detected chip: gd

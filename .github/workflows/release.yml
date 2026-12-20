@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Upload idf-cpp components
+      - name: Upload esp-idf-cpp components
         uses: espressif/upload-components-ci-action@v1
         with:
-          namespace: "idf-cpp"
+          namespace: "muneebshere"
           api_token: "${{ secrets.ESP_COMPONENT_API_TOKEN }}"
           directories: >-
             components/idf_cpp_core;

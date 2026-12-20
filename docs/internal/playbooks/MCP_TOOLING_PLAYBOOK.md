@@ -1,4 +1,4 @@
-# MCP Tooling & Code Intelligence Playbook (`idf-cpp`)
+# MCP Tooling & Code Intelligence Playbook (`esp-idf-cpp`)
 
 > **Modular Playbook (Layer 1).** Referenced by path from [`docs/DELEGATION_STRATEGY_AND_GUIDELINES.md`](../DELEGATION_STRATEGY_AND_GUIDELINES.md) and [`07_PHASE_0_EXECUTION_PLAN.md`](../planning/07_PHASE_0_EXECUTION_PLAN.md). Read before starting any code-intelligence, classification, build, or audit task.
 
@@ -37,7 +37,7 @@ ESP-IDF v6.1 spans **146 components**, **836 `components/*/include` headers**, *
 
 #### Canonical Project Names (Indexed in Phase 0 Workstream 0.1)
 - `esp-idf-v61` → `${IDF_PATH}` (**READ-ONLY; ALWAYS `persistence: false`**)
-- `idf-cpp` → `${WORKSPACE_ROOT}` (`persistence: false` unless explicitly changed)
+- `esp-idf-cpp` → `${WORKSPACE_ROOT}` (`persistence: false` unless explicitly changed)
 - `motivating-firmware-project` → `${MOTIVATING_PROJECT_PATH}` (**READ-ONLY; ALWAYS `persistence: false`**)
 
 *(Verify exact active project names via `list_projects` first; `persistence: false` stores graphs under AppData so zero `.codebase-memory/` files are ever written into read-only upstream directories.)*

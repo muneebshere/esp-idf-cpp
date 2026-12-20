@@ -1934,7 +1934,7 @@ TEST_CASE("TransportWs default config regression (AUD-HTTP1B-001) and empty set_
         TEST_ASSERT_TRUE(ws->set_path("/ws-endpoint").has_value());
         TEST_ASSERT_TRUE(ws->set_subprotocol(idf_cpp::core::zstring_view{"chat"}).has_value());
         TEST_ASSERT_TRUE(ws->set_subprotocol(std::nullopt).has_value());
-        TEST_ASSERT_TRUE(ws->set_user_agent(idf_cpp::core::zstring_view{"idf-cpp/1.0"}).has_value());
+        TEST_ASSERT_TRUE(ws->set_user_agent(idf_cpp::core::zstring_view{"esp-idf-cpp/1.0"}).has_value());
         TEST_ASSERT_TRUE(ws->set_headers(idf_cpp::core::zstring_view{"X-WS-Test: 1\r\n"}).has_value());
         TEST_ASSERT_TRUE(ws->set_auth(idf_cpp::core::zstring_view{"dXNlcjpwYXNz"}).has_value());
 

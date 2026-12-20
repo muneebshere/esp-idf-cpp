@@ -1,4 +1,4 @@
-# 01 — `idf-cpp` 12-Archetype C++26 Core Charter (Rev 2 — APPROVED 2026-11-26)
+# 01 — `esp-idf-cpp` 12-Archetype C++26 Core Charter (Rev 2 — APPROVED 2026-11-26)
 
 > **Phase 1 Authoritative Governance Specification (Workstream 1.2).**
 > **Status:** **APPROVED** — Inspected and fully approved by user on `2026-11-26`.
@@ -66,11 +66,11 @@ Charter invariants are enforced deterministically across a three-tier static sta
 | **2. Two-Layer `clang-tidy`** | Layer 1: [`lint/consumer.clang-tidy`](../../../lint/consumer.clang-tidy)<br>Layer 2: [`.clang-tidy`](../../../.clang-tidy) + [`main/.clang-tidy`](../../../main/.clang-tidy) | `esp-clang` `clang-tidy 21.1.3` + `esp-clangd 21.1.3` | **Layer 1 (Consumer-Safe):** `bugprone-*`, `cert-err52-cpp` (`setjmp`/`longjmp`), narrowing/init/slicing, `performance-*`, `modernize-*`, `readability-*` safety checks without imposing repo naming/export rules.<br>**Layer 2 (Repo-Internal):** Superset of Layer 1 (sync verified by CI) + §1.2 `readability-identifier-naming` + workspace header filtering |
 | **3. Charter Static & Binary Gate** | Layer 1 (`--profile consumer`) / Layer 2 (`--profile repo --check-elf`) | [`tools/lint_charter.py`](../../../tools/lint_charter.py) + `xtensa-esp32-elf-{nm,objdump}` | Layer-1/2 `clang-tidy` runner, ban `.value()` (`abort()`), `<iostream>`/`<print>`/`<format>` outside opt-in, float `<charconv>`, external-linkage `IRAM_ATTR` templates (COMDAT hazard), GNU `({...})`, `FreeRTOS.h` ordering, `IDF_CPP_EXPORT` placement, Core acyclic DAG, `REQUIRES`/flag hygiene, Two-Tier Docs, and `0` `_ZTV`/Flash-reloc IRAM checks |
 
-- **Downstream Adoption (`--profile consumer`):** External ESP-IDF v6.1+ firmware importing `idf-cpp` can copy [`lint/consumer.clang-tidy`](../../../lint/consumer.clang-tidy) or run `python tools/lint_charter.py --profile consumer` to gain all embedded safety checks without adopting `idf-cpp`'s internal naming (`kPascalCase`, trailing `member_`) or `IDF_CPP_EXPORT` module conventions.
+- **Downstream Adoption (`--profile consumer`):** External ESP-IDF v6.1+ firmware importing `esp-idf-cpp` can copy [`lint/consumer.clang-tidy`](../../../lint/consumer.clang-tidy) or run `python tools/lint_charter.py --profile consumer` to gain all embedded safety checks without adopting `esp-idf-cpp`'s internal naming (`kPascalCase`, trailing `member_`) or `IDF_CPP_EXPORT` module conventions.
 
 ### 1.5 Two-Tier Documentation Standard (Delta-Only + 100% Self-Contained)
-Documentation in `idf-cpp` obeys two strict invariants simultaneously:
-1. **Self-Contained Invariant:** Any firmware project building on `idf-cpp` MUST be able to rely completely on `idf-cpp`'s own documentation for all ESP-IDF functionality, hardware constraints, Kconfig tuning, and error semantics — without having to navigate Espressif's C documentation or `.rst` guides.
+Documentation in `esp-idf-cpp` obeys two strict invariants simultaneously:
+1. **Self-Contained Invariant:** Any firmware project building on `esp-idf-cpp` MUST be able to rely completely on `esp-idf-cpp`'s own documentation for all ESP-IDF functionality, hardware constraints, Kconfig tuning, and error semantics — without having to navigate Espressif's C documentation or `.rst` guides.
 2. **Delta-Only / Zero-Deduplication Invariant:** Never repeat information already self-evident from well-named C++26 symbols, parameter types, or return types, and never duplicate the same documentation across `.hpp`, `.cpp`, and Markdown files. Every fact has **one canonical home**:
 
 - **Tier A — Inline `.hpp` Symbol Contracts (IDE Hover + Doxygen Source):**

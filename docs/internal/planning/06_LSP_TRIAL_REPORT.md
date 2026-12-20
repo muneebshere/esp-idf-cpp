@@ -1,6 +1,6 @@
 # 06 — Upfront LSP MCP & `lspmux` Empirical Trial Report
 
-> **Part of the [`idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
+> **Part of the [`esp-idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
 > Documents the empirical Windows trials that settled `ADR-011` and `ADR-013`: why `isaacphi/mcp-language-server` and `@axivo/mcp-lsp` failed, how `esp-clangd` `--resource-dir` was diagnosed, why stock `lspmux v0.3.0` was deferred under **Path A**, and how the locally extended `beruang/lsp-mcp` fork passed Gates 3–5.
 
 ---

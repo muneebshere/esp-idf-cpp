@@ -1,13 +1,20 @@
 # Changelog
 
-All notable changes to `idf-cpp` are documented in this file.
+All notable changes to `esp-idf-cpp` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (pre-1.0 experimental `0.x`).
 
+## [0.3.1] - 2026-12-20
+
+### Changed
+- Standardized the project and repository name to `esp-idf-cpp` (`https://github.com/muneebshere/esp-idf-cpp`) while keeping the C++ namespace (`idf_cpp::`), include root (`#include "idf_cpp/..."`), macros (`IDF_CPP_*`), and component names (`idf_cpp_*`) unchanged.
+- Switched the ESP Component Registry publishing namespace to `muneebshere` across all 13 `idf_component.yml` manifests, `.github/workflows/release.yml`, `dependencies.lock`, and docs (resolving the `idf-cpp` namespace-not-found failure).
+- Bumped `IDF_CPP_VERSION_PATCH` to `1` (`0.3.1`).
+
 ## [0.3.0] - 2026-12-18
 
-Initial public release of `idf-cpp` (renamed from internal development work, sanitized, and packaged for the ESP Component Registry).
+Initial public release of `esp-idf-cpp` (renamed from internal development work, sanitized, and packaged for the ESP Component Registry).
 
 ### Added
 - **Core (`idf_cpp_core`):** `Error` / `Result<T>` / `Status`, `UniqueHandle`, `BorrowedHandle`, `TypestateHandle`, `ParentAnchor` / `ChildHandle`, `IsrCallback` / `TaskCallback`, `zstring_view`, `FixedString<N>`, `MacAddress`, `Flags<E>`, `ScopeExit`, normalized `idf_cpp::soc::caps`, zero-bloat `idf_cpp::log`, and opt-in `log_format.hpp`.

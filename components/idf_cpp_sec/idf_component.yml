@@ -1,9 +1,9 @@
-version: "0.3.0"
+version: "0.3.1"
 description: "Bounded PSA Crypto, zeroizing SecretBuffer, entropy/HW locks, and NVS encryption wrappers"
-url: "https://github.com/idf-cpp/idf-cpp"
-repository: "https://github.com/idf-cpp/idf-cpp.git"
-documentation: "https://github.com/idf-cpp/idf-cpp/blob/main/docs/api/sec.md"
-issues: "https://github.com/idf-cpp/idf-cpp/issues"
+url: "https://github.com/muneebshere/esp-idf-cpp"
+repository: "https://github.com/muneebshere/esp-idf-cpp.git"
+documentation: "https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/sec.md"
+issues: "https://github.com/muneebshere/esp-idf-cpp/issues"
 license: "MIT"
 targets:
   - esp32
@@ -16,4 +16,4 @@ tags:
   - psa
 dependencies:
   idf: ">=6.1"
-  idf-cpp/idf_cpp_core: "^0.3.0"
+  muneebshere/idf_cpp_core: "^0.3.1"

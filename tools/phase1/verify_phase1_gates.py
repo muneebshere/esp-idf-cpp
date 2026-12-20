@@ -515,7 +515,7 @@ def gate2_binary_iram_audit(env: dict[str, str]) -> dict[str, Any]:
     core_obj = build_dir / "esp-idf" / "idf_cpp_core" / "CMakeFiles" / "__idf_idf_cpp_core.dir" / "src" / "core.cpp.obj"
     log_obj = build_dir / "esp-idf" / "idf_cpp_core" / "CMakeFiles" / "__idf_idf_cpp_core.dir" / "src" / "log.cpp.obj"
     arch_obj = build_dir / "esp-idf" / "main" / "CMakeFiles" / "__idf_main.dir" / "test_core_archetypes.cpp.obj"
-    elf_path = build_dir / "idf-cpp.elf"
+    elf_path = build_dir / "esp-idf-cpp.elf"
 
     for p in (core_obj, log_obj, arch_obj, elf_path):
         if not p.is_file():
@@ -589,10 +589,10 @@ def gate2_binary_iram_audit(env: dict[str, str]) -> dict[str, Any]:
         flush=True,
     )
 
-    # Whole-archive audit on idf-cpp.elf
+    # Whole-archive audit on esp-idf-cpp.elf
     rc_elf, out_elf, err_elf, _ = run_proc([str(nm_exe), "-C", str(elf_path)], cwd=build_dir, env=env, timeout=45)
     if rc_elf != 0:
-        errors.append(f"nm failed on idf-cpp.elf: {err_elf}")
+        errors.append(f"nm failed on esp-idf-cpp.elf: {err_elf}")
         linked_funcs: list[str] = []
         linked_descs: list[str] = []
     else:

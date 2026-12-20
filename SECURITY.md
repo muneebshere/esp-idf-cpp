@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-`idf-cpp` is currently pre-1.0 (`0.x`). Security fixes are applied to the latest `0.x` minor release on `main`:
+`esp-idf-cpp` is currently pre-1.0 (`0.x`). Security fixes are applied to the latest `0.x` minor release on `main`:
 
 | Version | Supported |
 | :--- | :--- |

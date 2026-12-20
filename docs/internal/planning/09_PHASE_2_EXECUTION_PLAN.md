@@ -51,7 +51,7 @@ Phase 2 executes the **lower-stack half (`10` chunks: `C01_rem`, `C02A`, `C02B`,
    - Sample canonical guides/tooling: [`docs/api/core.md`](../../api/core.md), [`tools/lint_charter.py`](../../../tools/lint_charter.py), [`tools/phase1/strip_hpp_bodies.py`](../../../tools/phase1/strip_hpp_bodies.py)
 
 2. **Check `codebase-memory-mcp` Readiness:**
-   - Call `list_projects` first; if `esp-idf-v61`, `idf-cpp`, or `motivating-firmware-project` are missing after a restart, re-index with `persistence: false` (using CLI for `esp-idf-v61` per `01_MCP_CONCURRENCY_AND_QEMU_REPORT.md` §1).
+   - Call `list_projects` first; if `esp-idf-v61`, `esp-idf-cpp`, or `motivating-firmware-project` are missing after a restart, re-index with `persistence: false` (using CLI for `esp-idf-v61` per `01_MCP_CONCURRENCY_AND_QEMU_REPORT.md` §1).
 
 3. **Register 5 Reusable Custom Subagent Roles (`define_subagent`):**
    Never use `.agents/agents/*.md` `tools:` lists or built-in `research` for MCP/shell work:

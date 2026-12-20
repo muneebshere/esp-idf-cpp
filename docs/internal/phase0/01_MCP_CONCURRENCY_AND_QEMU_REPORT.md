@@ -12,7 +12,7 @@ All three project repositories were indexed in `full` mode with **`persistence: 
 | Canonical Project Name | Repository Path | Access Policy | Nodes | Edges | Skipped | Parse Partial / Unusable | `.codebase-memory` on Disk |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :---: |
 | **`esp-idf-v61`** | `${IDF_PATH}` | **Read-Only** | **1,092,665** | **1,807,035** | `0` | `2,859` partial / `307` unusable *(mostly `.inc`, `.rst`, internal `library/*.c`, `sockets.h`, `pbuf.h`)* | `False` |
-| **`idf-cpp`** | `${WORKSPACE_ROOT}` | Read/Write | **282** | **321** | `0` | `2` partial / `0` unusable | `False` |
+| **`esp-idf-cpp`** | `${WORKSPACE_ROOT}` | Read/Write | **282** | **321** | `0` | `2` partial / `0` unusable | `False` |
 | **`motivating-firmware-project`** | `${MOTIVATING_PROJECT_PATH}` | **Read-Only** | **1,213** | **4,156** | `0` | `4` partial / `0` unusable | `False` |
 
 ### Indexing & Coverage Notes

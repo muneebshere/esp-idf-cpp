@@ -1,6 +1,6 @@
-# `idf-cpp` Examples
+# `esp-idf-cpp` Examples
 
-Runnable minimal ESP-IDF v6.1+ C++26 projects demonstrating `idf-cpp` components.
+Runnable minimal ESP-IDF v6.1+ C++26 projects demonstrating `esp-idf-cpp` components.
 
 | Example | Components Demonstrated | Description |
 | :--- | :--- | :--- |
@@ -17,8 +17,8 @@ idf.py set-target esp32
 idf.py build
 ```
 
-To use `idf-cpp` from the **ESP Component Registry** in your own standalone project instead of `EXTRA_COMPONENT_DIRS`, remove `EXTRA_COMPONENT_DIRS` and run:
+To use `esp-idf-cpp` from the **ESP Component Registry** in your own standalone project instead of `EXTRA_COMPONENT_DIRS`, remove `EXTRA_COMPONENT_DIRS` and run:
 
 ```bash
-idf.py add-dependency "idf-cpp/idf_cpp^0.3.0"
+idf.py add-dependency "muneebshere/idf_cpp^0.3.1"
 ```

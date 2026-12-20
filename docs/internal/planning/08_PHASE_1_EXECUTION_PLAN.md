@@ -59,7 +59,7 @@ Phase 1 empirically probes Xtensa GCC `15.2.0` (`-std=gnu++26 -fno-exceptions -f
    - [`docs/planning/04_CPP_MODULES_POLYFILLS_AND_LAYER_C.md`](04_CPP_MODULES_POLYFILLS_AND_LAYER_C.md) §1 *(12 C-to-C++26 Archetypes)*
 
 2. **Check `codebase-memory-mcp` Readiness:**
-   - Call `list_projects` first; if `esp-idf-v61`, `idf-cpp`, or `motivating-firmware-project` are missing after a daemon restart, re-index with `persistence: false` (CLI for `esp-idf-v61` per `01_MCP_CONCURRENCY_AND_QEMU_REPORT.md` §1).
+   - Call `list_projects` first; if `esp-idf-v61`, `esp-idf-cpp`, or `motivating-firmware-project` are missing after a daemon restart, re-index with `persistence: false` (CLI for `esp-idf-v61` per `01_MCP_CONCURRENCY_AND_QEMU_REPORT.md` §1).
 
 3. **Register 4 Reusable Custom Subagent Roles (`define_subagent`):**
    Never use `.agents/agents/*.md` `tools:` lists or built-in `research` for MCP work:

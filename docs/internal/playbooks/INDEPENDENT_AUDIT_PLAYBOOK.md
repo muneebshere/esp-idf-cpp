@@ -1,4 +1,4 @@
-# Independent Red-Team Audit Playbook (`idf-cpp`)
+# Independent Red-Team Audit Playbook (`esp-idf-cpp`)
 
 > **Modular Playbook (Layer 1).** Mandatory governing ruleset for every independent Auditor, Red-Team Reviewer, Parity Auditor (`Leg 4`), and Arbiter (`AGENTS.md` §6, `ADR-004`, `ADR-007`). Always execute in a **fresh, zero-shared-context** `invoke_subagent` conversation (never via `swarm`).
 

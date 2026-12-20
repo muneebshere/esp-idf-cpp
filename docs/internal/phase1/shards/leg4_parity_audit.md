@@ -26,7 +26,7 @@
 **Step 2 — Author Deliverables & Live MCP Verification:**
 1. Direct reads of `main/main.cpp`, `main/CMakeLists.txt`, `main/test_core_mirrored.cpp`, `main/test_core_archetypes.cpp`, `main/test_core_log_format_optin.cpp`, `docs/phase1/01_CPP_CORE_CHARTER.md`, `sdkconfig.defaults`, `build/config/sdkconfig.h`, `components/idf_cpp/include/idf_cpp/idf_cpp.hpp`, `components/idf_cpp_core/CMakeLists.txt`, all 11 headers under `components/idf_cpp_core/include/idf_cpp/core/*.hpp`, and `src/{core,log}.cpp`.
 2. `beruang-lsp-mcp` (`esp-clangd 21.1.3`) `lsp_diagnostics` across `main/*.cpp`, `components/idf_cpp_core/src/{core,log}.cpp`, and `components/idf_cpp_core/include/idf_cpp/core/log.hpp`.
-3. `codebase-memory-mcp` `search_code` against `esp-idf-v61` (`constrained_env`, `esp_log_vprintf`, `esp_rom_printf`) and `idf-cpp` (`.value(`, `<format>`, `IRAM_ATTR`).
+3. `codebase-memory-mcp` `search_code` against `esp-idf-v61` (`constrained_env`, `esp_log_vprintf`, `esp_rom_printf`) and `esp-idf-cpp` (`.value(`, `<format>`, `IRAM_ATTR`).
 
 ---
 
@@ -102,7 +102,7 @@ All `6 / 6` findings (`1 BLOCKER`, `3 MAJOR`, `2 MINOR`) from the Leg-4 Red-Team
 ## 7. Workstream 1.5 Physical `<serial-port>` `esp32` HIL Closure (`HIL-verified [S0]`)
 
 - **Hardware:** Classic `ESP32-D0WD-V3` (revision `v3.1`, Dual Core `240 MHz`, `40 MHz` XTAL, MAC `d4:8a:fc:a6:a1:14`) on `<serial-port>`.
-- **Flash & Capture:** `idf.py -p <serial-port> flash` (`460800` baud, `idf-cpp.bin` = `0x78270` B, `53%` free) + bounded `pyserial` (`115200` baud, hardware reset pulse).
+- **Flash & Capture:** `idf.py -p <serial-port> flash` (`460800` baud, `esp-idf-cpp.bin` = `0x78270` B, `53%` free) + bounded `pyserial` (`115200` baud, hardware reset pulse).
 - **Result:** **`18 Tests 0 Failures 0 Ignored` (`OK`, `I (975) main_task: Returned from app_main()`)**.
 - **Physical Silicon Highlights:**
   - `TC-08` (SPI flash cache physically disabled): emitted both `I test: cache_off 99` (compile-time `Level::Info`) and `W test: cache_off 100` (DRAM runtime `Level::Warn`) cleanly with zero cache-error panics.

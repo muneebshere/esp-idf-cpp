@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Deterministic Core Charter Static Lint & Two-Layer clang-tidy Gate (`idf-cpp`).
+Deterministic Core Charter Static Lint & Two-Layer clang-tidy Gate (`esp-idf-cpp`).
 
 Profiles:
   --profile consumer  : Layer 1 safety/correctness rules applicable to any downstream
-                        ESP-IDF v6.1+ C++26 project importing idf-cpp.
+                        ESP-IDF v6.1+ C++26 project importing esp-idf-cpp.
   --profile repo      : Layer 2 full repo rules (Layer 1 + config-sync + Charter §1.2
                         naming/IDF_CPP_EXPORT/DAG/CMake/Two-Tier Doc checks).
 
@@ -898,7 +898,7 @@ def run_elf_check(nm_exe: Path, objdump_exe: Path) -> list[Violation]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run idf-cpp Charter static lint & clang-tidy gate.")
+    parser = argparse.ArgumentParser(description="Run esp-idf-cpp Charter static lint & clang-tidy gate.")
     parser.add_argument("--profile", choices=("repo", "consumer"), default="repo")
     parser.add_argument("--skip-clang-tidy", action="store_true")
     parser.add_argument("--check-elf", action="store_true")

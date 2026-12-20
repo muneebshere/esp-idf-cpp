@@ -39,7 +39,7 @@ Structured telemetry archived in [`docs/fast_track/stage1b_gate_telemetry.json`]
 | **Gate B** | Two-Layer Charter Lint (`tools/lint_charter.py`) | **PASS** | `--profile repo --check-elf`: `PASS` (`395.78 s`, `clang-tidy 21.1.3` + ELF/IRAM checks); `--profile consumer`: `PASS` (`227.44 s`) |
 | **Gate C** | `esp-clangd 21.1.3` Strict IWYU Check | **PASS** | `esp32`, `esp32s2`, `esp32s3` umbrella (`71` headers): **`0` errors, `0` warnings** on all 3 targets |
 | **Gate D** | `strip_hpp_bodies.py` Clean-Room Round-Trip | **PASS** | `--self-test` PASS (`236 ms`); `71` headers stripped, tokenized, and verified idempotent |
-| **Gate E** | `xtensa-esp32-elf-nm` Dead-Strip Proof (`0` `network_prov_mgr_*`) | **PASS** | `build/idf-cpp.elf` (`11,698` symbols): **`0` `network_prov_mgr_*`** (`308 ms`) |
+| **Gate E** | `xtensa-esp32-elf-nm` Dead-Strip Proof (`0` `network_prov_mgr_*`) | **PASS** | `build/esp-idf-cpp.elf` (`11,698` symbols): **`0` `network_prov_mgr_*`** (`308 ms`) |
 | **Gate F** | `idf.py size-components` Flash & IRAM Delta Report | **PASS** | See Section 3 below |
 
 ### Key Stage 1B Isolation Invariants Verified
@@ -53,7 +53,7 @@ Structured telemetry archived in [`docs/fast_track/stage1b_gate_telemetry.json`]
 ## 3. Flash & IRAM Size Breakdown (`esp32` Unified Stage 1B Verification Harness)
 
 - **Partition Layout (`partitions_stage1b.csv`):** 4 MB Flash, dual `1728K` OTA slots (`ota_0` @ `0x20000`, `ota_1` @ `0x1d0000`) + `otadata` (`0xf000`) + ~512 KB unused tail flash (`0x380000`) for non-destructive `ExternalPartition` OTA tests.
-- **Linked Test Image (`build/idf-cpp.bin`):** `1,566,624 B` (`0x17e7a0`, `11%` free in `1728K` `ota_0` slot; `idf.py size` total `1,566,482 B` = `993,830 B` Flash code + `503,520 B` Flash data + `47,971 B` IRAM + `39,793 B` DRAM).
+- **Linked Test Image (`build/esp-idf-cpp.bin`):** `1,566,624 B` (`0x17e7a0`, `11%` free in `1728K` `ota_0` slot; `idf.py size` total `1,566,482 B` = `993,830 B` Flash code + `503,520 B` Flash data + `47,971 B` IRAM + `39,793 B` DRAM).
 - **Delta vs Stage 1A Harness Baseline (`974,118 B` total, `45,627 B` IRAM, `27,441 B` DRAM):**
   - `total_image_bytes`: `+592,364 B` (includes `libmain.a` growth `+209,757 B` across 167 new Stage 1B Unity tests + `espressif/mdns`, `esp_http_client`, `tcp_transport`, `esp_https_server`, `esp_https_ota`, `app_update`, `esp-tls`, MbedTLS/PSA suites)
   - `used_iram_bytes`: `+2,344 B` (entirely from ESP-IDF C crypto/flash drivers; **`+0 B` IRAM from all 7 Stage 1B `idf_cpp_*` C++26 libraries!**)
@@ -61,7 +61,7 @@ Structured telemetry archived in [`docs/fast_track/stage1b_gate_telemetry.json`]
 - **Delta vs Phase 1 Core-Only Harness Baseline (`esp32`):**
   - `total_image_bytes`: `+1,074,464 B` | `used_iram_bytes`: `+8,920 B` | `used_dram_bytes`: `+19,612 B` | `flash_code_bytes`: `+736,736 B` | `flash_rodata_bytes`: `+318,228 B`
 
-### Per-Archive Contributions (`esp_idf_size --archives --format csv build/idf-cpp.map`)
+### Per-Archive Contributions (`esp_idf_size --archives --format csv build/esp-idf-cpp.map`)
 
 | Archive | Stage | Total (B) | Flash Code (B) | Flash Data (B) | IRAM (B) | DRAM (B) |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: |

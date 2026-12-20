@@ -1,6 +1,6 @@
 # 04 — C++26 Archetypes, Modules, Toolchains, Polyfills & Layer C
 
-> **Part of the [`idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
+> **Part of the [`esp-idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
 > Captures the 12 C-to-C++26 transformation archetypes, empirical C++20 modules & toolchain upgrade investigations, all 7 cross-chip polyfill designs, and the granular Layer C / Option 2 selection analysis.
 
 ---

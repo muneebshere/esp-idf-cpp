@@ -1,4 +1,4 @@
-# Multi-Agent Delegation Strategy & Guidelines (`idf-cpp`)
+# Multi-Agent Delegation Strategy & Guidelines (`esp-idf-cpp`)
 
 > [!IMPORTANT]
 > **Governing Orchestration Standard (Phases 0–6 & Fast-Track Stage 1A/1B).**
@@ -10,7 +10,7 @@
 
 Official Antigravity documentation and workspace tool contracts separate **orchestration topology** (standalone coordinator vs. `Orchestrator` plan↔execute turns vs. `invoke_subagent` vs. `run_workflow` vs. `swarm`) from **model/effort granularity**. Effective delegation requires matching the right mechanism to the constraint that dominates the task:
 
-| Mechanism | Official Model / Effort Control | Context & Visibility Behavior | Primary Fit in `idf-cpp` |
+| Mechanism | Official Model / Effort Control | Context & Visibility Behavior | Primary Fit in `esp-idf-cpp` |
 | :--- | :--- | :--- | :--- |
 | **Option 1A Coordinator (`Gemini 4 Neon (Medium)` default + targeted `Neon (High)` flips)** *(Recommended default for quota-optimized `/goal` waves)* | `gemini-4-neon-medium` (`1.00×` per-token rate, ~`1.8×–2.6×` fewer thinking tokens/turn than `High`), with user-confirmed UI flips to `gemini-4-neon-high` strictly when spawning `Model="inherit"` Tier-1 Audits / Arbiters / Leg-4 Parity Audits. | Holds unified session history with zero plan↔execute handoff friction. Because `invoke_subagent(Model="inherit")` snapshots the active model+effort at launch time, toggling back to `Medium` immediately after spawning keeps running `'inherit'` auditors on `High` for life. | **Fast-Track Stage 1A/1B (`ADR-015`)** and multi-wave delegated goals where Coordinator turns are frequent and high-stakes Neon `High` audits can be cleanly batched at checkpoint boundaries. |
 | **Standalone Coordinator (`Gemini 4 Neon (High)`)** *(Hands-off variant)* | Fixed single model (`gemini-4-neon-high`). Every `Model="inherit"` subagent is unconditionally `gemini-4-neon-high` with zero user selector toggles. | Holds unified session history with zero plan↔execute handoff friction. | Unattended overnight `/goal` runs where zero manual UI interaction is prioritized over Coordinator thinking-token savings. |

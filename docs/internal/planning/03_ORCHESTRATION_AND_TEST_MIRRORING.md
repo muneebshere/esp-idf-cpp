@@ -1,6 +1,6 @@
 # 03 — Orchestration Evolution, Seam Council & Test Mirroring
 
-> **Part of the [`idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
+> **Part of the [`esp-idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
 > Records the full design evolution across Strategies A–D, the 18-chunk LOC-balanced taxonomy, Phase 4 Option 4A `/swarm`, Mode A/B/B+ tradeoffs, and the Contract-Anchored Three-Leg Test-Mirroring Method.
 
 ---

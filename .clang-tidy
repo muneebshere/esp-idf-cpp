@@ -1,5 +1,5 @@
 ---
-# idf-cpp — Layer 2: Repo-Internal Library clang-tidy Profile
+# esp-idf-cpp — Layer 2: Repo-Internal Library clang-tidy Profile
 #
 # Includes every check from Layer 1 (lint/consumer.clang-tidy) plus Charter §1.2
 # naming conventions and library-internal header hygiene.

@@ -87,7 +87,7 @@ Per [`docs/DELEGATION_STRATEGY_AND_GUIDELINES.md`](../DELEGATION_STRATEGY_AND_GU
 ```mermaid
 flowchart TD
     S0["Stage 0 (Cold Start): Read Governance & Playbooks<br/>Register 3 custom subagents via define_subagent"]
-    A1["Stage A1 (WS 0.1): Index esp-idf-v61, idf-cpp,<br/>motivating-firmware-project in codebase-memory-mcp (persistence:false)"]
+    A1["Stage A1 (WS 0.1): Index esp-idf-v61, esp-idf-cpp,<br/>motivating-firmware-project in codebase-memory-mcp (persistence:false)"]
     A2["Stage A2 (WS 0.3): Spawn 2 concurrent flash analysts<br/>calling beruang-lsp-mcp + monitor clangd.exe count & RAM"]
     G1{"Orchestrator Gate:<br/>clangd.exe count == 1?"}
 
@@ -138,7 +138,7 @@ flowchart TD
    - Call `list_projects` first to check current state.
    - Index all three repos using `index_repository` with **`persistence: false`** (mandatory so zero `.codebase-memory/` files are created in read-only dirs):
      - `{"repo_path": "${IDF_PATH}", "name": "esp-idf-v61", "mode": "full", "persistence": false}`
-     - `{"repo_path": "${WORKSPACE_ROOT}", "name": "idf-cpp", "mode": "full", "persistence": false}`
+     - `{"repo_path": "${WORKSPACE_ROOT}", "name": "esp-idf-cpp", "mode": "full", "persistence": false}`
      - `{"repo_path": "${MOTIVATING_PROJECT_PATH}", "name": "motivating-firmware-project", "mode": "full", "persistence": false}`
    - Verify indexing health with `index_status(project=..., diagnostics="summary")` and sample `check_index_coverage(project="esp-idf-v61", scopes=["components/lwip/include", "components/mbedtls", "components/bt/porting/nimble/include"])`.
    - Sanity-check a 3-repo query (e.g., `trace_path` on `motivating-firmware-project` / `esp-idf-v61` for `protocomm_ble_start` or `mbedtls_platform_zeroize`).
@@ -224,7 +224,7 @@ Build reproducible Python 3.14 scripts under `tools/phase0/`:
      2. 100% Test-Suite Mapping across all `98` `test_apps/` suites (`2,157` `TEST_CASE`s accounted for, `S0`/`S1`/non-S0 tags populated).
      3. 100% of Layer C headers classified in `layer_c_decisions.json` with valid enums, non-empty rationales, zero unresolved `escalation_flag` entries, and `0` open `BLOCKER`s from Stage D.
      4. Chunk LOC caps checked (`0` unresolved chunks > 12K LOC).
-     5. Workspace root `idf-cpp` still builds cleanly on `esp32` (`idf.py build` + S0/S1 GCC `-fsyntax-only` gate green).
+     5. Workspace root `esp-idf-cpp` still builds cleanly on `esp32` (`idf.py build` + S0/S1 GCC `-fsyntax-only` gate green).
    - Update [`README.md`](../../../README.md) status table (`Pre-Phase 0` → **Completed**, `Phase 0` → **Awaiting User Layer C Approval (`ADR-010`)**) and create a GPG-signed commit per [`AGENTS.md`](../../../AGENTS.md) §6 (keeping uncommitted scratch clean).
    - **HALT cleanly** and present the executive Layer C recommendation summary + clickable artifact links for user approval.
 

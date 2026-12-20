@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTOR
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 idf_build_set_property(MINIMAL_BUILD ON)
-project(idf-cpp)
+project(esp-idf-cpp)
 
 # Mirror build/compile_commands.json to repository root on every build so
 # esp-clangd preserves its compilation database across clean builds.

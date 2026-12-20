@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug, compile issue, or verification mismatch in idf-cpp
+description: Report a bug, compile issue, or verification mismatch in esp-idf-cpp
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -10,8 +10,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: idf-cpp Version / Commit
-      placeholder: "e.g. 0.3.0 or commit SHA"
+      label: esp-idf-cpp Version / Commit
+      placeholder: "e.g. 0.3.1 or commit SHA"
     validations:
       required: true
   - type: dropdown

@@ -15,7 +15,7 @@
 
 ## 1. Executive Summary & Raw C Hazards Eliminated
 
-`idf_cpp_sec` (`namespace idf_cpp::sec`) delivers the **Layer-1 Cryptographic, Key-Management, Zeroization, Hardware Security, and Cross-Chip Polyfill #6** foundation for `idf-cpp`. It isolates 12,765 LOC of raw TF-PSA-Crypto, MbedTLS utility, ESP-Security peripheral, NVS security provider, and bootloader entropy C headers behind clean, `-std=gnu++26 -fno-exceptions -fno-rtti -Wall -Wextra -Wunused-parameter -Wsign-compare -Wenum-conversion -Werror` C++26 RAII interfaces, bridging S0 (`esp32`) and S1 (`esp32s2`, `esp32s3`) targets uniformly.
+`idf_cpp_sec` (`namespace idf_cpp::sec`) delivers the **Layer-1 Cryptographic, Key-Management, Zeroization, Hardware Security, and Cross-Chip Polyfill #6** foundation for `esp-idf-cpp`. It isolates 12,765 LOC of raw TF-PSA-Crypto, MbedTLS utility, ESP-Security peripheral, NVS security provider, and bootloader entropy C headers behind clean, `-std=gnu++26 -fno-exceptions -fno-rtti -Wall -Wextra -Wunused-parameter -Wsign-compare -Wenum-conversion -Werror` C++26 RAII interfaces, bridging S0 (`esp32`) and S1 (`esp32s2`, `esp32s3`) targets uniformly.
 
 ### 1.1 Twelve Raw C Hazards Eliminated
 

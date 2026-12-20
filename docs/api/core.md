@@ -199,9 +199,9 @@ extern "C" void app_main(void) {
 
 ## 10. Adopting the Consumer Static Lint Profile
 
-Downstream projects using `idf-cpp` can enforce all `-fno-exceptions -fno-rtti`, IRAM, and lifetime safety rules **without** adopting `idf-cpp`'s internal naming (`kPascalCase`, `member_`) or `IDF_CPP_EXPORT` conventions:
+Downstream projects using `esp-idf-cpp` can enforce all `-fno-exceptions -fno-rtti`, IRAM, and lifetime safety rules **without** adopting `esp-idf-cpp`'s internal naming (`kPascalCase`, `member_`) or `IDF_CPP_EXPORT` conventions:
 
-- **Direct `clang-tidy` usage:** Reference [`lint/consumer.clang-tidy`](../../lint/consumer.clang-tidy) via `--config-file=.../idf-cpp/lint/consumer.clang-tidy` (after filtering GCC-only Xtensa flags as shown in [`tools/lint_charter.py`](../../tools/lint_charter.py)).
+- **Direct `clang-tidy` usage:** Reference [`lint/consumer.clang-tidy`](../../lint/consumer.clang-tidy) via `--config-file=.../esp-idf-cpp/lint/consumer.clang-tidy` (after filtering GCC-only Xtensa flags as shown in [`tools/lint_charter.py`](../../tools/lint_charter.py)).
 - **Integrated script check:** Run:
   ```powershell
   python ${WORKSPACE_ROOT}\tools\lint_charter.py --profile consumer --paths main components

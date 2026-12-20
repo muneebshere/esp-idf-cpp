@@ -2,7 +2,7 @@
 
 /**
  * @file idf_cpp.hpp
- * @brief Umbrella public header for the idf-cpp multi-component library.
+ * @brief Umbrella public header for the esp-idf-cpp multi-component library.
  *
  * Re-exports all enabled domain umbrellas while intentionally excluding opt-in
  * heavy headers such as idf_cpp/core/log_format.hpp. Optional and registry-backed

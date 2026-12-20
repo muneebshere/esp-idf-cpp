@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security Vulnerability
-    url: https://github.com/idf-cpp/idf-cpp/security/advisories/new
+    url: https://github.com/muneebshere/esp-idf-cpp/security/advisories/new
     about: Please report security vulnerabilities privately rather than opening a public issue.
   - name: Questions & Usage Help
-    url: https://github.com/idf-cpp/idf-cpp/discussions
+    url: https://github.com/muneebshere/esp-idf-cpp/discussions
     about: Ask questions, share firmware patterns, or discuss API design in GitHub Discussions.

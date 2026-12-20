@@ -1210,8 +1210,8 @@ TEST_CASE("Multi-cycle HostSession lifecycle, UniqueMbuf, GapService, BondStore,
                     const auto gap_init = init_res->init_gap_service();
                     checks.gap_init_ok = gap_init.has_value();
                     const idf_cpp::core::zstring_view dev_name =
-                        (cycle == 0) ? idf_cpp::core::zstring_view{"idf-cpp-c1"}
-                                     : idf_cpp::core::zstring_view{"idf-cpp-c2"};
+                        (cycle == 0) ? idf_cpp::core::zstring_view{"esp-idf-cpp-c1"}
+                                     : idf_cpp::core::zstring_view{"esp-idf-cpp-c2"};
                     checks.expected_name = dev_name.c_str();
                     const auto name_st = init_res->set_gap_device_name(dev_name);
                     checks.gap_name_set_ok = name_st.has_value();

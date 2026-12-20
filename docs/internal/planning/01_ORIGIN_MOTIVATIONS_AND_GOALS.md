@@ -1,6 +1,6 @@
 # 01 — Origin, Motivations & Core Goals
 
-> **Part of the [`idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
+> **Part of the [`esp-idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
 > Captures the problem statement, practical origins in `motivating-firmware-project`, gaps in existing C++ support, and core engineering philosophy.
 
 ---
@@ -15,7 +15,7 @@ ESP-IDF v6.1 ships with C++26 enabled by default (`-std=gnu++26` under GCC 15.2.
 - C99 designated initializer macros (`*_DEFAULT_CONFIG()`) that fail or silently misorder in strict C++26,
 - unguarded DMA buffer lifetimes, cache alignment hazards, and Flash-vtable crashes during Flash-cache-disabled ISRs.
 
-The foundational question driving `idf-cpp` is:
+The foundational question driving `esp-idf-cpp` is:
 
 > **What C++26 abstractions can wrap the entire exposed ESP-IDF v6.1 API surface and its primitives in paradigmatically sound, zero-overhead, memory-safe ways—making modern C++ a true first-class language for ESP-IDF?**
 
@@ -25,7 +25,7 @@ The foundational question driving `idf-cpp` is:
 
 This project spun directly out of hands-on firmware engineering in `${MOTIVATING_PROJECT_PATH}`, where production C++26 components repeatedly encountered the friction of building safe modern C++ over raw ESP-IDF C APIs:
 
-| Origin Component / File | Real-World Pain Point Encountered | How It Informed `idf-cpp` |
+| Origin Component / File | Real-World Pain Point Encountered | How It Informed `esp-idf-cpp` |
 | :--- | :--- | :--- |
 | **`NvsStore`** (`components/nvs-cplusplus`) | Manually wrapped `nvs_handle_t` RAII, `nvs_get_*`/`nvs_set_*`, blob handling, and namespace iteration from scratch. | Showed the exact ergonomics win of strongly typed C++26 storage wrappers (`std::expected`, span blobs, zero-allocation keys). |
 | **`ProvisioningSecurity`** (`components/wifi-connection-manager`) | Had to hand-write a 35-line move constructor/assignment operator and `destroy_key_and_zeroize()` to destroy `psa_key_id_t` (`PSA_KEY_ID_NULL`) and zeroize 5 secret buffers (`self_public_key_`, `share_key_`, `psk_`, `iv_`, `dh_param_`) via `mbedtls_platform_zeroize()`. | Directly motivated Option 1 Layer C boundary primitives (`idf_cpp::sec::PsaKeyHandle`, `ZeroizedArray<T,N>`, `ZeroizedVector<T>`) reducing classes like `ProvisioningSecurity` to **Rule-of-Zero**. |

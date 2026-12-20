@@ -1,6 +1,6 @@
 # 02 — Empirical ESP-IDF v6.1 Surface Audit & Effort Matrix
 
-> **Part of the [`idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
+> **Part of the [`esp-idf-cpp` Planning & Research Archive](../../DECISIONS.md).**
 > Contains all ground-truth measurements gathered directly from `${IDF_PATH}` (git tag `v6.1`) and the quantitative/qualitative effort matrices across Layer C scopes and cumulative SoC levels.
 
 ---

@@ -1,9 +1,9 @@
 ---
-# idf-cpp — Layer 1: Consumer-Safe Core clang-tidy Profile
+# esp-idf-cpp — Layer 1: Consumer-Safe Core clang-tidy Profile
 #
 # Enforces embedded hardware safety and -fno-exceptions / -fno-rtti correctness
-# for both idf-cpp and downstream ESP-IDF v6.1+ firmware projects without
-# imposing idf-cpp internal naming conventions or IDF_CPP_EXPORT module rules.
+# for both esp-idf-cpp and downstream ESP-IDF v6.1+ firmware projects without
+# imposing esp-idf-cpp internal naming conventions or IDF_CPP_EXPORT module rules.
 #
 # Run cleanly against any ESP-IDF compile_commands.json via:
 #   python tools/lint_charter.py --profile consumer

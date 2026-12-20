@@ -921,7 +921,7 @@ def gate_f_size_report(
     if rc_c != 0:
         errors.append(f"idf.py size-components failed (rc={rc_c}): {err_c}")
 
-    map_file = WORKSPACE_ROOT / "build" / "idf-cpp.map"
+    map_file = WORKSPACE_ROOT / "build" / "esp-idf-cpp.map"
     metrics = _parse_idf_size(out_s, map_file, env)
     comp_rows = _parse_size_components(out_c)
 
@@ -990,8 +990,8 @@ def main() -> int:
     parser.add_argument(
         "--elf",
         type=Path,
-        default=WORKSPACE_ROOT / "build" / "idf-cpp.elf",
-        help="Path to linked ELF for nm dead-strip check (default: build/idf-cpp.elf).",
+        default=WORKSPACE_ROOT / "build" / "esp-idf-cpp.elf",
+        help="Path to linked ELF for nm dead-strip check (default: build/esp-idf-cpp.elf).",
     )
     parser.add_argument(
         "--size-report",
