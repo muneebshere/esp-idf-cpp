@@ -25,7 +25,7 @@
 
 #define IDF_CPP_VERSION_MAJOR 0
 #define IDF_CPP_VERSION_MINOR 3
-#define IDF_CPP_VERSION_PATCH 1
+#define IDF_CPP_VERSION_PATCH 2
 
 /**
  * @brief Verification-tier markers documenting validation evidence per ADR-008.

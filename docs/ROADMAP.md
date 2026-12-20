@@ -3,7 +3,7 @@
 `esp-idf-cpp` aims to cover the full public ESP-IDF v6.1+ C API surface (`146` components, `526` active S1 public headers across `20` domain chunks plus curated third-party surfaces) with zero-overhead, `-fno-exceptions -fno-rtti` C++26 wrappers.
 
 > [!NOTE]
-> `esp-idf-cpp` is currently **pre-1.0 (`0.3.1`)**. Components marked **Shipped** are usable today and verified under the tiers below; **In Progress** and **Planned** domains are scheduled across upcoming `0.x` milestones.
+> `esp-idf-cpp` is currently **pre-1.0 (`0.3.2`)**. Components marked **Shipped** are usable today and verified under the tiers below; **In Progress** and **Planned** domains are scheduled across upcoming `0.x` milestones.
 
 ---
 
@@ -55,7 +55,7 @@ Deliver and stabilize the core primitives and full provisioning, security, TLS, 
 | **Partitions & OTA** | `idf_cpp_partition`, `idf_cpp_ota` (Pull + Push + Rollback) | **Shipped** | `HIL [S0]` · `QEMU` · `Compile [S1]` | Zero-pre-erase push OTA |
 | **IP & mDNS** | `idf_cpp_ip`, `idf_cpp_mdns` (`espressif/mdns`) | **Shipped** | `HIL [S0]` · `QEMU` · `Compile [S1]` | `constexpr` IPv4/IPv6 |
 | **BLE & Provisioning** | `idf_cpp_nimble` (lifecycle/buffers/bonds), `idf_cpp_prov` | **Shipped** | `HIL [S0]` · `QEMU` · `Compile [S1]` | Modular `protocomm` |
-| **Sys / eFuse / Console / RTOS** | `sys`, `efuse`, `console`, core `rtos` headers | **In Progress** | Header drafts parked | Next up after `0.3.1` |
+| **Sys / eFuse / Console / RTOS** | `sys`, `efuse`, `console`, core `rtos` headers | **In Progress** | Header drafts parked | Next up after `0.3.2` |
 | **Memory, DMA & Power** | Heap caps, PSRAM, cache, GDMA, PM, sleep, WDT, ULP | **Planned** | — | Includes `AsyncMemcpy` polyfill |
 | **GPIO, Analog & Serial Buses** | GPIO, ADC/DAC/Touch, UART, I2C, SPI, OneWire | **Planned** | — | Includes `PinBundle`/`SignalRoute` |
 | **Waveforms, Audio & Display** | LEDC, MCPWM, PCNT, RMT, I2S, LCD | **Planned** | — | Includes `RmtProtocolEncoder`, `ParallelTxStream` |
@@ -84,6 +84,6 @@ For contributors reading [Architecture Decisions (`docs/DECISIONS.md`)](DECISION
 | :--- | :--- | :--- |
 | `0.1.0` | **Phase 0 + Phase 1** | Full ESP-IDF v6.1 surface manifest (`146` components), Layer-C 518-header gate (`ADR-010`), Core Charter, `idf_cpp_core` |
 | `0.2.0` | **Stage 1A (`ADR-015`)** | `idf_cpp_event`, `idf_cpp_timer`, `idf_cpp_nimble`, `idf_cpp_http` (server slice), `idf_cpp_prov` |
-| `0.3.1` *(current)* | **Stage 1B (`ADR-015`)** | `idf_cpp_sec`, `idf_cpp_tls`, `idf_cpp_partition`, `idf_cpp_http` (client/HTTPS/transports), `idf_cpp_ota`, `idf_cpp_ip`, `idf_cpp_mdns`, umbrella `idf_cpp` |
+| `0.3.2` *(current)* | **Stage 1B (`ADR-015`)** | `idf_cpp_sec`, `idf_cpp_tls`, `idf_cpp_partition`, `idf_cpp_http` (client/HTTPS/transports), `idf_cpp_ota`, `idf_cpp_ip`, `idf_cpp_mdns`, umbrella `idf_cpp` |
 | `0.4.x` | **Phase 2 (`C01_rem`–`C08`, `C18`)** | Lower-stackRemainder (`sys`, `efuse`, `console`, `rtos`, `mem`/`dma`, `pm`, peripherals, media, C++ test/runtime) |
 | `0.5.x+` | **Phase 3–5 + Impl Waves** | Upper-stack remainder (`wifi`, `net`, `storage`, `bt`), bounded cross-domain seam lock, global audit, full implementation & mirrored test waves |

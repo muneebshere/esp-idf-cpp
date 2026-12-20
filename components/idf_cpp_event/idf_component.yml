@@ -1,4 +1,4 @@
-version: "0.3.1"
+version: "0.3.2"
 description: "Typed, UAF-safe C++26 wrappers over ESP-IDF esp_event loops and subscriptions"
 url: "https://github.com/muneebshere/esp-idf-cpp"
 repository: "https://github.com/muneebshere/esp-idf-cpp.git"
@@ -15,4 +15,4 @@ tags:
   - esp_event
 dependencies:
   idf: ">=6.1"
-  muneebshere/idf_cpp_core: "^0.3.1"
+  muneebshere/idf_cpp_core: "^0.3.2"

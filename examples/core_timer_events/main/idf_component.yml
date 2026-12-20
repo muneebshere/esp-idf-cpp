@@ -1,0 +1,3 @@
+dependencies:
+  idf: ">=6.1"
+  muneebshere/idf_cpp: "^0.3.2"

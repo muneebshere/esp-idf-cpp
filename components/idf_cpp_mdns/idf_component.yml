@@ -1,4 +1,4 @@
-version: "0.3.1"
+version: "0.3.2"
 description: "Non-throwing RAII facade over espressif/mdns with scoped services, browse handles, and TXT builders"
 url: "https://github.com/muneebshere/esp-idf-cpp"
 repository: "https://github.com/muneebshere/esp-idf-cpp.git"
@@ -15,6 +15,6 @@ tags:
   - discovery
 dependencies:
   idf: ">=6.1"
-  muneebshere/idf_cpp_core: "^0.3.1"
-  muneebshere/idf_cpp_ip: "^0.3.1"
+  muneebshere/idf_cpp_core: "^0.3.2"
+  muneebshere/idf_cpp_ip: "^0.3.2"
   espressif/mdns: "^1.15.1"

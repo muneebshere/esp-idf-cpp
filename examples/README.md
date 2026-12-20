@@ -20,5 +20,5 @@ idf.py build
 To use `esp-idf-cpp` from the **ESP Component Registry** in your own standalone project instead of `EXTRA_COMPONENT_DIRS`, remove `EXTRA_COMPONENT_DIRS` and run:
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp^0.3.1"
+idf.py add-dependency "muneebshere/idf_cpp^0.3.2"
 ```
