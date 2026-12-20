@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 jobs:
   upload:
@@ -15,7 +16,7 @@ jobs:
         uses: espressif/upload-components-ci-action@v1
         with:
           namespace: "muneebshere"
-          api_token: "${{ secrets.ESP_COMPONENT_API_TOKEN }}"
+          api_token: "${{ secrets.IDF_COMPONENT_API_TOKEN }}"
           directories: >-
             components/idf_cpp_core;
             components/idf_cpp_event;
