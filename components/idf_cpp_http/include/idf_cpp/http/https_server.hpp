@@ -11,6 +11,7 @@
  * `{sess,global}_transport_ctx` are reserved by the TLS layer when `transport_mode == Ssl`.
  */
 
+#include <array>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -54,9 +55,20 @@ IDF_CPP_EXPORT inline constexpr bool kHttpsServerCertSelectHookEnabled = true;
 IDF_CPP_EXPORT inline constexpr bool kHttpsServerCertSelectHookEnabled = false;
 #endif
 
+IDF_CPP_EXPORT inline constexpr bool kHttpsKeepPeerCertificateEnabled =
+    tls::caps::kKeepPeerCertificateEnabled;
+
+IDF_CPP_EXPORT inline constexpr std::size_t kMaxHttpsSessionCallbackSlots = 8U;
+
 IDF_CPP_EXPORT enum class HttpsTransportMode : uint8_t {
     Ssl = 0U,
     Insecure = 1U,
+};
+
+IDF_CPP_EXPORT enum class HttpsSessionEvent : uint8_t {
+    Create = 0U, // HTTPD_SSL_USER_CB_SESS_CREATE
+    Close = 1U,  // HTTPD_SSL_USER_CB_SESS_CLOSE
+    Error = 2U,  // HTTPD_SSL_USER_CB_SESS_ERROR
 };
 
 IDF_CPP_EXPORT enum class HttpsServerEventId : int {
@@ -116,6 +128,68 @@ IDF_CPP_EXPORT struct HttpsServerConfig {
 };
 
 // ---------------------------------------------------------------------------
+// HttpsSessionView & Session Lifecycle Callback
+// ---------------------------------------------------------------------------
+
+namespace detail {
+struct HttpsSessionViewAccess;
+} // namespace detail
+
+/**
+ * @brief Non-owning view over an active TLS session delivered synchronously to
+ *        `HttpsSessionCallback`. Valid ONLY for the duration of the callback.
+ *
+ * `peer_cert_der()` and `peer_cert_sha256()` require `CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE=y`
+ * (`kHttpsKeepPeerCertificateEnabled`) to retain the peer's leaf X.509 certificate post-handshake;
+ * otherwise they safely return `std::nullopt` / `Error::not_found()`.
+ */
+IDF_CPP_EXPORT class HttpsSessionView {
+public:
+    constexpr HttpsSessionView() noexcept = default;
+    constexpr HttpsSessionView(const HttpsSessionView &) noexcept = default;
+    constexpr HttpsSessionView &operator=(const HttpsSessionView &) noexcept = default;
+
+    [[nodiscard]] constexpr HttpsSessionEvent event() const noexcept { return event_; }
+    [[nodiscard]] constexpr bool is_valid() const noexcept { return tls_ != nullptr; }
+    [[nodiscard]] constexpr explicit operator bool() const noexcept { return is_valid(); }
+
+    /// Returns the underlying socket FD, or `Error::invalid_state()` if unavailable.
+    [[nodiscard]] core::Result<int> sock_fd() const noexcept;
+
+    /// DER bytes of the peer's leaf certificate; valid only until the callback returns.
+    /// Returns `std::nullopt` on `Error`, when no client cert was sent, or when
+    /// `CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE=n`.
+    [[nodiscard]] std::optional<std::span<const std::byte>> peer_cert_der() const noexcept;
+
+    /// Computes SHA-256 thumbprint of `peer_cert_der()` via PSA Crypto (`PSA_ALG_SHA_256`).
+    /// Returns `Error::not_found()` when `peer_cert_der()` is absent.
+    [[nodiscard]] core::Result<std::array<std::byte, 32U>> peer_cert_sha256() const noexcept;
+
+    /// Negotiated TLS ciphersuite name, or `std::nullopt` if no ciphersuite was negotiated.
+    [[nodiscard]] std::optional<core::zstring_view> ciphersuite() const noexcept;
+
+    /// Opaque `esp_tls_t*` escape hatch for advanced diagnostics without leaking `esp_tls.h`.
+    [[nodiscard]] constexpr void *native_tls_handle() const noexcept { return tls_; }
+
+    /// Returns `HttpsServerConfig::ssl_userdata` supplied at `HttpsServer::create()`.
+    [[nodiscard]] constexpr void *ssl_userdata() const noexcept { return ssl_userdata_; }
+
+private:
+    friend struct detail::HttpsSessionViewAccess;
+
+    constexpr HttpsSessionView(HttpsSessionEvent event, void *tls,
+                               void *ssl_userdata) noexcept
+        : event_(event), tls_(tls), ssl_userdata_(ssl_userdata) {}
+
+    HttpsSessionEvent event_{HttpsSessionEvent::Error};
+    void *tls_{nullptr};
+    void *ssl_userdata_{nullptr};
+};
+
+IDF_CPP_EXPORT using HttpsSessionCallback =
+    core::TaskCallback<void(const HttpsSessionView &)>;
+
+// ---------------------------------------------------------------------------
 // HttpsServer (Move-Only RAII Owner)
 // ---------------------------------------------------------------------------
 
@@ -149,6 +223,13 @@ public:
 
     [[nodiscard]] static core::Result<HttpsServer>
     create(const HttpsServerConfig &config = {}) noexcept;
+
+    /// Creates an HTTPS server with a TLS session lifecycle callback (`Ssl` mode only).
+    /// Returns `Error::invalid_arg()` if `on_session` is non-empty and
+    /// `config.transport_mode == HttpsTransportMode::Insecure`, or `Error::no_mem()` if
+    /// all `kMaxHttpsSessionCallbackSlots` concurrent callback slots are occupied.
+    [[nodiscard]] static core::Result<HttpsServer>
+    create(const HttpsServerConfig &config, HttpsSessionCallback on_session) noexcept;
 
     [[nodiscard]] HttpServerView view() const noexcept;
     [[nodiscard]] httpd_handle_t native_handle() const noexcept;

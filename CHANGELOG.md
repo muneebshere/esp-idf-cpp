@@ -5,6 +5,16 @@ All notable changes to `esp-idf-cpp` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (pre-1.0 experimental `0.x`).
 
+## [0.3.3] - 2026-12-25
+
+### Added
+- **HTTP (`idf_cpp_http`):** Exposed `esp_https_server` TLS session lifecycle callbacks (`user_cb`) and safe peer client-certificate inspection via `HttpsSessionEvent` (`Create`, `Close`, `Error`), non-owning `HttpsSessionView` (`sock_fd()`, `peer_cert_der()`, `peer_cert_sha256()`, `ciphersuite()`, `native_tls_handle()`, `ssl_userdata()`), `HttpsSessionCallback`, `kHttpsKeepPeerCertificateEnabled`, `kMaxHttpsSessionCallbackSlots`, and the backwards-compatible 2-argument `HttpsServer::create(const HttpsServerConfig &, HttpsSessionCallback)` overload.
+- **TLS (`idf_cpp_tls`):** Added `tls::caps::kKeepPeerCertificateEnabled` normalizing `CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE`.
+- **Tests & Docs (`idf_cpp_http`):** Added `CPP-07` and `CPP-08` loopback mTLS tests (DER & SHA-256 verification, `Create`/`Close`/`Error`, active `stop()` teardown, slot reclamation, fail-closed `Insecure` rejection) verified on physical `esp32` hardware (`31/31` `[http_s1b]` PASS) and updated `docs/api/http.md` with an mTLS revocation recipe.
+
+### Changed
+- **Umbrella (`idf_cpp`) & Lockstep Versioning:** Bumped `IDF_CPP_VERSION_PATCH` to `3` (`0.3.3`) and updated all component manifests and registry references in lockstep per `.github/workflows/release.yml`.
+
 ## [0.3.2] - 2026-12-21
 
 ### Added

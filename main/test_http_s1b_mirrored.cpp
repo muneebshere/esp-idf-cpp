@@ -34,6 +34,8 @@
 // | CPP-04 | transport.hpp AUD-HTTP1B-001             | TransportWs::create() default config + set_path("") invalid_arg     | [http_s1b][S0][QEMU][ws][CPP-04]              |
 // | CPP-05 | client.hpp HttpClientView                | HttpClientView::last_tls_error() pre-connect invalid_state + view   | [http_s1b][S0][QEMU][view][CPP-05]            |
 // | CPP-06 | transport.hpp into_handle & error map    | into_handle() moves, TransportList::clean/get, SocksProxy, err map  | [http_s1b][S0][QEMU][transport][CPP-06]       |
+// | CPP-07 | https_server.hpp HttpsSessionView & pool | Invalid view, Insecure fail-closed, >8 slot pool reclamation        | [http_s1b][S0][QEMU][https_server][CPP-07]    |
+// | CPP-08 | https_server.hpp user_cb mTLS lifecycle  | mTLS Create/Close/Error, DER & SHA-256 match, stop() active Close   | [http_s1b][S0][QEMU][https_server][CPP-08]    |
 // +--------+------------------------------------------+---------------------------------------------------------------------+-----------------------------------------------+
 
 #include "freertos/FreeRTOS.h" // IWYU pragma: keep
@@ -228,9 +230,46 @@ static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpClientView::last_tls_e
                              idf_cpp::Result<idf_cpp::tls::TlsLastError> (
                                  idf_cpp::http::HttpClientView::*)() const noexcept>);
 
-static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsServer::create),
-                             idf_cpp::Result<idf_cpp::http::HttpsServer> (*)(
-                                 const idf_cpp::http::HttpsServerConfig &) noexcept>);
+static_assert(std::is_same_v<
+              decltype(static_cast<idf_cpp::Result<idf_cpp::http::HttpsServer> (*)(
+                           const idf_cpp::http::HttpsServerConfig &) noexcept>(
+                  &idf_cpp::http::HttpsServer::create)),
+              idf_cpp::Result<idf_cpp::http::HttpsServer> (*)(
+                  const idf_cpp::http::HttpsServerConfig &) noexcept>);
+static_assert(std::is_same_v<
+              decltype(static_cast<idf_cpp::Result<idf_cpp::http::HttpsServer> (*)(
+                           const idf_cpp::http::HttpsServerConfig &,
+                           idf_cpp::http::HttpsSessionCallback) noexcept>(
+                  &idf_cpp::http::HttpsServer::create)),
+              idf_cpp::Result<idf_cpp::http::HttpsServer> (*)(
+                  const idf_cpp::http::HttpsServerConfig &,
+                  idf_cpp::http::HttpsSessionCallback) noexcept>);
+static_assert(std::is_copy_constructible_v<idf_cpp::http::HttpsServerConfig>,
+              "HttpsServerConfig must remain copyable for v0.3.2 backwards compatibility");
+static_assert(std::is_copy_constructible_v<idf_cpp::http::HttpsSessionView> &&
+                  std::is_copy_assignable_v<idf_cpp::http::HttpsSessionView>,
+              "HttpsSessionView must be copyable");
+static_assert(!std::is_constructible_v<idf_cpp::http::HttpsSessionView, void *>,
+              "HttpsSessionView must not be forgeable from raw void*");
+static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsSessionView::event),
+                             idf_cpp::http::HttpsSessionEvent (
+                                 idf_cpp::http::HttpsSessionView::*)() const noexcept>);
+static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsSessionView::sock_fd),
+                             idf_cpp::Result<int> (
+                                 idf_cpp::http::HttpsSessionView::*)() const noexcept>);
+static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsSessionView::peer_cert_der),
+                             std::optional<std::span<const std::byte>> (
+                                 idf_cpp::http::HttpsSessionView::*)() const noexcept>);
+static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsSessionView::peer_cert_sha256),
+                             idf_cpp::Result<std::array<std::byte, 32U>> (
+                                 idf_cpp::http::HttpsSessionView::*)() const noexcept>);
+static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsSessionView::ciphersuite),
+                             std::optional<idf_cpp::core::zstring_view> (
+                                 idf_cpp::http::HttpsSessionView::*)() const noexcept>);
+static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsSessionView::native_tls_handle),
+                             void *(idf_cpp::http::HttpsSessionView::*)() const noexcept>);
+static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsSessionView::ssl_userdata),
+                             void *(idf_cpp::http::HttpsSessionView::*)() const noexcept>);
 static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsServer::view),
                              idf_cpp::http::HttpServerView (idf_cpp::http::HttpsServer::*)() const noexcept>);
 static_assert(std::is_same_v<decltype(&idf_cpp::http::HttpsServer::stop),
@@ -375,6 +414,7 @@ static_assert(!std::is_convertible_v<int, idf_cpp::http::HttpTransportType>);
 static_assert(!std::is_convertible_v<int, idf_cpp::http::HttpClientEventId>);
 static_assert(!std::is_convertible_v<int, idf_cpp::http::HttpClientState>);
 static_assert(!std::is_convertible_v<int, idf_cpp::http::HttpsTransportMode>);
+static_assert(!std::is_convertible_v<int, idf_cpp::http::HttpsSessionEvent>);
 static_assert(!std::is_convertible_v<int, idf_cpp::http::HttpsServerEventId>);
 static_assert(!std::is_convertible_v<int, idf_cpp::http::TcpTransportError>);
 static_assert(!std::is_convertible_v<int, idf_cpp::http::TransportAsyncConnectStatus>);
@@ -438,6 +478,84 @@ constexpr char kTestKeyPem[] =
     "w/AgsIH0SotZt+1d7PJBww4ztrcqt66z56p13mUw0/zsIDxvPrhOS20hv3tymJyM\n"
     "v3bwMnszsoZ1Kkj881GmnFtpMb6cwPfkbRJuY5DHfTdRhq+Tik5uYdRthlWM92Sf\n"
     "Aogx44Fozd1t2hYcozPuZD4s\n"
+    "-----END PRIVATE KEY-----\n";
+
+// Self-signed ECDSA P-256 client certificates for mTLS user_cb tests (valid 2021-2036).
+constexpr char kTrustedClientCertPem[] =
+    "-----BEGIN CERTIFICATE-----\n"
+    "MIIBXjCCAQWgAwIBAgIUZDnEvqIs1JGJ0rWs7NQ75RQAY7MwCgYIKoZIzj0EAwIw\n"
+    "JTEjMCEGA1UEAwwaRVNQLUlERi1DUFAgVHJ1c3RlZCBDbGllbnQwHhcNMjEwMTAx\n"
+    "MDAwMDAwWhcNMzYwMTAxMDAwMDAwWjAlMSMwIQYDVQQDDBpFU1AtSURGLUNQUCBU\n"
+    "cnVzdGVkIENsaWVudDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJxP1y2p4TZ9\n"
+    "h+j7x2acP0OjdzObIIa3v2Vqgx+5DWr1lBZ3g9sqtJSoF4Uq4kkiDj1eaHGjUxK/\n"
+    "OScpfc1UQQSjEzARMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDRwAwRAIg\n"
+    "YmW55Pi68qJN6+bqYnMGSWjmom+UVkaOx1iBJqo1A4wCIDBYsdaliOjB9YGu5rx1\n"
+    "LW2QXoyR7nj7G1mhwPcEP4D1\n"
+    "-----END CERTIFICATE-----\n";
+
+constexpr char kTrustedClientKeyPem[] =
+    "-----BEGIN PRIVATE KEY-----\n"
+    "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgA1AIKmgKAudMzqUI\n"
+    "sJizFgQC8EUoXFCJwzDT2YJw726hRANCAAScT9ctqeE2fYfo+8dmnD9Do3czmyCG\n"
+    "t79laoMfuQ1q9ZQWd4PbKrSUqBeFKuJJIg49Xmhxo1MSvzknKX3NVEEE\n"
+    "-----END PRIVATE KEY-----\n";
+
+constexpr std::array<std::byte, 354U> kTrustedClientCertDer{
+    std::byte{0x30}, std::byte{0x82}, std::byte{0x01}, std::byte{0x5e}, std::byte{0x30}, std::byte{0x82}, std::byte{0x01}, std::byte{0x05}, std::byte{0xa0}, std::byte{0x03}, std::byte{0x02}, std::byte{0x01},
+    std::byte{0x02}, std::byte{0x02}, std::byte{0x14}, std::byte{0x64}, std::byte{0x39}, std::byte{0xc4}, std::byte{0xbe}, std::byte{0xa2}, std::byte{0x2c}, std::byte{0xd4}, std::byte{0x91}, std::byte{0x89},
+    std::byte{0xd2}, std::byte{0xb5}, std::byte{0xac}, std::byte{0xec}, std::byte{0xd4}, std::byte{0x3b}, std::byte{0xe5}, std::byte{0x14}, std::byte{0x00}, std::byte{0x63}, std::byte{0xb3}, std::byte{0x30},
+    std::byte{0x0a}, std::byte{0x06}, std::byte{0x08}, std::byte{0x2a}, std::byte{0x86}, std::byte{0x48}, std::byte{0xce}, std::byte{0x3d}, std::byte{0x04}, std::byte{0x03}, std::byte{0x02}, std::byte{0x30},
+    std::byte{0x25}, std::byte{0x31}, std::byte{0x23}, std::byte{0x30}, std::byte{0x21}, std::byte{0x06}, std::byte{0x03}, std::byte{0x55}, std::byte{0x04}, std::byte{0x03}, std::byte{0x0c}, std::byte{0x1a},
+    std::byte{0x45}, std::byte{0x53}, std::byte{0x50}, std::byte{0x2d}, std::byte{0x49}, std::byte{0x44}, std::byte{0x46}, std::byte{0x2d}, std::byte{0x43}, std::byte{0x50}, std::byte{0x50}, std::byte{0x20},
+    std::byte{0x54}, std::byte{0x72}, std::byte{0x75}, std::byte{0x73}, std::byte{0x74}, std::byte{0x65}, std::byte{0x64}, std::byte{0x20}, std::byte{0x43}, std::byte{0x6c}, std::byte{0x69}, std::byte{0x65},
+    std::byte{0x6e}, std::byte{0x74}, std::byte{0x30}, std::byte{0x1e}, std::byte{0x17}, std::byte{0x0d}, std::byte{0x32}, std::byte{0x31}, std::byte{0x30}, std::byte{0x31}, std::byte{0x30}, std::byte{0x31},
+    std::byte{0x30}, std::byte{0x30}, std::byte{0x30}, std::byte{0x30}, std::byte{0x30}, std::byte{0x30}, std::byte{0x5a}, std::byte{0x17}, std::byte{0x0d}, std::byte{0x33}, std::byte{0x36}, std::byte{0x30},
+    std::byte{0x31}, std::byte{0x30}, std::byte{0x31}, std::byte{0x30}, std::byte{0x30}, std::byte{0x30}, std::byte{0x30}, std::byte{0x30}, std::byte{0x30}, std::byte{0x5a}, std::byte{0x30}, std::byte{0x25},
+    std::byte{0x31}, std::byte{0x23}, std::byte{0x30}, std::byte{0x21}, std::byte{0x06}, std::byte{0x03}, std::byte{0x55}, std::byte{0x04}, std::byte{0x03}, std::byte{0x0c}, std::byte{0x1a}, std::byte{0x45},
+    std::byte{0x53}, std::byte{0x50}, std::byte{0x2d}, std::byte{0x49}, std::byte{0x44}, std::byte{0x46}, std::byte{0x2d}, std::byte{0x43}, std::byte{0x50}, std::byte{0x50}, std::byte{0x20}, std::byte{0x54},
+    std::byte{0x72}, std::byte{0x75}, std::byte{0x73}, std::byte{0x74}, std::byte{0x65}, std::byte{0x64}, std::byte{0x20}, std::byte{0x43}, std::byte{0x6c}, std::byte{0x69}, std::byte{0x65}, std::byte{0x6e},
+    std::byte{0x74}, std::byte{0x30}, std::byte{0x59}, std::byte{0x30}, std::byte{0x13}, std::byte{0x06}, std::byte{0x07}, std::byte{0x2a}, std::byte{0x86}, std::byte{0x48}, std::byte{0xce}, std::byte{0x3d},
+    std::byte{0x02}, std::byte{0x01}, std::byte{0x06}, std::byte{0x08}, std::byte{0x2a}, std::byte{0x86}, std::byte{0x48}, std::byte{0xce}, std::byte{0x3d}, std::byte{0x03}, std::byte{0x01}, std::byte{0x07},
+    std::byte{0x03}, std::byte{0x42}, std::byte{0x00}, std::byte{0x04}, std::byte{0x9c}, std::byte{0x4f}, std::byte{0xd7}, std::byte{0x2d}, std::byte{0xa9}, std::byte{0xe1}, std::byte{0x36}, std::byte{0x7d},
+    std::byte{0x87}, std::byte{0xe8}, std::byte{0xfb}, std::byte{0xc7}, std::byte{0x66}, std::byte{0x9c}, std::byte{0x3f}, std::byte{0x43}, std::byte{0xa3}, std::byte{0x77}, std::byte{0x33}, std::byte{0x9b},
+    std::byte{0x20}, std::byte{0x86}, std::byte{0xb7}, std::byte{0xbf}, std::byte{0x65}, std::byte{0x6a}, std::byte{0x83}, std::byte{0x1f}, std::byte{0xb9}, std::byte{0x0d}, std::byte{0x6a}, std::byte{0xf5},
+    std::byte{0x94}, std::byte{0x16}, std::byte{0x77}, std::byte{0x83}, std::byte{0xdb}, std::byte{0x2a}, std::byte{0xb4}, std::byte{0x94}, std::byte{0xa8}, std::byte{0x17}, std::byte{0x85}, std::byte{0x2a},
+    std::byte{0xe2}, std::byte{0x49}, std::byte{0x22}, std::byte{0x0e}, std::byte{0x3d}, std::byte{0x5e}, std::byte{0x68}, std::byte{0x71}, std::byte{0xa3}, std::byte{0x53}, std::byte{0x12}, std::byte{0xbf},
+    std::byte{0x39}, std::byte{0x27}, std::byte{0x29}, std::byte{0x7d}, std::byte{0xcd}, std::byte{0x54}, std::byte{0x41}, std::byte{0x04}, std::byte{0xa3}, std::byte{0x13}, std::byte{0x30}, std::byte{0x11},
+    std::byte{0x30}, std::byte{0x0f}, std::byte{0x06}, std::byte{0x03}, std::byte{0x55}, std::byte{0x1d}, std::byte{0x13}, std::byte{0x01}, std::byte{0x01}, std::byte{0xff}, std::byte{0x04}, std::byte{0x05},
+    std::byte{0x30}, std::byte{0x03}, std::byte{0x01}, std::byte{0x01}, std::byte{0xff}, std::byte{0x30}, std::byte{0x0a}, std::byte{0x06}, std::byte{0x08}, std::byte{0x2a}, std::byte{0x86}, std::byte{0x48},
+    std::byte{0xce}, std::byte{0x3d}, std::byte{0x04}, std::byte{0x03}, std::byte{0x02}, std::byte{0x03}, std::byte{0x47}, std::byte{0x00}, std::byte{0x30}, std::byte{0x44}, std::byte{0x02}, std::byte{0x20},
+    std::byte{0x62}, std::byte{0x65}, std::byte{0xb9}, std::byte{0xe4}, std::byte{0xf8}, std::byte{0xba}, std::byte{0xf2}, std::byte{0xa2}, std::byte{0x4d}, std::byte{0xeb}, std::byte{0xe6}, std::byte{0xea},
+    std::byte{0x62}, std::byte{0x73}, std::byte{0x06}, std::byte{0x49}, std::byte{0x68}, std::byte{0xe6}, std::byte{0xa2}, std::byte{0x6f}, std::byte{0x94}, std::byte{0x56}, std::byte{0x46}, std::byte{0x8e},
+    std::byte{0xc7}, std::byte{0x58}, std::byte{0x81}, std::byte{0x26}, std::byte{0xaa}, std::byte{0x35}, std::byte{0x03}, std::byte{0x8c}, std::byte{0x02}, std::byte{0x20}, std::byte{0x30}, std::byte{0x58},
+    std::byte{0xb1}, std::byte{0xd6}, std::byte{0xa5}, std::byte{0x88}, std::byte{0xe8}, std::byte{0xc1}, std::byte{0xf5}, std::byte{0x81}, std::byte{0xae}, std::byte{0xe6}, std::byte{0xbc}, std::byte{0x75},
+    std::byte{0x2d}, std::byte{0x6d}, std::byte{0x90}, std::byte{0x5e}, std::byte{0x8c}, std::byte{0x91}, std::byte{0xee}, std::byte{0x78}, std::byte{0xfb}, std::byte{0x1b}, std::byte{0x59}, std::byte{0xa1},
+    std::byte{0xc0}, std::byte{0xf7}, std::byte{0x04}, std::byte{0x3f}, std::byte{0x80}, std::byte{0xf5},
+};
+
+constexpr std::array<std::byte, 32U> kTrustedClientCertSha256{
+    std::byte{0xf0}, std::byte{0xc7}, std::byte{0x47}, std::byte{0x42}, std::byte{0xc8}, std::byte{0xb7}, std::byte{0xbf}, std::byte{0xd8}, std::byte{0xbf}, std::byte{0x5e}, std::byte{0x35}, std::byte{0x7d},
+    std::byte{0xc8}, std::byte{0xb8}, std::byte{0x04}, std::byte{0x59}, std::byte{0xa8}, std::byte{0x38}, std::byte{0x94}, std::byte{0x19}, std::byte{0xda}, std::byte{0x9f}, std::byte{0x9b}, std::byte{0x40},
+    std::byte{0x5f}, std::byte{0x16}, std::byte{0x5a}, std::byte{0x8b}, std::byte{0xe4}, std::byte{0x2f}, std::byte{0x5e}, std::byte{0x23},
+};
+
+constexpr char kUntrustedClientCertPem[] =
+    "-----BEGIN CERTIFICATE-----\n"
+    "MIIBYzCCAQmgAwIBAgIUcc8j+50l9WnUDksyaW4hXWzn6fgwCgYIKoZIzj0EAwIw\n"
+    "JzElMCMGA1UEAwwcRVNQLUlERi1DUFAgVW50cnVzdGVkIENsaWVudDAeFw0yMTAx\n"
+    "MDEwMDAwMDBaFw0zNjAxMDEwMDAwMDBaMCcxJTAjBgNVBAMMHEVTUC1JREYtQ1BQ\n"
+    "IFVudHJ1c3RlZCBDbGllbnQwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARypEpu\n"
+    "+L6NBEjstvNSsQYKgMUpNnvKE7TkX3W3ENu3TfSgkln2PJEkoocbAikmNBTygi5W\n"
+    "vJtQSVb2YWcaUV+9oxMwETAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0gA\n"
+    "MEUCIEb29I+6IZNSGlowT9Z0W3DWPFVtCu+Lermx1sG1P52xAiEAqREP2zJCfTTu\n"
+    "Ok+puEOBgpeU/+RH5R0i+lK33iijqmw=\n"
+    "-----END CERTIFICATE-----\n";
+
+constexpr char kUntrustedClientKeyPem[] =
+    "-----BEGIN PRIVATE KEY-----\n"
+    "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgQrSPsjHOKELOu2bl\n"
+    "hbIpDptBn5JTPKspB6fUCZOVb6WhRANCAARypEpu+L6NBEjstvNSsQYKgMUpNnvK\n"
+    "E7TkX3W3ENu3TfSgkln2PJEkoocbAikmNBTygi5WvJtQSVb2YWcaUV+9\n"
     "-----END PRIVATE KEY-----\n";
 
 // ---------------------------------------------------------------------------
@@ -2072,4 +2190,469 @@ TEST_CASE(
 
     TEST_ASSERT_TRUE(list->clean().has_value());
     TEST_ASSERT_FALSE(list->get("tcp").is_valid());
+}
+
+// ===========================================================================
+// CPP-07: HttpsSessionView invalid invariants, Insecure fail-closed & slot pool
+// ===========================================================================
+TEST_CASE(
+    "HttpsServer session callback rejects Insecure mode, invalid view, and reclaims slots [CPP-07]",
+    "[http_s1b][S0][QEMU][https_server][CPP-07]") {
+    idf_cpp::http::HttpsSessionView empty_view{};
+    TEST_ASSERT_FALSE(empty_view.is_valid());
+    TEST_ASSERT_FALSE(static_cast<bool>(empty_view));
+    TEST_ASSERT_EQUAL_INT(static_cast<int>(idf_cpp::http::HttpsSessionEvent::Error),
+                          static_cast<int>(empty_view.event()));
+    TEST_ASSERT_NULL(empty_view.native_tls_handle());
+    TEST_ASSERT_NULL(empty_view.ssl_userdata());
+
+    const auto fd_res = empty_view.sock_fd();
+    TEST_ASSERT_FALSE(fd_res.has_value());
+    TEST_ASSERT_EQUAL_HEX32(ESP_ERR_INVALID_STATE, fd_res.error().code());
+
+    TEST_ASSERT_FALSE(empty_view.peer_cert_der().has_value());
+    const auto sha_res = empty_view.peer_cert_sha256();
+    TEST_ASSERT_FALSE(sha_res.has_value());
+    TEST_ASSERT_EQUAL_HEX32(ESP_ERR_NOT_FOUND, sha_res.error().code());
+    TEST_ASSERT_FALSE(empty_view.ciphersuite().has_value());
+
+    if constexpr (!idf_cpp::http::kHttpsServerEnabled) {
+        TEST_IGNORE_MESSAGE("CONFIG_ESP_HTTPS_SERVER_ENABLE=n; CPP-07 runtime checks skipped");
+    } else {
+        ensure_tcpip_initialized();
+
+        // Fail-closed: non-empty callback must be rejected in Insecure transport mode.
+        {
+            const auto port_opt = allocate_ephemeral_loopback_port();
+            TEST_ASSERT_TRUE(port_opt.has_value());
+
+            idf_cpp::http::HttpsServerConfig insecure_cfg{};
+            insecure_cfg.httpd.ctrl_port =
+                static_cast<std::uint16_t>(idf_cpp::http::kDefaultCtrlPort + 12U);
+            insecure_cfg.httpd.stack_size = 6144U;
+            insecure_cfg.transport_mode = idf_cpp::http::HttpsTransportMode::Insecure;
+            insecure_cfg.port_insecure = *port_opt;
+
+            const auto rejected = idf_cpp::http::HttpsServer::create(
+                insecure_cfg, [](const idf_cpp::http::HttpsSessionView &) noexcept {});
+            TEST_ASSERT_FALSE(rejected.has_value());
+            TEST_ASSERT_EQUAL_HEX32(ESP_ERR_INVALID_ARG, rejected.error().code());
+
+            // Empty callback in Insecure mode remains permitted.
+            auto accepted = idf_cpp::http::HttpsServer::create(
+                insecure_cfg, idf_cpp::http::HttpsSessionCallback{});
+            TEST_ASSERT_TRUE(accepted.has_value());
+            TEST_ASSERT_TRUE(accepted->stop().has_value());
+        }
+
+        // Sequential create/stop and destructor teardown past kMaxHttpsSessionCallbackSlots (8).
+        const auto cert_res =
+            idf_cpp::tls::PemView::from(idf_cpp::core::zstring_view{kTestCertPem});
+        const auto key_res =
+            idf_cpp::tls::PemView::from(idf_cpp::core::zstring_view{kTestKeyPem});
+        TEST_ASSERT_TRUE(cert_res.has_value());
+        TEST_ASSERT_TRUE(key_res.has_value());
+
+        constexpr std::size_t kIterations = idf_cpp::http::kMaxHttpsSessionCallbackSlots + 2U;
+        for (std::size_t i = 0U; i < kIterations; ++i) {
+            const auto port_opt = allocate_ephemeral_loopback_port();
+            TEST_ASSERT_TRUE(port_opt.has_value());
+
+            idf_cpp::http::HttpsServerConfig cfg{};
+            cfg.httpd.ctrl_port =
+                static_cast<std::uint16_t>(idf_cpp::http::kDefaultCtrlPort + 13U);
+            cfg.httpd.stack_size = 6144U;
+            cfg.transport_mode = idf_cpp::http::HttpsTransportMode::Ssl;
+            cfg.server_cert = *cert_res;
+            cfg.server_key = idf_cpp::tls::PemOrDerPrivateKey{
+                .key = *key_res,
+                .password = std::nullopt,
+            };
+            cfg.port_secure = *port_opt;
+
+            auto srv_res = idf_cpp::http::HttpsServer::create(
+                cfg, [](const idf_cpp::http::HttpsSessionView &) noexcept {});
+            TEST_ASSERT_TRUE(srv_res.has_value());
+            TEST_ASSERT_TRUE(srv_res->is_valid());
+            if ((i % 2U) == 0U) {
+                TEST_ASSERT_TRUE(srv_res->stop().has_value());
+            }
+            // Odd iterations exercise ~HttpsServer() destructor teardown.
+        }
+    }
+}
+
+// ===========================================================================
+// CPP-08: Loopback mTLS user_cb (Create / Close / Error) + DER & SHA-256
+// ===========================================================================
+TEST_CASE(
+    "HttpsServer mTLS user_cb delivers Create/Close/Error with peer cert DER and SHA-256 [CPP-08]",
+    "[http_s1b][S0][QEMU][https_server][tls][CPP-08]") {
+    if constexpr (!idf_cpp::http::kHttpsServerEnabled || !idf_cpp::http::kClientHttpsSupported ||
+                  !idf_cpp::tls::caps::kUsingMbedtls) {
+        TEST_IGNORE_MESSAGE(
+            "CONFIG_ESP_HTTPS_SERVER_ENABLE, HTTPS client, or MbedTLS disabled; CPP-08 skipped");
+    } else {
+        ensure_tcpip_initialized();
+        TEST_ASSERT_TRUE(idf_cpp::sec::ensure_psa_initialized().has_value());
+
+#if defined(CONFIG_MBEDTLS_HAVE_TIME_DATE) && (CONFIG_MBEDTLS_HAVE_TIME_DATE)
+        set_system_time_valid_for_test_cert();
+#endif
+
+        const auto srv_cert =
+            idf_cpp::tls::PemView::from(idf_cpp::core::zstring_view{kTestCertPem});
+        const auto srv_key =
+            idf_cpp::tls::PemView::from(idf_cpp::core::zstring_view{kTestKeyPem});
+        const auto trusted_cert =
+            idf_cpp::tls::PemView::from(idf_cpp::core::zstring_view{kTrustedClientCertPem});
+        const auto trusted_key =
+            idf_cpp::tls::PemView::from(idf_cpp::core::zstring_view{kTrustedClientKeyPem});
+        const auto untrusted_cert =
+            idf_cpp::tls::PemView::from(idf_cpp::core::zstring_view{kUntrustedClientCertPem});
+        const auto untrusted_key =
+            idf_cpp::tls::PemView::from(idf_cpp::core::zstring_view{kUntrustedClientKeyPem});
+        TEST_ASSERT_TRUE(srv_cert.has_value());
+        TEST_ASSERT_TRUE(srv_key.has_value());
+        TEST_ASSERT_TRUE(trusted_cert.has_value());
+        TEST_ASSERT_TRUE(trusted_key.has_value());
+        TEST_ASSERT_TRUE(untrusted_cert.has_value());
+        TEST_ASSERT_TRUE(untrusted_key.has_value());
+
+        struct SessionAudit {
+            int sentinel_userdata{0x5A3C};
+            std::atomic<int> create_count{0};
+            std::atomic<int> close_count{0};
+            std::atomic<int> error_count{0};
+            std::atomic<int> last_create_fd{-1};
+            std::atomic<int> handler_req_fd{-1};
+            std::atomic<bool> userdata_ok{true};
+            std::atomic<bool> create_tls_ok{false};
+            std::atomic<bool> create_cipher_ok{false};
+            std::atomic<bool> create_der_matched{false};
+            std::atomic<bool> create_sha_matched{false};
+            std::atomic<bool> create_cert_absent_when_disabled{false};
+            std::atomic<bool> error_fd_ok{false};
+            std::atomic<bool> error_tls_ok{false};
+            std::atomic<bool> error_no_cert{false};
+            std::atomic<bool> error_no_cipher{false};
+            SemaphoreHandle_t close_sem{nullptr};
+        };
+
+        SessionAudit audit{};
+        audit.close_sem = xSemaphoreCreateCounting(8, 0);
+        TEST_ASSERT_NOT_NULL(audit.close_sem);
+
+        const auto port_opt = allocate_ephemeral_loopback_port();
+        TEST_ASSERT_TRUE(port_opt.has_value());
+
+        idf_cpp::http::HttpsServerConfig srv_cfg{};
+        srv_cfg.httpd.ctrl_port = static_cast<std::uint16_t>(idf_cpp::http::kDefaultCtrlPort + 14U);
+        srv_cfg.httpd.stack_size = 10240U;
+        srv_cfg.transport_mode = idf_cpp::http::HttpsTransportMode::Ssl;
+        srv_cfg.server_cert = *srv_cert;
+        srv_cfg.server_key = idf_cpp::tls::PemOrDerPrivateKey{
+            .key = *srv_key,
+            .password = std::nullopt,
+        };
+        srv_cfg.client_ca_cert = *trusted_cert;
+        srv_cfg.client_cert_authmode_optional = false; // Mandatory mTLS
+        srv_cfg.port_secure = *port_opt;
+        srv_cfg.ssl_userdata = &audit.sentinel_userdata;
+
+        auto created_srv = idf_cpp::http::HttpsServer::create(
+            srv_cfg, [&audit](const idf_cpp::http::HttpsSessionView &sess) noexcept {
+                if (sess.ssl_userdata() != &audit.sentinel_userdata) {
+                    audit.userdata_ok.store(false, std::memory_order_release);
+                }
+                switch (sess.event()) {
+                case idf_cpp::http::HttpsSessionEvent::Create: {
+                    const auto fd = sess.sock_fd();
+                    if (fd.has_value() && *fd >= 0) {
+                        audit.last_create_fd.store(*fd, std::memory_order_release);
+                    }
+                    audit.create_tls_ok.store(sess.is_valid() && sess.native_tls_handle() != nullptr,
+                                              std::memory_order_release);
+                    const auto cs = sess.ciphersuite();
+                    audit.create_cipher_ok.store(cs.has_value() && !cs->empty(),
+                                                 std::memory_order_release);
+
+                    const auto der = sess.peer_cert_der();
+                    const auto sha = sess.peer_cert_sha256();
+                    if constexpr (idf_cpp::http::kHttpsKeepPeerCertificateEnabled) {
+                        const bool der_ok =
+                            der.has_value() && der->size() == kTrustedClientCertDer.size() &&
+                            std::memcmp(der->data(), kTrustedClientCertDer.data(),
+                                        kTrustedClientCertDer.size()) == 0;
+                        const bool sha_ok =
+                            sha.has_value() &&
+                            std::memcmp(sha->data(), kTrustedClientCertSha256.data(),
+                                        kTrustedClientCertSha256.size()) == 0;
+                        audit.create_der_matched.store(der_ok, std::memory_order_release);
+                        audit.create_sha_matched.store(sha_ok, std::memory_order_release);
+                    } else {
+                        audit.create_cert_absent_when_disabled.store(
+                            !der.has_value() && !sha.has_value() &&
+                                sha.error().code() == ESP_ERR_NOT_FOUND,
+                            std::memory_order_release);
+                    }
+                    audit.create_count.fetch_add(1, std::memory_order_acq_rel);
+                    break;
+                }
+                case idf_cpp::http::HttpsSessionEvent::Close:
+                    audit.close_count.fetch_add(1, std::memory_order_acq_rel);
+                    (void)xSemaphoreGive(audit.close_sem);
+                    break;
+                case idf_cpp::http::HttpsSessionEvent::Error: {
+                    const auto fd = sess.sock_fd();
+                    audit.error_fd_ok.store(fd.has_value() && *fd >= 0, std::memory_order_release);
+                    audit.error_tls_ok.store(sess.is_valid() && sess.native_tls_handle() != nullptr,
+                                             std::memory_order_release);
+                    const auto der = sess.peer_cert_der();
+                    const auto sha = sess.peer_cert_sha256();
+                    audit.error_no_cert.store(!der.has_value() && !sha.has_value() &&
+                                                  sha.error().code() == ESP_ERR_NOT_FOUND,
+                                              std::memory_order_release);
+                    audit.error_no_cipher.store(!sess.ciphersuite().has_value(),
+                                                std::memory_order_release);
+                    audit.error_count.fetch_add(1, std::memory_order_acq_rel);
+                    break;
+                }
+                }
+            });
+        TEST_ASSERT_TRUE(created_srv.has_value());
+
+        // Move server immediately to confirm heap-pinned callback storage survives moves.
+        idf_cpp::http::HttpsServer server = std::move(*created_srv);
+        TEST_ASSERT_TRUE(server.is_valid());
+
+        auto uri_reg = server.view().register_uri_scoped(
+            idf_cpp::http::UriConfig{
+                .uri = "/mtls",
+                .method = idf_cpp::http::HttpMethod::Get,
+            },
+            [&audit](idf_cpp::http::HttpRequest req) noexcept -> idf_cpp::Status {
+                audit.handler_req_fd.store(req.sock_fd(), std::memory_order_release);
+                return req.send("mtls-ok");
+            });
+        TEST_ASSERT_TRUE(uri_reg.has_value());
+
+        // Subcase A: Trusted mTLS client GET -> Create + Close with exact DER & SHA-256.
+        struct MtlsClientCtx {
+            WorkerOutcome outcome{};
+            std::uint16_t port{0U};
+            std::optional<idf_cpp::tls::PemView> ca_cert{};
+            std::optional<idf_cpp::tls::PemView> client_cert{};
+            std::optional<idf_cpp::tls::PemView> client_key{};
+            int status_code{0};
+            std::array<char, 32U> body_buf{};
+            std::size_t body_len{0U};
+            bool expect_success{true};
+        };
+
+        void (*mtls_worker)(MtlsClientCtx &) noexcept = [](MtlsClientCtx &ctx) noexcept {
+#if defined(CONFIG_MBEDTLS_HAVE_TIME_DATE) && (CONFIG_MBEDTLS_HAVE_TIME_DATE)
+            set_system_time_valid_for_test_cert();
+#endif
+            std::array<char, 64U> url_buf{};
+            const int n = std::snprintf(url_buf.data(), url_buf.size(),
+                                        "https://127.0.0.1:%u/mtls",
+                                        static_cast<unsigned>(ctx.port));
+            if (n <= 0 || static_cast<std::size_t>(n) >= url_buf.size()) {
+                ctx.outcome.fail("Failed to format mTLS URL");
+                return;
+            }
+            idf_cpp::http::HttpClientConfig cfg{};
+            cfg.url = idf_cpp::core::zstring_view::from_c_str(url_buf.data());
+            cfg.timeout = std::chrono::milliseconds{15000};
+            cfg.ca_cert = *ctx.ca_cert;
+            cfg.client_cert = *ctx.client_cert;
+            cfg.client_key = idf_cpp::tls::PemOrDerPrivateKey{
+                .key = *ctx.client_key,
+                .password = std::nullopt,
+            };
+            cfg.skip_cert_common_name_check = true;
+            cfg.event_handler =
+                [&ctx](const idf_cpp::http::HttpClientEvent &evt) noexcept -> idf_cpp::Status {
+                if (evt.id == idf_cpp::http::HttpClientEventId::OnData && !evt.data.empty()) {
+                    const std::size_t avail = ctx.body_buf.size() - ctx.body_len;
+                    const std::size_t to_copy = evt.data.size() < avail ? evt.data.size() : avail;
+                    if (to_copy > 0U) {
+                        std::memcpy(ctx.body_buf.data() + ctx.body_len, evt.data.data(), to_copy);
+                        ctx.body_len += to_copy;
+                    }
+                }
+                return {};
+            };
+
+            auto cli = idf_cpp::http::HttpClient::create(std::move(cfg));
+            if (!cli.has_value()) {
+                ctx.outcome.fail("HttpClient::create failed", cli.error().code());
+                return;
+            }
+            const idf_cpp::Status st = cli->perform();
+            if (ctx.expect_success) {
+                if (!st.has_value()) {
+                    ctx.outcome.fail("Expected mTLS GET to succeed", st.error().code());
+                    return;
+                }
+                ctx.status_code = cli->status_code();
+            } else if (st.has_value()) {
+                ctx.outcome.fail("Expected untrusted mTLS GET to fail");
+                return;
+            }
+        };
+
+        {
+            MtlsClientCtx good_ctx{};
+            good_ctx.port = *port_opt;
+            good_ctx.ca_cert = *srv_cert;
+            good_ctx.client_cert = *trusted_cert;
+            good_ctx.client_key = *trusted_key;
+            good_ctx.expect_success = true;
+            run_in_worker("cpp08_mtls_ok", mtls_worker, good_ctx);
+
+            const bool close_seen =
+                (xSemaphoreTake(audit.close_sem, pdMS_TO_TICKS(5000)) == pdTRUE);
+            const std::string_view body{good_ctx.body_buf.data(), good_ctx.body_len};
+
+            TEST_ASSERT_EQUAL_INT(200, good_ctx.status_code);
+            TEST_ASSERT_TRUE(body == "mtls-ok");
+            TEST_ASSERT_TRUE(audit.userdata_ok.load(std::memory_order_acquire));
+            TEST_ASSERT_EQUAL_INT(1, audit.create_count.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(close_seen);
+            TEST_ASSERT_EQUAL_INT(1, audit.close_count.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(audit.create_tls_ok.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(audit.create_cipher_ok.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(audit.last_create_fd.load(std::memory_order_acquire) >= 0);
+            TEST_ASSERT_EQUAL_INT(audit.last_create_fd.load(std::memory_order_acquire),
+                                  audit.handler_req_fd.load(std::memory_order_acquire));
+
+            if constexpr (idf_cpp::http::kHttpsKeepPeerCertificateEnabled) {
+                TEST_ASSERT_TRUE(audit.create_der_matched.load(std::memory_order_acquire));
+                TEST_ASSERT_TRUE(audit.create_sha_matched.load(std::memory_order_acquire));
+            } else {
+                TEST_ASSERT_TRUE(
+                    audit.create_cert_absent_when_disabled.load(std::memory_order_acquire));
+            }
+        }
+
+        // Subcase B: Untrusted client cert -> Error callback with nullopt peer cert & ciphersuite.
+        {
+            MtlsClientCtx bad_ctx{};
+            bad_ctx.port = *port_opt;
+            bad_ctx.ca_cert = *srv_cert;
+            bad_ctx.client_cert = *untrusted_cert;
+            bad_ctx.client_key = *untrusted_key;
+            bad_ctx.expect_success = false;
+            run_in_worker("cpp08_mtls_bad", mtls_worker, bad_ctx);
+
+            // Brief yield so httpd finishes fail: path before assertions.
+            for (int wait = 0;
+                 wait < 50 && audit.error_count.load(std::memory_order_acquire) == 0; ++wait) {
+                vTaskDelay(pdMS_TO_TICKS(20));
+            }
+
+            TEST_ASSERT_EQUAL_INT(1, audit.error_count.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(audit.error_fd_ok.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(audit.error_tls_ok.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(audit.error_no_cert.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(audit.error_no_cipher.load(std::memory_order_acquire));
+            TEST_ASSERT_TRUE(audit.userdata_ok.load(std::memory_order_acquire));
+        }
+
+        // Subcase C: Active session stays open across server.stop() -> Close fires safely.
+        {
+            struct HoldConnCtx {
+                WorkerOutcome outcome{};
+                std::uint16_t port{0U};
+                std::optional<idf_cpp::tls::PemView> ca_cert{};
+                std::optional<idf_cpp::tls::PemView> client_cert{};
+                std::optional<idf_cpp::tls::PemView> client_key{};
+                SemaphoreHandle_t connected_sem{nullptr};
+                SemaphoreHandle_t release_sem{nullptr};
+                SemaphoreHandle_t done_sem{nullptr};
+            } hold_ctx{};
+
+            hold_ctx.port = *port_opt;
+            hold_ctx.ca_cert = *srv_cert;
+            hold_ctx.client_cert = *trusted_cert;
+            hold_ctx.client_key = *trusted_key;
+            hold_ctx.connected_sem = xSemaphoreCreateBinary();
+            hold_ctx.release_sem = xSemaphoreCreateBinary();
+            hold_ctx.done_sem = xSemaphoreCreateBinary();
+            TEST_ASSERT_NOT_NULL(hold_ctx.connected_sem);
+            TEST_ASSERT_NOT_NULL(hold_ctx.release_sem);
+            TEST_ASSERT_NOT_NULL(hold_ctx.done_sem);
+
+            WorkerDispatch hold_dispatch{
+                .fn =
+                    [](void *raw) noexcept {
+                        auto *c = static_cast<HoldConnCtx *>(raw);
+#if defined(CONFIG_MBEDTLS_HAVE_TIME_DATE) && (CONFIG_MBEDTLS_HAVE_TIME_DATE)
+                        set_system_time_valid_for_test_cert();
+#endif
+                        idf_cpp::tls::TlsConfig tls_cfg{};
+                        tls_cfg.ca_cert = *c->ca_cert;
+                        tls_cfg.client_cert = *c->client_cert;
+                        tls_cfg.client_key = idf_cpp::tls::PemOrDerPrivateKey{
+                            .key = *c->client_key,
+                            .password = std::nullopt,
+                        };
+                        tls_cfg.skip_common_name = true;
+                        tls_cfg.timeout = std::chrono::milliseconds{15000};
+
+                        auto sess =
+                            idf_cpp::tls::TlsClientSession::connect_sync("127.0.0.1", c->port,
+                                                                         tls_cfg);
+                        if (!sess.has_value()) {
+                            c->outcome.fail("Hold TLS client connect_sync failed",
+                                            sess.error().esp_err);
+                            (void)xSemaphoreGive(c->connected_sem);
+                            return;
+                        }
+                        (void)xSemaphoreGive(c->connected_sem);
+                        (void)xSemaphoreTake(c->release_sem, pdMS_TO_TICKS(10000));
+                        sess->close();
+                    },
+                .arg = &hold_ctx,
+                .done_sem = hold_ctx.done_sem,
+            };
+
+            const BaseType_t ok_task =
+                xTaskCreate(worker_trampoline, "cpp08_hold", kWorkerStackBytes, &hold_dispatch, 5,
+                            nullptr);
+            TEST_ASSERT_EQUAL(pdPASS, ok_task);
+
+            const bool connected =
+                (xSemaphoreTake(hold_ctx.connected_sem, pdMS_TO_TICKS(15000)) == pdTRUE) &&
+                hold_ctx.outcome.ok;
+            // Wait briefly for httpd_ssl_open() to complete Create callback on server task.
+            for (int wait = 0;
+                 connected && wait < 50 &&
+                 audit.create_count.load(std::memory_order_acquire) < 2;
+                 ++wait) {
+                vTaskDelay(pdMS_TO_TICKS(20));
+            }
+
+            // Stop server while client TLS connection is actively open -> Close must fire inside stop().
+            uri_reg->reset();
+            const idf_cpp::Status stop_st = server.stop();
+            const int closes_after_stop = audit.close_count.load(std::memory_order_acquire);
+
+            (void)xSemaphoreGive(hold_ctx.release_sem);
+            const BaseType_t done_ok = xSemaphoreTake(hold_ctx.done_sem, pdMS_TO_TICKS(10000));
+            vSemaphoreDelete(hold_ctx.connected_sem);
+            vSemaphoreDelete(hold_ctx.release_sem);
+            vSemaphoreDelete(hold_ctx.done_sem);
+            vSemaphoreDelete(audit.close_sem);
+
+            TEST_ASSERT_TRUE(connected);
+            TEST_ASSERT_EQUAL(pdTRUE, done_ok);
+            TEST_ASSERT_TRUE(stop_st.has_value());
+            TEST_ASSERT_EQUAL_INT(2, audit.create_count.load(std::memory_order_acquire));
+            TEST_ASSERT_EQUAL_INT(2, closes_after_stop);
+            TEST_ASSERT_TRUE(audit.userdata_ok.load(std::memory_order_acquire));
+        }
+    }
 }

@@ -1,9 +1,14 @@
 #include "idf_cpp/http/https_server.hpp"
 
 #include "freertos/FreeRTOS.h" // IWYU pragma: keep
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 
+#include <array>
+#include <atomic>
+#include <cassert>
 #include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <expected>
@@ -23,11 +28,17 @@
 #include "esp_tls.h"
 #include "idf_cpp/core/result.hpp"
 #include "idf_cpp/core/soc_caps.hpp"
+#include "idf_cpp/core/string_and_bytes.hpp"
 #include "idf_cpp/sec/crypto_ops.hpp"
 #include "idf_cpp/sec/polyfill.hpp"
+#include "idf_cpp/sec/types.hpp"
 #include "idf_cpp/tls/config.hpp"
 #include "idf_cpp/tls/credentials.hpp"
 #include "idf_cpp/tls/session.hpp"
+#if defined(CONFIG_ESP_TLS_USING_MBEDTLS) && (CONFIG_ESP_TLS_USING_MBEDTLS)
+#include "mbedtls/ssl.h"
+#include "mbedtls/x509_crt.h"
+#endif
 #include "net/if.h"
 #include "sdkconfig.h" // IWYU pragma: keep
 #include "soc/soc_caps.h"
@@ -38,6 +49,10 @@ namespace idf_cpp::http {
 static_assert(static_cast<uint8_t>(HttpsTransportMode::Ssl) == HTTPD_SSL_TRANSPORT_SECURE);
 static_assert(static_cast<uint8_t>(HttpsTransportMode::Insecure) ==
               HTTPD_SSL_TRANSPORT_INSECURE);
+
+static_assert(static_cast<uint8_t>(HttpsSessionEvent::Create) == HTTPD_SSL_USER_CB_SESS_CREATE);
+static_assert(static_cast<uint8_t>(HttpsSessionEvent::Close) == HTTPD_SSL_USER_CB_SESS_CLOSE);
+static_assert(static_cast<uint8_t>(HttpsSessionEvent::Error) == HTTPD_SSL_USER_CB_SESS_ERROR);
 
 static_assert(static_cast<int>(HttpsServerEventId::Error) == HTTPS_SERVER_EVENT_ERROR);
 static_assert(static_cast<int>(HttpsServerEventId::Start) == HTTPS_SERVER_EVENT_START);
@@ -53,12 +68,32 @@ namespace detail {
 
 void purge_server_callbacks(httpd_handle_t handle) noexcept;
 
+struct HttpsSessionViewAccess {
+    [[nodiscard]] static constexpr HttpsSessionView
+    make(HttpsSessionEvent event, void *tls, void *ssl_userdata) noexcept {
+        return HttpsSessionView{event, tls, ssl_userdata};
+    }
+};
+
+constexpr std::size_t kInvalidSessionCbSlot = std::numeric_limits<std::size_t>::max();
+
+void release_session_cb_slot(std::size_t slot) noexcept;
+
 struct HttpsServerStorage {
     httpd_handle_t handle{nullptr};
     std::unique_ptr<char[]> alpn_char_buf{};
     std::unique_ptr<const char *[]> alpn_ptrs{};
     std::unique_ptr<int[]> ciphersuites_buf{};
     esp_key_config_t key_cfg{};
+    HttpsSessionCallback session_cb{};
+    void *ssl_userdata{nullptr};
+    std::size_t session_cb_slot{kInvalidSessionCbSlot};
+
+    ~HttpsServerStorage() noexcept {
+        if (session_cb_slot != kInvalidSessionCbSlot) {
+            release_session_cb_slot(std::exchange(session_cb_slot, kInvalidSessionCbSlot));
+        }
+    }
 };
 
 void HttpsServerStorageTraits::destroy(Pointer ptr) noexcept {
@@ -72,6 +107,133 @@ void HttpsServerStorageTraits::destroy(Pointer ptr) noexcept {
         }
     }
     delete ptr;
+}
+
+} // namespace detail
+
+namespace {
+
+void dispatch_session_cb(std::size_t slot, esp_https_server_user_cb_arg_t *arg) noexcept;
+
+template <std::size_t Slot>
+void session_cb_trampoline(esp_https_server_user_cb_arg_t *arg) noexcept {
+    dispatch_session_cb(Slot, arg);
+}
+
+template <std::size_t... Is>
+consteval std::array<esp_https_server_user_cb *, sizeof...(Is)>
+make_session_cb_trampolines(std::index_sequence<Is...>) noexcept {
+    return {&session_cb_trampoline<Is>...};
+}
+
+inline constexpr auto kSessionCbTrampolines =
+    make_session_cb_trampolines(std::make_index_sequence<kMaxHttpsSessionCallbackSlots>{});
+
+class SessionCallbackRegistry {
+public:
+    SessionCallbackRegistry() noexcept {
+#if defined(configSUPPORT_STATIC_ALLOCATION) && (configSUPPORT_STATIC_ALLOCATION == 1)
+        mutex_ = xSemaphoreCreateMutexStatic(&mutex_storage_);
+#else
+        mutex_ = xSemaphoreCreateMutex();
+#endif
+        assert(mutex_ != nullptr && "Failed to create idf_cpp::http HTTPS session callback mutex");
+    }
+
+    ~SessionCallbackRegistry() noexcept = default;
+    SessionCallbackRegistry(const SessionCallbackRegistry &) = delete;
+    SessionCallbackRegistry &operator=(const SessionCallbackRegistry &) = delete;
+
+    struct SlotLease {
+        std::size_t index{detail::kInvalidSessionCbSlot};
+        esp_https_server_user_cb *trampoline{nullptr};
+    };
+
+    [[nodiscard]] SlotLease acquire(detail::HttpsServerStorage *st) noexcept {
+        lock();
+        for (std::size_t i = 0U; i < kMaxHttpsSessionCallbackSlots; ++i) {
+            if (slots_[i].load(std::memory_order_relaxed) == nullptr) {
+                slots_[i].store(st, std::memory_order_release);
+                unlock();
+                return SlotLease{.index = i, .trampoline = kSessionCbTrampolines[i]};
+            }
+        }
+        unlock();
+        return SlotLease{};
+    }
+
+    void release(std::size_t slot) noexcept {
+        if (slot >= kMaxHttpsSessionCallbackSlots) {
+            return;
+        }
+        lock();
+        slots_[slot].store(nullptr, std::memory_order_release);
+        unlock();
+    }
+
+    [[nodiscard]] detail::HttpsServerStorage *load(std::size_t slot) const noexcept {
+        if (slot >= kMaxHttpsSessionCallbackSlots) {
+            return nullptr;
+        }
+        return slots_[slot].load(std::memory_order_acquire);
+    }
+
+private:
+    void lock() noexcept {
+        if (mutex_ != nullptr) {
+            (void)xSemaphoreTake(mutex_, portMAX_DELAY);
+        }
+    }
+
+    void unlock() noexcept {
+        if (mutex_ != nullptr) {
+            (void)xSemaphoreGive(mutex_);
+        }
+    }
+
+#if defined(configSUPPORT_STATIC_ALLOCATION) && (configSUPPORT_STATIC_ALLOCATION == 1)
+    StaticSemaphore_t mutex_storage_{};
+#endif
+    SemaphoreHandle_t mutex_{nullptr};
+    std::array<std::atomic<detail::HttpsServerStorage *>, kMaxHttpsSessionCallbackSlots> slots_{};
+};
+
+SessionCallbackRegistry &session_cb_registry() noexcept {
+    static SessionCallbackRegistry s_registry{};
+    return s_registry;
+}
+
+void dispatch_session_cb(std::size_t slot, esp_https_server_user_cb_arg_t *arg) noexcept {
+    if (arg == nullptr) {
+        return;
+    }
+    HttpsSessionEvent event{};
+    switch (arg->user_cb_state) {
+    case HTTPD_SSL_USER_CB_SESS_CREATE:
+        event = HttpsSessionEvent::Create;
+        break;
+    case HTTPD_SSL_USER_CB_SESS_CLOSE:
+        event = HttpsSessionEvent::Close;
+        break;
+    case HTTPD_SSL_USER_CB_SESS_ERROR:
+        event = HttpsSessionEvent::Error;
+        break;
+    default:
+        return;
+    }
+    detail::HttpsServerStorage *st = session_cb_registry().load(slot);
+    if (st == nullptr || !static_cast<bool>(st->session_cb)) {
+        return;
+    }
+    st->session_cb(detail::HttpsSessionViewAccess::make(event, arg->tls, st->ssl_userdata));
+}
+
+} // namespace
+
+namespace detail {
+
+void release_session_cb_slot(std::size_t slot) noexcept {
+    session_cb_registry().release(slot);
 }
 
 } // namespace detail
@@ -172,7 +334,86 @@ const char *HttpsServerEventBase::base() noexcept {
 }
 #endif
 
+core::Result<int> HttpsSessionView::sock_fd() const noexcept {
+    if (tls_ == nullptr) {
+        return std::unexpected(core::Error::invalid_state());
+    }
+    int fd = -1;
+    const esp_err_t err = esp_tls_get_conn_sockfd(static_cast<esp_tls_t *>(tls_), &fd);
+    if (err != ESP_OK || fd < 0) {
+        return std::unexpected(core::Error::invalid_state());
+    }
+    return fd;
+}
+
+std::optional<std::span<const std::byte>> HttpsSessionView::peer_cert_der() const noexcept {
+    if (tls_ == nullptr) {
+        return std::nullopt;
+    }
+#if defined(CONFIG_ESP_TLS_USING_MBEDTLS) && (CONFIG_ESP_TLS_USING_MBEDTLS) && \
+    defined(MBEDTLS_X509_CRT_PARSE_C)
+    const auto *ssl = static_cast<const mbedtls_ssl_context *>(
+        esp_tls_get_ssl_context(static_cast<esp_tls_t *>(tls_)));
+    if (ssl == nullptr) {
+        return std::nullopt;
+    }
+    const mbedtls_x509_crt *cert = mbedtls_ssl_get_peer_cert(ssl);
+    if (cert == nullptr || cert->raw.p == nullptr || cert->raw.len == 0U) {
+        return std::nullopt;
+    }
+    return std::span<const std::byte>{reinterpret_cast<const std::byte *>(cert->raw.p),
+                                      cert->raw.len};
+#else
+    return std::nullopt;
+#endif
+}
+
+core::Result<std::array<std::byte, 32U>> HttpsSessionView::peer_cert_sha256() const noexcept {
+    const auto der = peer_cert_der();
+    if (!der.has_value()) {
+        return std::unexpected(core::Error::not_found());
+    }
+    if (const auto psa_st = idf_cpp::sec::ensure_psa_initialized(); !psa_st.has_value()) {
+        return std::unexpected(psa_st.error().to_error());
+    }
+    std::array<std::byte, 32U> digest{};
+    const auto hash_res =
+        idf_cpp::sec::hash_compute(idf_cpp::sec::HashAlg::Sha256, *der, digest);
+    if (!hash_res.has_value()) {
+        return std::unexpected(hash_res.error().to_error());
+    }
+    if (*hash_res != digest.size()) {
+        return std::unexpected(core::Error::invalid_size());
+    }
+    return digest;
+}
+
+std::optional<core::zstring_view> HttpsSessionView::ciphersuite() const noexcept {
+    if (tls_ == nullptr) {
+        return std::nullopt;
+    }
+#if defined(CONFIG_ESP_TLS_USING_MBEDTLS) && (CONFIG_ESP_TLS_USING_MBEDTLS)
+    const auto *ssl = static_cast<const mbedtls_ssl_context *>(
+        esp_tls_get_ssl_context(static_cast<esp_tls_t *>(tls_)));
+    if (ssl == nullptr || mbedtls_ssl_get_ciphersuite_id_from_ssl(ssl) == 0) {
+        return std::nullopt;
+    }
+    const char *name = mbedtls_ssl_get_ciphersuite(ssl);
+    if (name == nullptr || name[0] == '\0') {
+        return std::nullopt;
+    }
+    return core::zstring_view::from_c_str(name);
+#else
+    return std::nullopt;
+#endif
+}
+
 core::Result<HttpsServer> HttpsServer::create(const HttpsServerConfig &config) noexcept {
+    return create(config, HttpsSessionCallback{});
+}
+
+core::Result<HttpsServer> HttpsServer::create(const HttpsServerConfig &config,
+                                              HttpsSessionCallback on_session) noexcept {
     const HttpServerConfig &h = config.httpd;
     if (h.stack_size == 0U ||
         h.stack_size > static_cast<std::size_t>(std::numeric_limits<uint16_t>::max())) {
@@ -209,6 +450,9 @@ core::Result<HttpsServer> HttpsServer::create(const HttpsServerConfig &config) n
         }
     } else if (config.transport_mode == HttpsTransportMode::Insecure) {
         if (config.port_insecure == 0U) {
+            return std::unexpected(core::Error::invalid_arg());
+        }
+        if (static_cast<bool>(on_session)) {
             return std::unexpected(core::Error::invalid_arg());
         }
     } else {
@@ -363,6 +607,17 @@ core::Result<HttpsServer> HttpsServer::create(const HttpsServerConfig &config) n
                                                 st->alpn_ptrs, c_cfg.alpn_protos));
         IDF_CPP_RETURN_IF_ERROR(copy_ciphersuites(config.ciphersuites, st->ciphersuites_buf,
                                               c_cfg.ciphersuites_list));
+
+        if (static_cast<bool>(on_session)) {
+            st->session_cb = std::move(on_session);
+            st->ssl_userdata = config.ssl_userdata;
+            const auto lease = session_cb_registry().acquire(st.get());
+            if (lease.trampoline == nullptr) {
+                return std::unexpected(core::Error::no_mem());
+            }
+            st->session_cb_slot = lease.index;
+            c_cfg.user_cb = lease.trampoline;
+        }
     }
 
     httpd_handle_t raw = nullptr;

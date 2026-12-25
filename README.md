@@ -6,10 +6,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v6.1%2B-E7352C.svg)](https://docs.espressif.com/projects/esp-idf/en/v6.1/)
 [![C++26](https://img.shields.io/badge/C%2B%2B-gnu%2B%2B26-00599C.svg)](docs/DECISIONS.md#adr-003-c26-runtime-baseline--fno-exceptions--fno-rtti--optional-layer-2-idf_cppasync)
-[![Status](https://img.shields.io/badge/Status-Experimental%200.3.2-orange.svg)](docs/ROADMAP.md)
+[![Status](https://img.shields.io/badge/Status-Experimental%200.3.3-orange.svg)](docs/ROADMAP.md)
 
 > [!NOTE]
-> **Pre-1.0 Experimental (`0.x`):** APIs may change across `0.x` releases. The 12 domain components shipped in `0.3.2` (plus the `idf_cpp` umbrella) are implemented, documented, and tested today; the remaining ESP-IDF surface is actively tracked on the [Roadmap](docs/ROADMAP.md).
+> **Pre-1.0 Experimental (`0.x`):** APIs may change across `0.x` releases. The 12 domain components shipped in `0.3.3` (plus the `idf_cpp` umbrella) are implemented, documented, and tested today; the remaining ESP-IDF surface is actively tracked on the [Roadmap](docs/ROADMAP.md).
 >
 > **Distinct from `espressif/esp-idf-cxx`:** `esp-idf-cpp` uses `namespace idf_cpp` (`#include "idf_cpp/..."`) rather than `namespace idf`, so both libraries can coexist in the same project without symbol or ODR collisions.
 
@@ -60,7 +60,7 @@ idf_cpp::Result<idf_cpp::timer::HighResTimer> start_heartbeat() noexcept {
 Add the umbrella component (or individual domain components like `muneebshere/idf_cpp_ota`):
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp^0.3.2"
+idf.py add-dependency "muneebshere/idf_cpp^0.3.3"
 ```
 
 ### Git Dependency
@@ -70,14 +70,14 @@ In your component's `idf_component.yml`:
 ```yaml
 dependencies:
   muneebshere/idf_cpp_core:
-    version: "^0.3.2"
+    version: "^0.3.3"
     git: https://github.com/muneebshere/esp-idf-cpp.git
     path: components/idf_cpp_core
 ```
 
 And in your root `CMakeLists.txt`, ensure C++26 is enabled (`set(CMAKE_CXX_STANDARD 26)`). See [`examples/`](examples/) for runnable minimal projects.
 
-## Available Today (`0.3.2`)
+## Available Today (`0.3.3`)
 
 Every shipped component follows our 3-tier verification reporting — **we never claim hardware parity for compile-only targets**:
 

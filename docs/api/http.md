@@ -23,7 +23,7 @@ idf_component_register(
 | Header | Primary Abstractions | Included by `http.hpp` |
 | :--- | :--- | :---: |
 | [`server.hpp`](../../components/idf_cpp_http/include/idf_cpp/http/server.hpp) | `HttpServer`, `HttpServerView`, `HttpServerConfig`, `HttpRequest`, `AsyncHttpRequest`, `UriConfig`, `UriRegistration`, `HttpMethod`, `HttpErrorCode`, `WsFrameInfo`, `uri_match_wildcard`, `query_key_value` | Yes (`// IWYU pragma: export`) |
-| [`https_server.hpp`](../../components/idf_cpp_http/include/idf_cpp/http/https_server.hpp) | `HttpsServer`, `HttpsServerConfig`, `HttpsTransportMode`, `HttpsServerEventId`, `HttpsServerEventBase` | Yes (`// IWYU pragma: export`) |
+| [`https_server.hpp`](../../components/idf_cpp_http/include/idf_cpp/http/https_server.hpp) | `HttpsServer`, `HttpsServerConfig`, `HttpsSessionView`, `HttpsSessionEvent`, `HttpsSessionCallback`, `HttpsTransportMode`, `HttpsServerEventId`, `HttpsServerEventBase` | Yes (`// IWYU pragma: export`) |
 | [`client.hpp`](../../components/idf_cpp_http/include/idf_cpp/http/client.hpp) | `HttpClient`, `HttpClientView`, `HttpClientConfig`, `HttpClientEvent`, `HttpClientEventHandler`, `HttpAuthType`, `HttpTransportType`, `HttpClientEventId`, `HttpClientState`, `HttpClientEventBase` | Yes (`// IWYU pragma: export`) |
 | [`transport.hpp`](../../components/idf_cpp_http/include/idf_cpp/http/transport.hpp) | `TransportList`, `TransportHandle`, `TransportView`, `TransportTcp`, `TransportSsl`, `TransportWs`, `TransportSocksProxy`, `TransportKeepAliveConfig`, `WsTransportOpcode`, `SocksProxyConfig` | Yes (`// IWYU pragma: export`) |
 
@@ -63,6 +63,12 @@ Each `HttpServer` or `HttpsServer` runs a dedicated FreeRTOS task executing a `s
 2. **Port Precedence:** `httpd_ssl_start()` overwrites `config.httpd.server_port` with `config.port_secure` (when `transport_mode == HttpsTransportMode::Ssl`) or `config.port_insecure` (when `HttpsTransportMode::Insecure`).
 3. **Reserved Transport Hooks:** When running in `HttpsTransportMode::Ssl`, `esp_https_server` uses `set_recv_override()`, `set_send_override()`, `set_pending_override()`, `sess_set_transport_ctx()`, and `global_transport_ctx()` internally for TLS framing — do **not** call those overrides on an SSL-mode `HttpsServer::view()`.
 4. **Performance Note:** Initial TLS session handshake takes ~2 seconds (longer at lower CPU clocks or verbose logging); subsequent requests over persistent keep-alive TLS sockets drop below 100 ms.
+5. **TLS Session Lifecycle Callback & Peer Certificate Inspection (`user_cb`):**
+   - Pass an `HttpsSessionCallback` (`core::TaskCallback<void(const HttpsSessionView &)>`) to the 2-arg overload `HttpsServer::create(config, std::move(on_session))` to observe `HttpsSessionEvent::{Create, Close, Error}` without touching private `esp_https_server` structs. `HttpsServerConfig` stays copyable so existing `create(const HttpsServerConfig &)` callers remain source-compatible.
+   - Because `esp_https_server_user_cb` receives no `httpd_handle_t`, `idf_cpp::http` routes callbacks through an internal 8-slot atomic-dispatch static trampoline pool (`kMaxHttpsSessionCallbackSlots`, lock-free on `esp32`/`esp32s3`). This preserves `HttpsServerConfig::ssl_userdata` untouched on `mbedtls_ssl_config`, handles all `SESS_ERROR` paths (including pre-handshake init failures where `tls->ssl` is cleared), and returns `Error::no_mem()` if all 8 concurrent callback slots are occupied.
+   - Passing a non-empty `on_session` with `transport_mode == HttpsTransportMode::Insecure` fails closed with `Error::invalid_arg()` (ESP-IDF never creates an SSL context or invokes `user_cb` in insecure mode).
+   - `HttpsSessionView` is valid **only** for the duration of the callback. `peer_cert_der()` and `peer_cert_sha256()` require `CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE=y` (`kHttpsKeepPeerCertificateEnabled`) to retain the peer's leaf X.509 certificate post-handshake; when disabled or unavailable (e.g., on `Error` or anonymous sessions), they safely return `std::nullopt` / `Error::not_found()`. `ciphersuite()` returns `std::nullopt` when no ciphersuite was negotiated.
+   - Callback storage and trampoline slots outlive all active sessions — including `SESS_CLOSE` callbacks fired synchronously by `httpd_ssl_stop()` during `stop()` or `~HttpsServer()` — and are released strictly after `httpd_ssl_stop()` returns.
 
 ### Thread Safety Rules
 ESP-IDF's `esp_http_server` / `esp_https_server` APIs are **not generally thread-safe**:
@@ -172,6 +178,7 @@ Leave `if_name = std::nullopt` to listen on all interfaces (`INADDR_ANY`). When 
 | `CONFIG_ESP_HTTPS_SERVER_CERT_SELECT_HOOK` | `n` | `kHttpsServerCertSelectHookEnabled`; selects `CONFIG_ESP_TLS_SERVER_CERT_SELECT_HOOK`. |
 | `CONFIG_ESP_TLS_SERVER_MIN_AUTH_MODE_OPTIONAL` | `n` | Required when `HttpsServerConfig::client_cert_authmode_optional == true`. |
 | `CONFIG_ESP_TLS_SERVER_SESSION_TICKETS` | `n` | Required when `HttpsServerConfig::session_tickets == true`. |
+| `CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE` | `n` *(auto `y` with TLS 1.3)* | `kHttpsKeepPeerCertificateEnabled` (`tls::caps::kKeepPeerCertificateEnabled`); required for `HttpsSessionView::peer_cert_der()` and `peer_cert_sha256()` post-handshake (~4 KB RAM per active session). |
 
 ### C. `CONFIG_ESP_HTTP_CLIENT_*` (`esp_http_client`) & `CONFIG_WS_*` (`tcp_transport`)
 
@@ -258,7 +265,44 @@ void start_tls_server(idf_cpp::tls::PemView cert, idf_cpp::tls::PemView key) noe
 }
 ```
 
-### 3. HTTPS Client with `CrtBundle` & Event Streaming
+### 3. mTLS Client Certificate SHA-256 Thumbprint Revocation (`user_cb`)
+Requires `CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE=y` in `sdkconfig`.
+```cpp
+#include <array>
+#include "idf_cpp/http/http.hpp"
+
+void start_mtls_server(idf_cpp::tls::PemView srv_cert, idf_cpp::tls::PemView srv_key,
+                       idf_cpp::tls::PemView client_ca,
+                       bool (*is_revoked)(const std::array<std::byte, 32> &) noexcept) noexcept {
+    idf_cpp::http::HttpsServerConfig cfg{
+        .httpd = {.max_open_sockets = 4, .stack_size = 10240, .lru_purge_enable = true},
+        .transport_mode = idf_cpp::http::HttpsTransportMode::Ssl,
+        .server_cert = srv_cert,
+        .server_key = idf_cpp::tls::PemOrDerPrivateKey{.key = srv_key},
+        .client_ca_cert = client_ca,
+        .port_secure = 443,
+        .client_cert_authmode_optional = false, // Mandatory mTLS
+    };
+
+    auto srv_res = idf_cpp::http::HttpsServer::create(
+        cfg, [is_revoked](const idf_cpp::http::HttpsSessionView &sess) noexcept {
+            if (sess.event() != idf_cpp::http::HttpsSessionEvent::Create) {
+                return;
+            }
+            const auto thumbprint = sess.peer_cert_sha256();
+            if (!thumbprint.has_value() || is_revoked(*thumbprint)) {
+                // Record FD as unauthorized or close session from app logic via sess.sock_fd().
+            }
+        });
+    if (!srv_res) {
+        return;
+    }
+    auto server = std::move(*srv_res);
+    (void)server.stop();
+}
+```
+
+### 4. HTTPS Client with `CrtBundle` & Event Streaming
 ```cpp
 #include "idf_cpp/http/http.hpp"
 

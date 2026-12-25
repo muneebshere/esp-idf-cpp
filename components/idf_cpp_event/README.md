@@ -5,7 +5,7 @@ Typed, use-after-free-safe C++26 wrappers over ESP-IDF `esp_event` loops and sub
 ## Installation
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp_event^0.3.2"
+idf.py add-dependency "muneebshere/idf_cpp_event^0.3.3"
 ```
 
 Requires ESP-IDF `v6.1+`, `-std=gnu++26`, `CONFIG_COMPILER_CXX_EXCEPTIONS=n`, and `CONFIG_COMPILER_CXX_RTTI=n`.

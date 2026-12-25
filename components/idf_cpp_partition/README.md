@@ -5,7 +5,7 @@ Type-safe flash partition discovery, bounds-checked read/write/erase, and RAII m
 ## Installation
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp_partition^0.3.2"
+idf.py add-dependency "muneebshere/idf_cpp_partition^0.3.3"
 ```
 
 Requires ESP-IDF `v6.1+`, `-std=gnu++26`, `CONFIG_COMPILER_CXX_EXCEPTIONS=n`, and `CONFIG_COMPILER_CXX_RTTI=n`.

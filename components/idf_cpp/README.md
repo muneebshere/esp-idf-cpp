@@ -7,7 +7,7 @@ Umbrella C++26 meta-component for **ESP-IDF v6.1+**, re-exporting the core, even
 ## Installation
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp^0.3.2"
+idf.py add-dependency "muneebshere/idf_cpp^0.3.3"
 ```
 
 Requirements:

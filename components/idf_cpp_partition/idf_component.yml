@@ -1,4 +1,4 @@
-version: "0.3.2"
+version: "0.3.3"
 description: "Type-safe flash partition discovery, bounds-checked read/write/erase, and mmap guards"
 url: "https://github.com/muneebshere/esp-idf-cpp"
 repository: "https://github.com/muneebshere/esp-idf-cpp.git"
@@ -16,4 +16,4 @@ tags:
   - storage
 dependencies:
   idf: ">=6.1"
-  muneebshere/idf_cpp_core: "^0.3.2"
+  muneebshere/idf_cpp_core: "^0.3.3"

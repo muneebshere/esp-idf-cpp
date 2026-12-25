@@ -5,7 +5,7 @@ Typestate NimBLE host lifecycle, move-only `os_mbuf` RAII, GAP service, and NVS 
 ## Installation
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp_nimble^0.3.2"
+idf.py add-dependency "muneebshere/idf_cpp_nimble^0.3.3"
 ```
 
 Requires ESP-IDF `v6.1+`, `-std=gnu++26`, `CONFIG_COMPILER_CXX_EXCEPTIONS=n`, `CONFIG_COMPILER_CXX_RTTI=n`, and `CONFIG_BT_NIMBLE_ENABLED=y`.

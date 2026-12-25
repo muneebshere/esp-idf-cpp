@@ -5,7 +5,7 @@ Pull HTTPS OTA, zero-pre-erase push OTA, dual-slot rollback, and image metadata 
 ## Installation
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp_ota^0.3.2"
+idf.py add-dependency "muneebshere/idf_cpp_ota^0.3.3"
 ```
 
 Requires ESP-IDF `v6.1+`, `-std=gnu++26`, `CONFIG_COMPILER_CXX_EXCEPTIONS=n`, and `CONFIG_COMPILER_CXX_RTTI=n`.

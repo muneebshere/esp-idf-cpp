@@ -39,55 +39,55 @@ dependencies:
     source:
       path: components/idf_cpp_core
       type: local
-    version: 0.3.2
+    version: 0.3.3
   idf_cpp_event:
     dependencies: []
     source:
       path: components/idf_cpp_event
       type: local
-    version: 0.3.2
+    version: 0.3.3
   idf_cpp_http:
     dependencies: []
     source:
       path: components/idf_cpp_http
       type: local
-    version: 0.3.2
+    version: 0.3.3
   idf_cpp_ip:
     dependencies: []
     source:
       path: components/idf_cpp_ip
       type: local
-    version: 0.3.2
+    version: 0.3.3
   idf_cpp_ota:
     dependencies: []
     source:
       path: components/idf_cpp_ota
       type: local
-    version: 0.3.2
+    version: 0.3.3
   idf_cpp_partition:
     dependencies: []
     source:
       path: components/idf_cpp_partition
       type: local
-    version: 0.3.2
+    version: 0.3.3
   idf_cpp_sec:
     dependencies: []
     source:
       path: components/idf_cpp_sec
       type: local
-    version: 0.3.2
+    version: 0.3.3
   idf_cpp_timer:
     dependencies: []
     source:
       path: components/idf_cpp_timer
       type: local
-    version: 0.3.2
+    version: 0.3.3
   idf_cpp_tls:
     dependencies: []
     source:
       path: components/idf_cpp_tls
       type: local
-    version: 0.3.2
+    version: 0.3.3
 direct_dependencies:
 - espressif/mdns
 - espressif/network_provisioning
@@ -101,6 +101,6 @@ direct_dependencies:
 - muneebshere/idf_cpp_sec
 - muneebshere/idf_cpp_timer
 - muneebshere/idf_cpp_tls
-manifest_hash: 6245e16ac4c8d5c4c2433399a34454fdb09388c3f1386e1070683248b906ccf9
+manifest_hash: da961f32f2c6c24b3c8f71adf05f16e76c0e20d6a657ee79baa2c3294cb59659
 target: esp32
 version: 3.0.0

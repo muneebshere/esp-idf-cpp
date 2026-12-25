@@ -43,6 +43,13 @@ IDF_CPP_EXPORT inline constexpr bool kAlpnEnabled = true;
 IDF_CPP_EXPORT inline constexpr bool kAlpnEnabled = false;
 #endif
 
+#if defined(CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE) && \
+    (CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE)
+IDF_CPP_EXPORT inline constexpr bool kKeepPeerCertificateEnabled = true;
+#else
+IDF_CPP_EXPORT inline constexpr bool kKeepPeerCertificateEnabled = false;
+#endif
+
 #if defined(CONFIG_ESP_TLS_SKIP_SERVER_CERT_VERIFY) && (CONFIG_ESP_TLS_SKIP_SERVER_CERT_VERIFY)
 IDF_CPP_EXPORT inline constexpr bool kSkipServerCertVerifyDefault = true;
 #else
